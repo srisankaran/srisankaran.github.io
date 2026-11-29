@@ -1128,6 +1128,32 @@ html .hero .cutout-wrap.reveal{opacity:1!important;transform:none!important;tran
   html.hwait .phl-card:not(.phl-in){opacity:0!important;transform:translateY(30px)!important;filter:blur(4px)!important}
   html.hwait .phl-card.phl-in{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+/* ===== Luxury motion pass: slower, softer easing, GPU-friendly (no heavy blurs on many elements) ===== */
+@media (prefers-reduced-motion:no-preference){
+  :root{--lux:cubic-bezier(.16,1,.3,1)}
+  @keyframes hUp{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+  @keyframes hOp{from{opacity:0}to{opacity:1}}
+  @keyframes hFade{from{opacity:0;filter:blur(5px);transform:translate3d(0,6px,0)}to{opacity:1;filter:none;transform:none}}
+  html.hgo .hero .pf{animation-duration:1.8s!important;animation-timing-function:var(--lux)!important}
+  html.hgo .hero .kicker,html.hgo .hero .htext .intro{animation-duration:1.3s!important;animation-timing-function:var(--lux)!important}
+  html.hgo .hero .htext h1{animation-duration:1.6s!important;animation-timing-function:var(--lux)!important}
+  html.hgo .hero .hacts,html.hgo .hero .rint-h{animation-duration:1.4s!important;animation-timing-function:var(--lux)!important}
+  html.hgo .hero .rint-l li{animation-duration:1.2s!important;animation-timing-function:var(--lux)!important}
+  .hero .rint-l li,.hero .kicker,.hero .htext .intro{will-change:transform,opacity}
+  /* scroll reveals */
+  html.mo .mv{transform:translate3d(0,20px,0)!important;filter:none!important;
+    transition:opacity 1.3s var(--lux) var(--d,0ms),transform 1.3s var(--lux) var(--d,0ms)!important;will-change:transform,opacity}
+  html.mo .mv.in{transform:none!important;will-change:auto}
+  html.mo .label.mv:before{transition:transform 1.4s var(--lux) .25s!important}
+  /* patent card */
+  html.hwait .phl-card{transition:opacity 1.6s var(--lux),transform 1.6s var(--lux)!important;will-change:transform,opacity}
+  html.hwait .phl-card:not(.phl-in){transform:translate3d(0,26px,0)!important;filter:none!important}
+  /* hovers ease out longer */
+  .row .list>*,.skg,.gi,.rint-l li,.ccard{transition-timing-function:var(--lux)!important;transition-duration:.7s!important}
+  .phl-emblem{animation-duration:8s!important}
+  .hwaves{animation-duration:22s!important}
+}
 </style>
 </head>
 <body>
@@ -1521,7 +1547,7 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
 (()=>{const c=document.querySelector('.phl-card');if(!c)return;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){c.classList.add('phl-in');return}
  const show=()=>c.classList.add('phl-in');const R=document.documentElement;
- const after=()=>setTimeout(()=>{const r=c.getBoundingClientRect();if(r.top<innerHeight*0.95)show();else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){show();io.disconnect()}},{rootMargin:'0px 0px -10% 0px'});io.observe(c)}},1950);
+ const after=()=>setTimeout(()=>{const r=c.getBoundingClientRect();if(r.top<innerHeight*0.95)show();else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){show();io.disconnect()}},{rootMargin:'0px 0px -10% 0px'});io.observe(c)}},1600);
  if(R.classList.contains('hgo'))after();else addEventListener('herogo',after,{once:true});
  setTimeout(show,6000);   /* safety */
 })();
