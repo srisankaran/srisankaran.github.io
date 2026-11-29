@@ -13,6 +13,13 @@
 <meta property="og:url" content="https://srisankaran.github.io/gallery.html">
 <link rel="canonical" href="https://srisankaran.github.io/gallery.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="Sri Sankaran, Sri Sankaran IITB, Sri Sankaran IIT Bombay, PhD, Electrical Engineering, sensors, instrumentation, MEMS, SVNIT">
+<meta property="og:site_name" content="Sri Sankaran">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:title" content="Gallery | Sri Sankaran">
+<meta name="twitter:description" content="Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: sensors, scientific instrumentation, MEMS/NEMS and embedded systems. Indian Patent No. 609298.">
+<meta name="twitter:image" content="https://srisankaran.github.io/images/preview.png">
 <link rel="artifact-thumbnail" href="images/preview.png">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
@@ -971,6 +978,40 @@ html,body,*{font-variant-numeric:lining-nums}
 .car.vplaying .car-btn{z-index:6}
 @media (prefers-reduced-motion:reduce){.sl-play:before{animation:none}}
 @media (max-width:720px){.sl-play{width:60px;height:60px;margin:-30px 0 0 -30px}.sl-play svg{width:22px;height:22px}.sl-vid .sl-cap .cap-kicker{font-size:11px;margin-bottom:6px}}
+
+/* ===== Albums: one heading per event, each a horizontally scrollable row ===== */
+.album{margin-top:clamp(52px,6vw,84px)}
+.album+.album{margin-top:clamp(40px,4.6vw,64px)}
+.alb-head{display:flex;align-items:center;gap:14px 18px;margin-bottom:clamp(14px,1.6vw,20px)}
+.alb-t{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.2vw,30px);line-height:1.1;color:#16264a;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.alb-sub{font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:.04em;color:#5d7396}
+.alb-n{flex:1;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7d8fac;white-space:nowrap}
+.alb-n:before{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d3deec,rgba(211,222,236,.2));order:2}
+.alb-nav{display:flex;gap:8px}
+.alb-b{width:40px;height:40px;border-radius:50%;border:1px solid #d6e1ef;background:rgba(255,255,255,.8);color:#16264a;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 16px -10px rgba(22,38,74,.4);transition:background .3s,opacity .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.alb-b:hover{background:#fff;transform:translateY(-1px)}
+.alb-b:disabled{opacity:.3;cursor:default;transform:none}
+.album:not(.scrolls) .alb-nav{display:none}
+.alb-rail{--rh:300px;--g:22px;display:flex;gap:var(--g);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;
+  margin:-14px -16px -30px;padding:14px 16px 30px;scroll-padding-inline:16px}
+.alb-rail::-webkit-scrollbar{display:none}
+.album.scrolls .alb-rail{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.album.scrolls.at-end .alb-rail{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.album.scrolls.mid .alb-rail{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+#gallery .alb-rail .gi{flex:0 0 auto;width:calc(var(--rh) * var(--ar));max-width:82vw;scroll-snap-align:start;margin:0}
+#gallery .alb-rail .gi-btn{display:block;width:100%;height:var(--rh);padding:0!important;border:0;border-radius:16px!important;overflow:hidden;background:#eef3fa!important;cursor:zoom-in;
+  box-shadow:0 1px 2px rgba(22,38,74,.05),0 18px 34px -22px rgba(22,38,74,.42);transition:box-shadow .7s cubic-bezier(.16,1,.3,1)}
+#gallery .alb-rail .gi-btn img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0!important;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){#gallery .alb-rail .gi:hover .gi-btn img{transform:scale(1.045)}#gallery .alb-rail .gi:hover .gi-btn{box-shadow:0 1px 2px rgba(22,38,74,.05),0 26px 44px -22px rgba(22,38,74,.5)}#gallery .alb-rail .gi:hover{transform:none}}
+#gallery .alb-rail .gi figcaption{margin-top:12px;font-size:13.5px;line-height:1.45;color:#3b4d6b;max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:1024px){.alb-rail{--rh:250px;--g:18px}}
+@media (max-width:720px){.alb-rail{--rh:200px;--g:12px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+  .album.scrolls .alb-rail,.album.scrolls.at-end .alb-rail,.album.scrolls.mid .alb-rail{-webkit-mask-image:none;mask-image:none}
+  #gallery .alb-rail .gi-btn{border-radius:12px!important}#gallery .alb-rail .gi figcaption{font-size:12.5px;margin-top:8px}
+  .alb-nav{display:none!important}.alb-t{flex-direction:column;align-items:flex-start;gap:6px}.alb-sub{font-size:12px}.alb-n{font-size:11px;align-self:flex-end;padding-bottom:3px}}
+@media (max-width:400px){.alb-rail{--rh:180px}}
 </style>
 </head>
 <body>
@@ -1054,45 +1095,61 @@ html,body,*{font-variant-numeric:lining-nums}
         <div class="car-bar" aria-hidden="true"><i></i></div>
         <div class="car-dots"><button type="button" class="dot on" aria-label="Show photo 1" data-go="0"></button><button type="button" class="dot" aria-label="Show photo 2" data-go="1"></button><button type="button" class="dot" aria-label="Show photo 3" data-go="2"></button><button type="button" class="dot" aria-label="Show video" data-go="3"></button><button type="button" class="dot" aria-label="Show photo 5" data-go="4"></button><button type="button" class="dot" aria-label="Show photo 6" data-go="5"></button><button type="button" class="dot" aria-label="Show photo 7" data-go="6"></button></div>
       </div>
-      <h3 class="gtitle">All photos</h3>
-      <div class="gal">
-      <figure class="gi">
+      <!-- Albums: to add a new event, copy one <section class="album"> block, change its title, and put that event's <figure> items inside. -->
+      <section class="album" aria-label="Convocation">
+        <div class="alb-head">
+          <h3 class="alb-t">Convocation<span class="alb-sub">SVNIT Surat · Oct 2025</span></h3>
+          <span class="alb-n">3 photos</span>
+          <div class="alb-nav"><button type="button" class="alb-b alb-prev" aria-label="Scroll Convocation left">‹</button><button type="button" class="alb-b alb-next" aria-label="Scroll Convocation right">›</button></div>
+        </div>
+        <div class="alb-rail">
+      <figure class="gi" style="--ar:512/680">
         <button type="button" class="gi-btn" data-full="images/gallery/g6.jpg" aria-label="Open photo: Receiving my degree from my favourite professor, Prof. Vipul Kheraj">
           <img src="images/gallery/g6-thumb.jpg" alt="Sri Sankaran receiving his Integrated M.Sc. degree certificate from Prof. Vipul Kheraj at the SVNIT convocation" width="512" height="680" loading="lazy" decoding="async">
         </button>
         <figcaption><span class="cap-main">Receiving my degree from my favourite professor, Prof.&nbsp;Vipul&nbsp;Kheraj</span><span class="cap-note">Stole not sitting right? Honestly, who cares, when you finally meet your favourite person after so long.</span></figcaption>
       </figure>
-      <figure class="gi">
+      <figure class="gi" style="--ar:1254/680">
         <button type="button" class="gi-btn" data-full="images/gallery/g5.jpg" aria-label="Open photo: Receiving the Integrated M.Sc. degree · SVNIT 21st Convocation, Oct 2025">
           <img src="images/gallery/g5-thumb.jpg" alt="Sri Sankaran receiving his degree on stage at the 21st Convocation of SVNIT Surat" width="1254" height="680" loading="lazy" decoding="async">
         </button>
         <figcaption>Receiving the Integrated M.Sc. degree&nbsp;· SVNIT 21st Convocation, Oct 2025</figcaption>
       </figure>
-      <figure class="gi">
-        <button type="button" class="gi-btn" data-full="images/gallery/g4.jpg" aria-label="Open photo: Presenting my SSIP 2.0-funded Van der Pauw measurement system to Shri Chandrashekhar, Executive Director, ONGC, at National Startup Day 2025, ASHINE, SVNIT Surat">
-          <img src="images/gallery/g4-thumb.jpg" alt="Sri Sankaran explaining his automated Van der Pauw and Hall effect measurement instrument to visitors" width="820" height="680" loading="lazy" decoding="async">
-        </button>
-        <figcaption><span class="cap-main">Presenting my SSIP&nbsp;2.0-funded Van der Pauw measurement system</span><span class="cap-note">To Shri Chandrashekhar, Executive Director, ONGC, and other dignitaries&nbsp;· National Startup Day 2025, ASHINE, SVNIT Surat</span></figcaption>
-      </figure>
-      <figure class="gi">
-        <button type="button" class="gi-btn" data-full="images/gallery/g8.jpg" aria-label="Open photo: A day at the NPTEL Star Workshop · IIT Bombay, Jan 2026">
-          <img src="images/gallery/g8-thumb.jpg" alt="Sri Sankaran beside the NPTEL IIT Bombay workshop banner, 24 January 2026" width="906" height="680" loading="lazy" decoding="async">
-        </button>
-        <figcaption>A day at the NPTEL Star Workshop&nbsp;· IIT Bombay, Jan 2026</figcaption>
-      </figure>
-      <figure class="gi">
+      <figure class="gi" style="--ar:510/680">
         <button type="button" class="gi-btn" data-full="images/gallery/g7.jpg" aria-label="Open photo: With my best friends on convocation day · SVNIT 2025">
           <img src="images/gallery/g7-thumb.jpg" alt="Sri Sankaran with his two best friends wearing SVNIT convocation stoles" width="510" height="680" loading="lazy" decoding="async">
         </button>
         <figcaption>With my best friends on convocation day&nbsp;· SVNIT 2025</figcaption>
       </figure>
-      <figure class="gi">
+        </div>
+      </section>
+      <section class="album" aria-label="Others">
+        <div class="alb-head">
+          <h3 class="alb-t">Others</h3>
+          <span class="alb-n">3 photos</span>
+          <div class="alb-nav"><button type="button" class="alb-b alb-prev" aria-label="Scroll Others left">‹</button><button type="button" class="alb-b alb-next" aria-label="Scroll Others right">›</button></div>
+        </div>
+        <div class="alb-rail">
+      <figure class="gi" style="--ar:820/680">
+        <button type="button" class="gi-btn" data-full="images/gallery/g4.jpg" aria-label="Open photo: Presenting my SSIP 2.0-funded Van der Pauw measurement system to Shri Chandrashekhar, Executive Director, ONGC, at National Startup Day 2025, ASHINE, SVNIT Surat">
+          <img src="images/gallery/g4-thumb.jpg" alt="Sri Sankaran explaining his automated Van der Pauw and Hall effect measurement instrument to visitors" width="820" height="680" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="cap-main">Presenting my SSIP&nbsp;2.0-funded Van der Pauw measurement system</span><span class="cap-note">To Shri Chandrashekhar, Executive Director, ONGC, and other dignitaries&nbsp;· National Startup Day 2025, ASHINE, SVNIT Surat</span></figcaption>
+      </figure>
+      <figure class="gi" style="--ar:906/680">
+        <button type="button" class="gi-btn" data-full="images/gallery/g8.jpg" aria-label="Open photo: A day at the NPTEL Star Workshop · IIT Bombay, Jan 2026">
+          <img src="images/gallery/g8-thumb.jpg" alt="Sri Sankaran beside the NPTEL IIT Bombay workshop banner, 24 January 2026" width="906" height="680" loading="lazy" decoding="async">
+        </button>
+        <figcaption>A day at the NPTEL Star Workshop&nbsp;· IIT Bombay, Jan 2026</figcaption>
+      </figure>
+      <figure class="gi" style="--ar:1208/680">
         <button type="button" class="gi-btn" data-full="images/gallery/g1.jpg" aria-label="Open photo: A sweet memory">
           <img src="images/gallery/g1-thumb.jpg" alt="Young Sri Sankaran in a graduation cap receiving a certificate at kindergarten" width="1208" height="680" loading="lazy" decoding="async">
         </button>
         <figcaption>A sweet memory</figcaption>
       </figure>
-      </div>
+        </div>
+      </section>
     </div>
   </div>
 </section>
@@ -1309,7 +1366,7 @@ if(car){
     f.src='https://www.youtube-nocookie.com/embed/'+s.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Standalone automatic system for combined Van der Pauw resistivity and Hall measurements';
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;s.appendChild(f);s.classList.add('playing');car.classList.add('vplaying');holdV=true;bar.style.width='0'};
   car.querySelector('.car-track').addEventListener('click',()=>{if(moved){moved=false;return}const s=slides[i];
-    if(s.classList.contains('sl-vid')){playVid(s);return}const b=grid[+s.dataset.g];b&&b.click()});
+    if(s.classList.contains('sl-vid')){playVid(s);return}const src=s.querySelector('.sl-img').getAttribute('src');const b=grid.find(x=>x.dataset.full===src);b&&b.click()});
 }
 }
 </script>
@@ -1321,7 +1378,7 @@ if(car){
  const sp=()=>{const h=R.scrollHeight-innerHeight;bar.style.setProperty('--sp',h>0?(scrollY/h).toFixed(4):0)};addEventListener('scroll',sp,{passive:true});sp();
  const below=e=>e.getBoundingClientRect().top>innerHeight*0.92;   // only animate what is not yet on screen (no flicker)
  const tag=(el,d)=>{if(!el||el.classList.contains('mv')||!below(el))return false;el.classList.add('mv');el.style.setProperty('--d',d+'ms');return true};
- const groups=['.row .list','.row .skgrid','#about>.wrap>div:not(.label)','.gal','.contact .wrap','.cpage>.wrap','.cside','.phl .facts','.gwrap'];
+ const groups=['.row .list','.row .skgrid','#about>.wrap>div:not(.label)','.gal','.alb-rail','.contact .wrap','.cpage>.wrap','.cside','.phl .facts','.gwrap'];
  document.querySelectorAll('.row .label').forEach(l=>tag(l,0));
  groups.forEach(s=>document.querySelectorAll(s).forEach(g=>{if(!below(g))return;g.classList.remove('reveal');g.classList.add('in');
    [...g.children].forEach((c,i)=>tag(c,Math.min(i,6)*90))}));
@@ -1335,6 +1392,17 @@ if(car){
 {const car=document.querySelector('.car'),cnt=car&&car.querySelector('.car-count b');if(car&&cnt){const sl=[...car.querySelectorAll('.sl')];
  const upd=()=>{const i=sl.findIndex(s=>s.classList.contains('on'));if(i>=0)cnt.textContent=String(i+1).padStart(2,'0')};
  new MutationObserver(upd).observe(car,{subtree:true,attributes:true,attributeFilter:['class']});upd();}}
+</script>
+<script>
+/* albums: arrows + edge fades only when a row overflows */
+document.querySelectorAll('.album').forEach(al=>{const r=al.querySelector('.alb-rail'),p=al.querySelector('.alb-prev'),n=al.querySelector('.alb-next');
+ const st=()=>{const max=r.scrollWidth-r.clientWidth,x=r.scrollLeft,sc=max>4;al.classList.toggle('scrolls',sc);
+  al.classList.toggle('at-end',sc&&x>=max-4);al.classList.toggle('mid',sc&&x>4&&x<max-4);p.disabled=x<=4;n.disabled=x>=max-4};
+ const step=d=>{const x=r.scrollLeft,pad=parseFloat(getComputedStyle(r).paddingLeft)||0,rl=r.getBoundingClientRect().left;
+  const pos=[...r.querySelectorAll('.gi')].map(f=>f.getBoundingClientRect().left-rl+x-pad);
+  const t=d>0?pos.find(v=>v>x+8):[...pos].reverse().find(v=>v<x-8);r.scrollTo({left:t!==undefined?t:(d>0?r.scrollWidth:0)})};
+ p.addEventListener('click',()=>step(-1));n.addEventListener('click',()=>step(1));
+ r.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);r.querySelectorAll('img').forEach(i=>i.addEventListener('load',st));st();});
 </script>
 </body>
 
