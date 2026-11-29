@@ -702,14 +702,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
       <a href="#about">About</a>
       <a href="#patent">Patent</a>
       <a href="#work">Work</a>
-      <a href="#gallery">Gallery</a>
+      <a href="gallery.html">Gallery</a>
       <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener" class="keep">CV</a>
       <a href="#contact" class="keep">Contact</a>
     </div>
   </div>
 </nav>
 <div class="msheet" id="msheet" hidden>
-  <a href="#about">About</a><a href="#patent">Patent</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#gallery">Gallery</a><a href="#education">Education</a>
+  <a href="#about">About</a><a href="#patent">Patent</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="gallery.html">Gallery</a><a href="#education">Education</a>
   <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae <i>↗</i></a><a href="#contact">Contact</a>
 </div>
 
@@ -821,28 +821,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
   </div>
 </section>
 
-
-<!-- GALLERY: add a photo by copying one <figure> block and changing the image paths and caption -->
-<section class="row" id="gallery">
-  <div class="wrap">
-    <div class="label"><b>Gallery</b>Moments &amp; work</div>
-    <div class="gal reveal">
-      <figure class="gi">
-        <button type="button" class="gi-btn" data-full="images/gallery/snow.jpg" aria-label="Open photo: Above the clouds">
-          <img src="images/gallery/snow-thumb.jpg" alt="Sri Sankaran in an IIT Bombay jacket on a snowy mountain ridge" width="700" height="700" loading="lazy">
-        </button>
-        <figcaption>Above the clouds</figcaption>
-      </figure>
-      <figure class="gi gi-doc">
-        <button type="button" class="gi-btn" data-full="images/gallery/patent.jpg" aria-label="Open photo: Patent certificate">
-          <img src="images/gallery/patent-thumb.jpg" alt="Indian Patent No. 609298 certificate" width="600" height="869" loading="lazy">
-        </button>
-        <figcaption>Indian Patent No. 609298 · Nov 2026</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <!-- EDUCATION -->
 <section class="row" id="education">
   <div class="wrap">
@@ -919,14 +897,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 <footer>
   <div class="wrap"><span>© 2026 Sri Sankaran · Indian Institute of Technology Bombay</span><span>Last updated November 2026</span></div>
 </footer>
-
-<dialog class="lb" aria-label="Photo viewer">
-  <button type="button" class="lb-x" aria-label="Close">×</button>
-  <button type="button" class="lb-prev" aria-label="Previous photo">‹</button>
-  <figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>
-  <button type="button" class="lb-next" aria-label="Next photo">›</button>
-  <div class="lb-count" aria-live="polite"></div>
-</dialog>
 
 
 <script>
@@ -1009,10 +979,12 @@ if(drop&&matchMedia('(min-width:721px)').matches){
   links.forEach(a=>a.addEventListener('mouseenter',()=>goTo(a)));
   menu.addEventListener('mouseleave',()=>{if(active)goTo(active);else{drop.classList.remove('on');lift(null)}});
   /* follow the section on screen */
-  const map={about:0,patent:1,work:2,gallery:3,contact:5};
+  const map={about:0,patent:1,work:2,contact:5};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=map[e.target.id];if(i!=null){active=links[i];if(!menu.matches(':hover'))goTo(active)}}}),{rootMargin:'-45% 0px -50% 0px'});
-  ['about','patent','work','gallery','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
-  addEventListener('scroll',()=>{if(scrollY<200&&!menu.matches(':hover')){active=null;drop.classList.remove('on');lift(null)}},{passive:true});
+  ['about','patent','work','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+  const here=menu.querySelector('[aria-current="page"]');
+  if(here){active=here;requestAnimationFrame(()=>goTo(here));document.fonts&&document.fonts.ready.then(()=>goTo(here))}
+  else addEventListener('scroll',()=>{if(scrollY<200&&!menu.matches(':hover')){active=null;drop.classList.remove('on');lift(null)}},{passive:true});
   addEventListener('resize',()=>{if(active)goTo(active)});
 }
 }
@@ -1035,32 +1007,6 @@ addEventListener('scroll',()=>{if(s.classList.contains('open'))set(false)},{pass
 {const b=document.querySelector('.dropbtn.gold');if(b&&matchMedia('(hover:hover)').matches){
 b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');b.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
 b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style.setProperty('--my','20%')});}}
-</script>
-<script>
-/* ===== Gallery lightbox: click / Enter to open, arrows or swipe to move, Esc to close ===== */
-{
-const lb=document.querySelector('.lb'),btns=[...document.querySelectorAll('.gi-btn')];
-if(lb&&btns.length){
-  const img=lb.querySelector('.lb-img'),cap=lb.querySelector('.lb-cap'),cnt=lb.querySelector('.lb-count');
-  let i=0,opener=null;
-  lb.classList.toggle('single',btns.length<2);
-  function show(n){i=(n+btns.length)%btns.length;const b=btns[i],t=b.querySelector('img');
-    img.style.opacity=0;img.onload=()=>{img.style.opacity=1};img.src=b.dataset.full;img.alt=t.alt;
-    cap.textContent=b.closest('figure').querySelector('figcaption').textContent;cnt.textContent=(i+1)+' / '+btns.length}
-  function open(n,b){opener=b;show(n);if(lb.showModal)lb.showModal();else lb.setAttribute('open','');document.documentElement.style.overflow='hidden'}
-  function close(){if(lb.close)lb.close();else lb.removeAttribute('open')}
-  lb.addEventListener('close',()=>{document.documentElement.style.overflow='';opener&&opener.focus()});
-  btns.forEach((b,n)=>b.addEventListener('click',()=>open(n,b)));
-  lb.querySelector('.lb-x').addEventListener('click',close);
-  lb.querySelector('.lb-prev').addEventListener('click',()=>show(i-1));
-  lb.querySelector('.lb-next').addEventListener('click',()=>show(i+1));
-  lb.addEventListener('click',e=>{if(e.target===lb)close()});
-  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1)});
-  let x0=null;
-  lb.addEventListener('pointerdown',e=>{x0=e.clientX},{passive:true});
-  lb.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50&&btns.length>1)show(dx<0?i+1:i-1)},{passive:true});
-}
-}
 </script>
 </body>
 </html>
