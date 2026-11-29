@@ -667,23 +667,51 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 .gi figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);line-height:1.4}
 @media (hover:hover){.gi-btn:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(15,27,45,.06),0 26px 44px -24px rgba(15,27,45,.45)}.gi-btn:hover img{transform:scale(1.04)}.gi-doc .gi-btn:hover img{transform:none}}
 @media (max-width:720px){.gal{grid-template-columns:1fr 1fr;gap:14px}.gi-btn{border-radius:12px}.gi figcaption{font-size:12.5px;margin-top:8px}}
-/* lightbox */
-.lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(8,14,26,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f2f5fa;
-  display:none;align-items:center;justify-content:center;overscroll-behavior:contain}
+/* lightbox — sized with container units so it stays exact when the page is zoomed on big monitors */
+.lb{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:rgba(248,250,253,.55);-webkit-backdrop-filter:blur(9px) saturate(1.6) brightness(1.04);backdrop-filter:blur(9px) saturate(1.6) brightness(1.04);
+  color:#0f1b2d;display:none;align-items:center;justify-content:center;overscroll-behavior:contain;container-type:size;overflow:hidden}
 .lb[open]{display:flex;animation:lbin .3s ease}
-.lb::backdrop{background:rgba(8,14,26,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lb:focus{outline:none}
+.lb::backdrop{background:transparent}
 @keyframes lbin{from{opacity:0}to{opacity:1}}
-.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;max-width:min(92vw,1100px);touch-action:pan-y}
-.lb-img{max-width:100%;max-height:calc(100dvh - 140px);object-fit:contain;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.5);user-select:none;-webkit-user-drag:none;transition:opacity .25s}
-.lb-cap{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:20px;text-align:center;padding:0 20px}
-.lb-x,.lb-prev,.lb-next{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-size:28px;line-height:1;cursor:pointer;transition:background .3s,border-color .3s}
-.lb-x{top:max(16px,env(safe-area-inset-top));right:16px;font-size:26px}
+.lb:after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(248,250,253,0),rgba(248,250,253,.8) 55%,rgba(248,250,253,.94))}
+.lb-fig{position:relative;z-index:1;margin:0;display:flex;flex-direction:column;align-items:center;touch-action:pan-y;
+  --cap:96px;padding:28px 0 24px}
+.lb-img{display:block;width:auto;height:auto;max-width:min(1200px,calc(100cqw - 176px));max-height:calc(100cqh - 52px - var(--cap));
+  object-fit:contain;border-radius:10px;box-shadow:0 30px 70px -22px rgba(15,27,45,.38),0 0 0 1px rgba(15,27,45,.06);
+  user-select:none;-webkit-user-drag:none;transition:opacity .25s}
+.lb-cap{margin-top:18px;max-width:min(760px,calc(100cqw - 176px));font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.35;text-align:center;color:#0f1b2d;
+  text-shadow:0 0 2px #fff,0 0 12px rgba(248,250,253,.95);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.lb-count{margin-top:10px;font-size:12px;letter-spacing:.14em;font-variant-numeric:tabular-nums;color:rgba(15,27,45,.5)}
+.lb-x,.lb-prev,.lb-next{position:absolute;z-index:2;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%!important;
+  border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.62);color:#0f1b2d;font-size:28px;line-height:1;cursor:pointer;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.9),0 8px 24px -10px rgba(15,27,45,.35);transition:background .3s,transform .3s}
+.lb-x{top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));font-size:26px}
 .lb-prev{left:max(16px,env(safe-area-inset-left));top:50%;transform:translateY(-50%)}
 .lb-next{right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}
-.lb-x:hover,.lb-prev:hover,.lb-next:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
-.lb-count{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:12.5px;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+.lb-x:hover,.lb-prev:hover,.lb-next:hover{background:#fff}
+.lb-x:focus,.lb-prev:focus,.lb-next:focus{outline:none}
+.lb-x:focus-visible,.lb-prev:focus-visible,.lb-next:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(31,95,174,.55)}
 .lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-count{display:none}
-@media (max-width:720px){.lb-prev,.lb-next{top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:none}.lb-img{max-height:calc(100dvh - 190px)}.lb-cap{font-size:18px}}
+/* phones: arrows move to a bottom row, photo uses the full width */
+@media (max-width:720px){
+  .lb-fig{--cap:84px;padding:72px 0 84px}
+  .lb-img{max-width:calc(100cqw - 32px);max-height:calc(100cqh - 156px - var(--cap));border-radius:8px}
+  .lb-cap{font-size:17px;max-width:calc(100cqw - 40px);margin-top:14px}
+  .lb-prev,.lb-next{top:auto;bottom:max(16px,env(safe-area-inset-bottom));transform:none;width:46px;height:46px}
+}
+/* short landscape screens: tighter vertical spacing */
+@media (max-height:520px) and (orientation:landscape){
+  .lb-fig{--cap:58px;padding:12px 0 10px}
+  .lb-img{max-width:calc(100cqw - 160px);max-height:calc(100cqh - 22px - var(--cap))}
+  .lb-prev,.lb-next{top:50%;bottom:auto;transform:translateY(-50%);width:44px;height:44px}
+  .lb-x{width:44px;height:44px}
+  .lb-cap{font-size:16px;margin-top:10px;-webkit-line-clamp:1}
+  .lb-count{margin-top:4px}
+}
 @media print{#gallery,.lb{display:none!important}}
 
 /* ===== Gallery page ===== */
@@ -712,7 +740,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 
 /* gallery page: full-width grid, label above */
 #gallery .wrap{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
-#gallery .gal{justify-content:center;--gh:280px;gap:26px}
+#gallery .gal{justify-content:center;--gh:300px;gap:26px}
 @media (max-width:1024px){#gallery .gal{--gh:240px;gap:18px}}
 @media (max-width:720px){#gallery .gal{--gh:150px;gap:12px;justify-content:flex-start}}
 @media (max-width:400px){#gallery .gal{--gh:130px}}
@@ -759,36 +787,43 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 .car-btn:hover{background:#fff}
 @media (hover:none){.car-btn{background:rgba(255,255,255,.8)}}
 
-/* ===== Lightbox: white frosted glass (matches the navbar) ===== */
-.lb{background:rgba(248,250,253,.55);-webkit-backdrop-filter:blur(9px) saturate(1.6) brightness(1.04);backdrop-filter:blur(9px) saturate(1.6) brightness(1.04);color:#0f1b2d}
-.lb::backdrop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-.lb-cap,.lb-count{text-shadow:none}
-.lb-cap{padding:8px 22px;border-radius:999px;background:rgba(248,250,253,.72);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06),inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.95),inset -1px -1px 1px -.5px rgba(255,255,255,.6),0 10px 30px -8px rgba(30,30,40,.18),0 2px 6px rgba(30,30,40,.06);max-width:calc(100vw - 32px)}
-.lb-count{padding:4px 12px;border-radius:999px;background:rgba(248,250,253,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.lb-img{box-shadow:0 30px 70px -20px rgba(15,27,45,.35),0 0 0 1px rgba(15,27,45,.06)}
-.lb-cap{color:#0f1b2d}
-.lb-x,.lb-prev,.lb-next{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);color:#0f1b2d;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.9),0 8px 24px -10px rgba(15,27,45,.35)}
-.lb-x:hover,.lb-prev:hover,.lb-next:hover{background:#fff;border-color:#fff}
-.lb-count{color:rgba(15,27,45,.55)}
-.lb .lb-x,.lb .lb-prev,.lb .lb-next{border-radius:50%!important}
-.lb-x:focus,.lb-prev:focus,.lb-next:focus{outline:none}
-.lb-x:focus-visible,.lb-prev:focus-visible,.lb-next:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(31,95,174,.55)}
-.lb-count{bottom:max(8px,env(safe-area-inset-bottom))}
-.lb-img{max-height:calc(100dvh - 160px)}
-@media (max-width:720px){.lb-img{max-height:calc(100dvh - 200px)}}
 
-/* caption sits on a soft white fade instead of a pill */
-.lb-cap,.lb-count{padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
-.lb-cap{color:#0f1b2d;padding:0 20px}
-.lb-count{color:rgba(15,27,45,.5)}
-.lb:after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;pointer-events:none;z-index:0;
-  background:linear-gradient(180deg,rgba(248,250,253,0),rgba(248,250,253,.82) 45%,rgba(248,250,253,.96))}
-.lb-fig,.lb-count,.lb-x,.lb-prev,.lb-next{z-index:1}
-.lb-fig{position:relative}
-.lb-cap{text-shadow:0 0 2px #fff,0 0 12px rgba(248,250,253,.95),0 0 26px rgba(248,250,253,.9)}
+@media (pointer:coarse){.back{padding:10px 0;margin:-10px 0}}
 
-/* lightbox must fill the screen exactly, even when the page is zoomed on large monitors */
-.lb{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none}
+body{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+footer .wrap{border-top:0!important;position:relative}
+footer .wrap:before{content:"";position:absolute;top:0;left:clamp(22px,6vw,72px);right:clamp(22px,6vw,72px);height:1px;background:rgba(255,255,255,.08)}
+
+/* mobile menu never runs off a short screen; two columns on landscape phones */
+@media (max-width:720px){.msheet{max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain}}
+@media (max-width:900px) and (max-height:520px) and (orientation:landscape){.msheet{grid-template-columns:1fr 1fr;column-gap:6px}.msheet a{min-height:46px;font-size:20px}}
+
+/* justified grid (set up by script): rows fill the width, last row stays at the target height and is centred */
+#gallery .gal{--jgap:22px}
+@media (max-width:1024px){#gallery .gal{--jgap:16px}}
+@media (max-width:720px){#gallery .gal{--jgap:10px}}
+#gallery .gal.justified{display:flex;flex-wrap:wrap;justify-content:center;column-gap:0;row-gap:30px}
+#gallery .gal.justified .gi{flex:0 0 auto;max-width:none}
+#gallery .gal.justified .gi-btn{width:100%;max-width:none}
+#gallery .gal.justified .gi-btn img{width:100%;height:100%;max-width:none;object-fit:cover}
+#gallery .gal.justified .gi figcaption{max-width:none;padding-right:4px}
+@media (max-width:720px){#gallery .gal.justified{row-gap:20px}}
+
+/* nav links stay readable when the glass bar passes over photos */
+html.lens nav .lg{background:rgba(248,250,253,.58)}
+#gallery .wrap{padding-top:clamp(24px,3vw,44px)!important;border-top:0!important}
+@media (max-width:720px){#gallery .gal.justified .gi figcaption{font-size:12px;line-height:1.35}}
+.ghead .wrap{padding-bottom:clamp(8px,1.5vw,20px)!important}
+@media (max-width:720px){.ghead .wrap{padding-bottom:18px!important}}
+
+/* slideshow never taller than the screen (short laptops, landscape phones) */
+.car{max-height:min(640px,calc(100svh - 120px))}
+@media (max-width:720px){.car{max-height:calc(100svh - 110px)}}
+@media (max-height:520px) and (orientation:landscape){.car{aspect-ratio:16/9;max-height:calc(100svh - 84px)}.sl-cap{padding:40px 70px 34px 22px;font-size:15px}.car-dots{bottom:10px}}
+@media (min-width:1800px){.car{max-height:min(640px,calc((100svh - 120px)/1.12))}}
+@media (min-width:2200px){.car{max-height:min(640px,calc((100svh - 120px)/1.3))}}
+@media (min-width:3000px){.car{max-height:min(640px,calc((100svh - 120px)/1.6))}}
 </style>
 </head>
 <body>
@@ -835,7 +870,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
           <div class="sl on" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 6">
             <img class="sl-bg" src="images/gallery/g5-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" src="images/gallery/g5.jpg" alt="Sri Sankaran receiving his degree on stage at the 21st Convocation of SVNIT Surat" fetchpriority="high" decoding="async">
-            <div class="sl-cap">Receiving the Integrated M.Sc. degree · SVNIT 21st Convocation, Oct 2025</div>
+            <div class="sl-cap">Receiving the Integrated M.Sc. degree&nbsp;· SVNIT 21st Convocation, Oct 2025</div>
           </div>
           <div class="sl" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 6">
             <img class="sl-bg" src="images/gallery/g4-thumb.jpg" alt="" aria-hidden="true">
@@ -845,17 +880,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
           <div class="sl" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 6">
             <img class="sl-bg" src="images/gallery/g8-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" src="images/gallery/g8.jpg" alt="Sri Sankaran beside the NPTEL IIT Bombay workshop banner, 24 January 2026" loading="lazy" decoding="async">
-            <div class="sl-cap">NPTEL IIT Bombay workshop · Jan 2026</div>
+            <div class="sl-cap">NPTEL IIT Bombay workshop&nbsp;· Jan 2026</div>
           </div>
           <div class="sl" data-i="3" role="group" aria-roledescription="slide" aria-label="4 of 6">
             <img class="sl-bg" src="images/gallery/g6-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" src="images/gallery/g6.jpg" alt="Sri Sankaran holding his Integrated M.Sc. degree certificate at the SVNIT convocation" loading="lazy" decoding="async">
-            <div class="sl-cap">Degree in hand · SVNIT Convocation 2025</div>
+            <div class="sl-cap">Degree in hand&nbsp;· SVNIT Convocation 2025</div>
           </div>
           <div class="sl" data-i="4" role="group" aria-roledescription="slide" aria-label="5 of 6">
             <img class="sl-bg" src="images/gallery/g7-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" src="images/gallery/g7.jpg" alt="Sri Sankaran with two friends wearing SVNIT convocation stoles" loading="lazy" decoding="async">
-            <div class="sl-cap">With friends on convocation day · SVNIT 2025</div>
+            <div class="sl-cap">With friends on convocation day&nbsp;· SVNIT 2025</div>
           </div>
           <div class="sl" data-i="5" role="group" aria-roledescription="slide" aria-label="6 of 6">
             <img class="sl-bg" src="images/gallery/g1-thumb.jpg" alt="" aria-hidden="true">
@@ -874,7 +909,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
         <button type="button" class="gi-btn" data-full="images/gallery/g5.jpg" aria-label="Open photo: Receiving the Integrated M.Sc. degree · SVNIT 21st Convocation, Oct 2025">
           <img src="images/gallery/g5-thumb.jpg" alt="Sri Sankaran receiving his degree on stage at the 21st Convocation of SVNIT Surat" width="1254" height="680" loading="lazy" decoding="async">
         </button>
-        <figcaption>Receiving the Integrated M.Sc. degree · SVNIT 21st Convocation, Oct 2025</figcaption>
+        <figcaption>Receiving the Integrated M.Sc. degree&nbsp;· SVNIT 21st Convocation, Oct 2025</figcaption>
       </figure>
       <figure class="gi">
         <button type="button" class="gi-btn" data-full="images/gallery/g4.jpg" aria-label="Open photo: Demonstrating the Van der Pauw &amp; Hall measurement system">
@@ -886,19 +921,19 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
         <button type="button" class="gi-btn" data-full="images/gallery/g8.jpg" aria-label="Open photo: NPTEL IIT Bombay workshop · Jan 2026">
           <img src="images/gallery/g8-thumb.jpg" alt="Sri Sankaran beside the NPTEL IIT Bombay workshop banner, 24 January 2026" width="906" height="680" loading="lazy" decoding="async">
         </button>
-        <figcaption>NPTEL IIT Bombay workshop · Jan 2026</figcaption>
+        <figcaption>NPTEL IIT Bombay workshop&nbsp;· Jan 2026</figcaption>
       </figure>
       <figure class="gi">
         <button type="button" class="gi-btn" data-full="images/gallery/g6.jpg" aria-label="Open photo: Degree in hand · SVNIT Convocation 2025">
           <img src="images/gallery/g6-thumb.jpg" alt="Sri Sankaran holding his Integrated M.Sc. degree certificate at the SVNIT convocation" width="512" height="680" loading="lazy" decoding="async">
         </button>
-        <figcaption>Degree in hand · SVNIT Convocation 2025</figcaption>
+        <figcaption>Degree in hand&nbsp;· SVNIT Convocation 2025</figcaption>
       </figure>
       <figure class="gi">
         <button type="button" class="gi-btn" data-full="images/gallery/g7.jpg" aria-label="Open photo: With friends on convocation day · SVNIT 2025">
           <img src="images/gallery/g7-thumb.jpg" alt="Sri Sankaran with two friends wearing SVNIT convocation stoles" width="510" height="680" loading="lazy" decoding="async">
         </button>
-        <figcaption>With friends on convocation day · SVNIT 2025</figcaption>
+        <figcaption>With friends on convocation day&nbsp;· SVNIT 2025</figcaption>
       </figure>
       <figure class="gi">
         <button type="button" class="gi-btn" data-full="images/gallery/g1.jpg" aria-label="Open photo: A sweet memory">
@@ -912,15 +947,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 </section>
 
 <footer>
-  <div class="wrap"><span>© 2026 Sri Sankaran · Indian Institute of Technology Bombay</span><span>Last updated November 2026</span></div>
+  <div class="wrap"><span>© 2026 Sri Sankaran&nbsp;· Indian Institute of Technology Bombay</span><span>Last updated November 2026</span></div>
 </footer>
 
 <dialog class="lb" aria-label="Photo viewer">
   <button type="button" class="lb-x" aria-label="Close">×</button>
   <button type="button" class="lb-prev" aria-label="Previous photo">‹</button>
-  <figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>
+  <figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption><div class="lb-count" aria-live="polite"></div></figure>
   <button type="button" class="lb-next" aria-label="Next photo">›</button>
-  <div class="lb-count" aria-live="polite"></div>
 </dialog>
 
 
@@ -1044,7 +1078,7 @@ if(lb&&btns.length){
   function show(n){i=(n+btns.length)%btns.length;const b=btns[i],t=b.querySelector('img');
     img.style.opacity=0;img.onload=()=>{img.style.opacity=1};img.src=b.dataset.full;img.alt=t.alt;
     cap.textContent=b.closest('figure').querySelector('figcaption').textContent;cnt.textContent=(i+1)+' / '+btns.length}
-  function open(n,b){opener=b;show(n);if(lb.showModal)lb.showModal();else lb.setAttribute('open','');document.documentElement.style.overflow='hidden'}
+  function open(n,b){opener=b;show(n);if(lb.showModal)lb.showModal();else lb.setAttribute('open','');lb.tabIndex=-1;lb.focus({preventScroll:true});document.documentElement.style.overflow='hidden'}
   function close(){if(lb.close)lb.close();else lb.removeAttribute('open')}
   lb.addEventListener('close',()=>{document.documentElement.style.overflow='';opener&&opener.focus()});
   btns.forEach((b,n)=>b.addEventListener('click',()=>open(n,b)));
@@ -1060,8 +1094,34 @@ if(lb&&btns.length){
 }
 </script>
 <script>
-{const fit=()=>document.querySelectorAll('#gallery .gi').forEach(f=>{const b=f.querySelector('.gi-btn');f.style.setProperty('--cw',b.offsetWidth+'px')});
-addEventListener('load',fit);addEventListener('resize',fit);document.querySelectorAll('#gallery img').forEach(i=>i.addEventListener('load',fit));}
+/* ===== Justified photo grid: every row has one height, keeps each photo's natural shape, and fills the full width ===== */
+{const gal=document.querySelector('#gallery .gal');
+ if(gal){
+  const figs=[...gal.querySelectorAll('.gi')];
+  const ratio=f=>{const i=f.querySelector('img');const w=+i.getAttribute('width')||i.naturalWidth,h=+i.getAttribute('height')||i.naturalHeight;return w&&h?w/h:1.5};
+  let lastW=0;
+  const lay=()=>{
+    const W=Math.floor(gal.clientWidth)-1;if(W<=0||W===lastW)return;lastW=W;
+    const cs=getComputedStyle(gal),gap=parseFloat(cs.getPropertyValue('--jgap'))||16,T=parseFloat(cs.getPropertyValue('--gh'))||260;
+    const maxPer=W<520?2:W<900?3:4;
+    gal.classList.add('justified');
+    let row=[],sum=0;
+    const place=(items,h,last)=>items.forEach((f,k)=>{const w=Math.floor(ratio(f)*h*100)/100;f.style.width=w+'px';f.querySelector('.gi-btn').style.height=Math.floor(h*100)/100+'px';f.style.marginRight=k<items.length-1?gap+'px':'0'});
+    for(let n=0;n<figs.length;n++){
+      const f=figs[n];row.push(f);sum+=ratio(f);
+      const h=(W-gap*(row.length-1))/sum;
+      if(h<=T||row.length>=maxPer){
+        // compare with the row without this photo: keep whichever height is closer to the target
+        if(row.length>1&&h<T){const sumP=sum-ratio(f),hP=(W-gap*(row.length-2))/sumP;
+          if(Math.abs(hP-T)<Math.abs(h-T)&&hP<T*1.35){row.pop();place(row,hP);row=[f];sum=ratio(f);continue}}
+        place(row,h);row=[];sum=0}
+    }
+    if(row.length){const h=Math.min(T,(W-gap*(row.length-1))/sum);place(row,h,true)}
+  };
+  lay();addEventListener('resize',()=>requestAnimationFrame(lay));
+  if(document.fonts)document.fonts.ready.then(()=>{lastW=0;lay()});
+  new ResizeObserver(()=>lay()).observe(gal);
+ }}
 </script>
 <script>
 /* ===== Carousel: auto-advances every 5 s, pauses on hover/focus/tab hidden, swipe + arrows + dots ===== */
