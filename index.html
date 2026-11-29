@@ -842,7 +842,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:720px){.rint-l li{white-space:normal;line-height:1.2;gap:8px;padding:0 10px}.ri-i{flex:0 0 auto}}
 .pf-campus{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 45%,transparent 100%)!important;mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 45%,transparent 100%)!important}
 
-@media (max-width:900px) and (min-width:721px){
+@media (max-width:1023px) and (min-width:721px){
   .hero .hacts{gap:4px 6px!important}
   .hcta{flex:0 0 100%;max-width:280px;justify-content:space-between}
   .hsep{display:none}
@@ -854,7 +854,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .ri-i,.ri-i svg{width:18px;height:18px}
 }
 
-@media (max-width:900px) and (min-width:721px){
+@media (max-width:1023px) and (min-width:721px){
   .hcta{flex:0 0 auto;width:280px;max-width:100%;margin-bottom:8px}
   .hsep{display:block!important;flex-basis:100%;width:auto;height:0;margin:0;background:none}
 }
@@ -883,6 +883,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .rint{padding-top:clamp(8px,1.6svh,16px);padding-bottom:clamp(20px,3svh,36px)}
   .rint-h{margin-bottom:clamp(12px,2svh,20px)}
 }
+
+/* large phones / small tablets (480–720px): intro sits beside the photo instead of leaving a gap */
+@media (min-width:480px) and (max-width:720px){
+  .hero .wrap{grid-template-columns:minmax(0,42%) minmax(0,1fr)!important;column-gap:24px!important;align-items:center!important}
+  .cutout-wrap{grid-row:1/5!important;align-self:center!important}
+  .kicker{grid-row:1!important;align-self:end!important}
+  .htext h1{grid-row:2!important;font-size:clamp(44px,8.5vw,58px)!important}
+  .htext .intro{grid-column:2!important;grid-row:3!important;margin-top:10px!important;font-size:clamp(16px,2.8vw,18.5px)!important;line-height:1.5!important;align-self:start}
+  .hero-role{grid-row:4!important}
+  .htext .drops{grid-column:1/-1!important;grid-row:5!important;margin-top:28px!important}
+}
+/* laptops and up: give the photo more room */
+@media (min-width:901px){.hero .wrap{grid-template-columns:minmax(0,clamp(340px,40vw,500px)) minmax(0,1fr)!important}}
+@media (min-width:1800px){.hero .wrap{grid-template-columns:minmax(0,470px) minmax(0,1fr)!important}}
+@media (min-width:1024px){.htext .kicker{max-width:none!important;white-space:nowrap}}
 </style>
 </head>
 <body>
