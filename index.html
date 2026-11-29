@@ -734,6 +734,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cmail:hover{color:#fff;border-color:#fff}
 @media (max-width:720px){.cband{flex-direction:column;align-items:stretch}.cgo{justify-content:space-between}.cmail{align-self:flex-start}}
 @media (hover:none){.cgo:hover{background:none;border-color:rgba(255,255,255,.22);color:#fff}}
+
+/* skills: editorial two-column grid instead of a long table */
+.skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,5vw,72px)}
+.skg{padding:26px 0 28px;border-top:1px solid var(--line)}
+.skg:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+.skg h3{margin:0 0 12px;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.skg p{margin:0;font-family:var(--serif);font-size:clamp(18px,1.5vw,20px);line-height:1.6;color:var(--ink)}
+.skg p i{font-style:normal;color:#b5c2d4;margin:0 .22em 0 .42em}
+@media (max-width:720px){.skgrid{grid-template-columns:1fr}.skg{padding:20px 0 22px}.skg:nth-last-child(-n+2){border-bottom:0}.skg:last-child{border-bottom:1px solid var(--line)}.skg p{font-size:18px}}
+
+/* expertise: capability first, tools as a quiet footnote */
+.skg h3{line-height:1.25!important;font-family:var(--serif)!important;font-size:clamp(21px,1.8vw,24px)!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 10px!important}
+.skg p{font-family:var(--sans)!important;font-size:15.5px!important;line-height:1.7!important;color:var(--text)!important;margin:0 0 14px!important}
+.skg small{display:block;font-size:12.5px;line-height:1.6;letter-spacing:.02em;color:var(--muted)}
+@media (max-width:720px){.skg p{font-size:15px!important}}
 </style>
 </head>
 <body>
@@ -893,17 +908,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </section>
 
 <!-- SKILLS -->
-<section class="row skills">
+<section class="row skills" id="expertise">
   <div class="wrap">
-    <div class="label"><b>Skills</b>Toolkit</div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Embedded &amp; IoT</div><div>ESP32, ESP8266, Arduino, M5Stack&nbsp;· MQTT, HTTP/REST, LoRa, Telnet&nbsp;· OTA updates, <span class="nw">multi-node</span> telemetry</div></div>
-      <div class="item"><div class="k">Electronics</div><div>24/32-bit ADCs, sensor interfacing, Nextion displays, PCB assembly</div></div>
-      <div class="item"><div class="k">Fabrication</div><div>Glove box, spin coating, slot-die coating, annealing, probe sonication</div></div>
-      <div class="item"><div class="k">Instruments</div><div>SR830 lock-in amplifier, Keithley SourceMeter, NI VirtualBench</div></div>
-      <div class="item"><div class="k">Characterization</div><div>UV–Vis, photoluminescence, solar simulator &amp; <span class="nw">I–V</span>, XRD</div></div>
-      <div class="item"><div class="k">Software</div><div>Python, C/C++, LabVIEW, SCAPS, OceanView, Origin, Mathematica, Git, LaTeX</div></div>
-      <div class="item"><div class="k">Data &amp; servers</div><div>Ubuntu Linux, Apache, MySQL, InfluxDB, Grafana, Home Assistant</div></div>
+    <div class="label"><b>Expertise</b>Core areas</div>
+    <div class="skgrid reveal">
+      <div class="skg"><h3>Instrumentation</h3><p>Automated systems for electrical characterization of materials, from Van der Pauw resistivity and Hall effect to lock-in and source-measure techniques, built for high repeatability.</p><small>SR830 lock-in, Keithley SourceMeter, NI&nbsp;VirtualBench, LabVIEW</small></div>
+      <div class="skg"><h3>Embedded sensing</h3><p>Firmware and hardware for multi-node sensor networks: high-resolution ADC front-ends, sensor interfacing, wireless telemetry and secure over-the-air updates.</p><small>ESP32, ESP8266, Raspberry Pi, MQTT, LoRa, C/C++</small></div>
+      <div class="skg"><h3>Data systems</h3><p>End-to-end pipelines from sensor to dashboard: time-series storage, live visualisation and device-health monitoring on self-hosted Linux servers.</p><small>Python, InfluxDB, Grafana, MySQL, Ubuntu Linux</small></div>
+      <div class="skg"><h3>Thin-film devices</h3><p>Fabrication and testing of perovskite solar cells, from spin and slot-die coating in inert atmosphere to optical, structural and device-level characterization.</p><small>UV–Vis, photoluminescence, XRD, <span class="nw">solar simulator I–V</span>, SCAPS</small></div>
     </div>
   </div>
 </section>
