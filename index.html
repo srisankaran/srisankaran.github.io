@@ -1006,6 +1006,34 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:720px){.phl-card{border-radius:24px!important;padding:26px 20px!important}.phl .facts dd{font-size:17px!important}.phl-mark{font-size:96px}}
 @media (prefers-reduced-motion:reduce){.phl-card:after{animation:none}.phl .cert-sheet{transition:none}}
 @media (max-width:1099px){.phl .cert-doc figcaption{display:flex;flex-direction:column;align-items:center;text-align:center}}
+
+/* ===== Gold accents on the patent highlight ===== */
+.phl{--gold1:#f7e3a1;--gold2:#d9ad4f;--gold3:#9c7020}
+.phl-badge{background:linear-gradient(135deg,#fbecb9 0%,#e6c06a 38%,#c4943a 62%,#f2d98e 100%)!important;color:#1a1406!important;
+  box-shadow:0 0 0 1px rgba(255,240,200,.5) inset,0 8px 22px -8px rgba(217,173,79,.7)!important;position:relative;overflow:hidden}
+.phl-badge:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:phlshine 5s ease-in-out infinite}
+@keyframes phlshine{0%,70%{left:-60%}100%{left:130%}}
+.phl-badge svg{width:17px!important;height:17px!important}
+.phl-eyebrow>span:last-child{color:#e6cf93!important}
+/* gold hairline border instead of blue */
+.phl-card:after{background:conic-gradient(from var(--phl-a),rgba(217,173,79,.10),rgba(247,227,161,.85),rgba(217,173,79,.10) 30%,rgba(217,173,79,.10) 60%,rgba(230,195,110,.6),rgba(217,173,79,.10))!important}
+.phl-glow{background:radial-gradient(closest-side,rgba(88,140,220,.28),rgba(88,140,220,0))!important}
+.phl-mark{-webkit-text-stroke:1px rgba(217,173,79,.12)!important}
+/* gold rule under the title and gold fact labels */
+.phl .patent>.ptitle:after{content:"";display:block;width:72px;height:2px;margin-top:clamp(16px,1.8vw,22px);background:linear-gradient(90deg,var(--gold1),var(--gold2),rgba(217,173,79,0))}
+.phl .facts dt{color:#d6b66a!important}
+.phl .facts div{border-top-color:rgba(217,173,79,.18)!important}
+.phl .facts div:first-child dd{background:linear-gradient(180deg,#fff3cf,#e2b85a);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+/* certificate gets a thin gold mount */
+.phl .cert-sheet{box-shadow:0 0 0 1px rgba(247,227,161,.55),0 0 0 6px rgba(13,26,54,.6),0 0 0 7px rgba(217,173,79,.35),0 36px 60px -26px rgba(0,0,0,.7)!important}
+.phl .cert-doc figcaption a{color:#f0d999!important}
+.phl .cert-doc figcaption a:hover{color:#fff3cf!important}
+/* emblem in the top-right corner */
+.phl-emblem{position:absolute!important;z-index:1;top:clamp(18px,2.6vw,34px);right:clamp(18px,2.6vw,34px);width:clamp(64px,7vw,96px);opacity:.95;filter:drop-shadow(0 6px 18px rgba(217,173,79,.25));pointer-events:none}
+.phl-emblem svg{display:block;width:100%;height:auto}
+.phl-eyebrow,.phl .patent>.ptitle{padding-right:clamp(70px,8vw,110px)}
+@media (max-width:720px){.phl-emblem{width:54px;top:16px;right:16px}.phl-eyebrow{padding-right:62px}.phl .patent>.ptitle{padding-right:0}}
+@media (prefers-reduced-motion:reduce){.phl-badge:after{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -1059,8 +1087,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <!-- PATENT -->
 <section class="phl" id="patent">
   <div class="wrap">
-    <div class="phl-card reveal"><span class="phl-mark" aria-hidden="true">609298</span><span class="phl-glow" aria-hidden="true"></span>
-      <div class="phl-eyebrow"><span class="phl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/></svg>Highlight</span><span>Indian Patent No. 609298&nbsp;· Granted November 2026</span></div>
+    <div class="phl-card reveal"><span class="phl-mark" aria-hidden="true">609298</span><span class="phl-glow" aria-hidden="true"></span><span class="phl-emblem" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="gEm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#d9ad4f"/><stop offset="1" stop-color="#8f6519"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="none" stroke="url(#gEm)" stroke-width="1.2"/><circle cx="60" cy="60" r="52" fill="none" stroke="url(#gEm)" stroke-width=".6" stroke-dasharray="1.5 3.5" opacity=".7"/><g fill="url(#gEm)"><path d="M60 31l4.5 9.2 10.1 1.5-7.3 7.1 1.7 10.1L60 54.1l-9 4.8 1.7-10.1-7.3-7.1 10.1-1.5z"/><ellipse cx="49.4" cy="99.6" rx="2.50" ry="6.20" transform="rotate(303 49.4 99.6)"/><ellipse cx="38.3" cy="94.8" rx="2.35" ry="5.83" transform="rotate(320 38.3 94.8)"/><ellipse cx="29.1" cy="86.9" rx="2.20" ry="5.46" transform="rotate(337 29.1 86.9)"/><ellipse cx="22.5" cy="76.7" rx="2.05" ry="5.08" transform="rotate(354 22.5 76.7)"/><ellipse cx="19.3" cy="65.0" rx="1.90" ry="4.71" transform="rotate(371 19.3 65.0)"/><ellipse cx="19.6" cy="52.9" rx="1.75" ry="4.34" transform="rotate(388 19.6 52.9)"/><ellipse cx="23.5" cy="41.4" rx="1.60" ry="3.97" transform="rotate(405 23.5 41.4)"/><ellipse cx="70.6" cy="99.6" rx="2.50" ry="6.20" transform="rotate(57 70.6 99.6)"/><ellipse cx="81.7" cy="94.8" rx="2.35" ry="5.83" transform="rotate(40 81.7 94.8)"/><ellipse cx="90.9" cy="86.9" rx="2.20" ry="5.46" transform="rotate(23 90.9 86.9)"/><ellipse cx="97.5" cy="76.7" rx="2.05" ry="5.08" transform="rotate(6 97.5 76.7)"/><ellipse cx="100.7" cy="65.0" rx="1.90" ry="4.71" transform="rotate(-11 100.7 65.0)"/><ellipse cx="100.4" cy="52.9" rx="1.75" ry="4.34" transform="rotate(-28 100.4 52.9)"/><ellipse cx="96.5" cy="41.4" rx="1.60" ry="3.97" transform="rotate(-45 96.5 41.4)"/></g><text x="60" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="7.4" letter-spacing="1.8" fill="url(#gEm)">GRANTED</text><text x="60" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="6" letter-spacing="1.4" fill="url(#gEm)" opacity=".85">2026</text></svg></span>
+      <div class="phl-eyebrow"><span class="phl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gSeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".5" stop-color="#d4a544"/><stop offset="1" stop-color="#9c7020"/></linearGradient></defs><path d="M8.6 13.6 6.8 22l5.2-2.8 5.2 2.8-1.8-8.4" fill="#0d1a36" stroke="#0d1a36" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="9" r="6.6" fill="#0d1a36"/><path d="M12 4.6l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="url(#gSeal)"/></svg>Highlight</span><span>Indian Patent No. 609298&nbsp;· Granted November 2026</span></div>
       <div class="patent">
       <h2 class="ptitle">A Standalone Automatic System for Comprehensive Electrical Characterization of Thin Films and Bulk&nbsp;Materials</h2>
       <div>
