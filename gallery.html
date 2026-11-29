@@ -952,6 +952,25 @@ html,body,*{font-variant-numeric:lining-nums}
 .vf-live{cursor:default}
 @media (prefers-reduced-motion:reduce){.vf-play:before{animation:none}}
 @media (max-width:720px){.vf-btn{border-radius:18px}.vf-play{width:62px;height:62px;margin:-31px 0 0 -31px}.vf-play svg{width:24px;height:24px}.vf-k{font-size:11px;margin-bottom:6px}.vf-cap{padding:14px 16px}.vf-t{font-size:15px}}
+
+/* video slide inside the slideshow */
+.sl-vid{cursor:pointer}
+.sl-vid .sl-poster{object-fit:contain}
+.sl-vid .sl-cap .cap-kicker{display:block;font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.sl-play{position:absolute;z-index:3;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
+  box-shadow:inset 0 1px 0 #fff,0 14px 34px -12px rgba(0,0,0,.45);transition:transform .8s cubic-bezier(.16,1,.3,1),background .4s}
+.sl-play:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,255,255,.6);animation:vfp 2.8s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes vfp{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.sl-play svg{width:30px;height:30px;margin-left:4px;fill:#16264a}
+@media (hover:hover){.sl-vid:hover .sl-play{transform:scale(1.08);background:#fff}}
+.sl-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#000}
+.sl-vid.playing{cursor:default}
+.sl-vid.playing .sl-play,.sl-vid.playing .sl-cap{opacity:0;pointer-events:none}
+.car.vplaying .car-dots,.car.vplaying .car-bar,.car.vplaying .car-count{opacity:0;pointer-events:none}
+.car.vplaying .car-btn{z-index:6}
+@media (prefers-reduced-motion:reduce){.sl-play:before{animation:none}}
+@media (max-width:720px){.sl-play{width:60px;height:60px;margin:-30px 0 0 -30px}.sl-play svg{width:22px;height:22px}.sl-vid .sl-cap .cap-kicker{font-size:11px;margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -991,34 +1010,40 @@ html,body,*{font-variant-numeric:lining-nums}
   <div class="wrap">
     <div class="gwrap reveal">
       <div class="car" aria-roledescription="carousel" aria-label="Photo highlights">
-        <span class="car-count" aria-hidden="true"><b>01</b> / 06</span>
+        <span class="car-count" aria-hidden="true"><b>01</b> / 07</span>
       <div class="car-track">
-          <div class="sl on" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 6">
+          <div class="sl on" data-g="0" role="group" aria-roledescription="slide" aria-label="1 of 7">
             <img class="sl-bg" src="images/gallery/g6-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" fetchpriority="high" src="images/gallery/g6.jpg" alt="Sri Sankaran receiving his Integrated M.Sc. degree certificate from Prof. Vipul Kheraj at the SVNIT convocation" decoding="async">
             <div class="sl-cap"><span class="cap-main">Receiving my degree from my favourite professor, Prof.&nbsp;Vipul&nbsp;Kheraj</span><span class="cap-note">Stole not sitting right? Honestly, who cares, when you finally meet your favourite person after so long.</span></div>
           </div>
-          <div class="sl" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 6">
+          <div class="sl" data-g="1" role="group" aria-roledescription="slide" aria-label="2 of 7">
             <img class="sl-bg" src="images/gallery/g5-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" src="images/gallery/g5.jpg" alt="Sri Sankaran receiving his degree on stage at the 21st Convocation of SVNIT Surat" fetchpriority="high" decoding="async">
             <div class="sl-cap">Receiving the Integrated M.Sc. degree&nbsp;· SVNIT 21st Convocation, Oct 2025</div>
           </div>
-          <div class="sl" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 6">
+          <div class="sl" data-g="2" role="group" aria-roledescription="slide" aria-label="3 of 7">
             <img class="sl-bg" src="images/gallery/g4-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" loading="lazy" src="images/gallery/g4.jpg" alt="Sri Sankaran explaining his automated Van der Pauw and Hall effect measurement instrument to visitors" decoding="async">
             <div class="sl-cap"><span class="cap-main">Presenting my SSIP&nbsp;2.0-funded Van der Pauw measurement system</span><span class="cap-note">To Shri Chandrashekhar, Executive Director, ONGC, and other dignitaries&nbsp;· National Startup Day 2025, ASHINE, SVNIT Surat</span></div>
           </div>
-          <div class="sl" data-i="3" role="group" aria-roledescription="slide" aria-label="4 of 6">
+          <div class="sl sl-vid" data-yt="52EHfe1o-pQ" role="group" aria-roledescription="slide" aria-label="4 of 7">
+            <img class="sl-bg" src="https://i.ytimg.com/vi/52EHfe1o-pQ/hqdefault.jpg" alt="" aria-hidden="true" loading="lazy" onerror="this.style.opacity=0">
+            <img class="sl-img sl-poster" src="https://i.ytimg.com/vi/52EHfe1o-pQ/maxresdefault.jpg" onerror="if(this.dataset.f){this.style.opacity=0}else{this.dataset.f=1;this.src='https://i.ytimg.com/vi/52EHfe1o-pQ/hqdefault.jpg'}" alt="Video thumbnail: standalone Van der Pauw resistivity and Hall measurement system" loading="lazy" decoding="async">
+            <button type="button" class="sl-play" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+            <div class="sl-cap"><span class="cap-kicker">Video</span><span class="cap-main">Standalone automatic system for combined Van der Pauw resistivity &amp; Hall measurements</span></div>
+          </div>
+          <div class="sl" data-g="3" role="group" aria-roledescription="slide" aria-label="5 of 7">
             <img class="sl-bg" src="images/gallery/g8-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" loading="lazy" src="images/gallery/g8.jpg" alt="Sri Sankaran beside the NPTEL IIT Bombay workshop banner, 24 January 2026" decoding="async">
             <div class="sl-cap">A day at the NPTEL Star Workshop&nbsp;· IIT Bombay, Jan 2026</div>
           </div>
-          <div class="sl" data-i="4" role="group" aria-roledescription="slide" aria-label="5 of 6">
+          <div class="sl" data-g="4" role="group" aria-roledescription="slide" aria-label="6 of 7">
             <img class="sl-bg" src="images/gallery/g7-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" loading="lazy" src="images/gallery/g7.jpg" alt="Sri Sankaran with his two best friends wearing SVNIT convocation stoles" decoding="async">
             <div class="sl-cap">With my best friends on convocation day&nbsp;· SVNIT 2025</div>
           </div>
-          <div class="sl" data-i="5" role="group" aria-roledescription="slide" aria-label="6 of 6">
+          <div class="sl" data-g="5" role="group" aria-roledescription="slide" aria-label="7 of 7">
             <img class="sl-bg" src="images/gallery/g1-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" loading="lazy" src="images/gallery/g1.jpg" alt="Young Sri Sankaran in a graduation cap receiving a certificate at kindergarten" decoding="async">
             <div class="sl-cap">A sweet memory</div>
@@ -1027,17 +1052,8 @@ html,body,*{font-variant-numeric:lining-nums}
         <button type="button" class="car-btn car-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="car-btn car-next" aria-label="Next photo">›</button>
         <div class="car-bar" aria-hidden="true"><i></i></div>
-        <div class="car-dots"><button type="button" class="dot on" aria-label="Show photo 1" data-go="0"></button><button type="button" class="dot" aria-label="Show photo 2" data-go="1"></button><button type="button" class="dot" aria-label="Show photo 3" data-go="2"></button><button type="button" class="dot" aria-label="Show photo 4" data-go="3"></button><button type="button" class="dot" aria-label="Show photo 5" data-go="4"></button><button type="button" class="dot" aria-label="Show photo 6" data-go="5"></button></div>
+        <div class="car-dots"><button type="button" class="dot on" aria-label="Show photo 1" data-go="0"></button><button type="button" class="dot" aria-label="Show photo 2" data-go="1"></button><button type="button" class="dot" aria-label="Show photo 3" data-go="2"></button><button type="button" class="dot" aria-label="Show video" data-go="3"></button><button type="button" class="dot" aria-label="Show photo 5" data-go="4"></button><button type="button" class="dot" aria-label="Show photo 6" data-go="5"></button><button type="button" class="dot" aria-label="Show photo 7" data-go="6"></button></div>
       </div>
-      <h3 class="gtitle">Watch</h3>
-      <figure class="vfeat mv">
-        <button type="button" class="vf-btn" data-yt="52EHfe1o-pQ" aria-label="Play video: Standalone Automatic System for Combined Van der Pauw Resistivity and Hall Measurements">
-          <img class="vf-img" src="https://i.ytimg.com/vi/52EHfe1o-pQ/maxresdefault.jpg" onerror="if(this.dataset.f){this.style.opacity=0}else{this.dataset.f=1;this.src='https://i.ytimg.com/vi/52EHfe1o-pQ/hqdefault.jpg'}" alt="" loading="lazy" decoding="async">
-          <span class="vf-shade" aria-hidden="true"></span>
-          <span class="vf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          <span class="vf-cap"><span class="vf-k">Demo film</span><span class="vf-t">Standalone automatic system for combined Van der Pauw resistivity &amp; Hall measurements</span></span>
-        </button>
-      </figure>
       <h3 class="gtitle">All photos</h3>
       <div class="gal">
       <figure class="gi">
@@ -1268,12 +1284,12 @@ const car=document.querySelector('.car');
 if(car){
   const slides=[...car.querySelectorAll('.sl')],dots=[...car.querySelectorAll('.dot')],bar=car.querySelector('.car-bar i');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=5000;
-  let i=0,t0=performance.now(),paused=false,raf;
-  function go(n,user){slides[i].classList.remove('on');dots[i].classList.remove('on');
+  let i=0,t0=performance.now(),paused=false,raf,holdV=false;
+  function go(n,user){if(slides[i].classList.contains('sl-vid')){stopVid(slides[i]);car.classList.remove('vplaying');holdV=false}slides[i].classList.remove('on');dots[i].classList.remove('on');
     i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots[i].classList.add('on');
-    const img=slides[(i+1)%slides.length].querySelector('.sl-img');if(img.loading==='lazy')img.loading='eager';
+    slides[(i+1)%slides.length].querySelectorAll('img').forEach(img=>{if(img.loading==='lazy')img.loading='eager'});
     t0=performance.now();if(user&&reduce)bar.style.width='0'}
-  function tick(now){if(!reduce&&!paused){const p=Math.min(1,(now-t0)/DUR);bar.style.width=(p*100)+'%';if(p>=1)go(i+1)}raf=requestAnimationFrame(tick)}
+  function tick(now){if(!reduce&&!paused&&!holdV){const p=Math.min(1,(now-t0)/DUR);bar.style.width=(p*100)+'%';if(p>=1)go(i+1)}raf=requestAnimationFrame(tick)}
   raf=requestAnimationFrame(tick);
   const pause=v=>{if(paused===v)return;paused=v;if(!v)t0=performance.now()-((parseFloat(bar.style.width)||0)/100)*DUR};
   car.addEventListener('mouseenter',()=>pause(true));car.addEventListener('mouseleave',()=>pause(false));
@@ -1288,7 +1304,12 @@ if(car){
   car.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45){moved=true;go(dx<0?i+1:i-1,true)}},{passive:true});
   /* tap a slide to open it full screen in the photo viewer */
   const grid=[...document.querySelectorAll('.gi-btn')];
-  car.querySelector('.car-track').addEventListener('click',()=>{if(moved){moved=false;return}const b=grid[i];b&&b.click()});
+  function stopVid(s){const f=s&&s.querySelector('iframe');if(f){f.remove();s.classList.remove('playing')}}
+  const playVid=s=>{if(s.classList.contains('playing'))return;const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+s.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='Standalone automatic system for combined Van der Pauw resistivity and Hall measurements';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;s.appendChild(f);s.classList.add('playing');car.classList.add('vplaying');holdV=true;bar.style.width='0'};
+  car.querySelector('.car-track').addEventListener('click',()=>{if(moved){moved=false;return}const s=slides[i];
+    if(s.classList.contains('sl-vid')){playVid(s);return}const b=grid[+s.dataset.g];b&&b.click()});
 }
 }
 </script>
@@ -1314,14 +1335,6 @@ if(car){
 {const car=document.querySelector('.car'),cnt=car&&car.querySelector('.car-count b');if(car&&cnt){const sl=[...car.querySelectorAll('.sl')];
  const upd=()=>{const i=sl.findIndex(s=>s.classList.contains('on'));if(i>=0)cnt.textContent=String(i+1).padStart(2,'0')};
  new MutationObserver(upd).observe(car,{subtree:true,attributes:true,attributeFilter:['class']});upd();}}
-</script>
-<script>
-/* featured video: swap the poster for the player on click */
-document.querySelectorAll('.vf-btn').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.vfeat'),id=b.dataset.yt;
- const box=document.createElement('div');box.className='vf-btn vf-live';const ifr=document.createElement('iframe');
- ifr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
- ifr.title=b.getAttribute('aria-label').replace('Play video: ','');ifr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';ifr.allowFullscreen=true;
- box.appendChild(ifr);b.replaceWith(box);f.classList.add('playing');ifr.focus()}));
 </script>
 </body>
 
