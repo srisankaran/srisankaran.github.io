@@ -990,8 +990,9 @@ if(drop&&matchMedia('(min-width:721px)').matches){
   const links=[...menu.querySelectorAll('a')];
   let x=0,v=0,target=0,w=80,tw=80,active=null,raf=0,lastT=0;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let goTo=function(a){if(!a)return;const r=a.getBoundingClientRect(),m=menu.getBoundingClientRect();
-    target=r.left-m.left-6;tw=Math.round(r.width+12);
+  let goTo=function(a){if(!a)return;
+    /* offsetLeft/offsetWidth are in CSS pixels, so this stays correct when the page is zoomed */
+    target=a.offsetLeft-6;tw=Math.round(a.offsetWidth+12);
     if(!drop.classList.contains('on')){x=target;w=tw;drop.style.width=w+'px';drop.classList.add('on')}
     if(!raf){lastT=performance.now();raf=requestAnimationFrame(step)}};
   function step(now){
