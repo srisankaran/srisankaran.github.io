@@ -758,6 +758,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 .car-btn{border-color:rgba(15,27,45,.12);background:rgba(255,255,255,.72);color:#0f1b2d;box-shadow:0 6px 18px -8px rgba(15,27,45,.35)}
 .car-btn:hover{background:#fff}
 @media (hover:none){.car-btn{background:rgba(255,255,255,.8)}}
+
+/* ===== Lightbox: white frosted glass (matches the navbar) ===== */
+.lb{background:rgba(248,250,253,.66);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);color:#0f1b2d}
+.lb::backdrop{background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lb-img{box-shadow:0 30px 70px -20px rgba(15,27,45,.35),0 0 0 1px rgba(15,27,45,.06)}
+.lb-cap{color:#0f1b2d}
+.lb-x,.lb-prev,.lb-next{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);color:#0f1b2d;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.9),0 8px 24px -10px rgba(15,27,45,.35)}
+.lb-x:hover,.lb-prev:hover,.lb-next:hover{background:#fff;border-color:#fff}
+.lb-count{color:rgba(15,27,45,.55)}
+.lb .lb-x,.lb .lb-prev,.lb .lb-next{border-radius:50%!important}
+.lb-x:focus,.lb-prev:focus,.lb-next:focus{outline:none}
+.lb-x:focus-visible,.lb-prev:focus-visible,.lb-next:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(31,95,174,.55)}
 </style>
 </head>
 <body>
