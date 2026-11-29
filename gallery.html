@@ -824,6 +824,18 @@ html.lens nav .lg{background:rgba(248,250,253,.58)}
 @media (min-width:1800px){.car{max-height:min(640px,calc((100svh - 120px)/1.12))}}
 @media (min-width:2200px){.car{max-height:min(640px,calc((100svh - 120px)/1.3))}}
 @media (min-width:3000px){.car{max-height:min(640px,calc((100svh - 120px)/1.6))}}
+
+/* two-part caption: title + a light personal note */
+.cap-main{display:block}
+.cap-note{display:block;margin-top:.3em;font-size:.82em;opacity:.82}
+#gallery .gi figcaption .cap-note{font-size:.92em;opacity:.75;font-style:italic}
+.lb-cap{-webkit-line-clamp:4}
+.sl-cap .cap-note{max-width:44em}
+@media (max-width:720px){.sl-cap .cap-note{font-size:.78em}}
+@media (max-height:520px) and (orientation:landscape){.lb-cap{-webkit-line-clamp:2}.lb-cap .cap-note{display:inline;margin-left:.4em}}
+
+/* slideshow captions stay readable over bright photos */
+.sl-cap{background:linear-gradient(180deg,rgba(8,14,26,0),rgba(8,14,26,.38) 45%,rgba(8,14,26,.7));text-shadow:0 1px 8px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -868,33 +880,33 @@ html.lens nav .lg{background:rgba(248,250,253,.58)}
       <div class="car" aria-roledescription="carousel" aria-label="Photo highlights">
         <div class="car-track">
           <div class="sl on" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 6">
+            <img class="sl-bg" src="images/gallery/g6-thumb.jpg" alt="" aria-hidden="true">
+            <img class="sl-img" fetchpriority="high" src="images/gallery/g6.jpg" alt="Sri Sankaran receiving his Integrated M.Sc. degree certificate from Prof. Vipul Kheraj at the SVNIT convocation" decoding="async">
+            <div class="sl-cap"><span class="cap-main">Receiving my degree from my favourite professor, Prof.&nbsp;Vipul&nbsp;Kheraj</span><span class="cap-note">Stole not sitting right? Honestly, who cares, when you finally meet your favourite person after so long.</span></div>
+          </div>
+          <div class="sl" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 6">
             <img class="sl-bg" src="images/gallery/g5-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" src="images/gallery/g5.jpg" alt="Sri Sankaran receiving his degree on stage at the 21st Convocation of SVNIT Surat" fetchpriority="high" decoding="async">
             <div class="sl-cap">Receiving the Integrated M.Sc. degree&nbsp;· SVNIT 21st Convocation, Oct 2025</div>
           </div>
-          <div class="sl" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 6">
+          <div class="sl" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 6">
             <img class="sl-bg" src="images/gallery/g4-thumb.jpg" alt="" aria-hidden="true">
-            <img class="sl-img" src="images/gallery/g4.jpg" alt="Sri Sankaran explaining his automated Van der Pauw and Hall effect measurement instrument to visitors" loading="lazy" decoding="async">
+            <img class="sl-img" loading="lazy" src="images/gallery/g4.jpg" alt="Sri Sankaran explaining his automated Van der Pauw and Hall effect measurement instrument to visitors" decoding="async">
             <div class="sl-cap">Demonstrating the Van der Pauw &amp; Hall measurement system</div>
           </div>
-          <div class="sl" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 6">
-            <img class="sl-bg" src="images/gallery/g8-thumb.jpg" alt="" aria-hidden="true">
-            <img class="sl-img" src="images/gallery/g8.jpg" alt="Sri Sankaran beside the NPTEL IIT Bombay workshop banner, 24 January 2026" loading="lazy" decoding="async">
-            <div class="sl-cap">NPTEL IIT Bombay workshop&nbsp;· Jan 2026</div>
-          </div>
           <div class="sl" data-i="3" role="group" aria-roledescription="slide" aria-label="4 of 6">
-            <img class="sl-bg" src="images/gallery/g6-thumb.jpg" alt="" aria-hidden="true">
-            <img class="sl-img" src="images/gallery/g6.jpg" alt="Sri Sankaran holding his Integrated M.Sc. degree certificate at the SVNIT convocation" loading="lazy" decoding="async">
-            <div class="sl-cap">Degree in hand&nbsp;· SVNIT Convocation 2025</div>
+            <img class="sl-bg" src="images/gallery/g8-thumb.jpg" alt="" aria-hidden="true">
+            <img class="sl-img" loading="lazy" src="images/gallery/g8.jpg" alt="Sri Sankaran beside the NPTEL IIT Bombay workshop banner, 24 January 2026" decoding="async">
+            <div class="sl-cap">A day at the NPTEL Star Workshop&nbsp;· IIT Bombay, Jan 2026</div>
           </div>
           <div class="sl" data-i="4" role="group" aria-roledescription="slide" aria-label="5 of 6">
             <img class="sl-bg" src="images/gallery/g7-thumb.jpg" alt="" aria-hidden="true">
-            <img class="sl-img" src="images/gallery/g7.jpg" alt="Sri Sankaran with two friends wearing SVNIT convocation stoles" loading="lazy" decoding="async">
-            <div class="sl-cap">With friends on convocation day&nbsp;· SVNIT 2025</div>
+            <img class="sl-img" loading="lazy" src="images/gallery/g7.jpg" alt="Sri Sankaran with his two best friends wearing SVNIT convocation stoles" decoding="async">
+            <div class="sl-cap">With my best friends on convocation day&nbsp;· SVNIT 2025</div>
           </div>
           <div class="sl" data-i="5" role="group" aria-roledescription="slide" aria-label="6 of 6">
             <img class="sl-bg" src="images/gallery/g1-thumb.jpg" alt="" aria-hidden="true">
-            <img class="sl-img" src="images/gallery/g1.jpg" alt="Young Sri Sankaran in a graduation cap receiving a certificate at kindergarten" loading="lazy" decoding="async">
+            <img class="sl-img" loading="lazy" src="images/gallery/g1.jpg" alt="Young Sri Sankaran in a graduation cap receiving a certificate at kindergarten" decoding="async">
             <div class="sl-cap">A sweet memory</div>
           </div>
         </div>
@@ -905,6 +917,12 @@ html.lens nav .lg{background:rgba(248,250,253,.58)}
       </div>
       <h3 class="gtitle">All photos</h3>
       <div class="gal">
+      <figure class="gi">
+        <button type="button" class="gi-btn" data-full="images/gallery/g6.jpg" aria-label="Open photo: Receiving my degree from my favourite professor, Prof. Vipul Kheraj">
+          <img src="images/gallery/g6-thumb.jpg" alt="Sri Sankaran receiving his Integrated M.Sc. degree certificate from Prof. Vipul Kheraj at the SVNIT convocation" width="512" height="680" loading="lazy" decoding="async">
+        </button>
+        <figcaption><span class="cap-main">Receiving my degree from my favourite professor, Prof.&nbsp;Vipul&nbsp;Kheraj</span><span class="cap-note">Stole not sitting right? Honestly, who cares, when you finally meet your favourite person after so long.</span></figcaption>
+      </figure>
       <figure class="gi">
         <button type="button" class="gi-btn" data-full="images/gallery/g5.jpg" aria-label="Open photo: Receiving the Integrated M.Sc. degree · SVNIT 21st Convocation, Oct 2025">
           <img src="images/gallery/g5-thumb.jpg" alt="Sri Sankaran receiving his degree on stage at the 21st Convocation of SVNIT Surat" width="1254" height="680" loading="lazy" decoding="async">
@@ -918,22 +936,16 @@ html.lens nav .lg{background:rgba(248,250,253,.58)}
         <figcaption>Demonstrating the Van der Pauw &amp; Hall measurement system</figcaption>
       </figure>
       <figure class="gi">
-        <button type="button" class="gi-btn" data-full="images/gallery/g8.jpg" aria-label="Open photo: NPTEL IIT Bombay workshop · Jan 2026">
+        <button type="button" class="gi-btn" data-full="images/gallery/g8.jpg" aria-label="Open photo: A day at the NPTEL Star Workshop · IIT Bombay, Jan 2026">
           <img src="images/gallery/g8-thumb.jpg" alt="Sri Sankaran beside the NPTEL IIT Bombay workshop banner, 24 January 2026" width="906" height="680" loading="lazy" decoding="async">
         </button>
-        <figcaption>NPTEL IIT Bombay workshop&nbsp;· Jan 2026</figcaption>
+        <figcaption>A day at the NPTEL Star Workshop&nbsp;· IIT Bombay, Jan 2026</figcaption>
       </figure>
       <figure class="gi">
-        <button type="button" class="gi-btn" data-full="images/gallery/g6.jpg" aria-label="Open photo: Degree in hand · SVNIT Convocation 2025">
-          <img src="images/gallery/g6-thumb.jpg" alt="Sri Sankaran holding his Integrated M.Sc. degree certificate at the SVNIT convocation" width="512" height="680" loading="lazy" decoding="async">
+        <button type="button" class="gi-btn" data-full="images/gallery/g7.jpg" aria-label="Open photo: With my best friends on convocation day · SVNIT 2025">
+          <img src="images/gallery/g7-thumb.jpg" alt="Sri Sankaran with his two best friends wearing SVNIT convocation stoles" width="510" height="680" loading="lazy" decoding="async">
         </button>
-        <figcaption>Degree in hand&nbsp;· SVNIT Convocation 2025</figcaption>
-      </figure>
-      <figure class="gi">
-        <button type="button" class="gi-btn" data-full="images/gallery/g7.jpg" aria-label="Open photo: With friends on convocation day · SVNIT 2025">
-          <img src="images/gallery/g7-thumb.jpg" alt="Sri Sankaran with two friends wearing SVNIT convocation stoles" width="510" height="680" loading="lazy" decoding="async">
-        </button>
-        <figcaption>With friends on convocation day&nbsp;· SVNIT 2025</figcaption>
+        <figcaption>With my best friends on convocation day&nbsp;· SVNIT 2025</figcaption>
       </figure>
       <figure class="gi">
         <button type="button" class="gi-btn" data-full="images/gallery/g1.jpg" aria-label="Open photo: A sweet memory">
@@ -1073,11 +1085,14 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
 const lb=document.querySelector('.lb'),btns=[...document.querySelectorAll('.gi-btn')];
 if(lb&&btns.length){
   const img=lb.querySelector('.lb-img'),cap=lb.querySelector('.lb-cap'),cnt=lb.querySelector('.lb-count');
+  /* reserve exactly the space the caption needs, so long captions never push the photo under the buttons */
+  const fig=lb.querySelector('.lb-fig');const fitCap=()=>{fig.style.removeProperty('--cap');requestAnimationFrame(()=>{const cs=getComputedStyle(cap),cc=getComputedStyle(cnt);const need=cap.offsetHeight+parseFloat(cs.marginTop)+cnt.offsetHeight+parseFloat(cc.marginTop)+6;const base=parseFloat(getComputedStyle(fig).getPropertyValue('--cap'))||0;if(need>base)fig.style.setProperty('--cap',need+'px')})};
+  addEventListener('resize',()=>{if(lb.open)fitCap()});
   let i=0,opener=null;
   lb.classList.toggle('single',btns.length<2);
   function show(n){i=(n+btns.length)%btns.length;const b=btns[i],t=b.querySelector('img');
     img.style.opacity=0;img.onload=()=>{img.style.opacity=1};img.src=b.dataset.full;img.alt=t.alt;
-    cap.textContent=b.closest('figure').querySelector('figcaption').textContent;cnt.textContent=(i+1)+' / '+btns.length}
+    cap.innerHTML=b.closest('figure').querySelector('figcaption').innerHTML;cnt.textContent=(i+1)+' / '+btns.length;fitCap()}
   function open(n,b){opener=b;show(n);if(lb.showModal)lb.showModal();else lb.setAttribute('open','');lb.tabIndex=-1;lb.focus({preventScroll:true});document.documentElement.style.overflow='hidden'}
   function close(){if(lb.close)lb.close();else lb.removeAttribute('open')}
   lb.addEventListener('close',()=>{document.documentElement.style.overflow='';opener&&opener.focus()});
