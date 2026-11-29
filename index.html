@@ -22,6 +22,8 @@
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Numerals';src:url(fonts/inter-latin-300-normal.woff2) format('woff2');font-weight:300 500;unicode-range:U+0030-0039;size-adjust:86%;font-display:swap}
+@font-face{font-family:'Numerals';src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:600 700;unicode-range:U+0030-0039;size-adjust:86%;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
@@ -39,7 +41,7 @@
 :root{
   --bg:#f8fafd; --ink:#0f1b2d; --text:#26324a; --muted:#6b778a;
   --line:#e1e7f0; --gold:#1f5fae; --tint:#eaf0f8;
-  --serif:'Cormorant Garamond',Georgia,serif;
+  --serif:'Numerals','Cormorant Garamond',Georgia,serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -1034,6 +1036,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .phl-eyebrow,.phl .patent>.ptitle{padding-right:clamp(70px,8vw,110px)}
 @media (max-width:720px){.phl-emblem{width:54px;top:16px;right:16px}.phl-eyebrow{padding-right:62px}.phl .patent>.ptitle{padding-right:0}}
 @media (prefers-reduced-motion:reduce){.phl-badge:after{animation:none;display:none}}
+
+/* certificate: warmer, more golden paper, and a clear "open PDF" cue */
+.phl .cert-sheet img{filter:sepia(.32) saturate(1.35) hue-rotate(-6deg) brightness(1.02)}
+.phl .cert-sheet{position:relative;cursor:pointer}
+.phl .cert-sheet:after{content:"Open PDF  ↗";position:absolute;inset:auto 12px 12px auto;padding:7px 12px;border-radius:999px;background:rgba(13,26,54,.82);color:#f3dc9a;font:500 12px/1 var(--sans);letter-spacing:.04em;
+  opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.phl .cert-sheet:hover:after,.phl .cert-sheet:focus-visible:after{opacity:1;transform:none}
+@media (hover:none){.phl .cert-sheet:after{opacity:1;transform:none}}
+.phl-mark{font-family:'Cormorant Garamond',Georgia,serif!important}
 </style>
 </head>
 <body>

@@ -21,6 +21,8 @@
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Numerals';src:url(fonts/inter-latin-300-normal.woff2) format('woff2');font-weight:300 500;unicode-range:U+0030-0039;size-adjust:86%;font-display:swap}
+@font-face{font-family:'Numerals';src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:600 700;unicode-range:U+0030-0039;size-adjust:86%;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
@@ -38,7 +40,7 @@
 :root{
   --bg:#f8fafd; --ink:#0f1b2d; --text:#26324a; --muted:#6b778a;
   --line:#e1e7f0; --gold:#1f5fae; --tint:#eaf0f8;
-  --serif:'Cormorant Garamond',Georgia,serif;
+  --serif:'Numerals','Cormorant Garamond',Georgia,serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
