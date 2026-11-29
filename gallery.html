@@ -895,6 +895,39 @@ html,body,*{font-variant-numeric:lining-nums}
 
 /* long captions: allow a couple more lines in the viewer on small phones */
 @media (max-width:420px){.lb-cap{-webkit-line-clamp:7!important}}
+
+/* ===== Gallery page polish ===== */
+.gh2{position:relative;overflow:hidden}
+.gh2:before{content:"";position:absolute;right:0;top:-30%;width:62%;height:150%;pointer-events:none;
+  background:radial-gradient(closest-side,#e7effb 0%,rgba(231,239,251,.5) 45%,rgba(231,239,251,0) 100%)}
+.gh2 .cwaves{position:absolute;right:0;top:0;width:min(60vw,900px);height:100%;pointer-events:none;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.gh2 .cwaves path{fill:none;stroke:#d6e2f3;stroke-width:1.2}
+.gh2 .wrap{position:relative;z-index:1}
+.gh2 h1 em{font-style:italic;color:var(--gold)}
+.gh2 h1 .gh-i{font-style:italic}
+.gh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:22px;font-size:13px;color:#4e6a93;letter-spacing:.04em}
+.gh-count{font-family:var(--serif);font-size:30px;line-height:1;color:#16264a;letter-spacing:0}
+.gh-sep{width:26px;height:1px;background:#b9cbe4}
+#gallery .wrap{padding-top:clamp(8px,1.5vw,18px)!important}
+/* slideshow */
+.car{border-radius:24px!important;box-shadow:0 2px 4px rgba(22,38,74,.04),0 40px 80px -44px rgba(22,38,74,.45)!important}
+.car-count{position:absolute;z-index:5;top:16px;left:16px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);color:#2b3f63;font:500 12px/1 var(--sans);letter-spacing:.14em;
+  box-shadow:inset 0 1px 0 #fff,0 6px 18px -10px rgba(22,38,74,.35)}
+.car-count b{color:#16264a;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.sl .sl-img{transition:transform 9s cubic-bezier(.16,1,.3,1)!important}.sl.on .sl-img{transform:scale(1.045)!important}}
+/* "All photos" title with a fine rule */
+.gtitle{display:flex;align-items:center;gap:18px;font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.2vw,30px)!important;color:#16264a;margin:clamp(52px,6vw,84px) 0 clamp(22px,2.4vw,30px)!important}
+.gtitle:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d3deec,rgba(211,222,236,0))}
+/* grid cards: rounded, image zooms softly on hover, tidy two-line captions */
+#gallery .gal.justified .gi-btn{padding:0!important;border-radius:16px!important;overflow:hidden;background:#eef3fa!important;
+  box-shadow:0 1px 2px rgba(22,38,74,.05),0 18px 36px -24px rgba(22,38,74,.4);transition:box-shadow .7s cubic-bezier(.16,1,.3,1)}
+#gallery .gal.justified .gi-btn img{border-radius:0!important;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){#gallery .gi:hover .gi-btn img{transform:scale(1.045)}#gallery .gi:hover .gi-btn{box-shadow:0 1px 2px rgba(22,38,74,.05),0 28px 50px -24px rgba(22,38,74,.5)}}
+#gallery .gal.justified .gi figcaption{margin-top:12px;font-size:13.5px;line-height:1.45;color:#3b4d6b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#gallery .gi figcaption .cap-note{display:none!important}
+#gallery .gi figcaption .cap-main{display:inline}
+@media (max-width:720px){.car-count{top:12px;left:12px;font-size:11px;padding:6px 11px}.gh-count{font-size:26px}#gallery .gal.justified .gi-btn{border-radius:12px!important}#gallery .gal.justified .gi figcaption{font-size:12.5px;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -920,21 +953,23 @@ html,body,*{font-variant-numeric:lining-nums}
 </div>
 
 <!-- PAGE HEADER -->
-<header class="ghead" id="top">
+<header class="ghead gh2" id="top">
+  <svg class="cwaves" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 600C260 470 420 420 800 120"/><path d="M260 600C380 500 520 450 800 260"/><path d="M420 600C520 540 640 500 800 420"/></svg>
   <div class="wrap reveal">
     <a class="back" href="index.html"><span aria-hidden="true">←</span> Home</a>
-    <h1>Gallery</h1>
+    <h1>Gal<span class="gh-i">lery</span><em>.</em></h1>
     <p class="intro">Moments from the lab bench, research events and the places in between.</p>
+    <div class="gh-meta"><span class="gh-count">06</span><span>moments</span><span class="gh-sep" aria-hidden="true"></span><span>SVNIT Surat&nbsp;· IIT Bombay</span></div>
   </div>
 </header>
 
 <!-- GALLERY: add a photo by copying one <figure> block and changing the image paths and caption -->
 <section class="row" id="gallery">
   <div class="wrap">
-    <div class="label"><b>Photos</b>Moments &amp; work</div>
     <div class="gwrap reveal">
       <div class="car" aria-roledescription="carousel" aria-label="Photo highlights">
-        <div class="car-track">
+        <span class="car-count" aria-hidden="true"><b>01</b> / 06</span>
+      <div class="car-track">
           <div class="sl on" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 6">
             <img class="sl-bg" src="images/gallery/g6-thumb.jpg" alt="" aria-hidden="true">
             <img class="sl-img" fetchpriority="high" src="images/gallery/g6.jpg" alt="Sri Sankaran receiving his Integrated M.Sc. degree certificate from Prof. Vipul Kheraj at the SVNIT convocation" decoding="async">
@@ -1241,6 +1276,12 @@ if(car){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.01});
  document.querySelectorAll('.mv').forEach(e=>io.observe(e));
 })();
+</script>
+<script>
+/* slideshow counter follows the active slide */
+{const car=document.querySelector('.car'),cnt=car&&car.querySelector('.car-count b');if(car&&cnt){const sl=[...car.querySelectorAll('.sl')];
+ const upd=()=>{const i=sl.findIndex(s=>s.classList.contains('on'));if(i>=0)cnt.textContent=String(i+1).padStart(2,'0')};
+ new MutationObserver(upd).observe(car,{subtree:true,attributes:true,attributeFilter:['class']});upd();}}
 </script>
 </body>
 
