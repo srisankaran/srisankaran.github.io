@@ -760,8 +760,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 @media (hover:none){.car-btn{background:rgba(255,255,255,.8)}}
 
 /* ===== Lightbox: white frosted glass (matches the navbar) ===== */
-.lb{background:rgba(248,250,253,.66);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);color:#0f1b2d}
-.lb::backdrop{background:rgba(255,255,255,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lb{background:rgba(248,250,253,.42);-webkit-backdrop-filter:blur(1.6px) saturate(1.6) brightness(1.04);backdrop-filter:blur(1.6px) saturate(1.6) brightness(1.04);color:#0f1b2d}
+.lb::backdrop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lb-cap,.lb-count{text-shadow:none}
+.lb-cap{padding:8px 22px;border-radius:999px;background:rgba(248,250,253,.72);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06),inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.95),inset -1px -1px 1px -.5px rgba(255,255,255,.6),0 10px 30px -8px rgba(30,30,40,.18),0 2px 6px rgba(30,30,40,.06);max-width:calc(100vw - 32px)}
+.lb-count{padding:4px 12px;border-radius:999px;background:rgba(248,250,253,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .lb-img{box-shadow:0 30px 70px -20px rgba(15,27,45,.35),0 0 0 1px rgba(15,27,45,.06)}
 .lb-cap{color:#0f1b2d}
 .lb-x,.lb-prev,.lb-next{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);color:#0f1b2d;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.9),0 8px 24px -10px rgba(15,27,45,.35)}
@@ -770,6 +773,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 .lb .lb-x,.lb .lb-prev,.lb .lb-next{border-radius:50%!important}
 .lb-x:focus,.lb-prev:focus,.lb-next:focus{outline:none}
 .lb-x:focus-visible,.lb-prev:focus-visible,.lb-next:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(31,95,174,.55)}
+.lb-count{bottom:max(8px,env(safe-area-inset-bottom))}
+.lb-img{max-height:calc(100dvh - 160px)}
+@media (max-width:720px){.lb-img{max-height:calc(100dvh - 200px)}}
 </style>
 </head>
 <body>
