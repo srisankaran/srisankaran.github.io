@@ -1249,7 +1249,7 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
   const n=R(h1), fs=parseFloat(getComputedStyle(h1).fontSize)||60;
   const headY=n.t-fs*0.14;
   const icons=[...document.querySelectorAll('.hero .hicon')], intro=document.querySelector('.htext .intro');
-  const baseY=W>720&&icons.length?Math.max(...icons.map(i=>R(i).b)):R(intro).b;
+  const baseY=(W>720&&icons.length?Math.max(...icons.map(i=>R(i).b)):R(intro).b)-(W>720?34:18);   // ends a little above the links
   let H=(baseY-headY)/(BASE-HEAD); H=Math.min(H,Hv*(W>720?1.05:0.95));
   const p=R(pf), gap=W>720?18:10, rightX=n.l-gap+RFADE*H*0.5;
   img.style.position='absolute';img.style.height=H.toFixed(1)+'px';
