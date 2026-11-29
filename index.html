@@ -749,6 +749,118 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .skg p{font-family:var(--sans)!important;font-size:15.5px!important;line-height:1.7!important;color:var(--text)!important;margin:0 0 14px!important}
 .skg small{display:block;font-size:12.5px;line-height:1.6;letter-spacing:.02em;color:var(--muted)}
 @media (max-width:720px){.skg p{font-size:15px!important}}
+.cmails{display:flex;flex-wrap:wrap;gap:10px 28px}
+
+/* ===== Hero v2: portrait on a soft disc with a pale campus skyline, filled CTA, research-interest chips ===== */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#eef4fc 0%,rgba(238,244,252,0) 60%),var(--bg)}
+.hwaves{position:absolute;right:0;top:0;width:min(62vw,980px);height:100%;pointer-events:none;z-index:0;opacity:.9}
+.hwaves path{fill:none;stroke:#dbe6f5;stroke-width:1.2}
+.hero .wrap{position:relative;z-index:1}
+.pf{position:relative;isolation:isolate}
+.pf-disc{position:absolute;z-index:0;left:8%;right:-2%;top:6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 38%,#e9f1fc 0%,#d9e6f8 58%,#cfdef4 100%)}
+.pf-campus{position:absolute;z-index:1;left:-14%;bottom:12%;width:88%;height:auto;opacity:.95;pointer-events:none}
+.pf .cutout{position:relative;z-index:2}
+.pf-fade{position:absolute;z-index:3;left:-20%;right:-10%;bottom:-1px;height:24%;background:linear-gradient(180deg,rgba(248,250,253,0),var(--bg) 85%);pointer-events:none}
+.htext h1{color:#16264a}
+.htext .kicker{display:flex;align-items:center;gap:0}
+.htext .kicker:before{content:"";flex:0 0 auto;width:56px;height:1px;background:#9fb4d3;margin-right:16px}
+/* actions */
+.hero .hacts{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:14px 18px!important;margin-top:clamp(30px,3vw,40px)!important}
+.hcta{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 28px 0 30px;border-radius:999px;background:#16264a;color:#fff;text-decoration:none;font-size:16px;font-weight:500;letter-spacing:.01em;
+  box-shadow:0 14px 30px -14px rgba(22,38,74,.55);transition:background .35s,box-shadow .35s,transform .35s}
+.hcta svg{width:19px;height:19px;transition:transform .45s cubic-bezier(.3,1.5,.4,1)}
+.hcta:hover{background:#1f5fae;box-shadow:0 18px 36px -14px rgba(31,95,174,.6)}
+.hcta:hover svg{transform:translateX(3px)}
+.hcta:focus-visible{outline:2px solid #1f5fae;outline-offset:3px}
+.hsep{width:1px;height:36px;background:#cfd9e6;margin:0 6px}
+.hicon{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#2b3f63;transition:background .3s,color .3s}
+.hicon svg{width:22px;height:22px}
+.hicon:hover{background:#e6eefa;color:#1f5fae}
+.hicon:focus-visible{outline:2px solid #1f5fae;outline-offset:2px}
+.hicon:after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 6px);transform:translate(-50%,-4px);white-space:nowrap;font-size:12px;color:#fff;background:#16264a;padding:5px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.hicon:hover:after,.hicon:focus-visible:after{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.hicon:after{display:none}.hcta:hover{background:#16264a}}
+/* research interests */
+.rint{position:relative;z-index:2;max-width:var(--max,1160px);margin:0 auto;padding:clamp(8px,1.5vw,18px) clamp(22px,6vw,72px) clamp(44px,5vw,64px)}
+.rint-h{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.rint-h:before,.rint-h:after{content:"";flex:1;height:1px;background:#d3deec}
+.rint-h span{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#4e6a93;font-weight:500;padding-left:.32em}
+.rint-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.rint-l li{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid #d9e3f0;color:#22355a;font-size:15px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 #fff,0 6px 18px -12px rgba(22,38,74,.25)}
+.ri-i{display:grid;place-items:center;width:24px;height:24px;color:#3a5a8c}
+.ri-i svg{width:22px;height:22px}
+/* the hero no longer needs its old bottom padding: the strip closes it */
+.hero .wrap{padding-bottom:0!important}
+/* tablets */
+@media (max-width:900px) and (min-width:721px){.rint-l li{height:44px;font-size:14px;padding:0 16px 0 13px}}
+/* phones */
+@media (max-width:720px){
+  .hwaves{width:100%;opacity:.6}
+  .pf-disc{left:4%;right:-6%;top:10%}
+  .pf-campus{left:-22%;bottom:10%;width:104%}
+  .htext .kicker:before{width:28px;margin-right:10px}
+  .hero .hacts{grid-column:1/-1;gap:12px!important}
+  .hcta{flex:1 1 auto;justify-content:space-between;height:54px;padding:0 24px}
+  .hsep{display:none}
+  .hicon{width:48px;height:48px;border:1px solid #d9e3f0;background:rgba(255,255,255,.7)}
+  .rint{padding:28px 20px 40px}
+  .rint-h{gap:14px;margin-bottom:16px}
+  .rint-h span{font-size:11px;letter-spacing:.24em}
+  .rint-l{gap:8px}
+  .rint-l li{height:40px;font-size:13.5px;padding:0 14px 0 11px;gap:8px}
+  .ri-i,.ri-i svg{width:19px;height:19px}
+}
+@media (max-width:400px){.hcta{flex-basis:100%}.hero .hacts .hicon{flex:1 1 0;border-radius:999px}}
+
+/* hero v2 refinements */
+.pf-campus{overflow:visible;opacity:.62;filter:blur(.4px) saturate(.9);
+  -webkit-mask-image:radial-gradient(ellipse 62% 70% at 58% 68%,#000 40%,transparent 78%);mask-image:radial-gradient(ellipse 62% 70% at 58% 68%,#000 40%,transparent 78%)}
+.htext .kicker{display:block!important}
+.htext .kicker:before{display:inline-block;vertical-align:middle;margin-top:-3px}
+.hwaves{height:78%;opacity:.55}
+.hwaves path{stroke:#d6e2f3}
+.rint{max-width:1280px}
+.rint-l{gap:10px}
+.rint-l li{height:46px;padding:0 18px 0 14px;font-size:14.5px}
+@media (max-width:720px){.htext .kicker:before{display:none}}
+
+.hero{background:radial-gradient(60% 55% at 82% 45%,#eef4fc 0%,rgba(238,244,252,0) 100%),var(--bg)!important}
+.pf-campus{left:-34%;bottom:13%;width:92%;opacity:.9;
+  -webkit-mask-image:radial-gradient(ellipse 60% 68% at 55% 66%,#000 45%,transparent 80%);mask-image:radial-gradient(ellipse 60% 68% at 55% 66%,#000 45%,transparent 80%)}
+@media (max-width:720px){.pf-campus{left:-30%;width:100%}}
+
+/* fade the whole portrait group into the page instead of a solid overlay */
+
+.pf-campus{filter:blur(.7px)}
+@media (max-width:720px){
+  .rint-l{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .rint-l li{justify-content:flex-start;padding:0 12px;min-width:0;font-size:13px}
+}
+
+.pf-campus{-webkit-mask-image:radial-gradient(ellipse 52% 58% at 52% 72%,#000 30%,transparent 100%)!important;mask-image:radial-gradient(ellipse 52% 58% at 52% 72%,#000 30%,transparent 100%)!important}
+@media (max-width:720px){.rint-l li{white-space:normal;line-height:1.2;gap:8px;padding:0 10px}.ri-i{flex:0 0 auto}}
+.pf-campus{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 45%,transparent 100%)!important;mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 45%,transparent 100%)!important}
+
+@media (max-width:900px) and (min-width:721px){
+  .hero .hacts{gap:4px 6px!important}
+  .hcta{flex:0 0 100%;max-width:280px;justify-content:space-between}
+  .hsep{display:none}
+  .hicon:first-of-type{margin-left:-10px}
+}
+@media (max-width:1180px) and (min-width:721px){
+  .rint-l{gap:8px}
+  .rint-l li{height:42px;font-size:13.5px;padding:0 14px 0 11px;gap:8px}
+  .ri-i,.ri-i svg{width:18px;height:18px}
+}
+
+@media (max-width:900px) and (min-width:721px){
+  .hcta{flex:0 0 auto;width:280px;max-width:100%;margin-bottom:8px}
+  .hsep{display:block!important;flex-basis:100%;width:auto;height:0;margin:0;background:none}
+}
+@media (max-width:1099px) and (min-width:721px){
+  .rint-l{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -778,23 +890,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <!-- HERO -->
 <header class="hero" id="top">
+  <svg class="hwaves" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 600C260 470 420 420 800 120" /><path d="M260 600C380 500 520 450 800 260"/><path d="M420 600C520 540 640 500 800 420"/></svg>
   <div class="wrap">
     <!-- Portrait (left) -->
-    <div class="portrait-shell cutout-wrap reveal"><img class="cutout" src="images/portrait-cutout.webp" alt="Sri Sankaran" width="880" height="1156" fetchpriority="high"></div>
+    <div class="portrait-shell cutout-wrap reveal"><div class="pf"><span class="pf-disc" aria-hidden="true"></span><svg class="pf-campus" viewBox="0 0 420 300" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMax meet"><defs><linearGradient id="pcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e3f4"/><stop offset="1" stop-color="#c3d4ec"/></linearGradient><linearGradient id="pcT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bccfea"/><stop offset="1" stop-color="#a9c0e2"/></linearGradient></defs><rect x="70" y="150" width="70" height="150" fill="url(#pcB)"/><rect x="74" y="157.5" width="62" height="9.5" fill="#eef4fc" opacity=".9"/><rect x="74" y="182.5" width="62" height="9.5" fill="#eef4fc" opacity=".9"/><rect x="74" y="207.5" width="62" height="9.5" fill="#eef4fc" opacity=".9"/><rect x="74" y="232.5" width="62" height="9.5" fill="#eef4fc" opacity=".9"/><rect x="74" y="257.5" width="62" height="9.5" fill="#eef4fc" opacity=".9"/><rect x="74" y="282.5" width="62" height="9.5" fill="#eef4fc" opacity=".9"/><rect x="86.5" y="150" width="2" height="150" fill="#c9d8ee"/><rect x="104.0" y="150" width="2" height="150" fill="#c9d8ee"/><rect x="121.5" y="150" width="2" height="150" fill="#c9d8ee"/><rect x="67" y="145" width="76" height="6" fill="#c2d3eb"/><rect x="150" y="60" width="110" height="240" fill="url(#pcB)"/><rect x="154" y="66.5" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="88.4" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="110.2" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="132.0" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="153.8" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="175.6" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="197.5" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="219.3" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="241.1" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="262.9" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="154" y="284.7" width="102" height="8.3" fill="#eef4fc" opacity=".9"/><rect x="164.7" y="60" width="2" height="240" fill="#c9d8ee"/><rect x="180.4" y="60" width="2" height="240" fill="#c9d8ee"/><rect x="196.1" y="60" width="2" height="240" fill="#c9d8ee"/><rect x="211.9" y="60" width="2" height="240" fill="#c9d8ee"/><rect x="227.6" y="60" width="2" height="240" fill="#c9d8ee"/><rect x="243.3" y="60" width="2" height="240" fill="#c9d8ee"/><rect x="147" y="55" width="116" height="6" fill="#c2d3eb"/><rect x="270" y="120" width="66" height="180" fill="url(#pcB)"/><rect x="274" y="126.8" width="58" height="8.6" fill="#eef4fc" opacity=".9"/><rect x="274" y="149.2" width="58" height="8.6" fill="#eef4fc" opacity=".9"/><rect x="274" y="171.8" width="58" height="8.6" fill="#eef4fc" opacity=".9"/><rect x="274" y="194.2" width="58" height="8.6" fill="#eef4fc" opacity=".9"/><rect x="274" y="216.8" width="58" height="8.6" fill="#eef4fc" opacity=".9"/><rect x="274" y="239.2" width="58" height="8.6" fill="#eef4fc" opacity=".9"/><rect x="274" y="261.8" width="58" height="8.6" fill="#eef4fc" opacity=".9"/><rect x="274" y="284.2" width="58" height="8.6" fill="#eef4fc" opacity=".9"/><rect x="285.5" y="120" width="2" height="180" fill="#c9d8ee"/><rect x="302.0" y="120" width="2" height="180" fill="#c9d8ee"/><rect x="318.5" y="120" width="2" height="180" fill="#c9d8ee"/><rect x="267" y="115" width="72" height="6" fill="#c2d3eb"/><circle cx="188.1" cy="265.3" r="28.1" fill="url(#pcT)" opacity="0.87"/><circle cx="213.6" cy="297.9" r="28.6" fill="url(#pcT)" opacity="0.88"/><circle cx="269.7" cy="301.9" r="32.3" fill="url(#pcT)" opacity="0.83"/><circle cx="21.7" cy="275.5" r="32.6" fill="url(#pcT)" opacity="0.76"/><circle cx="431.8" cy="277.2" r="35.4" fill="url(#pcT)" opacity="0.90"/><circle cx="52.4" cy="282.8" r="18.3" fill="url(#pcT)" opacity="0.76"/><circle cx="67.5" cy="304.7" r="22.4" fill="url(#pcT)" opacity="0.87"/><circle cx="182.6" cy="283.2" r="33.2" fill="url(#pcT)" opacity="0.91"/><circle cx="209.9" cy="285.9" r="29.9" fill="url(#pcT)" opacity="0.82"/><circle cx="438.9" cy="269.0" r="35.9" fill="url(#pcT)" opacity="0.93"/><circle cx="125.0" cy="293.3" r="22.1" fill="url(#pcT)" opacity="0.77"/><circle cx="332.5" cy="268.8" r="25.2" fill="url(#pcT)" opacity="0.85"/><circle cx="420.7" cy="306.0" r="33.3" fill="url(#pcT)" opacity="0.80"/><circle cx="398.7" cy="262.9" r="26.5" fill="url(#pcT)" opacity="0.85"/><circle cx="13.6" cy="271.7" r="29.3" fill="url(#pcT)" opacity="0.82"/><circle cx="20.1" cy="263.6" r="24.0" fill="url(#pcT)" opacity="0.94"/><circle cx="34.3" cy="301.6" r="22.4" fill="url(#pcT)" opacity="0.76"/><circle cx="346.6" cy="281.4" r="21.2" fill="url(#pcT)" opacity="0.86"/><circle cx="67.7" cy="300.2" r="31.2" fill="url(#pcT)" opacity="0.91"/><circle cx="33.6" cy="296.6" r="25.6" fill="url(#pcT)" opacity="0.82"/><circle cx="426.6" cy="292.6" r="32.5" fill="url(#pcT)" opacity="0.97"/><circle cx="76.9" cy="268.4" r="25.1" fill="url(#pcT)" opacity="0.91"/><circle cx="26.2" cy="296.6" r="35.8" fill="url(#pcT)" opacity="0.81"/><circle cx="335.4" cy="293.0" r="23.9" fill="url(#pcT)" opacity="0.77"/><circle cx="21.5" cy="295.3" r="28.5" fill="url(#pcT)" opacity="0.90"/><circle cx="151.0" cy="263.8" r="26.2" fill="url(#pcT)" opacity="0.87"/><circle cx="244.3" cy="298.0" r="33.6" fill="url(#pcT)" opacity="0.79"/><circle cx="397.9" cy="295.0" r="32.7" fill="url(#pcT)" opacity="0.80"/><circle cx="320.1" cy="297.4" r="34.9" fill="url(#pcT)" opacity="0.99"/><circle cx="385.8" cy="287.5" r="28.9" fill="url(#pcT)" opacity="0.78"/><circle cx="3.5" cy="243.3" r="27.6" fill="url(#pcT)" opacity=".85"/><circle cx="63.4" cy="202.3" r="20.6" fill="url(#pcT)" opacity=".85"/><circle cx="53.7" cy="247.7" r="20.9" fill="url(#pcT)" opacity=".85"/><circle cx="64.8" cy="244.0" r="18.7" fill="url(#pcT)" opacity=".85"/><circle cx="50.3" cy="217.0" r="26.5" fill="url(#pcT)" opacity=".85"/><circle cx="25.2" cy="245.7" r="27.2" fill="url(#pcT)" opacity=".85"/><circle cx="1.5" cy="228.8" r="20.7" fill="url(#pcT)" opacity=".85"/><circle cx="5.4" cy="234.2" r="19.8" fill="url(#pcT)" opacity=".85"/></svg><img class="cutout" src="images/portrait-cutout.webp" alt="Sri Sankaran" width="880" height="1156" fetchpriority="high"></div></div>
     <div class="htext reveal">
       <div class="kicker">PhD Research Scholar <b class="dot">·</b><span class="br"></span> <span class="lg-only">Electrical Engineering, IIT Bombay</span><span class="sm-only">IIT Bombay&nbsp;· EE</span></div>
       <h1>Sri<br>Sankaran</h1>
       <p class="intro">Experimental physicist building real-time sensing systems that bring together embedded hardware, signal acquisition, sensor fusion and experimental automation.</p>
-      <div class="drops">
-        <a class="cta2" href="contact.html"><span class="cta2-t">Let’s connect</span><span class="cta2-c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5"/></svg></span></a>
-        
-        <div class="plinks">
-        <a class="plink" href="https://scholar.google.com/citations?user=-dZZp98AAAAJ&amp;hl=en" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar<i class="arr">↗</i></span></a>
-        <a class="plink" href="https://www.linkedin.com/in/aryn24-li" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn<i class="arr">↗</i></span></a>
-          <a class="plink" href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></svg><span class="cv-l">Curriculum Vitae</span><span class="cv-s">CV</span><i class="arr">↗</i></span></a>
-        </div>
+      <div class="drops hacts">
+        <a class="hcta" href="contact.html"><span>Let’s connect</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="hsep" aria-hidden="true"></span>
+        <a class="hicon" href="https://scholar.google.com/citations?user=-dZZp98AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" data-tip="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+        <a class="hicon" href="https://www.linkedin.com/in/aryn24-li" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a class="hicon" href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener" aria-label="Curriculum Vitae (PDF)" data-tip="CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></svg></a>
       </div>
     </div>
+  </div>
+
+  <div class="rint reveal" aria-label="Research interests">
+    <div class="rint-h"><span>Research interests</span></div>
+    <ul class="rint-l"><li><span class="ri-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>Physics</li><li><span class="ri-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".6"/><path d="M9 2.5v3.5M12 2.5v3.5M15 2.5v3.5M9 18v3.5M12 18v3.5M15 18v3.5M2.5 9H6M2.5 12H6M2.5 15H6M18 9h3.5M18 12h3.5M18 15h3.5"/></svg></span>Electronics</li><li><span class="ri-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span>Sensors &amp; IoT</li><li><span class="ri-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18M5 21V9h5v12M10 21V4h9v17"/><path d="M13 7.5h1.5M16 7.5h1.5M13 11h1.5M16 11h1.5M13 14.5h1.5M16 14.5h1.5M7 12h1M7 15h1M7 18h1"/></svg></span>Smart Buildings</li><li><span class="ri-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 14.5V4.5a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor"/><path d="M12 15.9V9"/></svg></span>Thermal Comfort</li><li><span class="ri-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 3h6M10 3v6.5L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3"/><path d="M7.2 15h9.6"/></svg></span>Experimental Systems</li></ul>
   </div>
 </header>
 
@@ -925,7 +1041,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="wrap">
     <div class="label"><b>Training</b>Workshops &amp; courses</div>
     <div class="list reveal">
-      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore&nbsp;· Online</p></div></div>
+      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div></div>
       <div class="item"><div class="k">Jan 2024</div><div><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p>Ministry of Education GIAN scheme</p></div></div>
       <div class="item"><div class="k">Sep 2023</div><div><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p>Short-term course sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></div></div>
     </div>
@@ -939,7 +1055,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <p class="prose">Open to research discussions, collaborations and opportunities in instrumentation, sensing and experimental systems, in India and internationally.</p>
     <div class="cband">
       <a class="cgo" href="contact.html"><span>Get in touch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="cmail" href="mailto:srisankaran@iitb.ac.in">srisankaran@iitb.ac.in</a>
+      <span class="cmails"><a class="cmail" href="mailto:srisankaran@iitb.ac.in">srisankaran@iitb.ac.in</a><a class="cmail" href="mailto:srisankaran24@gmail.com">srisankaran24@gmail.com</a></span>
     </div>
   </div>
 </section>
