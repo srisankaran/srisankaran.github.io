@@ -918,6 +918,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cutout-wrap.pf-abs .hp{z-index:1}
 .rint{position:relative;z-index:3}
 .htext{position:relative;z-index:2}
+
+/* never clip the hero photo at its column edge */
+.portrait-shell.cutout-wrap,.cutout-wrap .pf{overflow:visible!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important;border-radius:0!important}
 </style>
 </head>
 <body>
@@ -949,7 +952,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <svg class="hwaves" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 600C260 470 420 420 800 120" /><path d="M260 600C380 500 520 450 800 260"/><path d="M420 600C520 540 640 500 800 420"/></svg>
   <div class="wrap">
     <!-- Portrait (left) -->
-    <div class="portrait-shell cutout-wrap reveal"><div class="pf"><img class="cutout hp" src="images/hero-portrait.webp" srcset="images/hero-portrait-sm.webp 415w, images/hero-portrait.webp 830w" sizes="(max-width:720px) 46vw, 520px" alt="Sri Sankaran at IIT Bombay" width="830" height="830" fetchpriority="high"></div></div>
+    <div class="portrait-shell cutout-wrap reveal"><div class="pf"><img class="cutout hp" src="images/hero-portrait.webp?v=4" srcset="images/hero-portrait-sm.webp?v=4 415w, images/hero-portrait.webp?v=4 830w" sizes="(max-width:720px) 46vw, 520px" alt="Sri Sankaran at IIT Bombay" width="830" height="830" fetchpriority="high"></div></div>
     <div class="htext reveal">
       <div class="kicker">PhD Research Scholar <b class="dot">·</b><span class="br"></span> <span class="lg-only">Electrical Engineering, IIT Bombay</span><span class="sm-only">IIT Bombay&nbsp;· EE</span></div>
       <h1>Sri<br>Sankaran</h1>
