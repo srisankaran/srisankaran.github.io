@@ -898,6 +898,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (min-width:901px){.hero .wrap{grid-template-columns:minmax(0,clamp(340px,40vw,500px)) minmax(0,1fr)!important}}
 @media (min-width:1800px){.hero .wrap{grid-template-columns:minmax(0,470px) minmax(0,1fr)!important}}
 @media (min-width:1024px){.htext .kicker{max-width:none!important;white-space:nowrap}}
+
+/* photo is sized by script to line up with the name */
+.cutout-wrap{align-self:start!important}
+.pf{display:flex;justify-content:center}
+.pf .hp{flex:0 0 auto;max-width:none}
+@media (max-width:720px){.cutout-wrap{align-self:start!important}}
+
+/* phone menu: the current page/section gets the same glass bubble as the desktop bar */
+.msheet a.here,.msheet a[aria-current="page"]{background:rgba(255,255,255,.82);color:var(--gold);
+  box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.95),inset 0 0 0 .5px rgba(15,27,45,.06),0 8px 22px -10px rgba(15,27,45,.28)}
 </style>
 </head>
 <body>
@@ -913,7 +923,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <span class="drop" aria-hidden="true"></span>
       <a href="#about">About</a>
       <a href="#patent">Patent</a>
-      <a href="#work">Work</a>
       <a href="gallery.html">Gallery</a>
       <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener" class="keep">CV</a>
       <a href="contact.html" class="keep">Contact</a>
@@ -921,7 +930,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
 </nav>
 <div class="msheet" id="msheet" hidden>
-  <a href="#about">About</a><a href="#patent">Patent</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="gallery.html">Gallery</a><a href="#education">Education</a>
+  <a href="#about">About</a><a href="#patent">Patent</a><a href="#experience">Experience</a><a href="gallery.html">Gallery</a><a href="#education">Education</a>
   <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae <i>↗</i></a><a href="contact.html">Contact</a>
 </div>
 
@@ -930,7 +939,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <svg class="hwaves" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 600C260 470 420 420 800 120" /><path d="M260 600C380 500 520 450 800 260"/><path d="M420 600C520 540 640 500 800 420"/></svg>
   <div class="wrap">
     <!-- Portrait (left) -->
-    <div class="portrait-shell cutout-wrap reveal"><div class="pf"><img class="cutout hp" src="images/hero-portrait.webp" srcset="images/hero-portrait-sm.webp 415w, images/hero-portrait.webp 830w" sizes="(max-width:720px) 46vw, 520px" alt="Sri Sankaran at IIT Bombay" width="830" height="900" fetchpriority="high"></div></div>
+    <div class="portrait-shell cutout-wrap reveal"><div class="pf"><img class="cutout hp" src="images/hero-portrait.webp" srcset="images/hero-portrait-sm.webp 415w, images/hero-portrait.webp 830w" sizes="(max-width:720px) 46vw, 520px" alt="Sri Sankaran at IIT Bombay" width="830" height="830" fetchpriority="high"></div></div>
     <div class="htext reveal">
       <div class="kicker">PhD Research Scholar <b class="dot">·</b><span class="br"></span> <span class="lg-only">Electrical Engineering, IIT Bombay</span><span class="sm-only">IIT Bombay&nbsp;· EE</span></div>
       <h1>Sri<br>Sankaran</h1>
@@ -1182,12 +1191,12 @@ if(drop&&matchMedia('(min-width:721px)').matches){
   links.forEach(a=>a.addEventListener('mouseenter',()=>goTo(a)));
   menu.addEventListener('mouseleave',()=>{if(active)goTo(active);else{drop.classList.remove('on');lift(null)}});
   /* follow the section on screen */
-  const map={about:0,patent:1,work:2,contact:5};
+  const map={about:0,patent:1,contact:4};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=map[e.target.id];if(i!=null){active=links[i];if(!menu.matches(':hover'))goTo(active)}}}),{rootMargin:'-45% 0px -50% 0px'});
-  ['about','patent','work','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+  ['about','patent','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
   const here=menu.querySelector('[aria-current="page"]');
   if(here){active=here;requestAnimationFrame(()=>goTo(here));document.fonts&&document.fonts.ready.then(()=>goTo(here))}
-  else addEventListener('scroll',()=>{if(scrollY<200&&!menu.matches(':hover')){active=null;drop.classList.remove('on');lift(null)}},{passive:true});
+  else{/* at the top of the home page the bubble rests on About */const rest=()=>{active=links[0];goTo(active)};requestAnimationFrame(rest);document.fonts&&document.fonts.ready.then(()=>{if(scrollY<200)rest()});addEventListener('scroll',()=>{if(scrollY<200&&!menu.matches(':hover')&&active!==links[0])rest()},{passive:true})}
   addEventListener('resize',()=>{if(active)goTo(active)});
 }
 }
@@ -1210,6 +1219,41 @@ addEventListener('scroll',()=>{if(s.classList.contains('open'))set(false)},{pass
 {const b=document.querySelector('.dropbtn.gold');if(b&&matchMedia('(hover:hover)').matches){
 b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');b.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
 b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style.setProperty('--my','20%')});}}
+</script>
+<script>
+/* ===== Hero photo: head lines up with the top of "Sri"; photo grows to span the text beside it ===== */
+{const img=document.querySelector('.pf .hp'),wrap=document.querySelector('.cutout-wrap'),h1=document.querySelector('.htext h1');
+if(img&&wrap&&h1){const HEAD=0.0795;
+ const fit=()=>{img.style.height='';img.style.marginTop='';img.style.maxHeight='';img.style.width='';
+  const z=(wrap.getBoundingClientRect().width/wrap.offsetWidth)||1;
+  const W=innerWidth/z;
+  // what sits beside the photo decides where it should end
+  const side=W<480?[h1]:W<=720?[h1,document.querySelector('.htext .intro')]:[document.querySelector('.hero .hacts')];
+  const top=h1.getBoundingClientRect().top/z;
+  const bottom=Math.max(...side.filter(Boolean).map(e=>e.getBoundingClientRect().bottom/z))+(W<=720?8:44);
+  let H=W<480?wrap.getBoundingClientRect().width/z*1.18:(bottom-top)/(1-HEAD);
+  const colW=wrap.getBoundingClientRect().width/z, maxW=colW*(W<=720?1.12:1.18);
+  H=Math.min(H,maxW, W>720?(innerHeight/z)*0.86:9999);
+  img.style.maxHeight='none';img.style.width='auto';img.style.height=H.toFixed(1)+'px';
+  const wrapTop=wrap.getBoundingClientRect().top/z;
+  img.style.marginTop=((top-HEAD*H)-wrapTop).toFixed(1)+'px';
+  // correct for any offset the layout adds, so the head sits exactly at the top of "Sri"
+  const err=(img.getBoundingClientRect().top/z+HEAD*H)-h1.getBoundingClientRect().top/z;
+  if(Math.abs(err)>0.5)img.style.marginTop=(parseFloat(img.style.marginTop)-err).toFixed(1)+'px';
+ };
+ const run=()=>requestAnimationFrame(fit);
+ if(img.complete)run();else img.addEventListener('load',run);
+ document.fonts&&document.fonts.ready.then(run);addEventListener('resize',run);addEventListener('load',run);
+ [wrap,h1.closest('.htext')].forEach(e=>e&&e.addEventListener('transitionend',run));setTimeout(run,1400);
+}}
+</script>
+<script>
+/* phone menu: mark the section you are reading */
+{const s=document.getElementById('msheet');if(s){const links=[...s.querySelectorAll('a[href^="#"]')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('here',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ links.forEach(a=>{const el=document.querySelector(a.getAttribute('href'));el&&io.observe(el)});
+ addEventListener('scroll',()=>{if(scrollY<200)links.forEach((a,i)=>a.classList.toggle('here',i===0))},{passive:true});
+ links[0]&&links[0].classList.add('here');}}
 </script>
 </body>
 </html>
