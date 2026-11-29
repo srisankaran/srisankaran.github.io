@@ -937,9 +937,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 
 /* hero fills the whole first screen: content centred, research interests resting at the bottom */
-.hero{display:flex;flex-direction:column;min-height:var(--hvh,100svh);box-sizing:border-box}
-.hero>.wrap{flex:1 0 auto;width:100%;box-sizing:border-box;align-content:center}
+.hero{display:flex;flex-direction:column;justify-content:center;min-height:var(--hvh,100svh);box-sizing:border-box}
+.hero>.wrap{flex:0 0 auto;width:100%;box-sizing:border-box}
 .hero>.rint{flex:0 0 auto;width:100%;box-sizing:border-box}
+.hero>.rint{padding-top:clamp(18px,2.4vw,32px)!important}
 </style>
 </head>
 <body>
