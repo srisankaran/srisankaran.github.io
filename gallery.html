@@ -856,8 +856,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="msheet"><i></i><i></i></button>
     <div class="menu">
       <span class="drop" aria-hidden="true"></span>
-      <a href="index.html#about">About</a>
-      <a href="index.html#patent">Patent</a>
+      <a href="index.html">Home</a>
       <a href="gallery.html" aria-current="page" class="here">Gallery</a>
       <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener" class="keep">CV</a>
       <a href="contact.html" class="keep">Contact</a>
@@ -865,8 +864,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
 </nav>
 <div class="msheet" id="msheet" hidden>
-  <a href="index.html#about">About</a><a href="index.html#patent">Patent</a><a href="index.html#experience">Experience</a><a href="gallery.html" aria-current="page" class="here">Gallery</a><a href="index.html#education">Education</a>
-  <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae <i>↗</i></a><a href="contact.html">Contact</a>
+  <a href="index.html">Home</a><a href="gallery.html" aria-current="page" class="here">Gallery</a><a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae <i>↗</i></a><a href="contact.html">Contact</a>
 </div>
 
 <!-- PAGE HEADER -->
@@ -1056,9 +1054,9 @@ if(drop&&matchMedia('(min-width:721px)').matches){
   links.forEach(a=>a.addEventListener('mouseenter',()=>goTo(a)));
   menu.addEventListener('mouseleave',()=>{if(active)goTo(active);else{drop.classList.remove('on');lift(null)}});
   /* follow the section on screen */
-  const map={about:0,patent:1,work:2,gallery:3,contact:5};
+  const map={};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=map[e.target.id];if(i!=null){active=links[i];if(!menu.matches(':hover'))goTo(active)}}}),{rootMargin:'-45% 0px -50% 0px'});
-  ['about','patent','work','gallery','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+  [].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
   const here=menu.querySelector('[aria-current="page"]');
   if(here){active=here;requestAnimationFrame(()=>goTo(here));document.fonts&&document.fonts.ready.then(()=>goTo(here))}
   else addEventListener('scroll',()=>{if(scrollY<200&&!menu.matches(':hover')){active=null;drop.classList.remove('on');lift(null)}},{passive:true});

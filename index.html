@@ -950,6 +950,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .patent>div>.prose:first-child{margin-top:0!important}
   .patent>div{order:2}
 }
+
+/* ===== Patent highlight (first section after the hero) ===== */
+.phl{position:relative;padding:clamp(40px,5vw,72px) 0}
+.phl .wrap{display:block!important}
+.phl-card{position:relative;padding:clamp(26px,3.4vw,48px);border-radius:28px;
+  background:linear-gradient(135deg,#ffffff 0%,#f2f6fc 60%,#e9f0fa 100%);border:1px solid #e1e9f4;
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(22,38,74,.04),0 30px 60px -36px rgba(22,38,74,.35);overflow:hidden}
+.phl-card:before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,95,174,.10),rgba(31,95,174,0));pointer-events:none}
+.phl-eyebrow{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:clamp(18px,2vw,26px);font-size:13px;color:#4e6a93;letter-spacing:.02em}
+.phl-badge{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px 0 10px;border-radius:999px;background:#16264a;color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.phl-badge svg{width:15px;height:15px}
+.phl .patent{position:relative;margin:0}
+.phl .patent>.ptitle{font-size:clamp(26px,2.6vw,38px)!important;line-height:1.2;color:#16264a}
+@media (min-width:1100px){.phl .patent{grid-template-columns:minmax(0,1fr) minmax(0,250px)!important;column-gap:clamp(40px,5vw,72px)!important}}
+@media (max-width:720px){.phl-card{border-radius:22px;padding:22px 20px}.phl-eyebrow{font-size:12.5px;gap:8px 10px}}
 </style>
 </head>
 <body>
@@ -963,8 +978,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="msheet"><i></i><i></i></button>
     <div class="menu">
       <span class="drop" aria-hidden="true"></span>
-      <a href="#about">About</a>
-      <a href="#patent">Patent</a>
+      <a href="#top" aria-current="page" class="here">Home</a>
       <a href="gallery.html">Gallery</a>
       <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener" class="keep">CV</a>
       <a href="contact.html" class="keep">Contact</a>
@@ -972,8 +986,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
 </nav>
 <div class="msheet" id="msheet" hidden>
-  <a href="#about">About</a><a href="#patent">Patent</a><a href="#experience">Experience</a><a href="gallery.html">Gallery</a><a href="#education">Education</a>
-  <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae <i>↗</i></a><a href="contact.html">Contact</a>
+  <a href="#top" aria-current="page" class="here">Home</a><a href="gallery.html">Gallery</a><a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae <i>↗</i></a><a href="contact.html">Contact</a>
 </div>
 
 <!-- HERO -->
@@ -1002,15 +1015,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
 </header>
 
-<!-- NEWS -->
-<section class="row" id="news">
+<!-- PATENT -->
+<section class="phl" id="patent">
   <div class="wrap">
-    <div class="label"><b>News</b>Recent</div>
-    <div class="list news reveal">
-      <div class="item"><div class="k">Nov 2026</div><div><h3>Indian Patent No. 609298 granted</h3><p>For the standalone Van der Pauw resistivity and Hall effect measurement system, with SVNIT Surat as patentee.</p></div></div>
-      <div class="item"><div class="k">Jul 2026</div><div><h3>Joined IIT Bombay as a PhD Research Scholar</h3><p>Department of Electrical Engineering.</p></div></div>
-      <div class="item"><div class="k">Sep 2025</div><div><h3>IoT ventilation research for university classrooms</h3><p>Technical contributor to work on indoor air quality and airborne infection control led by Prof. Anupama Kowli.</p></div></div>
-      <div class="item"><div class="k">Apr 2025</div><div><h3>Best Project Recognition</h3><p>Research &amp; Innovation Conclave 2025, SVNIT Surat.</p></div></div>
+    <div class="phl-card reveal">
+      <div class="phl-eyebrow"><span class="phl-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/></svg>Highlight</span><span>Indian Patent No. 609298&nbsp;· Granted November 2026</span></div>
+      <div class="patent">
+      <h2 class="ptitle">A Standalone Automatic System for Comprehensive Electrical Characterization of Thin Films and Bulk&nbsp;Materials</h2>
+      <div>
+        <p class="prose">An automated instrument for Van der Pauw resistivity and Hall effect measurements, with a touchscreen interface, wireless data communication and timestamped logging.</p>
+        <dl class="facts">
+          <div><dt>Patent No.</dt><dd>609298</dd></div>
+          <div><dt>Application No.</dt><dd>202521099022</dd></div>
+          <div><dt>Filed</dt><dd>14 October 2025</dd></div>
+          <div><dt>Granted</dt><dd>12 November 2026</dd></div>
+          <div><dt>Patentee</dt><dd>SVNIT, Surat</dd></div>
+          <div><dt>Inventors</dt><dd>Dr.&nbsp;Vipulkumar&nbsp;A.&nbsp;Kheraj, Sri&nbsp;Sankaran</dd></div>
+        </dl>
+      </div>
+      <figure class="cert-doc">
+        <a class="cert-sheet" href="files/Patent_609298.pdf" target="_blank" rel="noopener" aria-label="Open the patent certificate (PDF)">
+          <img src="images/patent-certificate.jpg" alt="Patent certificate No. 609298 issued by The Patent Office, Government of India" width="900" height="1303">
+        </a>
+        <figcaption><span>Patent certificate&nbsp;· The Patent Office, Government of India</span><a href="files/Patent_609298.pdf" target="_blank" rel="noopener">View PDF <i>↗</i></a></figcaption>
+      </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -1035,29 +1064,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
 </section>
 
-<!-- PATENT -->
-<section class="row" id="patent">
+<!-- NEWS -->
+<section class="row" id="news">
   <div class="wrap">
-    <div class="label"><b>Patent</b>Granted 2026</div>
-    <div class="patent reveal">
-      <h2 class="ptitle">A Standalone Automatic System for Comprehensive Electrical Characterization of Thin Films and Bulk&nbsp;Materials</h2>
-      <div>
-        <p class="prose">An automated instrument for Van der Pauw resistivity and Hall effect measurements, with a touchscreen interface, wireless data communication and timestamped logging.</p>
-        <dl class="facts">
-          <div><dt>Patent No.</dt><dd>609298</dd></div>
-          <div><dt>Application No.</dt><dd>202521099022</dd></div>
-          <div><dt>Filed</dt><dd>14 October 2025</dd></div>
-          <div><dt>Granted</dt><dd>12 November 2026</dd></div>
-          <div><dt>Patentee</dt><dd>SVNIT, Surat</dd></div>
-          <div><dt>Inventors</dt><dd>Dr.&nbsp;Vipulkumar&nbsp;A.&nbsp;Kheraj, Sri&nbsp;Sankaran</dd></div>
-        </dl>
-      </div>
-      <figure class="cert-doc">
-        <a class="cert-sheet" href="files/Patent_609298.pdf" target="_blank" rel="noopener" aria-label="Open the patent certificate (PDF)">
-          <img src="images/patent-certificate.jpg" alt="Patent certificate No. 609298 issued by The Patent Office, Government of India" width="900" height="1303">
-        </a>
-        <figcaption><span>Patent certificate&nbsp;· The Patent Office, Government of India</span><a href="files/Patent_609298.pdf" target="_blank" rel="noopener">View PDF <i>↗</i></a></figcaption>
-      </figure>
+    <div class="label"><b>News</b>Recent</div>
+    <div class="list news reveal">
+      <div class="item"><div class="k">Nov 2026</div><div><h3>Indian Patent No. 609298 granted</h3><p>For the standalone Van der Pauw resistivity and Hall effect measurement system, with SVNIT Surat as patentee.</p></div></div>
+      <div class="item"><div class="k">Jul 2026</div><div><h3>Joined IIT Bombay as a PhD Research Scholar</h3><p>Department of Electrical Engineering.</p></div></div>
+      <div class="item"><div class="k">Sep 2025</div><div><h3>IoT ventilation research for university classrooms</h3><p>Technical contributor to work on indoor air quality and airborne infection control led by Prof. Anupama Kowli.</p></div></div>
+      <div class="item"><div class="k">Apr 2025</div><div><h3>Best Project Recognition</h3><p>Research &amp; Innovation Conclave 2025, SVNIT Surat.</p></div></div>
     </div>
   </div>
 </section>
@@ -1233,9 +1248,9 @@ if(drop&&matchMedia('(min-width:721px)').matches){
   links.forEach(a=>a.addEventListener('mouseenter',()=>goTo(a)));
   menu.addEventListener('mouseleave',()=>{if(active)goTo(active);else{drop.classList.remove('on');lift(null)}});
   /* follow the section on screen */
-  const map={about:0,patent:1,contact:4};
+  const map={};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=map[e.target.id];if(i!=null){active=links[i];if(!menu.matches(':hover'))goTo(active)}}}),{rootMargin:'-45% 0px -50% 0px'});
-  ['about','patent','contact'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+  [].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
   const here=menu.querySelector('[aria-current="page"]');
   if(here){active=here;requestAnimationFrame(()=>goTo(here));document.fonts&&document.fonts.ready.then(()=>goTo(here))}
   else{/* at the top of the home page the bubble rests on About */const rest=()=>{active=links[0];goTo(active)};requestAnimationFrame(rest);document.fonts&&document.fonts.ready.then(()=>{if(scrollY<200)rest()});addEventListener('scroll',()=>{if(scrollY<200&&!menu.matches(':hover')&&active!==links[0])rest()},{passive:true})}
