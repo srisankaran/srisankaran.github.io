@@ -908,6 +908,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* phone menu: the current page/section gets the same glass bubble as the desktop bar */
 .msheet a.here,.msheet a[aria-current="page"]{background:rgba(255,255,255,.82);color:var(--gold);
   box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.95),inset 0 0 0 .5px rgba(15,27,45,.06),0 8px 22px -10px rgba(15,27,45,.28)}
+
+/* hero photo may extend past the left edge of the screen (clipped by the hero, no sideways scroll) */
+@media (min-width:480px){.pf{justify-content:flex-end!important}.cutout-wrap{overflow:visible}}
+.hero{overflow:hidden}
+
+.cutout-wrap.pf-abs{align-self:stretch!important;min-height:1px}
+.cutout-wrap.pf-abs .pf{position:relative;height:100%}
+.cutout-wrap.pf-abs .hp{z-index:1}
+.rint{position:relative;z-index:3}
+.htext{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -1221,25 +1231,30 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
 b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style.setProperty('--my','20%')});}}
 </script>
 <script>
-/* ===== Hero photo: head lines up with the top of "Sri"; photo grows to span the text beside it ===== */
-{const img=document.querySelector('.pf .hp'),wrap=document.querySelector('.cutout-wrap'),h1=document.querySelector('.htext h1');
-if(img&&wrap&&h1){const HEAD=0.0795;
- const fit=()=>{img.style.height='';img.style.marginTop='';img.style.maxHeight='';img.style.width='';
-  const z=(wrap.getBoundingClientRect().width/wrap.offsetWidth)||1;
-  const W=innerWidth/z;
-  // what sits beside the photo decides where it should end
-  const side=W<480?[h1]:W<=720?[h1,document.querySelector('.htext .intro')]:[document.querySelector('.hero .hacts')];
-  const top=h1.getBoundingClientRect().top/z;
-  const bottom=Math.max(...side.filter(Boolean).map(e=>e.getBoundingClientRect().bottom/z))+(W<=720?8:44);
-  let H=W<480?wrap.getBoundingClientRect().width/z*1.18:(bottom-top)/(1-HEAD);
-  const colW=wrap.getBoundingClientRect().width/z, maxW=colW*(W<=720?1.12:1.18);
-  H=Math.min(H,maxW, W>720?(innerHeight/z)*0.86:9999);
-  img.style.maxHeight='none';img.style.width='auto';img.style.height=H.toFixed(1)+'px';
-  const wrapTop=wrap.getBoundingClientRect().top/z;
-  img.style.marginTop=((top-HEAD*H)-wrapTop).toFixed(1)+'px';
-  // correct for any offset the layout adds, so the head sits exactly at the top of "Sri"
-  const err=(img.getBoundingClientRect().top/z+HEAD*H)-h1.getBoundingClientRect().top/z;
-  if(Math.abs(err)>0.5)img.style.marginTop=(parseFloat(img.style.marginTop)-err).toFixed(1)+'px';
+/* ===== Hero photo: big, may bleed off the left edge; head a little above "Sri", base level with the link icons ===== */
+{const img=document.querySelector('.pf .hp'),wrap=document.querySelector('.cutout-wrap'),pf=document.querySelector('.pf'),h1=document.querySelector('.htext h1');
+if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of the photo: head top, where the jacket fades out, transparent right edge */
+ const fit=()=>{for(const p of ['height','marginTop','marginRight','maxHeight','width','position','top','right','left'])img.style[p]='';
+  wrap.classList.remove('pf-abs');
+  const z=(wrap.getBoundingClientRect().width/wrap.offsetWidth)||1, R=e=>{const r=e.getBoundingClientRect();return {t:r.top/z,b:r.bottom/z,l:r.left/z,r:r.right/z}};
+  const W=innerWidth/z, Hv=innerHeight/z;
+  img.style.maxHeight='none';img.style.width='auto';
+  if(W<480){ /* small phones: photo sits in the flow beside the name */
+    const H=(R(wrap).r-R(wrap).l)*1.18; img.style.height=H.toFixed(1)+'px';
+    const n=R(h1); img.style.marginTop=(n.t-HEAD*H-R(wrap).t).toFixed(1)+'px';
+    const err=(R(img).t+HEAD*H)-n.t; if(Math.abs(err)>0.5)img.style.marginTop=(parseFloat(img.style.marginTop)-err).toFixed(1)+'px';
+    return;}
+  /* larger screens: photo is laid over its column (it no longer pushes the text around) */
+  wrap.classList.add('pf-abs');img.style.position='absolute';void wrap.offsetHeight;   // take the photo out of the flow first, then measure the text
+  const n=R(h1), fs=parseFloat(getComputedStyle(h1).fontSize)||60;
+  const headY=n.t-fs*0.14;
+  const icons=[...document.querySelectorAll('.hero .hicon')], intro=document.querySelector('.htext .intro');
+  const baseY=W>720&&icons.length?Math.max(...icons.map(i=>R(i).b)):R(intro).b;
+  let H=(baseY-headY)/(BASE-HEAD); H=Math.min(H,Hv*(W>720?1.05:0.95));
+  const p=R(pf), gap=W>720?18:10, rightX=n.l-gap+RFADE*H*0.5;
+  img.style.position='absolute';img.style.height=H.toFixed(1)+'px';
+  img.style.top=(headY-HEAD*H-p.t).toFixed(1)+'px';
+  img.style.right=(p.r-rightX).toFixed(1)+'px';
  };
  const run=()=>requestAnimationFrame(fit);
  if(img.complete)run();else img.addEventListener('load',run);
