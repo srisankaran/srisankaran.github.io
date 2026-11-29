@@ -786,6 +786,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 .lb-fig,.lb-count,.lb-x,.lb-prev,.lb-next{z-index:1}
 .lb-fig{position:relative}
 .lb-cap{text-shadow:0 0 2px #fff,0 0 12px rgba(248,250,253,.95),0 0 26px rgba(248,250,253,.9)}
+
+/* lightbox must fill the screen exactly, even when the page is zoomed on large monitors */
+.lb{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none}
 </style>
 </head>
 <body>
