@@ -1264,7 +1264,14 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
 </script>
 <script>
 /* exact screen height in page pixels (the page is zoomed on very large monitors, so 100vh alone is off) */
-{const hero=document.querySelector('.hero');const set=()=>{const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;const top=hero?hero.getBoundingClientRect().top/z+scrollY/z:0;document.documentElement.style.setProperty('--hvh',Math.max(0,innerHeight/z-top)+'px')};set();addEventListener('resize',set);addEventListener('load',set)}
+{const hero=document.querySelector('.hero'),root=document.documentElement;
+ /* laptops and monitors: hero fills the screen. Phones and tablets: only when that adds just a little space; otherwise keep it as tall as its content */
+ const set=()=>{if(!hero)return;const z=parseFloat(getComputedStyle(root).zoom)||1;
+  const top=hero.getBoundingClientRect().top/z+scrollY/z, avail=Math.max(0,innerHeight/z-top), W=innerWidth/z;
+  root.style.setProperty('--hvh','0px');const natural=hero.getBoundingClientRect().height/z;
+  const extra=avail-natural, small=W<1024||innerHeight>innerWidth;   // phones, tablets and any portrait screen
+  root.style.setProperty('--hvh',(!small||extra<=Math.max(48,avail*0.06))?avail+'px':'0px')};
+ set();addEventListener('resize',set);addEventListener('load',set);document.fonts&&document.fonts.ready.then(set)}
 </script>
 <script>
 /* ===== Hero photo: big, may bleed off the left edge; head a little above "Sri", base level with the link icons ===== */
