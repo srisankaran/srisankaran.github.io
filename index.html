@@ -935,6 +935,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hero .hacts .hicon{transition:background .25s,border-color .25s,color .25s,transform .25s}
   .hsep{margin:0 4px!important}
 }
+
+/* hero fills the whole first screen: content centred, research interests resting at the bottom */
+.hero{display:flex;flex-direction:column;min-height:var(--hvh,100svh);box-sizing:border-box}
+.hero>.wrap{flex:1 0 auto;width:100%;box-sizing:border-box;align-content:center}
+.hero>.rint{flex:0 0 auto;width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1248,6 +1253,10 @@ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.s
 b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style.setProperty('--my','20%')});}}
 </script>
 <script>
+/* exact screen height in page pixels (the page is zoomed on very large monitors, so 100vh alone is off) */
+{const hero=document.querySelector('.hero');const set=()=>{const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;const top=hero?hero.getBoundingClientRect().top/z+scrollY/z:0;document.documentElement.style.setProperty('--hvh',Math.max(0,innerHeight/z-top)+'px')};set();addEventListener('resize',set);addEventListener('load',set)}
+</script>
+<script>
 /* ===== Hero photo: big, may bleed off the left edge; head a little above "Sri", base level with the link icons ===== */
 {const img=document.querySelector('.pf .hp'),wrap=document.querySelector('.cutout-wrap'),pf=document.querySelector('.pf'),h1=document.querySelector('.htext h1');
 if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of the photo: head top, where the jacket fades out, transparent right edge */
@@ -1259,7 +1268,7 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
   if(W<480){ /* small phones: photo sits in the flow beside the name */
     const H=(R(wrap).r-R(wrap).l)*1.18; img.style.height=H.toFixed(1)+'px';
     const n=R(h1); img.style.marginTop=(n.t-HEAD*H-R(wrap).t).toFixed(1)+'px';
-    const err=(R(img).t+HEAD*H)-n.t; if(Math.abs(err)>0.5)img.style.marginTop=(parseFloat(img.style.marginTop)-err).toFixed(1)+'px';
+    for(let k=0;k<4;k++){const err=(R(img).t+HEAD*H)-R(h1).t; if(Math.abs(err)<=0.5)break; img.style.marginTop=(parseFloat(img.style.marginTop)-err).toFixed(1)+'px';}
     return;}
   /* larger screens: photo is laid over its column (it no longer pushes the text around) */
   wrap.classList.add('pf-abs');img.style.position='absolute';void wrap.offsetHeight;   // take the photo out of the flow first, then measure the text
@@ -1276,7 +1285,7 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
  const run=()=>requestAnimationFrame(fit);
  if(img.complete)run();else img.addEventListener('load',run);
  document.fonts&&document.fonts.ready.then(run);addEventListener('resize',run);addEventListener('load',run);
- [wrap,h1.closest('.htext')].forEach(e=>e&&e.addEventListener('transitionend',run));setTimeout(run,1400);
+ [wrap,h1.closest('.htext')].forEach(e=>e&&e.addEventListener('transitionend',run));setTimeout(run,1400);setTimeout(run,2200);
 }}
 </script>
 <script>
