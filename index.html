@@ -365,7 +365,7 @@ html.js .reveal.in{opacity:1;transform:none}
 /* ===== Portrait sizing per screen ===== */
 .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,clamp(340px,33vw,480px))!important}
 .cutout-wrap{max-width:none!important;width:100%;margin-right:-24px}
-@media (min-width:1600px){.hero .wrap{max-width:1280px}}
+/* hero shares the same content width as every section so left edges line up */
 @media (min-width:721px){.plinks{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:12px 36px}}
 @media (max-width:900px) and (min-width:721px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,300px)!important}}
 @media (max-width:720px){
@@ -686,6 +686,31 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 .lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-count{display:none}
 @media (max-width:720px){.lb-prev,.lb-next{top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:none}.lb-img{max-height:calc(100dvh - 190px)}.lb-cap{font-size:18px}}
 @media print{#gallery,.lb{display:none!important}}
+
+/* bigger tap areas on touch screens, layout unchanged where possible */
+@media (pointer:coarse){
+  .cgrid a{padding:6px 0;line-height:1.6}
+  .cert-doc figcaption a{padding:13px 0;margin:-13px 0}
+}
+
+/* typography polish: no single-word last lines, balanced headings */
+body{text-wrap:pretty}
+h1,h2,h3,.lead{text-wrap:balance}
+.inr{font-family:var(--sans);font-weight:300;font-size:.86em;margin-right:.06em;vertical-align:.04em}
+/* footer divider lines up with the content edges */
+footer .wrap{border-top:0!important;position:relative}
+footer .wrap:before{content:"";position:absolute;top:0;left:clamp(22px,6vw,72px);right:clamp(22px,6vw,72px);height:1px;background:rgba(255,255,255,.08)}
+
+/* contact details: office moves to its own row on tablets instead of breaking into 4 lines */
+@media (min-width:721px) and (max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,max-content));column-gap:72px;row-gap:36px}}
+
+/* mobile menu never runs off a short screen; two columns on landscape phones */
+@media (max-width:720px){.msheet{max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain}}
+@media (max-width:900px) and (max-height:520px) and (orientation:landscape){.msheet{grid-template-columns:1fr 1fr;column-gap:6px}.msheet a{min-height:46px;font-size:20px}}
+
+/* nav links stay readable when the glass bar passes over photos */
+html.lens nav .lg{background:rgba(248,250,253,.58)}
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -719,7 +744,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
     <!-- Portrait (left) -->
     <div class="portrait-shell cutout-wrap reveal"><img class="cutout" src="images/portrait-cutout.webp" alt="Sri Sankaran" width="880" height="1156" fetchpriority="high"></div>
     <div class="htext reveal">
-      <div class="kicker">PhD Research Scholar <b class="dot">·</b><span class="br"></span> <span class="lg-only">Electrical Engineering, IIT Bombay</span><span class="sm-only">IIT Bombay · EE</span></div>
+      <div class="kicker">PhD Research Scholar <b class="dot">·</b><span class="br"></span> <span class="lg-only">Electrical Engineering, IIT Bombay</span><span class="sm-only">IIT Bombay&nbsp;· EE</span></div>
       <h1>Sri<br>Sankaran</h1>
       <p class="intro">Experimental physicist building real-time sensing systems that bring together embedded hardware, signal acquisition, sensor fusion and experimental automation.</p>
       <div class="drops">
@@ -757,7 +782,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
     <div class="reveal">
       <h2>Making measurement trustworthy, from the lab bench to long-term deployment.</h2>
       <p class="prose">My research aims to build sensors and instruments that are precise in the laboratory and stay reliable when deployed for months in the real world. I combine MEMS/NEMS sensing, embedded electronics and edge computing to create automated, self-monitoring measurement systems.</p>
-      <p class="prose">My background spans experimental physics and electronic systems: from fabricating and characterizing perovskite solar cells to designing a patented automated instrument for thin-film characterization and deploying multi-node sensor networks at IIT Bombay.</p>
+      <p class="prose">My background spans experimental physics and electronic systems: from fabricating and characterizing perovskite solar cells to designing a patented automated instrument for thin-film characterization and deploying <span class="nw">multi-node</span> sensor networks at IIT Bombay.</p>
       <div class="areas">
         <div><b>MEMS / NEMS &amp; sensor instrumentation</b></div>
         <div><b>Automated measurement systems</b></div>
@@ -784,14 +809,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
           <div><dt>Filed</dt><dd>14 October 2025</dd></div>
           <div><dt>Granted</dt><dd>12 November 2026</dd></div>
           <div><dt>Patentee</dt><dd>SVNIT, Surat</dd></div>
-          <div><dt>Inventors</dt><dd>Dr. Vipulkumar A. Kheraj, Sri Sankaran</dd></div>
+          <div><dt>Inventors</dt><dd>Dr.&nbsp;Vipulkumar&nbsp;A.&nbsp;Kheraj, Sri&nbsp;Sankaran</dd></div>
         </dl>
       </div>
       <figure class="cert-doc">
         <a class="cert-sheet" href="files/Patent_609298.pdf" target="_blank" rel="noopener" aria-label="Open the patent certificate (PDF)">
           <img src="images/patent-certificate.jpg" alt="Patent certificate No. 609298 issued by The Patent Office, Government of India" width="900" height="1303">
         </a>
-        <figcaption><span>Patent certificate · The Patent Office, Government of India</span><a href="files/Patent_609298.pdf" target="_blank" rel="noopener">View PDF <i>↗</i></a></figcaption>
+        <figcaption><span>Patent certificate&nbsp;· The Patent Office, Government of India</span><a href="files/Patent_609298.pdf" target="_blank" rel="noopener">View PDF <i>↗</i></a></figcaption>
       </figure>
     </div>
   </div>
@@ -813,7 +838,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
   <div class="wrap">
     <div class="label"><b>Selected work</b>Projects</div>
     <div class="list reveal">
-      <div class="item"><div class="k">Oct 2023 – Jan 2025</div><div><h3>Standalone Van der Pauw &amp; Hall Measurement System</h3><p>Final-year major project (Integrated M.Sc.) with Prof. Vipul Kheraj, SVNIT Surat. Fully automated characterization with linear actuators, permanent magnets, a touchscreen interface and a Wi-Fi access point that lets users download results by QR code.</p><div class="note">0.19% coefficient of variation · Shapiro–Wilk p = 0.973</div></div></div>
+      <div class="item"><div class="k">Oct 2023 – Jan 2025</div><div><h3>Standalone Van der Pauw &amp; Hall Measurement System</h3><p>Final-year major project (Integrated M.Sc.) with Prof. Vipul Kheraj, SVNIT Surat. Fully automated characterization with linear actuators, permanent magnets, a touchscreen interface and a Wi-Fi access point that lets users download results by QR code.</p><div class="note">0.19% coefficient of variation&nbsp;· Shapiro–Wilk p = 0.973</div></div></div>
       <div class="item"><div class="k">Oct – Nov 2025</div><div><h3>Sense Series: Lab-Scale IoT Sensor Network</h3><p>With Prof. Anupama Kowli, IIT Bombay. A family of MQTT sensing devices for temperature, humidity, air quality and energy on ESP32, ESP8266 and Raspberry Pi, with InfluxDB, Grafana, secure OTA updates and round-the-clock device health monitoring.</p></div></div>
       <div class="item"><div class="k">Sep 2024</div><div><h3>In-Situ Optical Monitoring of Nucleation</h3><p>With Prof. Vipul Kheraj, SVNIT Surat. A dual-photodiode laser transmission setup with a custom LabVIEW instrument for real-time, non-invasive tracking of nucleation kinetics in saturated NaCl–ethanol systems.</p></div></div>
       <div class="item"><div class="k">Dec 2023</div><div><h3>Autonomous Lane-Following RC Car</h3><p>SVNIT Surat. A smartphone camera streams the road to OpenCV for real-time lane detection, and ESP32 firmware steers the car: a low-cost driver-assistance proof of concept.</p></div></div>
@@ -827,9 +852,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
     <div class="label"><b>Education</b>Degrees</div>
     <div class="list reveal">
       <div class="item"><div class="k">2026 – Present</div><div><h3>PhD, Electrical Engineering</h3><p>Indian Institute of Technology Bombay, Mumbai</p><p>Coursework: Introduction to MEMS, Solid State Devices, VLSI Technologies, Sensors in Instruments, Reliability and Failure Analysis of Electronic Devices</p></div></div>
-      <div class="item"><div class="k">2025</div><div><h3>Integrated M.Sc., Physics</h3><p>Sardar Vallabhbhai National Institute of Technology, Surat · CGPA 8.07</p></div></div>
-      <div class="item"><div class="k">2020</div><div><h3>Higher Secondary, Class XII (Computer Science)</h3><p>Kuriakose Elias English Medium School, Mannanam (DHSE Kerala) · 91.33%</p></div></div>
-      <div class="item"><div class="k">2018</div><div><h3>Secondary School, Class X</h3><p>Rajagiri Higher Secondary School, Kalamassery (Kerala State Board) · 98.79%</p></div></div>
+      <div class="item"><div class="k">2025</div><div><h3>Integrated M.Sc., Physics</h3><p>Sardar Vallabhbhai National Institute of Technology, Surat&nbsp;· CGPA&nbsp;8.07</p></div></div>
+      <div class="item"><div class="k">2020</div><div><h3>Higher Secondary, Class XII (Computer Science)</h3><p>Kuriakose Elias English Medium School, Mannanam (DHSE&nbsp;Kerala)&nbsp;· 91.33%</p></div></div>
+      <div class="item"><div class="k">2018</div><div><h3>Secondary School, Class X</h3><p>Rajagiri Higher Secondary School, Kalamassery (Kerala&nbsp;State&nbsp;Board)&nbsp;· 98.79%</p></div></div>
     </div>
   </div>
 </section>
@@ -841,7 +866,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
     <div class="list reveal">
       <div class="item"><div class="k">Nov 2026</div><div><h3>Indian Patent Granted</h3><p>Patent No. 609298, for the standalone electrical characterization system.</p></div></div>
       <div class="item"><div class="k">Apr 2025</div><div><h3>Best Project Recognition</h3><p>Research &amp; Innovation Conclave 2025, organized by the Research &amp; Innovation Affairs Council, SVNIT Surat. Presented during a panel with industry leaders.</p></div></div>
-      <div class="item"><div class="k">Oct 2023</div><div><h3>₹1.3 Lakh Research Grant</h3><p>ASHINE, SVNIT Surat, under the Government of Gujarat’s Student Startup and Innovation Policy (SSIP 2.0), IGNITION 3.0.</p></div></div>
+      <div class="item"><div class="k">Oct 2023</div><div><h3><span class="inr">₹</span>1.3 Lakh Research Grant</h3><p>ASHINE, SVNIT Surat, under the Government of Gujarat’s Student Startup and Innovation Policy (SSIP 2.0), IGNITION 3.0.</p></div></div>
     </div>
   </div>
 </section>
@@ -851,11 +876,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
   <div class="wrap">
     <div class="label"><b>Skills</b>Toolkit</div>
     <div class="list reveal">
-      <div class="item"><div class="k">Embedded &amp; IoT</div><div>ESP32, ESP8266, Arduino, M5Stack · MQTT, HTTP/REST, LoRa, Telnet · OTA updates, multi-node telemetry</div></div>
+      <div class="item"><div class="k">Embedded &amp; IoT</div><div>ESP32, ESP8266, Arduino, M5Stack&nbsp;· MQTT, HTTP/REST, LoRa, Telnet&nbsp;· OTA updates, <span class="nw">multi-node</span> telemetry</div></div>
       <div class="item"><div class="k">Electronics</div><div>24/32-bit ADCs, sensor interfacing, Nextion displays, PCB assembly</div></div>
       <div class="item"><div class="k">Fabrication</div><div>Glove box, spin coating, slot-die coating, annealing, probe sonication</div></div>
       <div class="item"><div class="k">Instruments</div><div>SR830 lock-in amplifier, Keithley SourceMeter, NI VirtualBench</div></div>
-      <div class="item"><div class="k">Characterization</div><div>UV–Vis, photoluminescence, solar simulator &amp; I–V, XRD</div></div>
+      <div class="item"><div class="k">Characterization</div><div>UV–Vis, photoluminescence, solar simulator &amp; <span class="nw">I–V</span>, XRD</div></div>
       <div class="item"><div class="k">Software</div><div>Python, C/C++, LabVIEW, SCAPS, OceanView, Origin, Mathematica, Git, LaTeX</div></div>
       <div class="item"><div class="k">Data &amp; servers</div><div>Ubuntu Linux, Apache, MySQL, InfluxDB, Grafana, Home Assistant</div></div>
     </div>
@@ -867,7 +892,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
   <div class="wrap">
     <div class="label"><b>Training</b>Workshops &amp; courses</div>
     <div class="list reveal">
-      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc Bangalore · Online</p></div></div>
+      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore&nbsp;· Online</p></div></div>
       <div class="item"><div class="k">Jan 2024</div><div><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p>Ministry of Education GIAN scheme</p></div></div>
       <div class="item"><div class="k">Sep 2023</div><div><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p>Short-term course sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></div></div>
     </div>
@@ -895,7 +920,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 </section>
 
 <footer>
-  <div class="wrap"><span>© 2026 Sri Sankaran · Indian Institute of Technology Bombay</span><span>Last updated November 2026</span></div>
+  <div class="wrap"><span>© 2026 Sri Sankaran&nbsp;· Indian Institute of Technology Bombay</span><span>Last updated November 2026</span></div>
 </footer>
 
 
