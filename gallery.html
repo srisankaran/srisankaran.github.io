@@ -776,6 +776,16 @@ a:focus-visible,button:focus-visible{outline:2px solid #1f5fae;outline-offset:3p
 .lb-count{bottom:max(8px,env(safe-area-inset-bottom))}
 .lb-img{max-height:calc(100dvh - 160px)}
 @media (max-width:720px){.lb-img{max-height:calc(100dvh - 200px)}}
+
+/* caption sits on a soft white fade instead of a pill */
+.lb-cap,.lb-count{padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+.lb-cap{color:#0f1b2d;padding:0 20px}
+.lb-count{color:rgba(15,27,45,.5)}
+.lb:after{content:"";position:fixed;left:0;right:0;bottom:0;height:200px;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(248,250,253,0),rgba(248,250,253,.82) 45%,rgba(248,250,253,.96))}
+.lb-fig,.lb-count,.lb-x,.lb-prev,.lb-next{z-index:1}
+.lb-fig{position:relative}
+.lb-cap{text-shadow:0 0 2px #fff,0 0 12px rgba(248,250,253,.95),0 0 26px rgba(248,250,253,.9)}
 </style>
 </head>
 <body>
