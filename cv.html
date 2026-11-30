@@ -55,7 +55,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--text);font:300 16.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
-::selection{background:rgba(238,206,128,.62);color:#0f1b2d;text-shadow:none}em::selection,a::selection,.label b::selection,.ab-cap::selection{color:#174f99}.phl-card ::selection,.contact ::selection,footer ::selection,[data-nav-dark] ::selection,.lb ::selection{background:#e6c878;color:#0d1a33;text-shadow:none}img::selection,svg::selection,video::selection,iframe::selection{background:transparent}
+::selection{background:rgba(74,132,214,.3);color:#0c1a33;text-shadow:none}em::selection,a::selection,.label b::selection,.ab-cap::selection,h1 em::selection,h2 em::selection{background:rgba(74,132,214,.3);color:#0b3e86}.phl-card ::selection,.contact ::selection,footer ::selection,[data-nav-dark] ::selection,.lb ::selection{background:rgba(125,176,245,.55);color:#fff;text-shadow:none}img::selection,svg::selection,video::selection,iframe::selection{background:transparent}img,svg,video{-webkit-user-select:none;user-select:none}
 .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(22px,6vw,72px)}
 
 /* NAV */
@@ -1097,7 +1097,7 @@ html,body,*{font-variant-numeric:lining-nums}
 .textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%}
 .textLayer > :not(.markedContent),.textLayer .markedContent span:not(.markedContent){z-index:1;--font-height:0;font-size:calc(var(--text-scale-factor) * var(--font-height));--scale-x:1;--rotate:0deg;transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv))}
 .textLayer .markedContent{display:contents}
-.textLayer ::selection{background:rgba(201,162,79,.34)}
+.textLayer ::selection{background:rgba(74,132,214,.3)}
 .textLayer br::selection{background:transparent}
 .textLayer .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:0;cursor:default;user-select:none}
 .textLayer.selecting .endOfContent{top:0}
