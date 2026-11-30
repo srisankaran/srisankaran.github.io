@@ -1067,59 +1067,6 @@ html,body,*{font-variant-numeric:lining-nums}
 .compose.sent>:not(.csent){display:none!important}
 @media (prefers-reduced-motion:reduce){.csent,.cs-ok svg{animation:none;stroke-dashoffset:0}}
 
-/* ===================== 404 ===================== */
-.nf{position:relative;overflow:hidden;min-height:calc(100svh - 120px);display:flex;align-items:center;padding:clamp(110px,12vw,150px) 0 clamp(50px,6vw,90px)}
-.nf:before{content:"";position:absolute;right:-8%;top:-10%;width:70%;height:130%;pointer-events:none;background:radial-gradient(closest-side,#e5eefb,rgba(229,238,251,0))}
-.nf .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,70px);align-items:center;width:100%}
-.nf-eye{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#4e6a93}
-.nf-eye i{width:8px;height:8px;border-radius:50%;background:#d9a441;box-shadow:0 0 0 0 rgba(217,164,65,.6);animation:nfp 2.2s infinite}
-@keyframes nfp{70%{box-shadow:0 0 0 10px rgba(217,164,65,0)}100%{box-shadow:0 0 0 0 rgba(217,164,65,0)}}
-.nf-big{font-family:var(--serif);font-weight:500;line-height:.85;font-size:clamp(110px,17vw,230px);letter-spacing:-.02em;margin:14px 0 6px;color:#16264a;font-variant-numeric:lining-nums}
-.nf-big em{font-style:italic;background:linear-gradient(135deg,#1f5fae 10%,#c9963a 55%,#f0d58c 80%,#c9963a);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-right:.04em}
-.nf h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.4vw,54px);line-height:1.08;margin:0;color:#16264a}
-.nf h1 em{font-style:italic;color:#1f5fae}
-.nf-p{font-family:var(--serif);font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:#3b4d6b;max-width:30em;margin:18px 0 0}
-.nf-log{margin-top:26px;max-width:440px;border-radius:18px;background:rgba(255,255,255,.75);border:1px solid #dfe7f2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:0 20px 44px -30px rgba(22,38,74,.5);padding:16px 18px;font-size:13.5px}
-.nf-log h2{margin:0 0 10px;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7d8fac}
-.nf-log dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0}
-.nf-log dt{color:#7d8fac}.nf-log dd{margin:0;color:#16264a;font-variant-numeric:lining-nums;overflow-wrap:anywhere}
-.nf-log code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#eef3fa;border-radius:6px;padding:2px 7px}
-.nf-log .gold{color:#b07d22}
-.nf-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:28px}
-.nf-home{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;background:#16264a;color:#fff;text-decoration:none;font:500 15px/1 var(--sans);
-  box-shadow:0 14px 30px -16px rgba(22,38,74,.7);transition:background .35s,transform .6s cubic-bezier(.16,1,.3,1)}
-.nf-home:hover{background:#1f5fae;transform:translateY(-1px)}
-.nf-home span{transition:transform .6s cubic-bezier(.16,1,.3,1)}.nf-home:hover span{transform:translateX(-3px)}
-.nf-links{display:flex;gap:18px;font-size:14.5px}
-.nf-links a{color:#2b3f63;text-decoration:none;border-bottom:1px solid #c9d7ea;padding-bottom:2px;transition:color .3s,border-color .3s}
-.nf-links a:hover{color:#1f5fae;border-color:#1f5fae}
-/* the photo */
-.nf-fig{position:relative;margin:0;justify-self:center;width:min(100%,520px)}
-.nf-fig:before{content:"";position:absolute;left:8%;right:8%;top:6%;aspect-ratio:1;border-radius:50%;
-  background:conic-gradient(from 210deg,#f3d98f,#c9963a,#1f5fae,#16264a,#1f5fae,#c9963a,#f3d98f);opacity:.9;filter:blur(.3px);
-  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:nfspin 24s linear infinite}
-.nf-fig:after{content:"";position:absolute;left:14%;right:14%;top:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fff8e6,rgba(255,248,230,.0));z-index:-1}
-@keyframes nfspin{to{transform:rotate(1turn)}}
-.nf-fig img{position:relative;display:block;width:100%;height:auto;animation:nfbob 6s ease-in-out infinite}
-@keyframes nfbob{50%{transform:translateY(-6px)}}
-.nf-bub{position:absolute;z-index:2;top:3%;right:-2%;max-width:210px;padding:12px 16px;border-radius:18px 18px 18px 4px;background:#16264a;color:#fff;font:500 14px/1.35 var(--sans);
-  box-shadow:0 18px 34px -16px rgba(22,38,74,.7);transform-origin:0 100%;animation:nfpop .9s .5s cubic-bezier(.16,1,.3,1) both}
-.nf-bub b{color:#f0d58c;font-weight:600}
-@keyframes nfpop{from{opacity:0;transform:scale(.6) translateY(8px)}to{opacity:1;transform:none}}
-.nf-q{position:absolute;z-index:2;font-family:var(--serif);font-style:italic;color:#c9963a;pointer-events:none;animation:nfq 5s ease-in-out infinite}
-.nf-q.q1{left:6%;top:16%;font-size:46px}.nf-q.q2{left:16%;top:2%;font-size:30px;color:#1f5fae;animation-delay:-1.6s}.nf-q.q3{right:8%;top:38%;font-size:34px;animation-delay:-3.1s}
-@keyframes nfq{0%,100%{transform:translateY(0) rotate(-6deg);opacity:.85}50%{transform:translateY(-10px) rotate(6deg);opacity:1}}
-@media (prefers-reduced-motion:reduce){.nf-fig:before,.nf-fig img,.nf-q,.nf-eye i{animation:none}.nf-bub{animation:none}}
-@media (max-width:860px){
-  .nf{padding-top:96px;align-items:flex-start}
-  .nf .wrap{grid-template-columns:1fr;gap:6px}
-  .nf-fig{order:-1;width:min(78vw,340px)}
-  .nf-bub{right:-6%;top:0;max-width:170px;font-size:12.5px;padding:10px 12px}
-  .nf-big{font-size:clamp(96px,30vw,140px);margin-top:4px}
-  .nf-log{max-width:none}
-}
-
 /* ===== smooth page-to-page transitions (Chrome, Edge, Safari 18+; others just load normally) ===== */
 @view-transition{navigation:auto}
 nav{view-transition-name:site-nav}
@@ -1132,27 +1079,67 @@ nav{view-transition-name:site-nav}
 @keyframes vt-in{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
-:root{--z:1;--vh:calc(1vh / var(--z))}
-@supports (height:1svh){:root{--vh:calc(1svh / var(--z))}}
-html{zoom:1!important}
-/* fit the whole 404 in one screen on laptops / landscape */
-@media (min-width:861px){
-  .nf{min-height:calc(100 * var(--vh) + 14px);margin-top:-76px;padding:calc(90px + max(16px,calc(2.5 * var(--vh)))) 0 max(16px,calc(2.5 * var(--vh)));box-sizing:border-box}
-  .nf-big{font-size:clamp(84px,min(15vw,calc(21 * var(--vh))),300px);margin:min(14px,calc(1.4 * var(--vh))) 0 min(6px,.calc(6 * var(--vh)))}
-  .nf h1{font-size:clamp(28px,min(4.2vw,calc(5.6 * var(--vh))),72px)}
-  .nf-p{font-size:clamp(16px,min(1.5vw,calc(2.5 * var(--vh))),28px);margin-top:min(18px,calc(1.8 * var(--vh)));line-height:1.45}
-  .nf-log{margin-top:min(24px,calc(2.6 * var(--vh)));padding:min(16px,calc(1.8 * var(--vh))) 18px;font-size:clamp(12.5px,calc(1.7 * var(--vh)),13.5px)}
-  .nf-log h2{margin-bottom:min(10px,calc(1.1 * var(--vh)))}
-  .nf-log dl{gap:min(7px,.calc(8 * var(--vh))) 16px}
-  .nf-act{margin-top:min(28px,calc(3 * var(--vh)))}
-  .nf-home{height:clamp(44px,calc(6 * var(--vh)),52px)}
-  .nf-fig{width:min(100%,700px,calc(64 * var(--vh)))}
-}
+/* ===================== 404 ===================== */
+:root{--z:1;--vh:1vh}
+@supports (height:1svh){:root{--vh:1svh}}
+@media (min-width:1800px){:root{--z:1.12}}@media (min-width:2200px){:root{--z:1.3}}@media (min-width:3000px){:root{--z:1.6}}
+.nf{position:relative}
+.nf .cwaves{position:absolute;right:0;top:0;width:min(60vw,900px);height:100%;pointer-events:none;opacity:.6;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.nf .cwaves path{fill:none;stroke:#d6e2f3;stroke-width:1.2}
+.nf:before{content:"";position:absolute;right:0;top:-10%;width:64%;height:120%;pointer-events:none;background:radial-gradient(closest-side,#e8f0fb,rgba(232,240,251,0))}
+.nf-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(60px,7vw,110px)}
+.nf-eye{display:flex;align-items:center;gap:12px;margin-top:22px;font:500 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#8a6a2c}
+.nf-eye:before{content:"";width:28px;height:1px;background:linear-gradient(90deg,#c9a24f,#e6cd8e)}
+.nf h1{font-size:clamp(52px,7.2vw,104px);line-height:1.02;margin:16px 0 20px;color:#16264a}
+.nf h1 em{font-style:italic;color:#1f5fae}
+.nf .intro{max-width:34em}
+.nf-req{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid #e1e9f4;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;color:#7d8fac;max-width:100%}
+.nf-req code{font:500 12.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#16264a;background:#eef3fa;border-radius:999px;padding:6px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(52vw,360px)}
+.nf-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.nf-home{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;background:#16264a;color:#fff;text-decoration:none;font:500 15px/1 var(--sans);
+  box-shadow:0 14px 30px -16px rgba(22,38,74,.7);transition:background .4s,transform .7s var(--lux,cubic-bezier(.16,1,.3,1)),box-shadow .5s}
+.nf-home span{transition:transform .7s var(--lux,cubic-bezier(.16,1,.3,1))}
+.nf-home:hover{background:#1f5fae;transform:translateY(-1px);box-shadow:0 18px 34px -16px rgba(31,95,174,.7)}
+.nf-home:hover span{transform:translateX(4px)}
+.nf-ghost{display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:999px;border:1px solid #d6e1ef;background:rgba(255,255,255,.7);color:#16264a;text-decoration:none;font:500 14.5px/1 var(--sans);
+  transition:border-color .3s,color .3s,background .3s,transform .7s var(--lux,cubic-bezier(.16,1,.3,1))}
+.nf-ghost:hover{border-color:#b9cbe4;color:#1f5fae;background:#fff;transform:translateY(-1px)}
+.nf-home:focus-visible,.nf-ghost:focus-visible{outline:2px solid #1f5fae;outline-offset:3px}
+/* portrait: arched print with a fine gold frame */
+.nf-fig{position:relative;margin:0;justify-self:center;width:min(100%,440px)}
+.nf-num{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-56%);font-family:var(--serif);font-weight:500;font-size:clamp(200px,24vw,360px);line-height:1;letter-spacing:-.03em;
+  color:transparent;-webkit-text-stroke:1px rgba(201,162,79,.45);pointer-events:none;user-select:none;font-variant-numeric:lining-nums;white-space:nowrap}
+.nf-frame{position:relative;z-index:1;aspect-ratio:4/5;border-radius:999px 999px 26px 26px;padding:10px;background:linear-gradient(160deg,#f6e7c1,#c9a24f 35%,#f3dea6 55%,#b8913f 80%,#efd99b);
+  box-shadow:0 1px 3px rgba(22,38,74,.08),0 22px 44px -26px rgba(22,38,74,.5)}
+.nf-frame:before{content:"";position:absolute;inset:3px;border-radius:inherit;background:#fbfcfe}
+.nf-frame img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 18px 18px}
+.nf-tag{position:absolute;z-index:2;left:-18px;bottom:15%;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(225,233,244,.9);box-shadow:0 18px 40px -20px rgba(22,38,74,.45)}
+.nf-tag b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1;color:#16264a;font-variant-numeric:lining-nums}
+.nf-tag small{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.06em;color:#7d8fac}
+.nf-tag i{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f6e3a8,#c9a24f 60%,#9c7a2f);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -6px rgba(156,122,47,.7)}
+.nf-tag i svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.nf-shadow{position:relative;z-index:0;height:34px;margin:-14px 12% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(22,38,74,.28),rgba(22,38,74,0));filter:blur(4px)}
+.nf-fig figcaption{margin-top:2px;text-align:center;font-family:var(--serif);font-style:italic;font-size:17px;color:#5d7396}
 
-@media (min-width:861px) and (max-height:760px){
-  .nf-log dl{grid-template-columns:auto 1fr auto 1fr;column-gap:14px}
-  .nf-log{max-width:560px}
-  .nf-p{max-width:34em}
+/* desktop & landscape: whole page fits on one screen, centred under the menu */
+@media (min-width:861px){
+  .nf{min-height:calc(100 * var(--vh) / var(--z) + 14px);margin-top:-76px;display:flex;align-items:center;box-sizing:border-box;
+    padding:calc(90px + max(12px,calc(2 * var(--vh) / var(--z)))) 0 max(12px,calc(2 * var(--vh) / var(--z)))}
+  .nf-grid{width:100%;padding-top:0;padding-bottom:0}
+  .nf h1{font-size:clamp(46px,min(7.2vw,calc(11 * var(--vh) / var(--z))),104px)}
+  .nf-fig{width:min(100%,440px,calc(52 * var(--vh) / var(--z)))}
+  .nf-num{font-size:min(24vw,calc(40 * var(--vh) / var(--z)),360px)}
+}
+@media (min-width:861px) and (max-height:700px){.nf .intro{font-size:17px}.nf-req{margin-top:16px}.nf-act{margin-top:20px}.nf-eye{margin-top:14px}.nf h1{margin:10px 0 12px}}
+@media (max-width:860px){
+  .nf-grid{grid-template-columns:1fr;gap:44px;padding-top:28px}
+  .nf-fig{width:min(76vw,340px)}
+  .nf-tag{left:-10px;padding:10px 13px}.nf-tag b{font-size:19px}
+  .nf-home,.nf-ghost{height:48px}
+  .nf-act .nf-home{flex:1 1 100%;justify-content:center}
+  .nf-act .nf-ghost{flex:1 1 0;justify-content:center;padding:0 12px}
 }
 </style>
 </head>
@@ -1178,35 +1165,32 @@ html{zoom:1!important}
   <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="cv.html">Curriculum Vitae</a><a href="contact.html">Contact</a>
 </div>
 
+<!-- PAGE NOT FOUND -->
 <main class="nf" id="nf">
-  <div class="wrap">
+  <svg class="cwaves" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 600C260 470 420 420 800 120"/><path d="M260 600C380 500 520 450 800 260"/><path d="M420 600C520 540 640 500 800 420"/></svg>
+  <div class="wrap nf-grid">
     <div class="nf-txt reveal">
-      <span class="nf-eye"><i aria-hidden="true"></i>Error 404 · signal not found</span>
-      <div class="nf-big" aria-hidden="true">4<em>0</em>4</div>
-      <h1>Well, this is <em>awkward.</em></h1>
-      <p class="nf-p">I measured this address with my best Van der Pauw setup. Resistivity: infinite. Hall voltage: zero. Conclusion: this page doesn’t exist.</p>
-      <section class="nf-log" aria-label="Measurement log">
-        <h2>Measurement log</h2>
-        <dl>
-          <dt>You asked for</dt><dd><code id="nf-path">/this-page</code></dd>
-          <dt>Pages found</dt><dd>0 (I checked twice)</dd>
-          <dt>Resistivity</dt><dd>∞ Ω·cm</dd>
-          <dt>Confidence</dt><dd class="gold">Very sure. Look at my face.</dd>
-        </dl>
-      </section>
+      <a class="back" href="index.html"><span aria-hidden="true">←</span> Home</a>
+      <div class="nf-eye">Error 404 · Page not found</div>
+      <h1>Lost in <em>the signal.</em></h1>
+      <p class="intro">The page you’re looking for doesn’t exist or has moved. I ran every measurement I know, and the reading is clear: nothing here.</p>
+      <div class="nf-req"><span>You asked for</span><code id="nf-path">/a-page-that-isnt-here</code></div>
       <div class="nf-act">
-        <a class="nf-home" href="index.html"><span aria-hidden="true">←</span>Take me home</a>
-        <div class="nf-links"><a href="gallery.html">Gallery</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></div>
+        <a class="nf-home" href="index.html">Back to home <span aria-hidden="true">→</span></a>
+        <a class="nf-ghost" href="gallery.html">Gallery</a>
+        <a class="nf-ghost" href="cv.html">CV</a>
+        <a class="nf-ghost" href="contact.html">Contact</a>
       </div>
     </div>
     <figure class="nf-fig reveal">
-      <span class="nf-q q1" aria-hidden="true">?</span><span class="nf-q q2" aria-hidden="true">?</span><span class="nf-q q3" aria-hidden="true">?</span>
-      <img src="images/why-404.webp" width="900" height="884" alt="Sri Sankaran resting his chin on his hands, looking unimpressed">
-      <span class="nf-bub" aria-hidden="true">You typed <b>what</b>, now?</span>
+      <div class="nf-frame"><img src="images/why-404.webp" width="960" height="1200" alt="Sri Sankaran, chin on his hands, looking politely unconvinced" decoding="async"></div>
+      <div class="nf-shadow" aria-hidden="true"></div>
+      <div class="nf-tag" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M12 7.5v5.5M12 16.5v.01"/></svg></i><span><b>404</b><small>No signal detected</small></span></div>
+      <figcaption>My face when a link doesn’t work.</figcaption>
     </figure>
   </div>
 </main>
-<script>{const p=decodeURIComponent(location.pathname+location.search);const e=document.getElementById('nf-path');if(e&&!/\/404(\.html)?$/.test(location.pathname))e.textContent=p.length>60?p.slice(0,57)+'…':p;else if(e)e.textContent='/a-page-that-isnt-here'}</script>
+<script>{const e=document.getElementById('nf-path');if(e&&!/\/404(\.html)?$/.test(location.pathname)){const p=decodeURIComponent(location.pathname+location.search);e.textContent=p.length>48?p.slice(0,45)+'…':p}}</script>
 
 <footer>
   <div class="wrap"><span>© 2026 Sri Sankaran&nbsp;· Indian Institute of Technology Bombay</span><span>Last updated November 2026</span></div>
