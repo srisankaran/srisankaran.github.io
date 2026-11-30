@@ -1183,6 +1183,15 @@ nav .wrap.lg:before{content:"";position:absolute;inset:0;z-index:-1;border-radiu
   background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 62%),
              radial-gradient(120% 140% at 12% -30%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
 html:not(.lens) nav .wrap.lg{background:rgba(250,252,255,.55);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+
+/* About me */
+.about .ab-lead{margin:0;max-width:30em;font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.1vw,29px);line-height:1.38;color:#16264a;letter-spacing:-.003em}
+.about .prose{max-width:640px}
+.about .prose:first-of-type{margin-top:26px}
+.ab-quote{position:relative;margin:clamp(34px,4vw,48px) 0 0;padding:4px 0 4px 26px;max-width:640px;border-left:1px solid #c9a24f}
+.ab-quote p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,24px);line-height:1.45;color:#2b3f63}
+.ab-quote em{font-style:italic;color:#1f5fae}
+@media (max-width:720px){.ab-quote{padding-left:18px}}
 </style>
 </head>
 <body>
@@ -1265,19 +1274,13 @@ html:not(.lens) nav .wrap.lg{background:rgba(250,252,255,.55);-webkit-backdrop-f
 <!-- ABOUT -->
 <section class="row" id="about">
   <div class="wrap">
-    <div class="label"><b>About</b>Research statement</div>
-    <div class="reveal">
-      <h2>Making measurement trustworthy, from the lab bench to long-term deployment.</h2>
-      <p class="prose">My research aims to build sensors and instruments that are precise in the laboratory and stay reliable when deployed for months in the real world. I combine MEMS/NEMS sensing, embedded electronics and edge computing to create automated, self-monitoring measurement systems.</p>
-      <p class="prose">My background spans experimental physics and electronic systems: from fabricating and characterizing perovskite solar cells to designing a patented automated instrument for thin-film characterization and deploying <span class="nw">multi-node</span> sensor networks at IIT Bombay.</p>
-      <div class="areas">
-        <div><b>MEMS / NEMS &amp; sensor instrumentation</b></div>
-        <div><b>Automated measurement systems</b></div>
-        <div><b>Sensor fusion &amp; signal processing</b></div>
-        <div><b>Embedded systems &amp; edge computing</b></div>
-        <div><b>Wearable &amp; distributed sensing</b></div>
-        <div><b>Cyber-physical systems</b></div>
-      </div>
+    <div class="label"><b>About</b>About me</div>
+    <div class="reveal about">
+      <p class="ab-lead">My interests lie at the intersection of physics, electronics, and technology, particularly in exploring how scientific principles can be translated into practical, functional systems.</p>
+      <p class="prose">A strong fascination with experimental research, precision instrumentation, electronic systems, and hardware development drives my curiosity. Understanding physical phenomena, experimenting with ideas, designing systems, and solving problems through scientific thinking and engineering intuition are what I find most engaging.</p>
+      <p class="prose">Hands-on exploration has always been an important part of my approach to learning. Whether it is building an experimental setup, developing electronic instrumentation, integrating hardware and software, or exploring a new technological concept, the real excitement lies in turning ideas into tangible outcomes.</p>
+      <p class="prose">Beyond familiar domains, there is always something new to explore. Questioning established approaches, learning unfamiliar technologies, and venturing into interdisciplinary areas continue to shape my perspective and fuel my curiosity.</p>
+      <blockquote class="ab-quote"><p>Driven by <em>curiosity</em>, guided by <em>physics</em>, and inspired by the possibilities of <em>engineering</em>.</p></blockquote>
     </div>
   </div>
 </section>
