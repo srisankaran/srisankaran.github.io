@@ -1238,9 +1238,12 @@ html.navdark .menu .drop:before{background:radial-gradient(120% 90% at 50% -10%,
 html.navedge.lens nav .lg,html.navedge nav .wrap.lg{background:rgba(248,250,253,.8)!important}
 
 /* menu bar: one constant light glass, no colour switching */
-html.lens nav .lg{background:rgba(250,252,255,.5)!important}
-html:not(.lens) nav .wrap.lg{background:rgba(250,252,255,.55)!important;-webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.12)!important;backdrop-filter:blur(18px) saturate(190%) brightness(1.12)!important}
+html.lens nav .lg{background:rgba(250,252,255,.32)!important}
+html:not(.lens) nav .wrap.lg{background:rgba(250,252,255,.34)!important;-webkit-backdrop-filter:blur(12px) saturate(200%) brightness(1.2)!important;backdrop-filter:blur(12px) saturate(200%) brightness(1.2)!important}
 nav .menu a{color:#3a475f!important}
+
+/* stronger glass: specular rim + inner light */
+nav .wrap.lg{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(255,255,255,.45),inset 0 -14px 24px -18px rgba(255,255,255,.7),0 16px 40px -14px rgba(20,40,80,.32),0 2px 6px rgba(20,40,80,.06)!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CV", "item": "https://srisankaran.github.io/cv.html"}]}</script>
 </head>
@@ -1250,7 +1253,7 @@ nav .menu a{color:#3a475f!important}
 
 <a class="skip" href="#cv">Skip to content</a>
 <nav>
-  <div class="wrap lg" data-blur="1.5" data-bevel="24" data-depth="58">
+  <div class="wrap lg" data-blur="1" data-bevel="30" data-depth="96">
     <a href="index.html" class="brand"><span class="brand-logo" role="img" aria-label="IIT Bombay logo"></span><span>Sri Sankaran</span></a>
     <button class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="msheet"><i></i><i></i></button>
     <div class="menu">
@@ -1351,7 +1354,7 @@ function build(el){
    <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
    <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>`;
   defs.appendChild(f);
-  el.style.backdropFilter=el.style.webkitBackdropFilter=`url(#${id}) blur(${el.dataset.blur||'.6'}px)`+(el.classList.contains('rim')?'':' saturate(160%) brightness(1.04)');
+  el.style.backdropFilter=el.style.webkitBackdropFilter=`url(#${id}) blur(${el.dataset.blur||'.6'}px)`+(el.classList.contains('rim')?'':' saturate(185%) brightness(1.16)');
 }
 if(ok){
   document.documentElement.classList.add('lens');
