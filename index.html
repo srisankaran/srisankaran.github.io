@@ -1351,6 +1351,17 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
 
 .item .k .kind{display:block;margin-top:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#1f5fae}
 @media (max-width:900px){.item .k .kind{display:block;margin:5px 0 0;padding:0;border:0}}
+
+/* explore links (home) */
+.xlinks{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.xl{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 64px 26px 28px;border:1px solid #dfe6f0;border-radius:20px;background:#fff;color:var(--ink);text-decoration:none;
+  transition:border-color .3s,box-shadow .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.xl-k{font-family:var(--serif);font-size:clamp(26px,2.4vw,32px);line-height:1.1}
+.xl-t{font-size:14.5px;color:#5d6b82}
+.xl svg{position:absolute;right:26px;top:50%;width:22px;height:22px;margin-top:-11px;color:#1f5fae;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.xl:hover{border-color:#bcd0ea;box-shadow:0 22px 40px -26px rgba(20,40,80,.35);transform:translateY(-2px)}
+.xl:hover svg{transform:translateX(4px)}
+@media (max-width:720px){.xlinks{grid-template-columns:1fr;gap:12px}.xl{padding:22px 56px 22px 22px}}
 </style>
 </head>
 <body>
@@ -1365,15 +1376,17 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
     <div class="menu">
       <span class="drop" aria-hidden="true"></span>
       <a href="#top" aria-current="page" class="here">Home<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
+      <a href="research.html">Research</a>
+      <a href="experience.html">Experience</a>
       <a href="gallery.html">Gallery</a>
       <a href="cv.html" class="keep">CV</a>
       <a href="contact.html" class="keep">Contact</a>
     </div>
   </div>
-  <div class="hsub" role="menu" aria-label="Home page sections"><div class="hsub-in lg" data-blur="1" data-bevel="30" data-depth="96"><a href="#patent" data-s="patent"><span>Patent</span></a><a href="#about" data-s="about"><span>About</span></a><a href="#news" data-s="news"><span>News</span></a><a href="#experience" data-s="experience"><span>Experience</span></a><a href="#work" data-s="work"><span>Selected Work</span></a><a href="#education" data-s="education"><span>Education</span></a><a href="#expertise" data-s="expertise"><span>Expertise</span></a></div></div>
+  <div class="hsub" role="menu" aria-label="Home page sections"><div class="hsub-in lg" data-blur="1" data-bevel="30" data-depth="96"><a href="#patent" data-s="patent"><span>Patent</span></a><a href="#about" data-s="about"><span>About</span></a><a href="#news" data-s="news"><span>News</span></a></div></div>
 </nav>
 <div class="msheet" id="msheet" hidden>
-  <a href="#top" aria-current="page" class="here">Home</a><div class="msub"><a class="sub" href="#patent">Patent</a><a class="sub" href="#about">About</a><a class="sub" href="#news">News</a><a class="sub" href="#experience">Experience</a><a class="sub" href="#work">Selected Work</a><a class="sub" href="#education">Education</a><a class="sub" href="#expertise">Expertise</a></div><a href="gallery.html">Gallery</a><a href="cv.html">Curriculum Vitae</a><a href="contact.html">Contact</a>
+  <a href="#top" aria-current="page" class="here">Home</a><div class="msub"><a class="sub" href="#patent">Patent</a><a class="sub" href="#about">About</a><a class="sub" href="#news">News</a></div><a href="research.html">Research</a><a href="experience.html">Experience</a><a href="gallery.html">Gallery</a><a href="cv.html">Curriculum Vitae</a><a href="contact.html">Contact</a>
 </div>
 
 <!-- HERO -->
@@ -1466,78 +1479,19 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="row" id="experience">
-  <div class="wrap">
-    <div class="label"><b>Experience</b>Research</div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Dec 2025 – May 2026<span class="kind">Internship</span></div><div><h3>Project Staff · BayLab</h3><p class="org">Department of Electrical Engineering, IIT Bombay</p><p class="sup">Research under Prof. Anupama Kowli</p><p>Contributed to the development of a distributed experimental infrastructure for thermal comfort research and analysis. Focused on embedded hardware development, firmware architecture, sensor integration, equipment monitoring and control, and supervisory automation. Integrating distributed sensing and control systems with centralized data acquisition, experimental workflow management, and energy analytics.</p></div></div>
-      <div class="item"><div class="k">Sep – Nov 2025<span class="kind">Internship</span></div><div><h3>Research Associate</h3><p class="org">Indian Institute of Technology Kharagpur</p><p>Worked on Edge AI and Embedded AI systems for real-time sensing, intelligent decision-making, and autonomous applications. Implemented TinyML models on resource-constrained embedded platforms, exploring neural network optimization techniques such as quantization and pruning. Worked with multimodal sensor fusion, edge computer vision, and RTOS-based inference pipelines, with an emphasis on energy-efficient deployment and hardware-software co-design.</p></div></div>
-      <div class="item"><div class="k">Jun – Aug 2025<span class="kind">Internship</span></div><div><h3>Research Assistant</h3><p class="org">Ultracold Atoms and Molecules Laboratory, HBCSE, TIFR</p><p>Developed and integrated custom scientific instrumentation for precision atomic, molecular, and optical physics experiments. Worked on laboratory electronic systems, including lock-in amplifiers, low-noise analog front-ends, PID controllers, precision sources, and data acquisition modules. Gained hands-on experience in PCB design, analog and mixed-signal integration, LabVIEW-based automation, embedded systems, digital signal processing, instrumentation debugging, calibration, and system validation.</p></div></div>
-      <div class="item"><div class="k">2022 – 2025</div><div><h3>Undergraduate Research Assistant</h3><p class="org">Optoelectronic Materials and Devices Laboratory, SVNIT Surat</p><p class="sup">Research under Prof. Vipul Kheraj</p><p>Worked on the fabrication, characterization, and testing of lead-based and lead-free (Bi, Sb) perovskite solar cells. Developed and assisted in integrating ESP32-based automated measurement systems for laboratory experiments, with a focus on measurement automation, electronic instrumentation, and experimental data acquisition.</p></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- WORK -->
-<section class="row" id="work">
-  <div class="wrap">
-    <div class="label"><b>Selected work</b>Projects</div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Oct 2023 – Jan 2025</div><div><h3>Standalone Van der Pauw &amp; Hall Measurement System</h3><p>Final-year major project (Integrated M.Sc.) with Prof. Vipul Kheraj, SVNIT Surat. Fully automated characterization with linear actuators, permanent magnets, a touchscreen interface and a Wi-Fi access point that lets users download results by QR code.</p><div class="note">0.19% coefficient of variation&nbsp;· Shapiro–Wilk p = 0.973</div></div></div>
-      <div class="item"><div class="k">Dec 2025 – May 2026</div><div><h3>Sense Series: Lab-Scale IoT Sensor Network</h3><p>With Prof. Anupama Kowli, IIT Bombay. A family of MQTT sensing devices for temperature, humidity, air quality and energy on ESP32, ESP8266 and Raspberry Pi, with InfluxDB, Grafana, secure OTA updates and round-the-clock device health monitoring.</p></div></div>
-      <div class="item"><div class="k">Sep 2024</div><div><h3>In-Situ Optical Monitoring of Nucleation</h3><p>With Prof. Vipul Kheraj, SVNIT Surat. A dual-photodiode laser transmission setup with a custom LabVIEW instrument for real-time, non-invasive tracking of nucleation kinetics in saturated NaCl–ethanol systems.</p></div></div>
-      <div class="item"><div class="k">Dec 2023</div><div><h3>Autonomous Lane-Following RC Car</h3><p>SVNIT Surat. A smartphone camera streams the road to OpenCV for real-time lane detection, and ESP32 firmware steers the car: a low-cost driver-assistance proof of concept.</p></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- EDUCATION -->
-<section class="row" id="education">
-  <div class="wrap">
-    <div class="label"><b>Education</b>Degrees</div>
-    <div class="list reveal">
-      <div class="item"><div class="k">2026 – Present</div><div><h3>PhD, Electrical Engineering</h3><p>Indian Institute of Technology Bombay, Mumbai</p><p>Coursework: Introduction to MEMS, Solid State Devices, VLSI Technologies, Sensors in Instruments, Reliability and Failure Analysis of Electronic Devices</p></div></div>
-      <div class="item"><div class="k">2025</div><div><h3>Integrated M.Sc., Physics</h3><p>Sardar Vallabhbhai National Institute of Technology, Surat</p></div></div>
-      <div class="item"><div class="k">2020</div><div><h3>Higher Secondary, Class XII (Computer Science)</h3><p>Kuriakose Elias English Medium School, Mannanam (DHSE&nbsp;Kerala)</p></div></div>
-      <div class="item"><div class="k">2018</div><div><h3>Secondary School, Class X</h3><p>Rajagiri Higher Secondary School, Kalamassery (Kerala&nbsp;State&nbsp;Board)</p></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- RECOGNITION -->
-<section class="row">
-  <div class="wrap">
-    <div class="label"><b>Recognition</b>Awards &amp; grants</div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Nov 2026</div><div><h3>Indian Patent Granted</h3><p>Patent No. 609298, for the standalone electrical characterization system.</p></div></div>
-      <div class="item"><div class="k">Apr 2025</div><div><h3>Best Project Recognition</h3><p>Research &amp; Innovation Conclave 2025, organized by the Research &amp; Innovation Affairs Council, SVNIT Surat. Presented during a panel with industry leaders.</p></div></div>
-      <div class="item"><div class="k">Oct 2023</div><div><h3><span class="inr">₹</span>1.3 Lakh Research Grant</h3><p>ASHINE, SVNIT Surat, under the Government of Gujarat’s Student Startup and Innovation Policy (SSIP 2.0), IGNITION 3.0.</p></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- SKILLS -->
-<section class="row skills" id="expertise">
-  <div class="wrap">
-    <div class="label"><b>Expertise</b>Core areas</div>
-    <div class="skgrid reveal">
-      <div class="skg"><h3>Instrumentation</h3><p>Automated systems for electrical characterization of materials, from Van der Pauw resistivity and Hall effect to lock-in and source-measure techniques, built for high repeatability.</p><small>SR830 lock-in, Keithley SourceMeter, NI&nbsp;VirtualBench, LabVIEW</small></div>
-      <div class="skg"><h3>Embedded sensing</h3><p>Firmware and hardware for multi-node sensor networks: high-resolution ADC front-ends, sensor interfacing, wireless telemetry and secure over-the-air updates.</p><small>ESP32, ESP8266, Raspberry Pi, MQTT, LoRa, C/C++</small></div>
-      <div class="skg"><h3>Data systems</h3><p>End-to-end pipelines from sensor to dashboard: time-series storage, live visualisation and device-health monitoring on self-hosted Linux servers.</p><small>Python, InfluxDB, Grafana, MySQL, Ubuntu Linux</small></div>
-      <div class="skg"><h3>Thin-film devices</h3><p>Fabrication and testing of perovskite solar cells, from spin and slot-die coating in inert atmosphere to optical, structural and device-level characterization.</p><small>UV–Vis, photoluminescence, XRD, <span class="nw">solar simulator I–V</span>, SCAPS</small></div>
-    </div>
-  </div>
-</section>
 
-<!-- TRAINING -->
-<section class="row">
+
+<!-- EXPLORE -->
+<section class="row explore" id="more">
   <div class="wrap">
-    <div class="label"><b>Training</b>Workshops &amp; courses</div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div></div>
-      <div class="item"><div class="k">Jan 2024</div><div><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p>Ministry of Education GIAN scheme</p></div></div>
-      <div class="item"><div class="k">Sep 2023</div><div><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p>Short-term course sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></div></div>
+    <div class="label"><b>Explore</b>More</div>
+    <div class="xlinks reveal">
+      <a class="xl" href="research.html"><span class="xl-k">Research</span><span class="xl-t">Selected work, expertise and recognition</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="xl" href="experience.html"><span class="xl-k">Experience</span><span class="xl-t">Research positions, education and training</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
