@@ -1226,7 +1226,7 @@ html.navedge.lens nav .lg,html.navedge nav .wrap.lg{background:rgba(248,250,253,
 .ab-venn .ab-c circle{fill-opacity:.16;stroke-width:1.2}
 .ab-venn .c1{fill:#1f5fae;stroke:#1f5fae}.ab-venn .c2{fill:#5b8fd6;stroke:#5b8fd6}.ab-venn .c3{fill:#c9a24f;stroke:#c9a24f}
 .ab-venn .t{font:500 10px var(--sans);letter-spacing:.02em;fill:#2b3f63;text-anchor:middle}
-.ab-venn .ring{fill:none;stroke:#c9a24f;stroke-width:1;opacity:.7}
+.ab-venn .ring{fill:none;stroke:#c9a24f;stroke-width:1.2;opacity:.85}.ab-venn .halo{fill:none;stroke:#c9a24f;opacity:0}
 .ab-venn figcaption{margin-top:6px;font-family:var(--serif);font-style:italic;font-size:15px;color:#7d8fac}
 /* closing quote */
 .ab-quote{grid-column:1/-1;position:relative;margin:clamp(48px,6vw,80px) auto 0;max-width:820px;text-align:center;padding:0;border:0}
@@ -1241,9 +1241,9 @@ html.navedge.lens nav .lg,html.navedge nav .wrap.lg{background:rgba(248,250,253,
   html.mo .ab-venn .t,html.mo .ab-venn .core,html.mo .ab-venn .ring,html.mo .ab-venn figcaption{opacity:0;transition:opacity .9s ease 1s}
   html.mo .ab-intro.in .ab-venn .ab-c circle,html.mo .ab-venn.in .ab-c circle{stroke-dashoffset:0;fill-opacity:.16}
   html.mo .ab-intro.in .ab-venn .t,html.mo .ab-intro.in .ab-venn .core,html.mo .ab-intro.in .ab-venn figcaption,html.mo .ab-venn.in .t,html.mo .ab-venn.in .core,html.mo .ab-venn.in figcaption{opacity:1}
-  html.mo .ab-intro.in .ab-venn .ring,html.mo .ab-venn.in .ring{opacity:.7}
-  .ab-venn .ring{transform-origin:130px 110px;animation:abp 3.2s ease-in-out infinite}
-  @keyframes abp{0%,100%{transform:scale(1);stroke-opacity:.7}50%{transform:scale(1.35);stroke-opacity:.15}}
+  html.mo .ab-intro.in .ab-venn .ring,html.mo .ab-venn.in .ring{opacity:.85}
+  .ab-venn .halo{fill:none;stroke:#c9a24f;stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center;animation:abh 3.4s ease-out 2s infinite}
+  @keyframes abh{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.1);opacity:0}}
 }
 @media (max-width:720px){.ab-intro{grid-template-columns:minmax(0,1fr)}.ab-venn{max-width:220px;margin-top:8px}.ab-qm{height:42px}.ab-qm:before{font-size:80px}}
 
@@ -1353,7 +1353,7 @@ html.navedge.lens nav .lg,html.navedge nav .wrap.lg{background:rgba(248,250,253,
             <circle class="c1" cx="100" cy="92" r="66"/><circle class="c2" cx="160" cy="92" r="66"/><circle class="c3" cx="130" cy="144" r="66"/>
           </g>
           <text class="t" x="66" y="70">Physics</text><text class="t" x="194" y="70">Electronics</text><text class="t" x="130" y="190">Technology</text>
-          <circle class="core" cx="130" cy="110" r="6" fill="url(#abG)"/><circle class="ring" cx="130" cy="110" r="11"/>
+          <circle class="halo" cx="130" cy="110" r="11"/><circle class="core" cx="130" cy="110" r="6" fill="url(#abG)"/><circle class="ring" cx="130" cy="110" r="11"/>
         </svg>
         <figcaption>where my work lives</figcaption>
       </figure>
