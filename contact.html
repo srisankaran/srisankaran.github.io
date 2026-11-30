@@ -1307,17 +1307,17 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
   <div class="wrap">
     <div class="cleft">
     <section class="ccard cmail-card reveal" aria-labelledby="c-write">
-      <h2 class="ch" id="c-write">Send me a message</h2>
-      <p class="cnote">Only the message is needed. Add your email if you would like a reply.</p>
+      <h2 class="ch" id="c-write">Send a message</h2>
+      <p class="cnote">For research enquiries, collaborations and general correspondence.</p>
       <form class="compose" id="compose" novalidate>
         <input type="hidden" name="topic" value="Message">
         <div class="frow">
-          <label class="field bx"><span>Name <em class="opt">optional</em></span><input type="text" name="name" autocomplete="name"></label>
-          <label class="field bx"><span>Email <em class="opt">optional</em></span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
+          <label class="field bx"><span>Name <em class="opt">(optional)</em></span><input type="text" name="name" autocomplete="name"></label>
+          <label class="field bx"><span>Email <em class="opt">(optional)</em></span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
         </div>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="field bx"><span>Message</span><textarea name="msg" rows="5" placeholder="Write your message here"></textarea></label>
-        <div class="crow"><button type="submit" class="csend"><span class="cs-t">Send message</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint" id="chint">No email? Your message arrives anonymously.</span></div>
+        <label class="field bx"><span>Message</span><textarea name="msg" rows="5" placeholder=""></textarea></label>
+        <div class="crow"><button type="submit" class="csend"><span class="cs-t">Send message</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint" id="chint">Please include an email address if you would like a reply. Messages without one are received anonymously.</span></div>
         <p class="cerrmsg" id="cerrmsg" role="alert" hidden></p>
         <div class="csent" id="csent" hidden role="status" aria-live="polite">
           <span class="cs-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
@@ -1501,7 +1501,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    Object.entries(d).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.appendChild(i)});
    document.body.appendChild(fm);let fin=false;const end=ok=>{if(fin)return;fin=true;res(ok);setTimeout(()=>{fm.remove();fr.remove()},4000)};
    fr.addEventListener('load',()=>{try{if(fr.contentWindow.location.href==='about:blank')return}catch(_){}end(true)});setTimeout(()=>end(false),15000);fm.submit()});
- const done=email=>{note.textContent=email?'Thank you. I’ll reply to '+email+' soon.':'Thank you. Your message has reached me.';
+ const done=email=>{note.textContent=email?'Thank you for your message. I will respond to '+email+' at the earliest.':'Thank you. Your message has been received.';
    f.classList.add('sent');sent.hidden=false;f.reset();
    f.querySelectorAll('.fsel-list li').forEach((o,i)=>o.setAttribute('aria-selected',i===0));const ta=f.querySelector('textarea');if(ta)ta.style.height=''};
  f.addEventListener('submit',async e=>{e.preventDefault();showErr('');
