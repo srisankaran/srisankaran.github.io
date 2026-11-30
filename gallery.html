@@ -1036,7 +1036,25 @@ nav .wrap.lg{border:1px solid rgba(255,255,255,.6);
 nav .wrap.lg:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 62%),
              radial-gradient(120% 140% at 12% -30%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
-html:not(.lens) nav .wrap.lg{background:rgba(250,252,255,.55);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+/* ===== iPhone / Safari / Firefox: no live bending, so build thick glass from layers ===== */
+html:not(.lens) nav>.wrap{view-transition-name:none}
+html:not(.lens) nav .wrap.lg{position:relative;z-index:0;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(.lens) nav .wrap.lg>.gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+/* body of the glass: clear, bright, a little blur */
+html:not(.lens) nav .wrap.lg>.gl-body{z-index:-3;background:rgba(250,252,255,.24);-webkit-backdrop-filter:blur(9px) saturate(190%) brightness(1.06);backdrop-filter:blur(9px) saturate(190%) brightness(1.06)}
+/* rim: a sharper, brighter band round the edge, like light bending in thick glass */
+html:not(.lens) nav .wrap.lg>.gl-rim{z-index:-2;padding:7px;background:rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(2px) saturate(205%) brightness(1.14) contrast(1.06);backdrop-filter:blur(2px) saturate(205%) brightness(1.14) contrast(1.06);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* depth: light along the top inside edge, faint shade along the bottom */
+html:not(.lens) nav .wrap.lg>.gl-depth{z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 60%,rgba(22,38,74,.06));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(255,255,255,.35),inset 0 -8px 16px -12px rgba(22,38,74,.22)}
+html:not(.lens) nav .wrap.lg:before{display:none}
+/* dark areas */
+html.navdark:not(.lens) nav .wrap.lg>.gl-body{background:rgba(12,24,48,.42)}
+html.navdark:not(.lens) nav .wrap.lg>.gl-rim{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(2px) saturate(120%) brightness(1.22);backdrop-filter:blur(2px) saturate(120%) brightness(1.22)}
+html.navdark:not(.lens) nav .wrap.lg>.gl-depth{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.12)}
+html.navdark:not(.lens) nav .wrap.lg{background:transparent!important}
 
 /* ===== menu bar over dark areas: dark glass, light text, light bubble ===== */
 nav .wrap.lg,nav .brand span,.mbtn i,.brand-logo{transition-property:background,color,border-color,box-shadow,filter!important;transition-duration:.4s!important}
@@ -1458,6 +1476,11 @@ document.querySelectorAll('.album').forEach(al=>{const r=al.querySelector('.alb-
    for(const fx of [.12,.5,.88]){const els=document.elementsFromPoint(r.left+r.width*fx,y),hit=els.find(e=>!bar.contains(e)&&e!==bar&&e.tagName!=='NAV');if(hit&&hit.closest(S))d++}
    R.classList.toggle('navdark',d>=2)};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk()})();
+</script>
+<script>
+/* add the glass layers for browsers without live bending (iPhone, Safari, Firefox) */
+(()=>{if(document.documentElement.classList.contains('lens'))return;const w=document.querySelector('nav>.wrap.lg');if(!w)return;
+ ['gl gl-body','gl gl-rim','gl gl-depth'].forEach(c=>{const i=document.createElement('i');i.className=c;i.setAttribute('aria-hidden','true');w.prepend(i)})})();
 </script>
 </body>
 
