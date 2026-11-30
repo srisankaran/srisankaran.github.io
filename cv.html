@@ -27,8 +27,7 @@
 <meta name="theme-color" content="#f8fafd">
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="vendor/pdfjs/pdf.min.js">
-<link rel="preload" href="files/Sri_Sankaran_CV.pdf?v=6" as="fetch" type="application/pdf" crossorigin>
+<link rel="preload" href="files/cv-p1.webp?v=6" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -1156,6 +1155,11 @@ nav{view-transition-name:site-nav}
 @keyframes vt-out{to{opacity:0;transform:translateY(-10px) scale(.995);filter:blur(3px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* instant page previews (swapped for the live, selectable PDF once it loads) */
+.sheet .pv{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+.sheet canvas{z-index:1}
+.sheet .pno,.sheet .lnk{z-index:3}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CV", "item": "https://srisankaran.github.io/cv.html"}]}</script>
 </head>
@@ -1209,7 +1213,7 @@ nav{view-transition-name:site-nav}
           <button type="button" class="cvz" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
         </div>
       </div>
-      <div class="cvdoc" id="cvdoc"><div class="cvpages" id="cvpages"><div class="sheet ld" style="width:min(100%,860px);aspect-ratio:595/842"></div></div></div>
+      <div class="cvdoc" id="cvdoc"><div class="cvpages" id="cvpages"><div class="sheet ld cur pre" data-n="1" role="img" aria-label="CV page 1" style="width:min(100%,1000px);aspect-ratio:595.32/841.92"><img class="pv" src="files/cv-p1.webp?v=6" width="1400" height="1980" alt="" fetchpriority="high" decoding="async" onload="this.parentNode.classList.remove('ld')"><span class="pno" aria-hidden="true">1 / 2</span></div><div class="sheet ld pre" data-n="2" role="img" aria-label="CV page 2" aria-hidden="true" style="width:min(100%,1000px);aspect-ratio:595.32/841.92"><img class="pv" src="files/cv-p2.webp?v=6" width="1400" height="1980" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.remove('ld')"><span class="pno" aria-hidden="true">2 / 2</span></div></div></div>
       <div class="cvpager"><button type="button" class="cvside prev" id="sprev" aria-label="Previous page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>Previous</span></button><button type="button" class="cvside next" id="snext" aria-label="Next page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg><span>Next page</span></button></div>
       <p class="cvhint">Pinch or tap + to zoom · swipe for the next page</p>
       <div class="cvfall"><p>The preview couldn’t load here. You can still read it below, or download it.</p><iframe src="files/Sri_Sankaran_CV.pdf?v=6" title="Sri Sankaran CV (PDF)" loading="lazy"></iframe></div>
@@ -1367,10 +1371,19 @@ $('cvprint').addEventListener('click',()=>{const safari=/^((?!chrome|android|cri
 /* floating download button on phones once the header buttons scroll away */
 {const fab=$('cvfab'),dl=$('cvdl');new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.top<0;fab.classList.toggle('on',on);fab.setAttribute('aria-hidden',!on);fab.tabIndex=on?0:-1}).observe(dl)}
 
+/* pager works straight away on the preview images */
+let cur0=0;{const S=()=>[...pages.querySelectorAll('.sheet')];const pre=n=>{const s=S();n=Math.max(0,Math.min(s.length-1,n));if(n===cur0)return;pages.classList.toggle('back',n<cur0);
+  s.forEach((x,i)=>{x.classList.toggle('cur',i===n);x.setAttribute('aria-hidden',i!==n)});cur0=n;pg.innerHTML='Page <b>'+(n+1)+'</b> of '+s.length;
+  $('pprev').disabled=n===0;$('pnext').disabled=n===s.length-1;$('sprev').hidden=n===0;$('snext').hidden=n===s.length-1};
+ pg.innerHTML='Page <b>1</b> of '+S().length;$('snext').hidden=S().length<2;
+ $('pprev').onclick=$('sprev').onclick=()=>pre(cur0-1);$('pnext').onclick=$('snext').onclick=()=>pre(cur0+1)}
+/* load the PDF engine only after the page (and first preview) has loaded */
+await new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
 let pdfjs;
 try{pdfjs=await import('./vendor/pdfjs/pdf.min.js');pdfjs.GlobalWorkerOptions.workerSrc=new URL('vendor/pdfjs/pdf.worker.min.js',location.href).href}catch(e){stage.classList.add('fail');throw e}
 try{
-  const task=pdfjs.getDocument({url:PDF,isEvalSupported:false});
+  const buf=await fetch(PDF).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()});
+  const task=pdfjs.getDocument({data:buf,isEvalSupported:false});
   const pdf=await task.promise,N=pdf.numPages;
   pg.innerHTML='Page <b>1</b> of '+N;
   /* details line: pages · size · last updated (read from the PDF, so it stays right when the CV is replaced) */
@@ -1379,11 +1392,12 @@ try{
     const raw=m&&m.info&&(m.info.ModDate||m.info.CreationDate),dt=raw&&pdfjs.PDFDateString?pdfjs.PDFDateString.toDateObject(raw):null;
     if(dt)bits.push('Updated '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
     meta.innerHTML=bits.map(b=>'<span>'+b+'</span>').join('<i aria-hidden="true"></i>')});
-  const P=[];pages.innerHTML='';
+  const P=[];[...pages.querySelectorAll('.sheet')].forEach(s=>{if(+s.dataset.n>N)s.remove()});
   for(let n=1;n<=N;n++){const page=await pdf.getPage(n),vp=page.getViewport({scale:1});
-    const s=document.createElement('div');s.className='sheet ld';s.dataset.n=n;s.setAttribute('role','img');s.setAttribute('aria-label','CV page '+n+' of '+N);
-    s.style.aspectRatio=vp.width+'/'+vp.height;s.innerHTML='<canvas aria-hidden="true"></canvas><span class="pno" aria-hidden="true">'+n+' / '+N+'</span>';pages.appendChild(s);
-    const it={page,vp,s,c:s.firstChild,done:0,text:null};P.push(it);
+    let s=pages.querySelector('.sheet[data-n="'+n+'"]');if(!s){s=document.createElement('div');s.className='sheet ld';s.dataset.n=n;s.setAttribute('role','img');pages.appendChild(s)}
+    s.setAttribute('aria-label','CV page '+n+' of '+N);s.style.aspectRatio=vp.width+'/'+vp.height;
+    s.querySelectorAll('canvas,.pno').forEach(x=>x.remove());s.insertAdjacentHTML('beforeend','<canvas aria-hidden="true"></canvas><span class="pno" aria-hidden="true">'+n+' / '+N+'</span>');
+    const it={page,vp,s,c:s.querySelector('canvas'),done:0,text:null};P.push(it);
     /* links inside the PDF stay clickable */
     page.getAnnotations().then(as=>as.filter(a=>a.subtype==='Link'&&a.url).forEach(a=>{const[x1,y1,x2,y2]=a.rect,l=document.createElement('a');
       l.className='lnk';l.href=a.url;l.target='_blank';l.rel='noopener';l.setAttribute('aria-label',a.url.replace(/^mailto:/,''));
@@ -1394,7 +1408,7 @@ try{
   const lay=()=>{const w=Math.round(base()*zoom);P.forEach(p=>{p.s.style.width=w+'px'});$('zfit').textContent=Math.round(zoom*100)+'%';
     $('zout').disabled=zoom<=Z[0];$('zin').disabled=zoom>=Z[Z.length-1];return w};
   /* sharp text: draw at least 2x (3x on phones) of the on-screen size, so it stays crisp when zoomed or pinched */
-  const qual=()=>{const dpr=window.devicePixelRatio||1,phone=matchMedia('(max-width:720px)').matches;return Math.max(dpr,phone?3:2)*(phone?1.35:1)};
+  const qual=()=>{const dpr=window.devicePixelRatio||1,phone=matchMedia('(max-width:720px)').matches;return Math.max(dpr,phone?3:2)};
   const draw=async(p,w,g)=>{if(p.w===w&&p.q===qual())return;const scale=w/p.vp.width,q=Math.min(qual(),5200/w),v=p.page.getViewport({scale:scale*q});
     const cv=document.createElement('canvas');cv.width=Math.floor(v.width);cv.height=Math.floor(v.height);cv.setAttribute('aria-hidden','true');
     const ctx=cv.getContext('2d',{alpha:false});ctx.imageSmoothingQuality='high';
@@ -1411,7 +1425,7 @@ try{
     $('sprev').hidden=n===0;$('snext').hidden=n===N-1;
     if(dir){const r=stage.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-(matchMedia('(max-width:720px)').matches?70:84),behavior:'smooth'});doc.scrollLeft=0}
     render()};
-  show(0,0);
+  cur=cur0;show(cur0,0);
   $('pprev').onclick=$('sprev').onclick=()=>show(cur-1,-1);$('pnext').onclick=$('snext').onclick=()=>show(cur+1,1);
   addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.key==='ArrowRight'||e.key==='PageDown'){show(cur+1,1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1,-1)}});
