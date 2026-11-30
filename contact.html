@@ -1188,23 +1188,49 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
 .msheet a.sub:before{display:none!important}
 .msheet a.sub.here{color:#1f5fae;font-weight:500}
 
-/* ===== message form: editorial, understated ===== */
-.compose{margin-top:30px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important}
-.clabel{font-family:var(--serif)!important;font-weight:400!important;font-size:26px!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 22px!important}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-.field{margin-bottom:22px!important}
-.field span{font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;color:#6b7b95!important;margin-bottom:4px!important;font-weight:500}
-.field input,.field textarea,.field select{width:100%;box-sizing:border-box;padding:10px 0 9px!important;border:0!important;border-bottom:1px solid #cdd8e6!important;border-radius:0!important;background:transparent!important;
-  font:400 16px/1.5 var(--sans)!important;color:var(--ink);box-shadow:none!important;transition:border-color .3s ease}
-.field textarea{resize:vertical;min-height:96px}
-.field select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:24px!important;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7b95' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center/10px 6px!important}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:#1f5fae!important;box-shadow:0 1px 0 #1f5fae!important}
-.field.bad input,.field.bad textarea{border-bottom-color:#c0453f!important;box-shadow:0 1px 0 #c0453f!important}
-.crow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
-.csend{height:46px!important;padding:0 24px!important;font-size:14.5px!important;letter-spacing:.01em;box-shadow:none!important}
-.chint{font-size:12.5px;color:#7a889e}
-@media (max-width:720px){.frow{grid-template-columns:1fr}.clabel{font-size:24px!important}.compose{margin-top:26px!important}}
+
+/* ===== message form (refined) ===== */
+.compose{margin-top:34px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important}
+.chead{margin-bottom:26px}
+.clabel{font-family:var(--serif)!important;font-weight:400!important;font-size:27px!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0!important;line-height:1.2}
+.csub{margin:6px 0 0;font-size:14px;color:#6f7d94}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.compose .fl{position:relative;display:block;margin:0 0 24px!important;padding-top:18px}
+.compose .fl input,.compose .fl textarea{display:block;width:100%;box-sizing:border-box;margin:0;padding:8px 0 10px;border:0;border-bottom:1px solid #d3dce8;border-radius:0;background:transparent;
+  font:400 16px/1.5 var(--sans);color:var(--ink);box-shadow:none;outline:none;transition:border-color .3s}
+.compose .fl textarea{resize:none;overflow:hidden;min-height:46px}
+.compose .fl>span{position:absolute;left:0;top:26px;font-size:15.5px;line-height:1.5;color:#7d8aa0;pointer-events:none;transform-origin:left top;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),color .25s ease}
+.compose .fl input:focus+span,.compose .fl input:not(:placeholder-shown)+span,.compose .fl textarea:focus+span,.compose .fl textarea:not(:placeholder-shown)+span{transform:translateY(-24px) scale(.78);color:#51627f}
+.compose .fl:focus-within>span{color:#1f5fae}
+.compose .fl>i{position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,#1f5fae,#5b8fd6);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.compose .fl:focus-within>i,.fsel.open>i{transform:scaleX(1)}
+.compose .fl.bad input,.compose .fl.bad textarea,.compose .fl.bad .fsel-btn{border-bottom-color:#c0453f}
+.compose .fl.bad>span{color:#c0453f}
+/* custom select */
+.fsel{padding-top:0!important}
+.fsel-btn{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:end;width:100%;padding:0 0 10px;border:0;border-bottom:1px solid #d3dce8;background:transparent;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.fsel-l{grid-column:1/-1;font:400 12.1px/1.5 var(--sans)!important;color:#51627f;margin-bottom:6px}
+.fsel.open .fsel-l{color:#1f5fae}
+.fsel-v{font:400 16px/1.5 var(--sans)!important;color:var(--ink)!important}
+.fsel-btn svg{width:11px;height:7px;margin:0 2px 8px 0;fill:none;stroke:#6b7b95;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fsel.open .fsel-btn svg{transform:rotate(180deg)}
+.fsel-btn:focus-visible{outline:none}
+.fsel-list{position:absolute;left:-8px;right:-8px;top:calc(100% + 8px);z-index:20;margin:0;padding:7px;list-style:none;border-radius:18px;
+  background:rgba(252,253,255,.97);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);
+  border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 26px 50px -20px rgba(20,40,80,.35),0 4px 12px rgba(20,40,80,.06);
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(.985);transform-origin:50% 0;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s}
+.fsel.open .fsel-list{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.fsel-list li{display:flex;align-items:center;justify-content:space-between;height:42px;padding:0 14px;border-radius:12px;font:400 15px/1 var(--sans)!important;color:#1d2b45!important;cursor:pointer;transition:background .2s,color .2s}
+.fsel-list li:hover,.fsel-list li.act{background:rgba(31,95,174,.07);color:#0f1b2d}
+.fsel-list li[aria-selected="true"]{color:#1f5fae!important;font-weight:500!important}
+.fsel-list .tick{width:15px;height:15px;fill:none;stroke:#1f5fae;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.fsel-list li[aria-selected="true"] .tick{opacity:1}
+/* actions */
+.crow{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px}
+.csend{height:48px!important;padding:0 26px!important;font-size:14.5px!important;letter-spacing:.01em;box-shadow:0 14px 28px -18px rgba(22,38,74,.7)!important}
+.chint{font-size:12.5px;color:#7d8aa0;max-width:260px;line-height:1.5}
+@media (max-width:720px){.frow{grid-template-columns:1fr}.clabel{font-size:24px!important}.compose{margin-top:28px!important}.chint{max-width:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://srisankaran.github.io/contact.html"}]}</script>
 </head>
@@ -1250,14 +1276,19 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
       <div class="mrow"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><a class="mlink" href="mailto:srisankaran@iitb.ac.in"><small>Institute</small><span>srisankaran@iitb.ac.in</span></a><button type="button" class="copy" data-copy="srisankaran@iitb.ac.in" aria-label="Copy srisankaran@iitb.ac.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><em>Copy</em></button></div>
       <div class="mrow"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><a class="mlink" href="mailto:srisankaran24@gmail.com"><small>Personal</small><span>srisankaran24@gmail.com</span></a><button type="button" class="copy" data-copy="srisankaran24@gmail.com" aria-label="Copy srisankaran24@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><em>Copy</em></button></div>
       <form class="compose" id="compose" novalidate>
-        <h3 class="clabel">Send a message</h3>
+        <div class="chead"><h3 class="clabel">Send a message</h3></div>
         <div class="frow">
-          <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
-          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
+          <label class="field fl"><input type="text" name="name" autocomplete="name" placeholder=" "><span>Your name</span><i aria-hidden="true"></i></label>
+          <label class="field fl"><input type="email" name="email" autocomplete="email" inputmode="email" placeholder=" "><span>Email address</span><i aria-hidden="true"></i></label>
         </div>
-        <label class="field"><span>Regarding</span><select name="topic"><option>Research collaboration</option><option>PhD / academic</option><option>Industry &amp; instrumentation</option><option>General enquiry</option></select></label>
+        <div class="field fl fsel" id="fsel">
+          <input type="hidden" name="topic" value="Research collaboration">
+          <button type="button" class="fsel-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fsel-l fsel-v"><span class="fsel-l" id="fsel-l">Regarding</span><span class="fsel-v" id="fsel-v">Research collaboration</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <ul class="fsel-list" role="listbox" tabindex="-1" aria-labelledby="fsel-l"><li role="option" id="fo0" aria-selected="true" data-v="Research collaboration"><span>Research collaboration</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></li><li role="option" id="fo1" aria-selected="false" data-v="PhD / academic"><span>PhD / academic</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></li><li role="option" id="fo2" aria-selected="false" data-v="Industry &amp; instrumentation"><span>Industry &amp; instrumentation</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></li><li role="option" id="fo3" aria-selected="false" data-v="General enquiry"><span>General enquiry</span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></li></ul>
+          <i aria-hidden="true"></i>
+        </div>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="field"><span>Message</span><textarea name="msg" rows="5"></textarea></label>
+        <label class="field fl"><textarea name="msg" rows="2" placeholder=" "></textarea><span>Message</span><i aria-hidden="true"></i></label>
         <div class="crow"><button type="submit" class="csend">Open in your email app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint">Opens a draft to srisankaran@iitb.ac.in</span></div>
 
         <div class="cpick" id="cpick" hidden>
@@ -1536,6 +1567,21 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
      const g=`linear-gradient(90deg,#000 ${l}px,transparent ${l+7}px,transparent ${r-7}px,#000 ${r}px)`;a.style.webkitMaskImage=a.style.maskImage=g})};
  new MutationObserver(sync).observe(drop,{attributes:true,attributeFilter:['style','class']});
  addEventListener('resize',sync);document.fonts&&document.fonts.ready.then(sync);sync();
+})();
+</script>
+<script>
+/* custom "Regarding" select + auto-growing message box */
+(()=>{const w=document.getElementById('fsel');if(!w)return;const btn=w.querySelector('.fsel-btn'),list=w.querySelector('.fsel-list'),val=w.querySelector('.fsel-v'),inp=w.querySelector('input[name=topic]'),opts=[...list.querySelectorAll('li')];
+ let ai=0;const setAct=i=>{ai=(i+opts.length)%opts.length;opts.forEach((o,k)=>o.classList.toggle('act',k===ai));list.setAttribute('aria-activedescendant',opts[ai].id)};
+ const open=()=>{w.classList.add('open');btn.setAttribute('aria-expanded','true');setAct(opts.findIndex(o=>o.getAttribute('aria-selected')==='true'));list.focus({preventScroll:true})};
+ const close=(f)=>{w.classList.remove('open');btn.setAttribute('aria-expanded','false');opts.forEach(o=>o.classList.remove('act'));if(f)btn.focus({preventScroll:true})};
+ const choose=i=>{opts.forEach((o,k)=>o.setAttribute('aria-selected',k===i));inp.value=opts[i].dataset.v.replace('&amp;','&');val.textContent=opts[i].textContent;close(true)};
+ btn.addEventListener('click',()=>w.classList.contains('open')?close():open());
+ btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}});
+ opts.forEach((o,i)=>{o.addEventListener('click',()=>choose(i));o.addEventListener('mousemove',()=>setAct(i))});
+ list.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();setAct(ai+1)}else if(e.key==='ArrowUp'){e.preventDefault();setAct(ai-1)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(ai)}else if(e.key==='Escape'||e.key==='Tab'){close(e.key==='Escape')}});
+ document.addEventListener('pointerdown',e=>{if(!w.contains(e.target))close()});
+ const ta=document.querySelector('.compose textarea');if(ta){const g=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};ta.addEventListener('input',g)}
 })();
 </script>
 </body>
