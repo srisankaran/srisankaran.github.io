@@ -1486,14 +1486,19 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    const d=draft(),name=f.elements.name.value.trim();
    const fd=new FormData();Object.entries({name:name||'(not given)',email,topic:f.elements.topic.value,message:msg,
      _subject:'Website: '+d.subject,_replyto:email,_template:'table',_captcha:'false',_honey:f.elements._honey.value}).forEach(([k,v])=>fd.append(k,v));
-   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+   const done=()=>{document.getElementById('cs-to').textContent=email;close();f.classList.add('sent');sent.hidden=false;f.reset();const v=f.querySelector('.fsel-v');if(v)v.textContent='Research collaboration'};
+   /* fallback: an ordinary form post into a hidden frame (not subject to CORS, so shields and bot checks don't block it) */
+   const viaFrame=()=>new Promise(res=>{const n='fsx'+Date.now(),fr=document.createElement('iframe');fr.name=n;fr.hidden=true;fr.setAttribute('aria-hidden','true');document.body.appendChild(fr);
+     const fm=document.createElement('form');fm.method='POST';fm.action='https://formsubmit.co/'+TO;fm.target=n;fm.hidden=true;for(const [k,v] of fd.entries()){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.appendChild(i)}
+     document.body.appendChild(fm);let fin=false;const end=ok=>{if(fin)return;fin=true;res(ok);setTimeout(()=>{fm.remove();fr.remove()},4000)};fr.addEventListener('load',()=>end(true));setTimeout(()=>end(false),15000);fm.submit()});
+   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
      /* FormData (not JSON) keeps this a "simple" request: no CORS preflight to fail */
      const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ctl.signal});clearTimeout(tm);
      const j=await r.json().catch(()=>({}));
      if(!r.ok||String(j.success)==='false'){const e=new Error(j.message||('HTTP '+r.status));e.server=true;throw e}
-     document.getElementById('cs-to').textContent=email;close();f.classList.add('sent');sent.hidden=false;f.reset();
-     chips.forEach((x,i)=>{x.classList.toggle('on',i===0);x.setAttribute('aria-pressed',i===0)})}
+     done()}
    catch(err){console.warn('Direct send failed:',err);const m=String(err&&err.message||'');
+     if(!err.server){sm.textContent='Sending…';if(await viaFrame()){done();return}}
      sm.textContent=/activat/i.test(m)?'Direct sending is being switched on. For now, please use Gmail or your email app below.'
        :err.server?'Couldn’t send just now ('+m.slice(0,80)+'). Try Gmail or your email app below.'
        :'Couldn’t reach the mail service from this browser. Try Gmail or your email app below.';sm.classList.add('cerr')}
