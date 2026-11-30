@@ -1170,7 +1170,7 @@ html .hero .cutout-wrap.reveal{opacity:1!important;transform:none!important;tran
 }
 
 /* ===== page-to-page transitions: the new page fades in over the old one, so the menu bar (identical on both) never flickers ===== */
-@view-transition{navigation:auto}
+@view-transition{navigation:none}
 @media (prefers-reduced-motion:no-preference){
   ::view-transition-old(root){animation:none}
   ::view-transition-new(root){animation:vt-in .34s cubic-bezier(.33,0,.2,1) both}
@@ -1386,6 +1386,11 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 .hero .pf,.hero .kicker,.hero .htext h1,.hero .htext .intro,.hero .hacts,.hero .rint,.hero .rint-h,.hero .rint-l li{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 .phl-card,.phl-card:not(.phl-in){opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 .label:before{transform:none!important;transition:none!important}
+
+/* ===== no page cross-fade and no ambient loops ===== */
+::view-transition-old(root),::view-transition-new(root){animation:none!important}
+.hwaves,.hwaves *,.phl-card,.phl-emblem,.phl-badge,.phl-badge *,.pulse,.sl-play,.sheet,.sheet.cur,.sheet.pre,svg[class*="arr"],.hcta svg{animation:none!important}
+.phl-card:before,.phl-card:after,.phl-badge:before,.phl-badge:after,.pulse:before,.pulse:after,.sl-play:before,.sl-play:after,.phl-emblem:before,.phl-emblem:after{animation:none!important}
 </style>
 </head>
 <body>
