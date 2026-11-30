@@ -1442,7 +1442,7 @@ if(drop&&matchMedia('(min-width:721px)').matches){
     let near=links[0],d=1e9;links.forEach(a=>{const c=a.offsetLeft+a.offsetWidth/2,dd=Math.abs(mx-c);if(dd<d){d=dd;near=a}});
     tw=Math.round(near.offsetWidth+4);const first=links[0],last=links[links.length-1];
     const lo=first.offsetLeft-2,hi=last.offsetLeft+last.offsetWidth+2-tw;
-    target=Math.max(lo,Math.min(hi,mx-tw/2));
+    const c=near.offsetLeft+near.offsetWidth/2;target=Math.max(lo,Math.min(hi,c+(mx-c)*.18-tw/2));
     if(!drop.classList.contains('on')){x=target;w=tw;drop.style.width=w+'px';drop.classList.add('on')}
     lift(near);if(!raf){lastT=performance.now();raf=requestAnimationFrame(step)}});
   links.forEach(a=>a.addEventListener('focus',()=>goTo(a)));
