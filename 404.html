@@ -1141,6 +1141,22 @@ nav{view-transition-name:site-nav}
   .nf-act .nf-home{flex:1 1 100%;justify-content:center}
   .nf-act .nf-ghost{flex:1 1 0;justify-content:center;padding:0 12px}
 }
+
+/* portrait v3: real colour cut-out on a soft halo, like the home page */
+.nf-fig{width:min(100%,560px)}
+.nf-halo{position:absolute;z-index:0;left:9%;right:9%;top:2%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#ffffff 0%,#eef4fc 45%,#dfe9f7 72%,rgba(223,233,247,0) 73%)}
+.nf-halo:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid transparent;
+  background:conic-gradient(from 200deg,rgba(201,162,79,0) 0deg,#c9a24f 70deg,#f0d896 120deg,#c9a24f 170deg,rgba(201,162,79,0) 240deg) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+.nf-halo:after{content:"";position:absolute;left:50%;top:-14px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#e4c477;box-shadow:0 0 0 4px rgba(228,196,119,.18);transform-origin:4.5px calc(50% + 14px + 4.5px);transform:rotate(118deg)}
+.nf-img{position:relative;z-index:1;display:block;width:100%;height:auto}
+.nf-tag{left:-2%;bottom:auto;top:16%}
+.nf{overflow-x:clip}
+.nf-fig figcaption{margin-top:-4px;position:relative;z-index:2}
+@media (min-width:861px){.nf-fig{width:min(100%,560px,calc(60 * var(--vh) / var(--z)))}}
+@media (max-width:860px){.nf-fig{width:min(88vw,400px)}.nf-tag{left:-2px;top:12%}}
+@media (prefers-reduced-motion:no-preference){.nf-halo:before{animation:nfring 28s linear infinite}@keyframes nfring{to{transform:rotate(1turn)}}}
 </style>
 </head>
 <body>
@@ -1183,9 +1199,8 @@ nav{view-transition-name:site-nav}
       </div>
     </div>
     <figure class="nf-fig reveal">
-      <div class="nf-frame"><img src="images/why-404.webp" width="960" height="1200" alt="Sri Sankaran, chin on his hands, looking politely unconvinced" decoding="async"></div>
-      <div class="nf-shadow" aria-hidden="true"></div>
-      <div class="nf-tag" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M12 7.5v5.5M12 16.5v.01"/></svg></i><span><b>404</b><small>No signal detected</small></span></div>
+      <div class="nf-halo" aria-hidden="true"></div>
+      <img class="nf-img" src="images/why-404.webp?v=4" width="1000" height="940" alt="Sri Sankaran in a blue and gold hoodie, chin on his hands, looking politely unconvinced" decoding="async">
       <figcaption>My face when a link doesn’t work.</figcaption>
     </figure>
   </div>
