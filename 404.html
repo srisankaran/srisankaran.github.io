@@ -1157,6 +1157,38 @@ nav{view-transition-name:site-nav}
 @media (min-width:861px){.nf-fig{width:min(100%,560px,calc(60 * var(--vh) / var(--z)))}}
 @media (max-width:860px){.nf-fig{width:min(88vw,400px)}.nf-tag{left:-2px;top:12%}}
 @media (prefers-reduced-motion:no-preference){.nf-halo:before{animation:nfring 28s linear infinite}@keyframes nfring{to{transform:rotate(1turn)}}}
+
+/* small floating elements around the portrait */
+.nf-float{position:absolute;inset:-6% -10% 4%;z-index:2;pointer-events:none}
+.nf-float .f{position:absolute;display:block;will-change:transform}
+.nf-float .q{font-family:var(--serif);font-style:italic;font-weight:500;line-height:1}
+.nf-float .q.a{left:4%;top:16%;font-size:clamp(34px,3.2vw,52px);color:#c9a24f;opacity:.85}
+.nf-float .q.b{right:6%;top:6%;font-size:clamp(22px,2vw,32px);color:#1f5fae;opacity:.6}
+.nf-float .q.c{right:0;top:44%;font-size:clamp(28px,2.6vw,42px);color:#c9a24f;opacity:.55}
+.nf-float .q.d{left:12%;top:58%;font-size:clamp(18px,1.6vw,26px);color:#1f5fae;opacity:.45}
+.nf-float .s svg{width:100%;height:100%;fill:#d8b766}
+.nf-float .s.e{left:20%;top:2%;width:16px;height:16px;opacity:.9}
+.nf-float .s.g{right:16%;top:28%;width:11px;height:11px;opacity:.7}
+.nf-float .s.h{left:0;top:40%;width:10px;height:10px;opacity:.6}
+.nf-float .sym{font-family:var(--serif);font-style:italic;color:#1f5fae;opacity:.35;line-height:1}
+.nf-float .sym.i{right:2%;top:68%;font-size:22px}
+.nf-float .sym.j{left:6%;top:76%;font-size:24px;color:#c9a24f;opacity:.45}
+.nf-float .dot{width:6px;height:6px;border-radius:50%;background:#1f5fae;opacity:.25}
+.nf-float .dot.k{left:30%;top:-2%}.nf-float .dot.l{right:24%;top:14%;background:#c9a24f;opacity:.5;width:5px;height:5px}
+.nf-float .dot.m{right:10%;top:58%;width:4px;height:4px}.nf-float .dot.n{left:18%;top:36%;width:5px;height:5px;background:#c9a24f;opacity:.4}
+@media (prefers-reduced-motion:no-preference){
+  .nf-float .f{animation:fl1 9s ease-in-out infinite}
+  .nf-float .b,.nf-float .g,.nf-float .j,.nf-float .l{animation-name:fl2;animation-duration:11s}
+  .nf-float .c,.nf-float .h,.nf-float .m{animation-name:fl3;animation-duration:13s}
+  .nf-float .s{animation-name:tw;animation-duration:4.5s}
+  .nf-float .a{animation-delay:-2s}.nf-float .c{animation-delay:-5s}.nf-float .d{animation-delay:-7s}.nf-float .e{animation-delay:-1s}
+  .nf-float .g{animation-delay:-3s}.nf-float .h{animation-delay:-2.4s}.nf-float .i{animation-delay:-4s}.nf-float .k{animation-delay:-6s}.nf-float .n{animation-delay:-3.5s}
+  @keyframes fl1{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(6px,-14px) rotate(6deg)}}
+  @keyframes fl2{0%,100%{transform:translate(0,0) rotate(4deg)}50%{transform:translate(-8px,-10px) rotate(-8deg)}}
+  @keyframes fl3{0%,100%{transform:translate(0,0)}33%{transform:translate(5px,-8px)}66%{transform:translate(-4px,-14px)}}
+  @keyframes tw{0%,100%{transform:scale(.7) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+}
+@media (max-width:860px){.nf-float{inset:-4% -4% 6%}.nf-float .sym.i,.nf-float .dot.m{display:none}}
 </style>
 </head>
 <body>
@@ -1200,6 +1232,13 @@ nav{view-transition-name:site-nav}
     </div>
     <figure class="nf-fig reveal">
       <div class="nf-halo" aria-hidden="true"></div>
+      <div class="nf-float" aria-hidden="true">
+        <span class="f q a">?</span><span class="f q b">?</span><span class="f q c">?</span><span class="f q d">?</span>
+        <span class="f s e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.4 3.6 9.3 10.5 10.5C15.6 13.2 12.6 17.1 12 22.5 11.4 17.1 8.4 13.2 1.5 12 8.4 10.8 11.4 6.9 12 1.5z"/></svg></span><span class="f s g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.4 3.6 9.3 10.5 10.5C15.6 13.2 12.6 17.1 12 22.5 11.4 17.1 8.4 13.2 1.5 12 8.4 10.8 11.4 6.9 12 1.5z"/></svg></span><span class="f s h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.4 3.6 9.3 10.5 10.5C15.6 13.2 12.6 17.1 12 22.5 11.4 17.1 8.4 13.2 1.5 12 8.4 10.8 11.4 6.9 12 1.5z"/></svg></span>
+        <span class="f sym i">Ω</span><span class="f sym j">∞</span>
+        <span class="f dot k"></span><span class="f dot l"></span><span class="f dot m"></span><span class="f dot n"></span>
+      </div>
+      
       <img class="nf-img" src="images/why-404.webp?v=4" width="1000" height="940" alt="Sri Sankaran in a blue and gold hoodie, chin on his hands, looking politely unconvinced" decoding="async">
       <figcaption>My face when a link doesn’t work.</figcaption>
     </figure>
