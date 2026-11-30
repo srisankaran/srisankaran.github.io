@@ -1187,6 +1187,24 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
 .msheet a.sub{padding-left:14px!important}
 .msheet a.sub:before{display:none!important}
 .msheet a.sub.here{color:#1f5fae;font-weight:500}
+
+/* ===== message form: editorial, understated ===== */
+.compose{margin-top:30px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important}
+.clabel{font-family:var(--serif)!important;font-weight:400!important;font-size:26px!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 22px!important}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.field{margin-bottom:22px!important}
+.field span{font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;color:#6b7b95!important;margin-bottom:4px!important;font-weight:500}
+.field input,.field textarea,.field select{width:100%;box-sizing:border-box;padding:10px 0 9px!important;border:0!important;border-bottom:1px solid #cdd8e6!important;border-radius:0!important;background:transparent!important;
+  font:400 16px/1.5 var(--sans)!important;color:var(--ink);box-shadow:none!important;transition:border-color .3s ease}
+.field textarea{resize:vertical;min-height:96px}
+.field select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:24px!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7b95' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 2px center/10px 6px!important}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:#1f5fae!important;box-shadow:0 1px 0 #1f5fae!important}
+.field.bad input,.field.bad textarea{border-bottom-color:#c0453f!important;box-shadow:0 1px 0 #c0453f!important}
+.crow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.csend{height:46px!important;padding:0 24px!important;font-size:14.5px!important;letter-spacing:.01em;box-shadow:none!important}
+.chint{font-size:12.5px;color:#7a889e}
+@media (max-width:720px){.frow{grid-template-columns:1fr}.clabel{font-size:24px!important}.compose{margin-top:26px!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://srisankaran.github.io/contact.html"}]}</script>
 </head>
@@ -1232,12 +1250,14 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
       <div class="mrow"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><a class="mlink" href="mailto:srisankaran@iitb.ac.in"><small>Institute</small><span>srisankaran@iitb.ac.in</span></a><button type="button" class="copy" data-copy="srisankaran@iitb.ac.in" aria-label="Copy srisankaran@iitb.ac.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><em>Copy</em></button></div>
       <div class="mrow"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><a class="mlink" href="mailto:srisankaran24@gmail.com"><small>Personal</small><span>srisankaran24@gmail.com</span></a><button type="button" class="copy" data-copy="srisankaran24@gmail.com" aria-label="Copy srisankaran24@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><em>Copy</em></button></div>
       <form class="compose" id="compose" novalidate>
-        <div class="clabel">Start a message</div>
-        <div class="tchips" role="group" aria-label="Topic"><button type="button" class="tchip on" aria-pressed="true">Research collaboration</button><button type="button" class="tchip" aria-pressed="false">PhD / academic</button><button type="button" class="tchip" aria-pressed="false">Industry &amp; instrumentation</button><button type="button" class="tchip" aria-pressed="false">Just saying hello</button></div>
-        <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
-        <label class="field"><span>Your email <small class="fopt">so I can reply</small></span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+        <h3 class="clabel">Send a message</h3>
+        <div class="frow">
+          <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
+        </div>
+        <label class="field"><span>Regarding</span><select name="topic"><option>Research collaboration</option><option>PhD / academic</option><option>Industry &amp; instrumentation</option><option>General enquiry</option></select></label>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="field"><span>Message</span><textarea name="msg" rows="4" placeholder="A few lines about what you have in mind"></textarea></label>
+        <label class="field"><span>Message</span><textarea name="msg" rows="5"></textarea></label>
         <div class="crow"><button type="submit" class="csend">Open in your email app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint">Opens a draft to srisankaran@iitb.ac.in</span></div>
 
         <div class="cpick" id="cpick" hidden>
@@ -1413,14 +1433,14 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 {const f=document.getElementById('compose');if(f){const chips=[...f.querySelectorAll('.tchip')],pick=document.getElementById('cpick'),send=f.querySelector('.csend'),hint=f.querySelector('.chint');
  const TO='srisankaran@iitb.ac.in';
  chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c)})}));
- const draft=()=>{const topic=(f.querySelector('.tchip.on')||chips[0]).textContent.trim(),name=f.elements.name.value.trim(),msg=f.elements.msg.value.trim();
+ const draft=()=>{const topic=f.elements.topic.value,name=f.elements.name.value.trim(),msg=f.elements.msg.value.trim();
    return {subject:topic+(name?' — '+name:''),body:(msg||'')+(name?'\n\n'+name:'')}};
  const urls=d=>{const s=encodeURIComponent(d.subject),b=encodeURIComponent(d.body),to=encodeURIComponent(TO);return {
    gmail:'https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+s+'&body='+b,
    outlook:'https://outlook.office.com/mail/deeplink/compose?to='+to+'&subject='+s+'&body='+b,
    app:'mailto:'+TO+'?subject='+s+'&body='+b}};
  const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
- send.firstChild.textContent='Send your message';if(hint)hint.textContent='Send it directly, or open it in Gmail, Outlook or your email app';send.setAttribute('aria-haspopup','true');send.setAttribute('aria-expanded','false');
+ send.firstChild.textContent='Send message';if(hint)hint.textContent='Delivered straight to my inbox, or opened in your own email.';send.setAttribute('aria-haspopup','true');send.setAttribute('aria-expanded','false');
  const open=()=>{const u=urls(draft());pick.querySelectorAll('[data-via]').forEach(o=>{if(u[o.dataset.via])o.href=u[o.dataset.via]});pick.hidden=false;send.setAttribute('aria-expanded','true');requestAnimationFrame(()=>pick.classList.add('show'));pick.querySelector('.cpick-o').focus({preventScroll:true})};
  const close=()=>{pick.classList.remove('show');send.setAttribute('aria-expanded','false');setTimeout(()=>{if(!pick.classList.contains('show'))pick.hidden=true},200)};
  f.addEventListener('submit',e=>{e.preventDefault();pick.hidden?open():close()});
@@ -1433,7 +1453,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
      setTimeout(()=>{sm.textContent='Goes straight to my inbox, no email app needed';sm.classList.remove('cerr')},3200);return}
    if(o.classList.contains('busy'))return;o.classList.add('busy');sm.classList.remove('cerr');sm.textContent='Sending…';
    const d=draft(),name=f.elements.name.value.trim();
-   const fd=new FormData();Object.entries({name:name||'(not given)',email,topic:(f.querySelector('.tchip.on')||chips[0]).textContent.trim(),message:msg,
+   const fd=new FormData();Object.entries({name:name||'(not given)',email,topic:f.elements.topic.value,message:msg,
      _subject:'Website: '+d.subject,_replyto:email,_template:'table',_captcha:'false',_honey:f.elements._honey.value}).forEach(([k,v])=>fd.append(k,v));
    try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
      /* FormData (not JSON) keeps this a "simple" request: no CORS preflight to fail */
