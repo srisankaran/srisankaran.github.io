@@ -28,7 +28,7 @@
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="vendor/pdfjs/pdf.min.js">
-<link rel="preload" href="files/Sri_Sankaran_CV.pdf" as="fetch" type="application/pdf" crossorigin>
+<link rel="preload" href="files/Sri_Sankaran_CV.pdf?v=6" as="fetch" type="application/pdf" crossorigin>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -1189,8 +1189,8 @@ nav{view-transition-name:site-nav}
     <h1>Curriculum <em>Vitae.</em></h1>
     <p class="intro">Research, patents, experience and education, all on one page. Read it here or take a copy with you.</p>
     <div class="cvact">
-      <a class="cvbtn" id="cvdl" href="files/Sri_Sankaran_CV.pdf" download="Sri_Sankaran_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download CV</a>
-      <a class="cvico" href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener" aria-label="Open the PDF in a new tab" data-tip="Open in new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>
+      <a class="cvbtn" id="cvdl" href="files/Sri_Sankaran_CV.pdf?v=6" download="Sri_Sankaran_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download CV</a>
+      <a class="cvico" href="files/Sri_Sankaran_CV.pdf?v=6" target="_blank" rel="noopener" aria-label="Open the PDF in a new tab" data-tip="Open in new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>
       <button type="button" class="cvico" id="cvprint" aria-label="Print the CV" data-tip="Print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-5A1.5 1.5 0 0 1 5.5 9h13a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17M7 14h10v6H7z"/></svg></button>
       <button type="button" class="cvico" id="cvshare" aria-label="Share a link to this CV" data-tip="Share link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>
     </div>
@@ -1212,11 +1212,11 @@ nav{view-transition-name:site-nav}
       <div class="cvdoc" id="cvdoc"><div class="cvpages" id="cvpages"><div class="sheet ld" style="width:min(100%,860px);aspect-ratio:595/842"></div></div></div>
       <div class="cvpager"><button type="button" class="cvside prev" id="sprev" aria-label="Previous page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>Previous</span></button><button type="button" class="cvside next" id="snext" aria-label="Next page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg><span>Next page</span></button></div>
       <p class="cvhint">Pinch or tap + to zoom · swipe for the next page</p>
-      <div class="cvfall"><p>The preview couldn’t load here. You can still read it below, or download it.</p><iframe src="files/Sri_Sankaran_CV.pdf" title="Sri Sankaran CV (PDF)" loading="lazy"></iframe></div>
+      <div class="cvfall"><p>The preview couldn’t load here. You can still read it below, or download it.</p><iframe src="files/Sri_Sankaran_CV.pdf?v=6" title="Sri Sankaran CV (PDF)" loading="lazy"></iframe></div>
     </section>
   </div>
 </main>
-<a class="cvfab" id="cvfab" href="files/Sri_Sankaran_CV.pdf" download="Sri_Sankaran_CV.pdf" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download CV</a>
+<a class="cvfab" id="cvfab" href="files/Sri_Sankaran_CV.pdf?v=6" download="Sri_Sankaran_CV.pdf" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download CV</a>
 <div class="cvtoast" id="cvtoast" role="status"></div>
 
 <footer>
@@ -1351,7 +1351,7 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
 </script>
 <script type="module">
 /* CV viewer: crisp pages with selectable text and working links; zoom, page count, print, share */
-const PDF='files/Sri_Sankaran_CV.pdf';
+const PDF='files/Sri_Sankaran_CV.pdf?v=6';
 const $=id=>document.getElementById(id),stage=$('cvstage'),doc=$('cvdoc'),pages=$('cvpages'),pg=$('cvpg'),meta=$('cvmeta'),toast=$('cvtoast');
 const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2200)};
 /* share / copy link */
