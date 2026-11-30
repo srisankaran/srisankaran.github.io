@@ -1039,6 +1039,33 @@ html,body,*{font-variant-numeric:lining-nums}
   .phl-emblem{animation-duration:8s!important}
   .hwaves{animation-duration:22s!important}
 }
+
+/* send directly */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.fopt{display:inline!important;font-size:11.5px;color:#8a9bb6;margin-left:6px}
+.cpick-direct{background:linear-gradient(180deg,#f3f7fd,#eaf1fb)!important;border:1px solid #dbe6f4!important;margin-bottom:4px}
+.cpick-direct:hover{background:linear-gradient(180deg,#eef4fc,#e2ecf9)!important}
+.cpd-i{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#16264a;color:#fff;box-shadow:0 8px 18px -10px rgba(22,38,74,.7)}
+.cpd-i svg{width:16px!important;height:16px!important;color:#fff!important}
+.cpick-direct.busy .cpd-i svg{animation:cpfly 1s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes cpfly{0%{transform:none;opacity:1}60%{transform:translate(6px,-6px);opacity:0}61%{transform:translate(-6px,6px);opacity:0}100%{transform:none;opacity:1}}
+.cpick-sep{display:flex;align-items:center;gap:10px;padding:8px 10px 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a9bb6}
+.cpick-sep:before,.cpick-sep:after{content:"";flex:1;height:1px;background:#e3eaf4}
+.cerr{color:#b4232a!important}
+.field.bad input,.field.bad textarea{border-color:#d9534f;box-shadow:0 0 0 3px rgba(217,83,79,.12)}
+.csent{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 16px 8px;animation:csin .8s cubic-bezier(.16,1,.3,1)}
+.csent[hidden]{display:none}
+.csent b{font-family:var(--serif);font-weight:500;font-size:26px;color:#16264a}
+.csent span{font-size:14px;color:var(--muted)}
+.csent em{font-style:normal;color:#16264a}
+.cs-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#16264a;color:#fff;margin-bottom:8px;box-shadow:0 14px 30px -14px rgba(22,38,74,.7)}
+.cs-ok svg{width:26px;height:26px;stroke-dasharray:24;stroke-dashoffset:24;animation:csdraw .7s .25s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes csdraw{to{stroke-dashoffset:0}}
+@keyframes csin{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.cs-again{margin-top:12px;height:40px;padding:0 18px;border-radius:999px;border:1px solid #d6e1ef;background:#fff;color:#16264a;font:500 13.5px/1 var(--sans);cursor:pointer}
+.cs-again:hover{border-color:#1f5fae;color:#1f5fae}
+.compose.sent>:not(.csent){display:none!important}
+@media (prefers-reduced-motion:reduce){.csent,.cs-ok svg{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -1054,13 +1081,13 @@ html,body,*{font-variant-numeric:lining-nums}
       <span class="drop" aria-hidden="true"></span>
       <a href="index.html">Home</a>
       <a href="gallery.html">Gallery</a>
-      <a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener" class="keep">CV</a>
+      <a href="cv.html" class="keep">CV</a>
       <a href="contact.html" aria-current="page" class="keep here">Contact</a>
     </div>
   </div>
 </nav>
 <div class="msheet" id="msheet" hidden>
-  <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="files/Sri_Sankaran_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae <i>↗</i></a><a href="contact.html" aria-current="page" class="here">Contact</a>
+  <a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="cv.html">Curriculum Vitae</a><a href="contact.html" aria-current="page" class="here">Contact</a>
 </div>
 
 <!-- PAGE HEADER -->
@@ -1085,15 +1112,24 @@ html,body,*{font-variant-numeric:lining-nums}
         <div class="clabel">Start a message</div>
         <div class="tchips" role="group" aria-label="Topic"><button type="button" class="tchip on" aria-pressed="true">Research collaboration</button><button type="button" class="tchip" aria-pressed="false">PhD / academic</button><button type="button" class="tchip" aria-pressed="false">Industry &amp; instrumentation</button><button type="button" class="tchip" aria-pressed="false">Just saying hello</button></div>
         <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
+        <label class="field"><span>Your email <small class="fopt">so I can reply</small></span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="field"><span>Message</span><textarea name="msg" rows="4" placeholder="A few lines about what you have in mind"></textarea></label>
         <div class="crow"><button type="submit" class="csend">Open in your email app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint">Opens a draft to srisankaran@iitb.ac.in</span></div>
 
         <div class="cpick" id="cpick" hidden>
           <div class="cpick-h">Send it with</div>
+          <button type="button" class="cpick-o cpick-direct" data-via="direct"><span class="cpd-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></span><span><b>Send directly</b><small>Goes straight to my inbox, no email app needed</small></span></button>
+          <div class="cpick-sep" aria-hidden="true"><span>or open a draft in</span></div>
           <a class="cpick-o" data-via="gmail" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 6.5V18a2 2 0 0 0 2 2h3V10.6l5 3.7 5-3.7V20h3a2 2 0 0 0 2-2V6.5l-2.6-1.9L12 9.6 4.6 4.6 2 6.5z" opacity=".95"/><path fill="#EA4335" d="M7 10.6 12 14.3l5-3.7V5.2L12 9 7 5.2z"/></svg><span><b>Gmail</b><small>Opens in your browser</small></span></a>
           <a class="cpick-o" data-via="outlook" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#0F6CBD"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span><b>Outlook</b><small>Outlook.com or Microsoft 365</small></span></a>
           <a class="cpick-o" data-via="app" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><span><b>Email app</b><small>Apple Mail, Outlook desktop, Thunderbird…</small></span></a>
           <button type="button" class="cpick-o" data-via="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span><b>Copy message</b><small>Paste it into any email to srisankaran@iitb.ac.in</small></span></button>
+        </div>
+        <div class="csent" id="csent" hidden role="status" aria-live="polite">
+          <span class="cs-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <b>Message sent.</b><span>Thank you. I’ll reply to <em id="cs-to"></em> soon.</span>
+          <button type="button" class="cs-again" id="cs-again">Write another</button>
         </div>
       </form>
     </section>
@@ -1253,11 +1289,29 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    outlook:'https://outlook.office.com/mail/deeplink/compose?to='+to+'&subject='+s+'&body='+b,
    app:'mailto:'+TO+'?subject='+s+'&body='+b}};
  const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
- if(!touch){send.firstChild.textContent='Send your message';if(hint)hint.textContent='Choose Gmail, Outlook or your email app';send.setAttribute('aria-haspopup','true');send.setAttribute('aria-expanded','false')}
+ send.firstChild.textContent='Send your message';if(hint)hint.textContent='Send it directly, or open it in Gmail, Outlook or your email app';send.setAttribute('aria-haspopup','true');send.setAttribute('aria-expanded','false');
  const open=()=>{const u=urls(draft());pick.querySelectorAll('[data-via]').forEach(o=>{if(u[o.dataset.via])o.href=u[o.dataset.via]});pick.hidden=false;send.setAttribute('aria-expanded','true');requestAnimationFrame(()=>pick.classList.add('show'));pick.querySelector('.cpick-o').focus({preventScroll:true})};
  const close=()=>{pick.classList.remove('show');send.setAttribute('aria-expanded','false');setTimeout(()=>{if(!pick.classList.contains('show'))pick.hidden=true},200)};
- f.addEventListener('submit',e=>{e.preventDefault();if(touch){location.href=urls(draft()).app;return}pick.hidden?open():close()});
+ f.addEventListener('submit',e=>{e.preventDefault();pick.hidden?open():close()});
+ /* send directly: delivered by FormSubmit to the inbox, no email app needed */
+ const sent=document.getElementById('csent'),fld=n=>f.elements[n].closest('.field');
+ const bad=(n,on)=>{const l=fld(n);l.classList.toggle('bad',on);if(on)f.elements[n].addEventListener('input',()=>l.classList.remove('bad'),{once:true})};
+ const direct=async o=>{const email=f.elements.email.value.trim(),msg=f.elements.msg.value.trim(),okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+   bad('msg',!msg);bad('email',!okE);const sm=o.querySelector('small');
+   if(!msg||!okE){sm.textContent=!msg?'Write a short message first':'Add your email so I can reply';sm.classList.add('cerr');close();(!msg?f.elements.msg:f.elements.email).focus();
+     setTimeout(()=>{sm.textContent='Goes straight to my inbox, no email app needed';sm.classList.remove('cerr')},3200);return}
+   if(o.classList.contains('busy'))return;o.classList.add('busy');sm.classList.remove('cerr');sm.textContent='Sending…';
+   const d=draft(),name=f.elements.name.value.trim();
+   try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+       body:JSON.stringify({name:name||'(not given)',email,topic:(f.querySelector('.tchip.on')||chips[0]).textContent.trim(),message:msg,_subject:'Website: '+d.subject,_replyto:email,_template:'table',_captcha:'false',_honey:f.elements._honey.value})});
+     const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
+     document.getElementById('cs-to').textContent=email;close();f.classList.add('sent');sent.hidden=false;f.reset();
+     chips.forEach((x,i)=>{x.classList.toggle('on',i===0);x.setAttribute('aria-pressed',i===0)})}
+   catch(err){sm.textContent='Couldn’t send just now. Try Gmail or your email app below.';sm.classList.add('cerr')}
+   finally{o.classList.remove('busy');setTimeout(()=>{if(!sm.classList.contains('cerr'))sm.textContent='Goes straight to my inbox, no email app needed'},400)}};
+ document.getElementById('cs-again').addEventListener('click',()=>{f.classList.remove('sent');sent.hidden=true;f.elements.name.focus()});
  pick.addEventListener('click',async e=>{const o=e.target.closest('[data-via]');if(!o)return;
+   if(o.dataset.via==='direct'){e.preventDefault();direct(o);return}
    if(o.dataset.via==='copy'){e.preventDefault();const d=draft(),txt='To: '+TO+'\nSubject: '+d.subject+'\n\n'+d.body;
      try{await navigator.clipboard.writeText(txt)}catch(_){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(__){}ta.remove()}
      const sm=o.querySelector('small'),old=sm.textContent;sm.textContent='Copied: paste it into a new email';setTimeout(()=>{sm.textContent=old;close()},1600);return}
