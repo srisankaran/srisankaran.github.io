@@ -1312,6 +1312,21 @@ nav .wrap.lg{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 
 .msheet a.sub{min-height:40px;padding:0 16px 0 18px;font-family:var(--sans);font-size:15px;color:#4a5874;position:relative}
 .msheet a.sub:before{content:"";position:absolute;left:4px;top:50%;width:6px;height:1px;background:#a9b8cf}
 .msheet a.sub.here{color:#1f5fae}.msheet a.sub.here:before{background:#c9a24f;width:9px}
+
+/* ===== Water-drop lens (replaces the plain bubble) ===== */
+.menu .drop{z-index:5!important;height:56px!important;margin-top:-28px!important;overflow:hidden;isolation:isolate;
+  background:radial-gradient(130% 100% at 50% 120%,rgba(214,230,252,.55),rgba(250,252,255,.96) 62%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 2px 2px -1px #fff,inset 0 -2px 3px -1px rgba(255,255,255,.9),
+    inset 5px 0 7px -5px rgba(70,150,255,.55),inset -5px 0 7px -5px rgba(255,110,170,.38),
+    inset 0 -10px 14px -10px rgba(31,95,174,.28),0 10px 26px -10px rgba(20,40,80,.38),0 2px 5px rgba(20,40,80,.08)!important}
+.menu .drop .lens-txt{position:absolute;display:block;pointer-events:none;z-index:1;will-change:transform}
+.menu .drop .lens-txt a{position:absolute!important;margin:0!important;box-sizing:border-box}
+.menu .drop .lens-txt a{color:#1f5fae!important;transform:none!important;font-weight:500;text-shadow:0 0 .5px rgba(31,95,174,.35)}
+.menu .drop:before{z-index:2;top:2px!important;height:46%!important;left:10%!important;right:10%!important;
+  background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 72%)!important}
+.menu .drop:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;
+  background:radial-gradient(60% 50% at 50% 50%,rgba(255,255,255,0) 60%,rgba(255,255,255,.35) 100%);mix-blend-mode:screen}
+.menu a.lift{transform:none!important}
 </style>
 </head>
 <body>
@@ -1752,6 +1767,21 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
  const items=[...p.querySelectorAll('a[href^="#"]')];if(items.length&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)items.forEach(a=>a.classList.toggle('cur',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
   items.forEach(a=>{const el=document.getElementById(a.dataset.s);el&&io.observe(el)});addEventListener('scroll',()=>{if(scrollY<200)items.forEach(a=>a.classList.remove('cur'))},{passive:true})}
+})();
+</script>
+<script>
+/* water-drop lens: a magnified, blue copy of the menu travels inside the bubble */
+(()=>{const menu=document.querySelector('.menu'),drop=menu&&menu.querySelector('.drop');if(!drop)return;
+ const box=document.createElement('div');box.className='lens-txt';box.setAttribute('aria-hidden','true');
+ menu.querySelectorAll(':scope > a').forEach(a=>{const c=a.cloneNode(true);['href','aria-current','aria-haspopup','aria-expanded','id'].forEach(k=>c.removeAttribute(k));c.classList.remove('lift','here');c.tabIndex=-1;box.appendChild(c)});
+ drop.appendChild(box);const M=1.16;
+ const src=[...menu.querySelectorAll(':scope > a')],cl=[...box.children];
+ const sync=()=>{box.style.width=menu.clientWidth+'px';box.style.height=menu.clientHeight+'px';
+   src.forEach((a,i)=>{const c=cl[i];c.style.left=a.offsetLeft+'px';c.style.top=a.offsetTop+'px';c.style.width=a.offsetWidth+'px';c.style.height=a.offsetHeight+'px'});
+   const m=/translateX\((-?[\d.]+)px\)/.exec(drop.style.transform||''),x=m?+m[1]:0,w=drop.offsetWidth,h=drop.offsetHeight,top=drop.offsetTop;
+   box.style.left=(-x)+'px';box.style.top=(-top)+'px';box.style.transformOrigin=(x+w/2)+'px '+(top+h/2)+'px';box.style.transform='scale('+M+')'};
+ new MutationObserver(sync).observe(drop,{attributes:true,attributeFilter:['style','class']});
+ addEventListener('resize',sync);document.fonts&&document.fonts.ready.then(sync);sync();
 })();
 </script>
 </body>
