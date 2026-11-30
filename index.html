@@ -1161,6 +1161,18 @@ html .hero .cutout-wrap.reveal{opacity:1!important;transform:none!important;tran
   .phl-emblem{animation-duration:8s!important}
   .hwaves{animation-duration:22s!important}
 }
+
+/* ===== smooth page-to-page transitions (Chrome, Edge, Safari 18+; others just load normally) ===== */
+@view-transition{navigation:auto}
+nav{view-transition-name:site-nav}
+::view-transition-group(site-nav){animation-duration:.55s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:vt-in .7s cubic-bezier(.16,1,.3,1) .08s both}
+}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px) scale(.995);filter:blur(3px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
