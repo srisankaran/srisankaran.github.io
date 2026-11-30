@@ -1236,6 +1236,10 @@ html.navdark .menu .drop:before{background:radial-gradient(120% 90% at 50% -10%,
 
 /* bar half over a dark area: frost the glass so the dark edge doesn't smear through */
 html.navedge.lens nav .lg,html.navedge nav .wrap.lg{background:rgba(248,250,253,.8)!important}
+
+/* menu bar: one constant light glass, no colour switching */
+html.lens nav .lg,html:not(.lens) nav .wrap.lg{background:rgba(250,252,255,.9)!important}
+nav .menu a{color:#5b6578!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CV", "item": "https://srisankaran.github.io/cv.html"}]}</script>
 </head>
@@ -1519,7 +1523,7 @@ try{
 (()=>{const bar=document.querySelector('nav>.wrap');if(!bar)return;const R=document.documentElement,S='.phl-card,.contact,footer,[data-nav-dark]';let raf=0;
  const chk=()=>{raf=0;const r=bar.getBoundingClientRect();let d=0,n=0;
    for(const fy of [.12,.5,.88])for(const fx of [.12,.5,.88]){n++;const els=document.elementsFromPoint(r.left+r.width*fx,r.top+r.height*fy),hit=els.find(e=>!bar.contains(e)&&e!==bar&&e.tagName!=='NAV');if(hit&&hit.closest(S))d++}
-   const k=d/n;R.classList.toggle('navdark',k>=.55);R.classList.toggle('navedge',k>0&&k<.55)};
+   const k=d/n;R.classList.remove('navdark','navedge')};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk()})();
 </script>
 </body>
