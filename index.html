@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>document.documentElement.classList.add("hwait")</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sri Sankaran | PhD Research Scholar, IIT Bombay (IITB)</title>
@@ -1380,6 +1380,12 @@ html.hwait:not(.hgo) .hero .htext.reveal,html.hwait:not(.hgo) .hero .htext>*,htm
 
 /* research interests: balanced 3 x 2 */
 @media (min-width:721px){.hero .rint-l{display:grid!important;grid-template-columns:repeat(3,auto)!important;justify-content:center!important}}
+
+/* ===== no fade-in / reveal animations anywhere: content appears immediately ===== */
+html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.hero .pf,.hero .kicker,.hero .htext h1,.hero .htext .intro,.hero .hacts,.hero .rint,.hero .rint-h,.hero .rint-l li{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.phl-card,.phl-card:not(.phl-in){opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.label:before{transform:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -1713,7 +1719,7 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
 <script>
 /* ===== Motion: reveal sections as they scroll into view, with a gentle stagger ===== */
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
- const R=document.documentElement;R.classList.add('mo');
+ const R=document.documentElement;/* entrance animations removed: content is shown as-is */
  const bar=document.createElement('div');bar.className='scrollbar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
  const sp=()=>{const h=R.scrollHeight-innerHeight;bar.style.setProperty('--sp',h>0?(scrollY/h).toFixed(4):0)};addEventListener('scroll',sp,{passive:true});sp();
  const below=e=>e.getBoundingClientRect().top>innerHeight*0.92;   // only animate what is not yet on screen (no flicker)

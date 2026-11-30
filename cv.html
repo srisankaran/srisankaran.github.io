@@ -1313,6 +1313,12 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
 
 /* pdf.js appends a measuring canvas to <body>; keep it out of the layout (it left a gap under the footer) */
 body>canvas.hiddenCanvasElement{position:absolute!important;left:0;top:0;width:0!important;height:0!important;visibility:hidden}
+
+/* ===== no fade-in / reveal animations anywhere: content appears immediately ===== */
+html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.hero .pf,.hero .kicker,.hero .htext h1,.hero .htext .intro,.hero .hacts,.hero .rint,.hero .rint-h,.hero .rint-l li{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.phl-card,.phl-card:not(.phl-in){opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.label:before{transform:none!important;transition:none!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CV", "item": "https://srisankaran.github.io/cv.html"}]}</script>
 </head>
@@ -1503,7 +1509,7 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
 <script>
 /* ===== Motion: reveal sections as they scroll into view, with a gentle stagger ===== */
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
- const R=document.documentElement;R.classList.add('mo');
+ const R=document.documentElement;/* entrance animations removed: content is shown as-is */
  const bar=document.createElement('div');bar.className='scrollbar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
  const sp=()=>{const h=R.scrollHeight-innerHeight;bar.style.setProperty('--sp',h>0?(scrollY/h).toFixed(4):0)};addEventListener('scroll',sp,{passive:true});sp();
  const below=e=>e.getBoundingClientRect().top>innerHeight*0.92;   // only animate what is not yet on screen (no flicker)
