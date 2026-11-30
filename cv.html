@@ -1274,7 +1274,7 @@ nav .wrap.lg{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 
 
 /* ===== Water-drop lens (replaces the plain bubble) ===== */
 .menu .drop{z-index:5!important;height:56px!important;margin-top:-28px!important;overflow:hidden;isolation:isolate;
-  background:radial-gradient(130% 100% at 50% 120%,rgba(214,230,252,.55),rgba(250,252,255,.96) 62%)!important;
+  background:radial-gradient(120% 100% at 50% 115%,rgba(120,170,240,.16),rgba(255,255,255,.06) 60%)!important;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 2px 2px -1px #fff,inset 0 -2px 3px -1px rgba(255,255,255,.9),
     inset 5px 0 7px -5px rgba(70,150,255,.55),inset -5px 0 7px -5px rgba(255,110,170,.38),
     inset 0 -10px 14px -10px rgba(31,95,174,.28),0 10px 26px -10px rgba(20,40,80,.38),0 2px 5px rgba(20,40,80,.08)!important}
@@ -1286,6 +1286,23 @@ nav .wrap.lg{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 
 .menu .drop:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;
   background:radial-gradient(60% 50% at 50% 50%,rgba(255,255,255,0) 60%,rgba(255,255,255,.35) 100%);mix-blend-mode:screen}
 .menu a.lift{transform:none!important}
+
+/* dropdown: same glass as the bar, clean items */
+.hsub-in{background:rgba(250,252,255,.66)!important;-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.18);backdrop-filter:blur(16px) saturate(200%) brightness(1.18);
+  border:1px solid rgba(255,255,255,.72)!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),inset 1px 0 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(255,255,255,.45),inset 0 -16px 26px -20px rgba(255,255,255,.8),0 24px 48px -18px rgba(20,40,80,.32),0 3px 10px rgba(20,40,80,.06)!important;padding:7px!important}
+html.lens nav .hsub-in.lg{background:rgba(250,252,255,.72)!important}
+.hsub a{padding:0 14px!important;height:40px!important;justify-content:space-between;font-size:14px;color:#2c3a55!important}
+.hsub a:before{display:none!important}
+.hsub a:after{content:"";width:6px;height:6px;border-top:1.3px solid currentColor;border-right:1.3px solid currentColor;transform:translateX(-4px) rotate(45deg);opacity:0;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.hsub a:hover,.hsub a:focus-visible{background:rgba(255,255,255,.55)!important;color:#0f1b2d!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(20,40,80,.06)}
+.hsub a:hover:after,.hsub a:focus-visible:after{opacity:.55;transform:translateX(0) rotate(45deg)}
+.hsub a.cur{color:#1f5fae!important;font-weight:500}
+.hsub a+a{margin-top:1px}
+/* phone menu: a quiet guide line instead of dashes */
+.msub{margin:0 0 8px 22px!important;padding-left:6px!important;border-left:1px solid #d7e0ec}
+.msheet a.sub{padding-left:14px!important}
+.msheet a.sub:before{display:none!important}
+.msheet a.sub.here{color:#1f5fae;font-weight:500}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CV", "item": "https://srisankaran.github.io/cv.html"}]}</script>
 </head>
@@ -1306,7 +1323,7 @@ nav .wrap.lg{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 
       <a href="contact.html" class="keep">Contact</a>
     </div>
   </div>
-  <div class="hsub" role="menu" aria-label="Home page sections"><div class="hsub-in"><a href="index.html#patent" data-s="patent"><span>Patent</span></a><a href="index.html#about" data-s="about"><span>About</span></a><a href="index.html#news" data-s="news"><span>News</span></a><a href="index.html#experience" data-s="experience"><span>Experience</span></a><a href="index.html#work" data-s="work"><span>Selected Work</span></a><a href="index.html#education" data-s="education"><span>Education</span></a><a href="index.html#expertise" data-s="expertise"><span>Expertise</span></a></div></div>
+  <div class="hsub" role="menu" aria-label="Home page sections"><div class="hsub-in lg" data-blur="7" data-bevel="16" data-depth="34"><a href="index.html#patent" data-s="patent"><span>Patent</span></a><a href="index.html#about" data-s="about"><span>About</span></a><a href="index.html#news" data-s="news"><span>News</span></a><a href="index.html#experience" data-s="experience"><span>Experience</span></a><a href="index.html#work" data-s="work"><span>Selected Work</span></a><a href="index.html#education" data-s="education"><span>Education</span></a><a href="index.html#expertise" data-s="expertise"><span>Expertise</span></a></div></div>
 </nav>
 <div class="msheet" id="msheet" hidden>
   <a href="index.html">Home</a><div class="msub"><a class="sub" href="index.html#patent">Patent</a><a class="sub" href="index.html#about">About</a><a class="sub" href="index.html#news">News</a><a class="sub" href="index.html#experience">Experience</a><a class="sub" href="index.html#work">Selected Work</a><a class="sub" href="index.html#education">Education</a><a class="sub" href="index.html#expertise">Expertise</a></div><a href="gallery.html">Gallery</a><a href="cv.html" aria-current="page" class="here">Curriculum Vitae</a><a href="contact.html">Contact</a>
@@ -1599,7 +1616,11 @@ try{
  const sync=()=>{box.style.width=menu.clientWidth+'px';box.style.height=menu.clientHeight+'px';
    src.forEach((a,i)=>{const c=cl[i];c.style.left=a.offsetLeft+'px';c.style.top=a.offsetTop+'px';c.style.width=a.offsetWidth+'px';c.style.height=a.offsetHeight+'px'});
    const m=/translateX\((-?[\d.]+)px\)/.exec(drop.style.transform||''),x=m?+m[1]:0,w=drop.offsetWidth,h=drop.offsetHeight,top=drop.offsetTop;
-   box.style.left=(-x)+'px';box.style.top=(-top)+'px';box.style.transformOrigin=(x+w/2)+'px '+(top+h/2)+'px';box.style.transform='scale('+M+')'};
+   box.style.left=(-x)+'px';box.style.top=(-top)+'px';box.style.transformOrigin=(x+w/2)+'px '+(top+h/2)+'px';box.style.transform='scale('+M+')';
+   const sm=/scale\(([\d.]+)/.exec(drop.style.transform||''),sx=sm?+sm[1]:1,on=drop.classList.contains('on'),L=x+w/2-w*sx/2+5,R=x+w/2+w*sx/2-5;
+   src.forEach(a=>{const l=L-a.offsetLeft,r=R-a.offsetLeft;
+     if(!on||r<=0||l>=a.offsetWidth){a.style.webkitMaskImage=a.style.maskImage='';return}
+     const g=`linear-gradient(90deg,#000 ${l}px,transparent ${l+7}px,transparent ${r-7}px,#000 ${r}px)`;a.style.webkitMaskImage=a.style.maskImage=g})};
  new MutationObserver(sync).observe(drop,{attributes:true,attributeFilter:['style','class']});
  addEventListener('resize',sync);document.fonts&&document.fonts.ready.then(sync);sync();
 })();
