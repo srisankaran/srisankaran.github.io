@@ -1285,6 +1285,33 @@ nav .wrap.lg{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 
 .item p.org .sep{color:#c9a24f;margin:0 .35em}
 .item p.sup{margin-top:2px;font-family:var(--serif);font-style:italic;font-size:16.5px;color:#1f5fae}
 .item p.org+p:not(.sup),.item p.sup+p{margin-top:12px;line-height:1.75}
+
+/* ===== Home sections dropdown ===== */
+.menu a{white-space:nowrap}.menu a .chev{display:inline-block!important;flex:none}
+.menu a .chev{width:9px;height:6px;margin-left:6px;vertical-align:1px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.menu a[aria-expanded="true"] .chev{transform:rotate(180deg);opacity:.9}
+.hsub{position:absolute;top:calc(100% + 10px);left:0;z-index:12;width:228px;pointer-events:none;opacity:0;transform:translateY(-6px) scale(.985);transform-origin:50% 0;
+  transition:opacity .22s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;visibility:hidden}
+.hsub.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .22s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.hsub:before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.hsub-in{padding:8px;border-radius:20px;background:rgba(250,252,255,.78);-webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.08);backdrop-filter:blur(22px) saturate(190%) brightness(1.08);
+  border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 24px 48px -18px rgba(20,40,80,.35),0 4px 12px rgba(20,40,80,.06)}
+.hsub a{position:relative;display:flex;align-items:center;height:38px;padding:0 14px 0 26px;border-radius:12px;font:400 14px/1 var(--sans);color:#3a475f;text-decoration:none;letter-spacing:.005em;
+  transition:background .25s ease,color .25s ease}
+.hsub a:before{content:"";position:absolute;left:12px;top:50%;width:5px;height:1px;background:#9fb1cb;transition:width .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.hsub a:hover,.hsub a:focus-visible{background:rgba(31,95,174,.08);color:#0f1b2d;outline:none}
+.hsub a:hover:before,.hsub a:focus-visible:before{width:9px;background:#1f5fae}
+.hsub a.cur{color:#1f5fae}.hsub a.cur:before{width:9px;background:#c9a24f}
+.hsub.open a{animation:hsubIn .42s cubic-bezier(.2,.8,.2,1) both}
+.hsub.open a:nth-child(2){animation-delay:.025s}.hsub.open a:nth-child(3){animation-delay:.05s}.hsub.open a:nth-child(4){animation-delay:.075s}.hsub.open a:nth-child(5){animation-delay:.1s}.hsub.open a:nth-child(6){animation-delay:.125s}.hsub.open a:nth-child(7){animation-delay:.15s}
+@keyframes hsubIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hsub.open a{animation:none}}
+@media (max-width:900px){.hsub{display:none}}
+/* phone sheet sub-items */
+.msub{display:grid;margin:-2px 0 6px;padding-left:14px}
+.msheet a.sub{min-height:40px;padding:0 16px 0 18px;font-family:var(--sans);font-size:15px;color:#4a5874;position:relative}
+.msheet a.sub:before{content:"";position:absolute;left:4px;top:50%;width:6px;height:1px;background:#a9b8cf}
+.msheet a.sub.here{color:#1f5fae}.msheet a.sub.here:before{background:#c9a24f;width:9px}
 </style>
 </head>
 <body>
@@ -1298,15 +1325,16 @@ nav .wrap.lg{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 
     <button class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="msheet"><i></i><i></i></button>
     <div class="menu">
       <span class="drop" aria-hidden="true"></span>
-      <a href="#top" aria-current="page" class="here">Home</a>
+      <a href="#top" aria-current="page" class="here">Home<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></a>
       <a href="gallery.html">Gallery</a>
       <a href="cv.html" class="keep">CV</a>
       <a href="contact.html" class="keep">Contact</a>
     </div>
   </div>
+  <div class="hsub" role="menu" aria-label="Home page sections"><div class="hsub-in"><a href="#patent" data-s="patent"><span>Patent</span></a><a href="#about" data-s="about"><span>About</span></a><a href="#news" data-s="news"><span>News</span></a><a href="#experience" data-s="experience"><span>Experience</span></a><a href="#work" data-s="work"><span>Selected Work</span></a><a href="#education" data-s="education"><span>Education</span></a><a href="#expertise" data-s="expertise"><span>Expertise</span></a></div></div>
 </nav>
 <div class="msheet" id="msheet" hidden>
-  <a href="#top" aria-current="page" class="here">Home</a><a href="gallery.html">Gallery</a><a href="cv.html">Curriculum Vitae</a><a href="contact.html">Contact</a>
+  <a href="#top" aria-current="page" class="here">Home</a><div class="msub"><a class="sub" href="#patent">Patent</a><a class="sub" href="#about">About</a><a class="sub" href="#news">News</a><a class="sub" href="#experience">Experience</a><a class="sub" href="#work">Selected Work</a><a class="sub" href="#education">Education</a><a class="sub" href="#expertise">Expertise</a></div><a href="gallery.html">Gallery</a><a href="cv.html">Curriculum Vitae</a><a href="contact.html">Contact</a>
 </div>
 
 <!-- HERO -->
@@ -1708,6 +1736,22 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
  const blks=ab.querySelectorAll('.ab-blk');
  if(!document.documentElement.classList.contains('mo')){blks.forEach(b=>b.classList.add('on'))}
  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px',threshold:.05});blks.forEach(b=>io.observe(b))}
+})();
+</script>
+<script>
+/* Home dropdown: section shortcuts */
+(()=>{const nav=document.querySelector('nav'),p=nav&&nav.querySelector('.hsub');if(!p)return;const home=nav.querySelector('.menu a');if(!home)return;
+ home.setAttribute('aria-haspopup','true');home.setAttribute('aria-expanded','false');let t;
+ const place=()=>{const r=home.getBoundingClientRect(),n=nav.getBoundingClientRect(),w=p.offsetWidth;p.style.left=Math.max(12,Math.min(r.left+r.width/2-n.left-w/2,n.width-w-12))+'px'};
+ const open=()=>{clearTimeout(t);if(getComputedStyle(home).display==='none')return;place();p.classList.add('open');home.setAttribute('aria-expanded','true')};
+ const close=d=>{clearTimeout(t);t=setTimeout(()=>{p.classList.remove('open');home.setAttribute('aria-expanded','false')},d==null?180:d)};
+ [home,p].forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')open()});el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')close()})});
+ home.addEventListener('focus',open);home.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open();p.querySelector('a').focus()}});
+ p.addEventListener('focusout',e=>{if(!p.contains(e.relatedTarget)&&e.relatedTarget!==home)close(0)});home.addEventListener('blur',e=>{if(!p.contains(e.relatedTarget))close(0)});
+ p.addEventListener('click',e=>{if(e.target.closest('a'))close(0)});addEventListener('keydown',e=>{if(e.key==='Escape')close(0)});addEventListener('resize',()=>{if(p.classList.contains('open'))place()});
+ const items=[...p.querySelectorAll('a[href^="#"]')];if(items.length&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)items.forEach(a=>a.classList.toggle('cur',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  items.forEach(a=>{const el=document.getElementById(a.dataset.s);el&&io.observe(el)});addEventListener('scroll',()=>{if(scrollY<200)items.forEach(a=>a.classList.remove('cur'))},{passive:true})}
 })();
 </script>
 </body>
