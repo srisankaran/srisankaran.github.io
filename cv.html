@@ -1160,6 +1160,40 @@ nav{view-transition-name:site-nav}
 .sheet .pv{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
 .sheet canvas{z-index:1}
 .sheet .pno,.sheet .lnk{z-index:3}
+
+/* ===== document card (replaces the blue panel) ===== */
+.cvstage{max-width:none;margin:0;padding:0!important;background:#fff!important;border:1px solid #e3e9f2!important;border-radius:14px!important;overflow:clip;
+  box-shadow:0 1px 2px rgba(22,38,74,.05),0 24px 60px -32px rgba(22,38,74,.32)!important}
+.cvbar{position:sticky;top:76px;z-index:5;max-width:none;margin:0;padding:0 14px!important;height:52px;background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #e9eef5}
+.cvbar-in{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:2px!important}
+.cvpg{font-size:13px!important;color:#5d7396!important;letter-spacing:.02em}
+.cvpg b{color:#16264a}
+.cvz{height:34px!important;min-width:34px!important;border-radius:8px!important;color:#2b3f63!important}
+.cvz:hover{background:#f1f5fb!important;color:#16264a!important}
+.cvzv{font-size:12.5px!important;color:#5d7396!important}
+.cvdoc{padding:0!important;background:#fff}
+.cvpages{gap:0!important}
+.sheet{border-radius:0!important;box-shadow:none!important}
+.sheet .pno{display:none!important}
+.cvpages .sheet.cur{animation-duration:.5s!important}
+@keyframes pgin{from{opacity:0}to{opacity:1}}@keyframes pgback{from{opacity:0}to{opacity:1}}
+/* footer strip */
+.cvpager{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:0!important;padding:0 10px;height:54px;border-top:1px solid #e9eef5;background:#fff}
+.cvpager .cvside{position:static!important;transform:none!important;height:36px!important;min-width:0!important;padding:0 12px!important;border:0!important;border-radius:8px!important;
+  background:none!important;color:#2b3f63!important;font:500 13.5px/1 var(--sans)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:6px!important}
+.cvpager .cvside svg{width:16px!important;height:16px!important}
+.cvpager .cvside:hover{background:#f1f5fb!important;color:#1f5fae!important;transform:none!important}
+.cvpager .cvside[hidden]{display:inline-flex!important;visibility:hidden}
+.cvpager .cvside.next span{order:-1!important;display:inline!important}
+.cvpager .cvside.prev span{display:inline!important}
+.cvpn{font-size:12.5px;color:#8a9bb6;letter-spacing:.08em;font-variant-numeric:tabular-nums lining-nums}
+.cvhint{display:none!important}
+@media (max-width:720px){
+  .cvstage{border-radius:10px!important;margin-inline:-4px}
+  .cvbar{top:68px;height:48px;padding:0 6px!important}
+  .cvpager{height:50px;padding:0 4px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CV", "item": "https://srisankaran.github.io/cv.html"}]}</script>
 </head>
@@ -1214,7 +1248,7 @@ nav{view-transition-name:site-nav}
         </div>
       </div>
       <div class="cvdoc" id="cvdoc"><div class="cvpages" id="cvpages"><div class="sheet ld cur pre" data-n="1" role="img" aria-label="CV page 1" style="width:min(100%,1000px);aspect-ratio:595.32/841.92"><img class="pv" src="files/cv-p1.webp?v=6" width="1400" height="1980" alt="" fetchpriority="high" decoding="async" onload="this.parentNode.classList.remove('ld')"><span class="pno" aria-hidden="true">1 / 2</span></div><div class="sheet ld pre" data-n="2" role="img" aria-label="CV page 2" aria-hidden="true" style="width:min(100%,1000px);aspect-ratio:595.32/841.92"><img class="pv" src="files/cv-p2.webp?v=6" width="1400" height="1980" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.remove('ld')"><span class="pno" aria-hidden="true">2 / 2</span></div></div></div>
-      <div class="cvpager"><button type="button" class="cvside prev" id="sprev" aria-label="Previous page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>Previous</span></button><button type="button" class="cvside next" id="snext" aria-label="Next page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg><span>Next page</span></button></div>
+      <div class="cvpager"><button type="button" class="cvside prev" id="sprev" aria-label="Previous page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>Previous</span></button><span class="cvpn" id="cvpn">1 / 2</span><button type="button" class="cvside next" id="snext" aria-label="Next page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg><span>Next page</span></button></div>
       <p class="cvhint">Pinch or tap + to zoom · swipe for the next page</p>
       <div class="cvfall"><p>The preview couldn’t load here. You can still read it below, or download it.</p><iframe src="files/Sri_Sankaran_CV.pdf?v=6" title="Sri Sankaran CV (PDF)" loading="lazy"></iframe></div>
     </section>
@@ -1373,7 +1407,7 @@ $('cvprint').addEventListener('click',()=>{const safari=/^((?!chrome|android|cri
 
 /* pager works straight away on the preview images */
 let cur0=0;{const S=()=>[...pages.querySelectorAll('.sheet')];const pre=n=>{const s=S();n=Math.max(0,Math.min(s.length-1,n));if(n===cur0)return;pages.classList.toggle('back',n<cur0);
-  s.forEach((x,i)=>{x.classList.toggle('cur',i===n);x.setAttribute('aria-hidden',i!==n)});cur0=n;pg.innerHTML='Page <b>'+(n+1)+'</b> of '+s.length;
+  s.forEach((x,i)=>{x.classList.toggle('cur',i===n);x.setAttribute('aria-hidden',i!==n)});cur0=n;pg.innerHTML='Page <b>'+(n+1)+'</b> of '+s.length;$('cvpn').textContent=(n+1)+' / '+s.length;
   $('pprev').disabled=n===0;$('pnext').disabled=n===s.length-1;$('sprev').hidden=n===0;$('snext').hidden=n===s.length-1};
  pg.innerHTML='Page <b>1</b> of '+S().length;$('snext').hidden=S().length<2;
  $('pprev').onclick=$('sprev').onclick=()=>pre(cur0-1);$('pnext').onclick=$('snext').onclick=()=>pre(cur0+1)}
@@ -1421,7 +1455,7 @@ try{
   const render=()=>{const w=lay(),g=++gen;[P[cur],...P.filter((_,i)=>i!==cur)].reduce((q,p)=>q.then(()=>g===gen&&draw(p,w,g)),Promise.resolve())};
   const show=(n,dir)=>{n=Math.max(0,Math.min(N-1,n));if(n===cur&&dir)return;pages.classList.toggle('back',dir<0);
     P.forEach((p,i)=>{p.s.classList.toggle('cur',i===n);p.s.setAttribute('aria-hidden',i!==n)});cur=n;
-    pg.innerHTML='Page <b>'+(n+1)+'</b> of '+N;$('pprev').disabled=n===0;$('pnext').disabled=n===N-1;
+    pg.innerHTML='Page <b>'+(n+1)+'</b> of '+N;$('cvpn').textContent=(n+1)+' / '+N;$('pprev').disabled=n===0;$('pnext').disabled=n===N-1;
     $('sprev').hidden=n===0;$('snext').hidden=n===N-1;
     if(dir){const r=stage.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-(matchMedia('(max-width:720px)').matches?70:84),behavior:'smooth'});doc.scrollLeft=0}
     render()};
