@@ -1502,7 +1502,7 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
 /* Home dropdown: section shortcuts */
 (()=>{const nav=document.querySelector('nav'),p=nav&&nav.querySelector('.hsub');if(!p)return;const home=nav.querySelector('.menu a');if(!home)return;
  home.setAttribute('aria-haspopup','true');home.setAttribute('aria-expanded','false');let t;
- const place=()=>{const r=home.getBoundingClientRect(),n=nav.getBoundingClientRect(),w=p.offsetWidth;p.style.left=Math.max(12,Math.min(r.left+r.width/2-n.left-w/2,n.width-w-12))+'px'};
+ const place=()=>{const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,r=home.getBoundingClientRect(),n=nav.getBoundingClientRect(),w=p.offsetWidth,c=(r.left+r.width/2-n.left)/z;p.style.left=Math.max(12,Math.min(c-w/2,n.width/z-w-12))+'px'};
  const open=()=>{clearTimeout(t);if(getComputedStyle(home).display==='none')return;place();p.classList.add('open');home.setAttribute('aria-expanded','true')};
  const close=d=>{clearTimeout(t);t=setTimeout(()=>{p.classList.remove('open');home.setAttribute('aria-expanded','false')},d==null?180:d)};
  [home,p].forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')open()});el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')close()})});
