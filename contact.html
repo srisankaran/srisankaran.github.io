@@ -1231,6 +1231,14 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
 .csend{height:48px!important;padding:0 26px!important;font-size:14.5px!important;letter-spacing:.01em;box-shadow:0 14px 28px -18px rgba(22,38,74,.7)!important}
 .chint{font-size:12.5px;color:#7d8aa0;max-width:260px;line-height:1.5}
 @media (max-width:720px){.frow{grid-template-columns:1fr}.clabel{font-size:24px!important}.compose{margin-top:28px!important}.chint{max-width:none}}
+/* web3forms version: optional tags, inline error, busy state */
+.compose .fl>span .opt{font-style:normal;font-size:.82em;color:#9aa6b8;margin-left:6px}
+.cerrmsg{margin:14px 0 0;font-size:13.5px;line-height:1.55;color:#b2433d}
+.cerrmsg[hidden]{display:none}
+.csend.busy{opacity:.85;cursor:progress}
+.csend.busy svg{animation:csbusy 1s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes csbusy{0%{transform:translateX(0);opacity:1}60%{transform:translateX(10px);opacity:0}61%{transform:translateX(-8px);opacity:0}100%{transform:translateX(0);opacity:1}}
+.chint{max-width:none!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://srisankaran.github.io/contact.html"}]}</script>
 </head>
@@ -1278,8 +1286,8 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
       <form class="compose" id="compose" novalidate>
         <div class="chead"><h3 class="clabel">Send a message</h3></div>
         <div class="frow">
-          <label class="field fl"><input type="text" name="name" autocomplete="name" placeholder=" "><span>Your name</span><i aria-hidden="true"></i></label>
-          <label class="field fl"><input type="email" name="email" autocomplete="email" inputmode="email" placeholder=" "><span>Email address</span><i aria-hidden="true"></i></label>
+          <label class="field fl"><input type="text" name="name" autocomplete="name" placeholder=" "><span>Name <em class="opt">optional</em></span><i aria-hidden="true"></i></label>
+          <label class="field fl"><input type="email" name="email" autocomplete="email" inputmode="email" placeholder=" "><span>Email <em class="opt">optional, for a reply</em></span><i aria-hidden="true"></i></label>
         </div>
         <div class="field fl fsel" id="fsel">
           <input type="hidden" name="topic" value="Research collaboration">
@@ -1289,20 +1297,11 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
         </div>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="field fl"><textarea name="msg" rows="2" placeholder=" "></textarea><span>Message</span><i aria-hidden="true"></i></label>
-        <div class="crow"><button type="submit" class="csend">Open in your email app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint">Opens a draft to srisankaran@iitb.ac.in</span></div>
-
-        <div class="cpick" id="cpick" hidden>
-          <div class="cpick-h">Send it with</div>
-          <button type="button" class="cpick-o cpick-direct" data-via="direct"><span class="cpd-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></span><span><b>Send directly</b><small>Goes straight to my inbox, no email app needed</small></span></button>
-          <div class="cpick-sep" aria-hidden="true"><span>or open a draft in</span></div>
-          <a class="cpick-o" data-via="gmail" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 6.5V18a2 2 0 0 0 2 2h3V10.6l5 3.7 5-3.7V20h3a2 2 0 0 0 2-2V6.5l-2.6-1.9L12 9.6 4.6 4.6 2 6.5z" opacity=".95"/><path fill="#EA4335" d="M7 10.6 12 14.3l5-3.7V5.2L12 9 7 5.2z"/></svg><span><b>Gmail</b><small>Opens in your browser</small></span></a>
-          <a class="cpick-o" data-via="outlook" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#0F6CBD"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span><b>Outlook</b><small>Outlook.com or Microsoft 365</small></span></a>
-          <a class="cpick-o" data-via="app" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg><span><b>Email app</b><small>Apple Mail, Outlook desktop, Thunderbird…</small></span></a>
-          <button type="button" class="cpick-o" data-via="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span><b>Copy message</b><small>Paste it into any email to srisankaran@iitb.ac.in</small></span></button>
-        </div>
+        <div class="crow"><button type="submit" class="csend"><span class="cs-t">Send message</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint" id="chint">Leave your email blank to write anonymously.</span></div>
+        <p class="cerrmsg" id="cerrmsg" role="alert" hidden></p>
         <div class="csent" id="csent" hidden role="status" aria-live="polite">
           <span class="cs-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-          <b>Message sent.</b><span>Thank you. I’ll reply to <em id="cs-to"></em> soon.</span>
+          <b>Message sent.</b><span id="cs-note">Thank you for writing.</span>
           <button type="button" class="cs-again" id="cs-again">Write another</button>
         </div>
       </form>
@@ -1461,58 +1460,45 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 /* live local time in Mumbai */
 {const el=document.getElementById('ctime');if(el){const f=new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'});const tick=()=>{el.textContent=f.format(new Date()).replace(/\s?(am|pm)$/i,m=>' '+m.trim().toUpperCase())+' IST'};tick();setInterval(tick,30000)}}
 /* message composer: on phones it opens the mail app; on computers it offers Gmail, Outlook, the mail app or copying */
-{const f=document.getElementById('compose');if(f){const chips=[...f.querySelectorAll('.tchip')],pick=document.getElementById('cpick'),send=f.querySelector('.csend'),hint=f.querySelector('.chint');
- const TO='srisankaran@iitb.ac.in';
- chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c)})}));
- const draft=()=>{const topic=f.elements.topic.value,name=f.elements.name.value.trim(),msg=f.elements.msg.value.trim();
-   return {subject:topic+(name?' — '+name:''),body:(msg||'')+(name?'\n\n'+name:'')}};
- const urls=d=>{const s=encodeURIComponent(d.subject),b=encodeURIComponent(d.body),to=encodeURIComponent(TO);return {
-   gmail:'https://mail.google.com/mail/?view=cm&fs=1&to='+to+'&su='+s+'&body='+b,
-   outlook:'https://outlook.office.com/mail/deeplink/compose?to='+to+'&subject='+s+'&body='+b,
-   app:'mailto:'+TO+'?subject='+s+'&body='+b}};
- const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
- send.firstChild.textContent='Send message';if(hint)hint.textContent='Delivered straight to my inbox, or opened in your own email.';send.setAttribute('aria-haspopup','true');send.setAttribute('aria-expanded','false');
- const open=()=>{const u=urls(draft());pick.querySelectorAll('[data-via]').forEach(o=>{if(u[o.dataset.via])o.href=u[o.dataset.via]});pick.hidden=false;send.setAttribute('aria-expanded','true');requestAnimationFrame(()=>pick.classList.add('show'));pick.querySelector('.cpick-o').focus({preventScroll:true})};
- const close=()=>{pick.classList.remove('show');send.setAttribute('aria-expanded','false');setTimeout(()=>{if(!pick.classList.contains('show'))pick.hidden=true},200)};
- f.addEventListener('submit',e=>{e.preventDefault();pick.hidden?open():close()});
- /* send directly: delivered by FormSubmit to the inbox, no email app needed */
- const sent=document.getElementById('csent'),fld=n=>f.elements[n].closest('.field');
+{const f=document.getElementById('compose');if(f){
+ /* Web3Forms: the access key is public by design (it only lets this form email its owner) */
+ const KEY='63b7787c-831b-4ccc-995a-1ac55643bbc3',API='https://api.web3forms.com/submit';
+ const send=f.querySelector('.csend'),label=send.querySelector('.cs-t'),err=document.getElementById('cerrmsg'),sent=document.getElementById('csent'),note=document.getElementById('cs-note');
+ const fld=n=>f.elements[n].closest('.field');
  const bad=(n,on)=>{const l=fld(n);l.classList.toggle('bad',on);if(on)f.elements[n].addEventListener('input',()=>l.classList.remove('bad'),{once:true})};
- const direct=async o=>{const email=f.elements.email.value.trim(),msg=f.elements.msg.value.trim(),okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-   bad('msg',!msg);bad('email',!okE);const sm=o.querySelector('small');
-   if(!msg||!okE){sm.textContent=!msg?'Write a short message first':'Add your email so I can reply';sm.classList.add('cerr');close();(!msg?f.elements.msg:f.elements.email).focus();
-     setTimeout(()=>{sm.textContent='Goes straight to my inbox, no email app needed';sm.classList.remove('cerr')},3200);return}
-   if(o.classList.contains('busy'))return;o.classList.add('busy');sm.classList.remove('cerr');sm.textContent='Sending…';
-   const d=draft(),name=f.elements.name.value.trim();
-   const fd=new FormData();Object.entries({name:name||'(not given)',email,topic:f.elements.topic.value,message:msg,
-     _subject:'Website: '+d.subject,_replyto:email,_template:'table',_captcha:'false',_honey:f.elements._honey.value}).forEach(([k,v])=>fd.append(k,v));
-   const done=()=>{document.getElementById('cs-to').textContent=email;close();f.classList.add('sent');sent.hidden=false;f.reset();const v=f.querySelector('.fsel-v');if(v)v.textContent='Research collaboration'};
-   /* fallback: an ordinary form post into a hidden frame (not subject to CORS, so shields and bot checks don't block it) */
-   const viaFrame=()=>new Promise(res=>{const n='fsx'+Date.now(),fr=document.createElement('iframe');fr.name=n;fr.hidden=true;fr.setAttribute('aria-hidden','true');document.body.appendChild(fr);
-     const fm=document.createElement('form');fm.method='POST';fm.action='https://formsubmit.co/'+TO;fm.target=n;fm.hidden=true;for(const [k,v] of fd.entries()){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.appendChild(i)}
-     document.body.appendChild(fm);let fin=false;const end=ok=>{if(fin)return;fin=true;res(ok);setTimeout(()=>{fm.remove();fr.remove()},4000)};fr.addEventListener('load',()=>end(true));setTimeout(()=>end(false),15000);fm.submit()});
-   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
-     /* FormData (not JSON) keeps this a "simple" request: no CORS preflight to fail */
-     const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ctl.signal});clearTimeout(tm);
+ const showErr=m=>{err.textContent=m;err.hidden=!m};
+ const payload=()=>{const name=f.elements.name.value.trim(),email=f.elements.email.value.trim(),topic=f.elements.topic.value,msg=f.elements.msg.value.trim();
+   const d={access_key:KEY,subject:'Website: '+topic+(name?' — '+name:''),from_name:name||'Anonymous visitor',topic,message:msg,name:name||'(not given)',botcheck:f.elements._honey.value};
+   if(email){d.email=email;d.replyto=email}return d};
+ const viaFrame=d=>new Promise(res=>{const n='w3f'+Date.now(),fr=document.createElement('iframe');fr.name=n;fr.hidden=true;document.body.appendChild(fr);
+   const fm=document.createElement('form');fm.method='POST';fm.action=API;fm.target=n;fm.hidden=true;
+   Object.entries(d).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;fm.appendChild(i)});
+   document.body.appendChild(fm);let fin=false;const end=ok=>{if(fin)return;fin=true;res(ok);setTimeout(()=>{fm.remove();fr.remove()},4000)};
+   fr.addEventListener('load',()=>{try{if(fr.contentWindow.location.href==='about:blank')return}catch(_){}end(true)});setTimeout(()=>end(false),15000);fm.submit()});
+ const done=email=>{note.textContent=email?'Thank you. I’ll reply to '+email+' soon.':'Thank you. Your message has reached me.';
+   f.classList.add('sent');sent.hidden=false;f.reset();const v=f.querySelector('.fsel-v');if(v)v.textContent='Research collaboration';f.elements.topic.value='Research collaboration';
+   f.querySelectorAll('.fsel-list li').forEach((o,i)=>o.setAttribute('aria-selected',i===0));const ta=f.querySelector('textarea');if(ta)ta.style.height=''};
+ f.addEventListener('submit',async e=>{e.preventDefault();showErr('');
+   const email=f.elements.email.value.trim(),msg=f.elements.msg.value.trim(),okE=!email||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+   bad('msg',!msg);bad('email',!okE);
+   if(!msg){showErr('Please write a message first.');f.elements.msg.focus();return}
+   if(!okE){showErr('That email address doesn’t look right. Fix it, or leave it blank to stay anonymous.');f.elements.email.focus();return}
+   if(send.classList.contains('busy'))return;send.classList.add('busy');send.disabled=true;label.textContent='Sending…';
+   const d=payload();
+   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+     const fd=new FormData();Object.entries(d).forEach(([k,v])=>fd.append(k,v));
+     /* FormData keeps this a simple request (no CORS preflight to be blocked) */
+     const r=await fetch(API,{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ctl.signal});clearTimeout(tm);
      const j=await r.json().catch(()=>({}));
-     if(!r.ok||String(j.success)==='false'){const e=new Error(j.message||('HTTP '+r.status));e.server=true;throw e}
-     done()}
-   catch(err){console.warn('Direct send failed:',err);const m=String(err&&err.message||'');
-     if(!err.server){sm.textContent='Sending…';if(await viaFrame()){done();return}}
-     sm.textContent=/activat/i.test(m)?'Direct sending is being switched on. For now, please use Gmail or your email app below.'
-       :err.server?'Couldn’t send just now ('+m.slice(0,80)+'). Try Gmail or your email app below.'
-       :'Couldn’t reach the mail service from this browser. Try Gmail or your email app below.';sm.classList.add('cerr')}
-   finally{o.classList.remove('busy');setTimeout(()=>{if(!sm.classList.contains('cerr'))sm.textContent='Goes straight to my inbox, no email app needed'},400)}};
- document.getElementById('cs-again').addEventListener('click',()=>{f.classList.remove('sent');sent.hidden=true;f.elements.name.focus()});
- pick.addEventListener('click',async e=>{const o=e.target.closest('[data-via]');if(!o)return;
-   if(o.dataset.via==='direct'){e.preventDefault();direct(o);return}
-   if(o.dataset.via==='copy'){e.preventDefault();const d=draft(),txt='To: '+TO+'\nSubject: '+d.subject+'\n\n'+d.body;
-     try{await navigator.clipboard.writeText(txt)}catch(_){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(__){}ta.remove()}
-     const sm=o.querySelector('small'),old=sm.textContent;sm.textContent='Copied: paste it into a new email';setTimeout(()=>{sm.textContent=old;close()},1600);return}
-   setTimeout(close,150)});
- document.addEventListener('click',e=>{if(!pick.hidden&&!pick.contains(e.target)&&!send.contains(e.target))close()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pick.hidden){close();send.focus()}});
-}}
+     if(!r.ok||j.success===false){const x=new Error(j.message||('HTTP '+r.status));x.server=true;throw x}
+     done(email)}
+   catch(x){console.warn('Send failed:',x);
+     if(!x.server&&await viaFrame(d)){done(email)}
+     else showErr('Sorry, the message couldn’t be sent just now. Please try again, or email srisankaran@iitb.ac.in directly.')}
+   finally{send.classList.remove('busy');send.disabled=false;label.textContent='Send message'}});
+ document.getElementById('cs-again').addEventListener('click',()=>{f.classList.remove('sent');sent.hidden=true;f.elements.msg.focus()});
+ }}
+
 </script>
 <script>
 /* ===== Motion: reveal sections as they scroll into view, with a gentle stagger ===== */
