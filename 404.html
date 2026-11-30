@@ -1131,6 +1131,29 @@ nav{view-transition-name:site-nav}
 @keyframes vt-out{to{opacity:0;transform:translateY(-10px) scale(.995);filter:blur(3px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+:root{--z:1;--vh:calc(1vh / var(--z))}
+@supports (height:1svh){:root{--vh:calc(1svh / var(--z))}}
+html{zoom:1!important}
+/* fit the whole 404 in one screen on laptops / landscape */
+@media (min-width:861px){
+  .nf{min-height:calc(100 * var(--vh));min-height:100svh;padding:max(88px,calc(56px + calc(5 * var(--vh)))) 0 max(20px,calc(3.5 * var(--vh)));box-sizing:border-box}
+  .nf-big{font-size:clamp(84px,min(15vw,calc(21 * var(--vh))),300px);margin:min(14px,calc(1.4 * var(--vh))) 0 min(6px,.calc(6 * var(--vh)))}
+  .nf h1{font-size:clamp(28px,min(4.2vw,calc(5.6 * var(--vh))),72px)}
+  .nf-p{font-size:clamp(16px,min(1.5vw,calc(2.5 * var(--vh))),28px);margin-top:min(18px,calc(1.8 * var(--vh)));line-height:1.45}
+  .nf-log{margin-top:min(24px,calc(2.6 * var(--vh)));padding:min(16px,calc(1.8 * var(--vh))) 18px;font-size:clamp(12.5px,calc(1.7 * var(--vh)),13.5px)}
+  .nf-log h2{margin-bottom:min(10px,calc(1.1 * var(--vh)))}
+  .nf-log dl{gap:min(7px,.calc(8 * var(--vh))) 16px}
+  .nf-act{margin-top:min(28px,calc(3 * var(--vh)))}
+  .nf-home{height:clamp(44px,calc(6 * var(--vh)),52px)}
+  .nf-fig{width:min(100%,700px,calc(64 * var(--vh)))}
+}
+
+@media (min-width:861px) and (max-height:760px){
+  .nf-log dl{grid-template-columns:auto 1fr auto 1fr;column-gap:14px}
+  .nf-log{max-width:560px}
+  .nf-p{max-width:34em}
+}
 </style>
 </head>
 <body>
