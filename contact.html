@@ -1157,7 +1157,7 @@ nav .wrap.lg{border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 
 .msheet a.sub.here{color:#1f5fae}.msheet a.sub.here:before{background:#c9a24f;width:9px}
 
 /* ===== Water-drop lens (replaces the plain bubble) ===== */
-.menu .drop{z-index:5!important;height:56px!important;margin-top:-28px!important;overflow:hidden;isolation:isolate;
+.menu .drop{z-index:5!important;height:44px!important;margin-top:-22px!important;overflow:hidden;isolation:isolate;
   background:radial-gradient(120% 100% at 50% 115%,rgba(120,170,240,.16),rgba(255,255,255,.06) 60%)!important;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 2px 2px -1px #fff,inset 0 -2px 3px -1px rgba(255,255,255,.9),
     inset 5px 0 7px -5px rgba(70,150,255,.55),inset -5px 0 7px -5px rgba(255,110,170,.38),
@@ -1342,21 +1342,29 @@ if(drop&&matchMedia('(min-width:721px)').matches){
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let goTo=function(a){if(!a)return;
     /* offsetLeft/offsetWidth are in CSS pixels, so this stays correct when the page is zoomed */
-    target=a.offsetLeft-6;tw=Math.round(a.offsetWidth+12);
+    target=a.offsetLeft-2;tw=Math.round(a.offsetWidth+4);
     if(!drop.classList.contains('on')){x=target;w=tw;drop.style.width=w+'px';drop.classList.add('on')}
     if(!raf){lastT=performance.now();raf=requestAnimationFrame(step)}};
   function step(now){
     const dt=Math.min(.032,(now-lastT)/1000);lastT=now;
     if(reduce){x=target;v=0}else{const k=210,c=17;v+=(-(x-target)*k-v*c)*dt;x+=v*dt}
     if(Math.abs(tw-w)>.5){w+= (tw-w)*Math.min(1,dt*18);drop.style.width=Math.round(w)+'px'}
-    const s=Math.min(.42,Math.abs(v)/1400);            /* stretch with speed */
+    const s=Math.min(.22,Math.abs(v)/2200);            /* stretch with speed */
     const wob=Math.sin(now/55)*Math.min(.05,Math.abs(v)/9000);
     drop.style.transform=`translateX(${x}px) scale(${1+s},${1-s*.55+wob})`;
     if(Math.abs(x-target)<.3&&Math.abs(v)<2&&Math.abs(tw-w)<.6){drop.style.transform=`translateX(${target}px)`;raf=0;return}
     raf=requestAnimationFrame(step)}
   let cur=null;const lift=a=>{if(cur)cur.classList.remove('lift');cur=a;if(a)a.classList.add('lift')};
   const _go=goTo;goTo=a=>{_go(a);lift(a)};
-  links.forEach(a=>a.addEventListener('mouseenter',()=>goTo(a)));
+  /* follow the pointer continuously; width eases to the item underneath */
+  menu.addEventListener('mousemove',e=>{const r=menu.getBoundingClientRect(),mx=e.clientX-r.left;
+    let near=links[0],d=1e9;links.forEach(a=>{const c=a.offsetLeft+a.offsetWidth/2,dd=Math.abs(mx-c);if(dd<d){d=dd;near=a}});
+    tw=Math.round(near.offsetWidth+4);const first=links[0],last=links[links.length-1];
+    const lo=first.offsetLeft-2,hi=last.offsetLeft+last.offsetWidth+2-tw;
+    target=Math.max(lo,Math.min(hi,mx-tw/2));
+    if(!drop.classList.contains('on')){x=target;w=tw;drop.style.width=w+'px';drop.classList.add('on')}
+    lift(near);if(!raf){lastT=performance.now();raf=requestAnimationFrame(step)}});
+  links.forEach(a=>a.addEventListener('focus',()=>goTo(a)));
   menu.addEventListener('mouseleave',()=>{if(active)goTo(active);else{drop.classList.remove('on');lift(null)}});
   /* follow the section on screen */
   const map={};
@@ -1496,7 +1504,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 (()=>{const menu=document.querySelector('.menu'),drop=menu&&menu.querySelector('.drop');if(!drop)return;
  const box=document.createElement('div');box.className='lens-txt';box.setAttribute('aria-hidden','true');
  menu.querySelectorAll(':scope > a').forEach(a=>{const c=a.cloneNode(true);['href','aria-current','aria-haspopup','aria-expanded','id'].forEach(k=>c.removeAttribute(k));c.classList.remove('lift','here');c.tabIndex=-1;box.appendChild(c)});
- drop.appendChild(box);const M=1.16;
+ drop.appendChild(box);const M=1.12;
  const src=[...menu.querySelectorAll(':scope > a')],cl=[...box.children];
  const sync=()=>{box.style.width=menu.clientWidth+'px';box.style.height=menu.clientHeight+'px';
    src.forEach((a,i)=>{const c=cl[i];c.style.left=a.offsetLeft+'px';c.style.top=a.offsetTop+'px';c.style.width=a.offsetWidth+'px';c.style.height=a.offsetHeight+'px'});
