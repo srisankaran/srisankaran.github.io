@@ -1362,6 +1362,13 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
 .xl:hover{border-color:#bcd0ea;box-shadow:0 22px 40px -26px rgba(20,40,80,.35);transform:translateY(-2px)}
 .xl:hover svg{transform:translateX(4px)}
 @media (max-width:720px){.xlinks{grid-template-columns:1fr;gap:12px}.xl{padding:22px 56px 22px 22px}}
+
+.xlinks{grid-template-columns:repeat(6,1fr)!important}
+.xlinks .xl{grid-column:span 3}
+.xlinks .xl.xs{grid-column:span 2}
+.xl.xs .xl-k{font-size:clamp(23px,2vw,27px)}
+@media (max-width:900px){.xlinks .xl,.xlinks .xl.xs{grid-column:span 3}.xlinks .xl.xs:last-child{grid-column:1/-1}}
+@media (max-width:720px){.xlinks{grid-template-columns:1fr!important}.xlinks .xl,.xlinks .xl.xs,.xlinks .xl.xs:last-child{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -1492,6 +1499,9 @@ html.lens nav .hsub-in.lg{background:rgba(250,252,255,.32)!important}
     <div class="xlinks reveal">
       <a class="xl" href="research.html"><span class="xl-k">Research</span><span class="xl-t">Selected work, expertise and recognition</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="xl" href="experience.html"><span class="xl-k">Experience</span><span class="xl-t">Research positions, education and training</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="xl xs" href="gallery.html"><span class="xl-k">Gallery</span><span class="xl-t">Moments from the lab</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="xl xs" href="cv.html"><span class="xl-k">CV</span><span class="xl-t">View or download</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="xl xs" href="contact.html"><span class="xl-k">Contact</span><span class="xl-t">Get in touch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
