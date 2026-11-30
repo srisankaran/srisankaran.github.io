@@ -1163,17 +1163,14 @@ html .hero .cutout-wrap.reveal{opacity:1!important;transform:none!important;tran
   .hwaves{animation-duration:22s!important}
 }
 
-/* ===== smooth page-to-page transitions (Chrome, Edge, Safari 18+; others just load normally) ===== */
+/* ===== page-to-page transitions: the new page fades in over the old one, so the menu bar (identical on both) never flickers ===== */
 @view-transition{navigation:auto}
-nav>.wrap{view-transition-name:site-nav}
-::view-transition-group(site-nav){animation-duration:.55s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:no-preference){
-  ::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,1,1) both}
-  ::view-transition-new(root){animation:vt-in .7s cubic-bezier(.16,1,.3,1) .08s both}
+  ::view-transition-old(root){animation:none}
+  ::view-transition-new(root){animation:vt-in .34s cubic-bezier(.33,0,.2,1) both}
 }
-@keyframes vt-out{to{opacity:0;transform:translateY(-10px) scale(.995);filter:blur(3px)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@keyframes vt-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 /* ===== glassier menu bar ===== */
 html.lens nav .lg{background:rgba(250,252,255,.36)!important}
@@ -1184,7 +1181,6 @@ nav .wrap.lg:before{content:"";position:absolute;inset:0;z-index:-1;border-radiu
   background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 62%),
              radial-gradient(120% 140% at 12% -30%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
 /* ===== iPhone / Safari / Firefox: no live bending, so build thick glass from layers ===== */
-html:not(.lens) nav>.wrap{view-transition-name:none}
 html:not(.lens) nav .wrap.lg{position:relative;z-index:0;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:not(.lens) nav .wrap.lg>.gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
 /* body of the glass: clear, bright, a little blur */
@@ -1232,6 +1228,13 @@ html.navdark .mbtn i{background:#f2f5fb}
 nav .brand .brand-logo{color:#1d4e96}
 html.navdark nav .brand .brand-logo{color:#fff}
 .brand-logo{background-color:currentColor;-webkit-mask:url(images/iitb-logo.svg) center/contain no-repeat;mask:url(images/iitb-logo.svg) center/contain no-repeat}
+
+/* ===== bubble: clean glass pill, no highlight strip ===== */
+.menu .drop:before{left:6%!important;right:6%!important;width:auto!important;top:1px!important;height:60%!important;filter:none!important;opacity:1!important;border-radius:999px 999px 50% 50%/999px 999px 100% 100%!important;
+  background:radial-gradient(120% 90% at 50% -10%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)!important}
+html.navdark .menu .drop{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -6px 12px -8px rgba(0,0,0,.25),0 8px 18px -10px rgba(0,0,0,.6)!important}
+html.navdark .menu .drop:before{background:radial-gradient(120% 90% at 50% -10%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)!important}
 </style>
 </head>
 <body>
