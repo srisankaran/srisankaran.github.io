@@ -1232,6 +1232,9 @@ html.navdark nav .brand .brand-logo{color:#fff}
 html.navdark .menu .drop{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08))!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -6px 12px -8px rgba(0,0,0,.25),0 8px 18px -10px rgba(0,0,0,.6)!important}
 html.navdark .menu .drop:before{background:radial-gradient(120% 90% at 50% -10%,rgba(255,255,255,.18),rgba(255,255,255,0) 70%)!important}
+
+/* menu words stay readable on any background without changing colour */
+.menu a,nav .brand span{text-shadow:0 0 1px rgba(255,255,255,.9),0 0 8px rgba(255,255,255,.85),0 0 14px rgba(255,255,255,.6)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CV", "item": "https://srisankaran.github.io/cv.html"}]}</script>
 </head>
@@ -1509,14 +1512,6 @@ try{
   const setZ=z=>{const keep=doc.scrollLeft/(doc.scrollWidth||1);zoom=z;lay();doc.scrollLeft=keep*doc.scrollWidth;clearTimeout(rt);rt=setTimeout(render,120)};
   $('zin').onclick=()=>setZ(Z.find(z=>z>zoom+1e-3)||zoom);$('zout').onclick=()=>setZ([...Z].reverse().find(z=>z<zoom-1e-3)||zoom);$('zfit').onclick=()=>setZ(1);
 }catch(e){console.error(e);stage.classList.add('fail')}
-</script>
-<script>
-/* menu bar turns to dark glass while it sits over a dark area */
-(()=>{const bar=document.querySelector('nav>.wrap');if(!bar)return;const R=document.documentElement,S='.phl-card,.contact,footer,[data-nav-dark]';let raf=0;
- const chk=()=>{raf=0;const r=bar.getBoundingClientRect(),y=r.top+r.height/2;let d=0;
-   for(const fx of [.12,.5,.88]){const els=document.elementsFromPoint(r.left+r.width*fx,y),hit=els.find(e=>!bar.contains(e)&&e!==bar&&e.tagName!=='NAV');if(hit&&hit.closest(S))d++}
-   R.classList.toggle('navdark',d>=2)};
- addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk()})();
 </script>
 </body>
 
