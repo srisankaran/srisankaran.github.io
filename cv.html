@@ -1472,15 +1472,19 @@ if(drop&&matchMedia('(min-width:721px)').matches){
   let cur=null;const lift=a=>{if(cur)cur.classList.remove('lift');cur=a;if(a)a.classList.add('lift')};
   const _go=goTo;goTo=a=>{_go(a);lift(a)};
   /* follow the pointer continuously; width eases to the item underneath */
-  menu.addEventListener('mousemove',e=>{const r=menu.getBoundingClientRect(),mx=e.clientX-r.left;
+  /* follow the pointer exactly while it moves; settle centred on the nearest item once it pauses */
+  let settle=0;const bar=menu.closest('.wrap')||menu;
+  const follow=(e,centre)=>{const r=menu.getBoundingClientRect(),z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,mx=(e.clientX-r.left)/z;
     let near=links[0],d=1e9;links.forEach(a=>{const c=a.offsetLeft+a.offsetWidth/2,dd=Math.abs(mx-c);if(dd<d){d=dd;near=a}});
     tw=Math.round(near.offsetWidth+4);const first=links[0],last=links[links.length-1];
-    const lo=first.offsetLeft-2,hi=last.offsetLeft+last.offsetWidth+2-tw;
-    const c=near.offsetLeft+near.offsetWidth/2;target=Math.max(lo,Math.min(hi,c+(mx-c)*.18-tw/2));
+    const lo=first.offsetLeft-2,hi=last.offsetLeft+last.offsetWidth+2-tw,c=near.offsetLeft+near.offsetWidth/2;
+    target=Math.max(lo,Math.min(hi,(centre?c:mx)-tw/2));
     if(!drop.classList.contains('on')){x=target;w=tw;drop.style.width=w+'px';drop.classList.add('on')}
-    lift(near);if(!raf){lastT=performance.now();raf=requestAnimationFrame(step)}});
+    lift(near);if(!raf){lastT=performance.now();raf=requestAnimationFrame(step)}};
+  bar.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=menu.getBoundingClientRect();if(e.clientX<r.left-24||e.clientX>r.right+24){return}
+    follow(e,false);clearTimeout(settle);settle=setTimeout(()=>follow(e,true),260)});
+  bar.addEventListener('pointerleave',()=>{clearTimeout(settle);if(active)goTo(active);else{drop.classList.remove('on');lift(null)}});
   links.forEach(a=>a.addEventListener('focus',()=>goTo(a)));
-  menu.addEventListener('mouseleave',()=>{if(active)goTo(active);else{drop.classList.remove('on');lift(null)}});
   /* follow the section on screen */
   const map={};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=map[e.target.id];if(i!=null){active=links[i];if(!menu.matches(':hover'))goTo(active)}}}),{rootMargin:'-45% 0px -50% 0px'});
