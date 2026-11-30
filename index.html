@@ -1173,6 +1173,65 @@ nav{view-transition-name:site-nav}
 @keyframes vt-out{to{opacity:0;transform:translateY(-10px) scale(.995);filter:blur(3px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ===================== ambient motion (home) ===================== */
+.hero>.wrap,.hero>.rint{position:relative;z-index:1}
+.amb,.camb{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.contact{position:relative!important;overflow:hidden}.contact>.wrap{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(40px)}
+.amb .o1{right:-2%;top:24%;width:min(36vw,480px);aspect-ratio:1;background:radial-gradient(closest-side,rgba(173,200,240,.26),rgba(173,200,240,0))}
+.amb .o2{left:30%;bottom:-6%;width:min(28vw,360px);aspect-ratio:1;background:radial-gradient(closest-side,rgba(232,206,140,.2),rgba(232,206,140,0))}
+.camb .c1{right:-4%;top:6%;width:520px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(70,125,210,.42),rgba(70,125,210,0))}
+.camb .c2{left:-6%;bottom:-10%;width:420px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(201,162,79,.18),rgba(201,162,79,0))}
+.pt{position:absolute;display:block}
+.pt.d{width:5px;height:5px;border-radius:50%;background:#1f5fae;opacity:.28}
+.pt.d.g{background:#c9a24f;opacity:.55}
+.pt.s{width:13px;height:13px;opacity:.8}.pt.s.sm{width:9px;height:9px}
+.pt.s svg{width:100%;height:100%;fill:#d8b766}
+.pt.r{width:10px;height:10px;border-radius:50%;border:1px solid #9fb8de;opacity:.55}.pt.r.g{border-color:#d8b766}
+.pt.x{font:300 16px/1 var(--sans);color:#8eaad6;opacity:.6}
+.p1{left:4%;top:20%}.p2{left:39%;top:9%}.p3{left:45%;top:70%}.p4{right:5%;top:16%}.p5{right:13%;top:56%}.p6{right:30%;top:7%}
+.p7{right:4%;top:80%}.p8{left:26%;top:88%}.p9{right:52%;top:4%}.p10{left:2%;top:46%}.p11{left:8%;top:62%}.p12{left:18%;top:6%}
+.camb .pt.d.g{opacity:.85;width:6px;height:6px}.camb .pt.s{opacity:1}
+.camb .q1{left:8%;top:24%}.camb .q2{right:12%;top:22%}.camb .q3{right:30%;bottom:22%;background:#9fb8de;opacity:.35}.camb .q4{left:40%;bottom:16%}
+/* the signal travelling along the hero waves */
+.hwaves path.pulse{stroke:#9dbbe8;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:70 930;stroke-dashoffset:1000;opacity:0}
+/* labels: a fine gold rule draws in */
+/* lists: soft highlight on hover, latest news pulse */
+.row .item{position:relative;isolation:isolate}
+.row .item:before{content:"";position:absolute;z-index:-1;inset:0 -18px;border-radius:14px;background:radial-gradient(420px 120px at var(--mx,30%) var(--my,50%),rgba(31,95,174,.07),rgba(31,95,174,0) 70%),linear-gradient(90deg,#f5f8fd,rgba(245,248,253,0));opacity:0;transition:opacity .6s}
+.row .item h3{transition:color .4s}
+@media (hover:hover){.row .item:hover:before{opacity:1}.row .item:hover h3{color:#1f5fae}}
+.news .item:first-child .k{position:relative}
+.news .item:first-child .k:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#c9a24f;vertical-align:1px}
+/* expertise cards: light follows the cursor */
+.skg{position:relative;isolation:isolate}
+.skg:before{content:"";position:absolute;z-index:-1;inset:0 -14px;border-radius:16px;background:radial-gradient(260px 160px at var(--mx,50%) var(--my,50%),rgba(31,95,174,.08),rgba(31,95,174,0) 70%);opacity:0;transition:opacity .5s}
+@media (hover:hover){.skg:hover:before{opacity:1}}
+/* magnetic buttons */
+.hcta,.hicon,.cgo{transition-property:background,color,border-color,translate,box-shadow!important;transition-duration:.35s,.35s,.35s,.6s,.35s!important;transition-timing-function:ease,ease,ease,cubic-bezier(.16,1,.3,1),ease!important}
+@media (prefers-reduced-motion:no-preference){
+  .orb{animation:orbd 22s ease-in-out infinite}
+  .amb .o2,.camb .c2{animation-duration:28s;animation-direction:reverse}
+  @keyframes orbd{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-3%,4%) scale(1.06)}66%{transform:translate(3%,-3%) scale(.96)}}
+  .pt{animation:ptf 14s ease-in-out infinite}
+  .pt:nth-child(3n){animation-duration:17s;animation-name:ptf2}.pt:nth-child(4n){animation-duration:19s;animation-delay:-6s}
+  .pt:nth-child(5n){animation-delay:-9s}.pt:nth-child(2n){animation-delay:-4s}
+  .pt.s{animation:ptw 5s ease-in-out infinite}.pt.s:nth-child(2n){animation-delay:-2.2s;animation-duration:6.5s}
+  @keyframes ptf{0%,100%{transform:translate(0,0)}25%{transform:translate(8px,-12px)}50%{transform:translate(-4px,-22px)}75%{transform:translate(-10px,-8px)}}
+  @keyframes ptf2{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,14px)}}
+  @keyframes ptw{0%,100%{transform:scale(.6) rotate(0);opacity:.3}50%{transform:scale(1.1) rotate(45deg);opacity:.95}}
+  .hwaves path.pulse{animation:wflow 9s cubic-bezier(.45,0,.55,1) infinite}
+  .hwaves path.pulse:nth-of-type(5){animation-delay:-3s;animation-duration:11s}.hwaves path.pulse:nth-of-type(6){animation-delay:-6.5s;animation-duration:13s}
+  @keyframes wflow{0%{stroke-dashoffset:1000;opacity:0}12%{opacity:.9}80%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+  .news .item:first-child .k:before{animation:newsp 2.4s infinite}
+  @keyframes newsp{0%{box-shadow:0 0 0 0 rgba(201,162,79,.55)}70%{box-shadow:0 0 0 8px rgba(201,162,79,0)}100%{box-shadow:0 0 0 0 rgba(201,162,79,0)}}
+  .rint-l .ri-i svg{animation:rif 6s ease-in-out infinite}
+  .rint-l li:nth-child(2) .ri-i svg{animation-delay:-1s}.rint-l li:nth-child(3) .ri-i svg{animation-delay:-2s}.rint-l li:nth-child(4) .ri-i svg{animation-delay:-3s}.rint-l li:nth-child(5) .ri-i svg{animation-delay:-4s}.rint-l li:nth-child(6) .ri-i svg{animation-delay:-5s}
+  @keyframes rif{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.5px) rotate(-6deg)}}
+}
+@media (prefers-reduced-motion:reduce){.amb .pt,.camb .pt{display:none}}
+@media (max-width:720px){.amb .p9,.amb .p10,.amb .p3,.amb .p12{display:none}.amb .o1{width:70vw}}
 </style>
 </head>
 <body>
@@ -1200,6 +1259,13 @@ nav{view-transition-name:site-nav}
 <!-- HERO -->
 <header class="hero" id="top">
   <svg class="hwaves" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 600C260 470 420 420 800 120" /><path d="M260 600C380 500 520 450 800 260"/><path d="M420 600C520 540 640 500 800 420"/></svg>
+  <div class="amb" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span>
+    <span class="pt d p1"></span><span class="pt s p2"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.4 3.6 9.3 10.5 10.5C15.6 13.2 12.6 17.1 12 22.5 11.4 17.1 8.4 13.2 1.5 12 8.4 10.8 11.4 6.9 12 1.5z"/></svg></span><span class="pt d g p3"></span><span class="pt s p4"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.4 3.6 9.3 10.5 10.5C15.6 13.2 12.6 17.1 12 22.5 11.4 17.1 8.4 13.2 1.5 12 8.4 10.8 11.4 6.9 12 1.5z"/></svg></span>
+    <span class="pt d p5"></span><span class="pt r p6"></span><span class="pt d g p7"></span><span class="pt s sm p8"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.4 3.6 9.3 10.5 10.5C15.6 13.2 12.6 17.1 12 22.5 11.4 17.1 8.4 13.2 1.5 12 8.4 10.8 11.4 6.9 12 1.5z"/></svg></span>
+    <span class="pt x p9">+</span><span class="pt d p10"></span><span class="pt r g p11"></span><span class="pt x p12">+</span>
+  </div>
+
   <div class="wrap">
     <!-- Portrait (left) -->
     <div class="portrait-shell cutout-wrap reveal"><div class="pf"><img class="cutout hp" src="images/hero-portrait.webp?v=4" srcset="images/hero-portrait-sm.webp?v=4 415w, images/hero-portrait.webp?v=4 830w" sizes="(max-width:720px) 46vw, 520px" alt="Sri Sankaran at IIT Bombay" width="830" height="830" fetchpriority="high"></div></div>
@@ -1361,6 +1427,7 @@ nav{view-transition-name:site-nav}
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
+  <div class="camb" aria-hidden="true"><span class="orb c1"></span><span class="orb c2"></span><span class="pt d g q1"></span><span class="pt s q2"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.4 3.6 9.3 10.5 10.5C15.6 13.2 12.6 17.1 12 22.5 11.4 17.1 8.4 13.2 1.5 12 8.4 10.8 11.4 6.9 12 1.5z"/></svg></span><span class="pt d q3"></span><span class="pt s sm q4"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.4 3.6 9.3 10.5 10.5C15.6 13.2 12.6 17.1 12 22.5 11.4 17.1 8.4 13.2 1.5 12 8.4 10.8 11.4 6.9 12 1.5z"/></svg></span></div>
   <div class="wrap reveal">
     <h2>Let’s <em>connect.</em></h2>
     <p class="prose">Open to research discussions, collaborations and opportunities in instrumentation, sensing and experimental systems, in India and internationally.</p>
@@ -1569,6 +1636,18 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
  const after=()=>setTimeout(()=>{const r=c.getBoundingClientRect();if(r.top<innerHeight*0.95)show();else{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){show();io.disconnect()}},{rootMargin:'0px 0px -10% 0px'});io.observe(c)}},1600);
  if(R.classList.contains('hgo'))after();else addEventListener('herogo',after,{once:true});
  setTimeout(show,6000);   /* safety */
+})();
+</script>
+<script>
+/* ambient motion: wave signal, cursor light on cards, magnetic buttons */
+(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const hw=document.querySelector('.hwaves');if(hw&&!rm){[...hw.querySelectorAll('path')].forEach(p=>{const c=p.cloneNode();c.setAttribute('class','pulse');c.setAttribute('pathLength','1000');hw.appendChild(c)})}
+ if(!fine)return;
+ document.querySelectorAll('.row .item,.skg').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true}));
+ if(rm)return;
+ document.querySelectorAll('.hcta,.hicon,.cgo').forEach(el=>{const k=el.classList.contains('hicon')?.28:.16;
+   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*k,y=(e.clientY-r.top-r.height/2)*k;el.style.translate=x.toFixed(1)+'px '+y.toFixed(1)+'px'});
+   el.addEventListener('pointerleave',()=>{el.style.translate=''})});
 })();
 </script>
 </body>
