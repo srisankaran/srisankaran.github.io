@@ -1714,6 +1714,10 @@ section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 .hero.hx .rint-l li.ri-x+li.ri-x:before{animation:luxTwinkle 4.5s ease-in-out infinite}
 .hero.hx .rint-l li.ri-x:nth-child(3n)+li:before{animation-delay:1.5s}
 @media (prefers-reduced-motion:reduce){.phl-emblem svg,.cert-doc .cert-sheet,.hero .cutout-wrap img.hp,.hero.hx .rint-l li:before{animation:none!important}}
+
+/* CTA hugs its label; icon buttons keep their round size */
+@media (min-width:721px){.hero .hacts .hcta{width:auto!important;max-width:none!important;min-width:0!important;justify-content:flex-start!important;padding:0 24px 0 28px!important;gap:14px!important}
+.hero .hacts .hicon{width:46px!important;height:46px!important;min-width:46px;flex:0 0 46px!important;border:1px solid #dbe4f0!important;background:rgba(255,255,255,.7)!important;border-radius:50%!important}}
 </style>
 </head>
 <body>
