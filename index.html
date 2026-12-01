@@ -1557,6 +1557,45 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 
 .hero.hx{background:#fff!important}
 html,body{background:#fff!important}
+
+/* ================= home: type hierarchy ================= */
+:root{--g-txt:#a07c3c;--g-rule:#bf9a55;--ink2:#10213f;--body2:#4a5974}
+/* hero identity */
+.hero.hx .hx-dept{padding-top:20px!important;margin-top:24px!important}
+.hero.hx .hx-dept span{display:block}
+.hero.hx .hx-dept .hx-in{font-family:var(--serif)!important;font-style:normal!important;font-weight:500!important;font-size:clamp(21px,1.7vw,25px)!important;line-height:1.25!important;letter-spacing:.004em!important;color:var(--g-txt)!important;margin:0!important}
+.hero.hx .hx-dept .hx-dp{margin-top:9px!important;font:500 11px/1.5 var(--sans)!important;letter-spacing:.24em!important;text-transform:uppercase;color:#7d8aa3!important}
+.hero.hx .hx-dept .hx-l{display:block!important}.hero.hx .hx-dept .hx-s{display:none!important}
+.hero.hx .htext .intro{font-size:clamp(19px,1.45vw,21.5px)!important;color:#33415c!important;margin-top:32px!important}
+/* section headings: gold kicker + serif title */
+.row .label:before{display:none!important}
+.row .label .lk{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--g-txt)}
+.row .label .lk:before{content:"";width:26px;height:1px;background:var(--g-rule)}
+.row .label b{font-family:var(--serif)!important;font-weight:500!important;font-size:clamp(38px,3.3vw,50px)!important;line-height:1.02!important;letter-spacing:-.012em;color:var(--ink2)!important;margin:0!important}
+/* about */
+.ab-lead{font-size:clamp(24px,2.05vw,30px)!important;line-height:1.38!important;color:#1a2a4a!important}
+.ab-body p{font-size:15.5px!important;line-height:1.8!important;color:var(--body2)!important}
+.ab-sc{color:var(--ink2)!important;letter-spacing:.1em!important}
+.ab-cap{color:var(--g-txt)!important}
+.ab-quote blockquote p{font-size:clamp(24px,2.1vw,30px)!important;color:#1a2a4a}
+/* news */
+.item .k{font:500 11px/1.6 var(--sans)!important;letter-spacing:.2em!important;text-transform:uppercase;color:var(--g-txt)!important;padding-top:6px!important}
+.item h3{font-size:clamp(21px,1.65vw,24px)!important;line-height:1.25!important;color:var(--ink2)!important;margin-bottom:4px}
+.news .item p{font-size:15px!important;line-height:1.7!important;color:var(--body2)!important}
+/* explore */
+.xl .xl-k{font-family:var(--serif);font-weight:500;font-size:clamp(25px,2vw,29px)!important;color:var(--ink2)!important}
+.xl .xl-t{font-size:14px!important;color:var(--body2)!important}
+/* research interests heading matches the kicker style */
+.hero.hx .rint-h span{color:var(--g-txt)!important}
+@media (max-width:720px){
+.hero.hx .hx-dept{padding-top:12px!important;margin-top:12px!important}
+.hero.hx .hx-dept .hx-l{display:none!important}.hero.hx .hx-dept .hx-s{display:block!important}
+.hero.hx .hx-dept .hx-in{font-size:19px!important}
+.hero.hx .hx-dept .hx-dp{font-size:9.5px!important;letter-spacing:.18em!important;margin-top:6px!important}
+.row .label .lk{margin-bottom:10px;font-size:10.5px}
+.row .label b{font-size:36px!important}
+.ab-lead{font-size:23px!important}
+}
 </style>
 </head>
 <body>
@@ -1592,7 +1631,7 @@ html,body{background:#fff!important}
     <div class="htext reveal">
       <p class="hx-eye"><span class="hx-live" aria-hidden="true"></span>PhD Research Scholar</p>
       <h1>Sri Sankaran</h1>
-      <p class="hx-dept"><span class="hx-l">Department of Electrical Engineering</span><span class="hx-bar" aria-hidden="true"></span><span class="hx-l hx-it">Indian Institute of Technology Bombay</span><span class="hx-s">Electrical Engineering</span><span class="hx-s hx-it">IIT Bombay</span></p>
+      <p class="hx-dept"><span class="hx-in hx-l">Indian Institute of Technology Bombay</span><span class="hx-in hx-s">IIT Bombay</span><span class="hx-dp hx-l">Department of Electrical Engineering</span><span class="hx-dp hx-s">Electrical Engineering</span></p>
       <p class="intro">Experimental physicist building real-time sensing systems that bring together embedded hardware, signal acquisition, sensor fusion and experimental automation.</p>
       <div class="drops hacts">
         <a class="hcta" href="contact.html"><span>Let’s connect</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1642,7 +1681,7 @@ html,body{background:#fff!important}
 <!-- ABOUT -->
 <section class="row" id="about">
   <div class="wrap">
-    <div class="label"><b>About</b>About me</div>
+    <div class="label"><span class="lk">Introduction</span><b>About</b></div>
     <div class="ab">
       <div class="ab-top ab-blk">
         <p class="ab-lead ab-split">My interests lie at the intersection of <em>physics</em>, <em>electronics</em>, and <em>technology</em>, particularly in exploring how scientific principles can be translated into practical, functional systems.</p>
@@ -1664,7 +1703,7 @@ html,body{background:#fff!important}
 <!-- NEWS -->
 <section class="row" id="news">
   <div class="wrap">
-    <div class="label"><b>News</b>Recent</div>
+    <div class="label"><span class="lk">Latest</span><b>News</b></div>
     <div class="list news reveal">
       <div class="item"><div class="k">Nov 2026</div><div><h3>Indian Patent No. 609298 granted</h3><p>For the standalone Van der Pauw resistivity and Hall effect measurement system, with SVNIT Surat as patentee.</p></div></div>
       <div class="item"><div class="k">Jul 2026</div><div><h3>Joined IIT Bombay as a PhD Research Scholar</h3><p>Department of Electrical Engineering.</p></div></div>
@@ -1683,7 +1722,7 @@ html,body{background:#fff!important}
 <!-- EXPLORE -->
 <section class="row explore" id="more">
   <div class="wrap">
-    <div class="label"><b>Explore</b>More</div>
+    <div class="label"><span class="lk">Continue</span><b>Explore</b></div>
     <div class="xlinks reveal">
       <a class="xl" href="research.html"><span class="xl-k">Research</span><span class="xl-t">Selected work, expertise and recognition</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="xl" href="experience.html"><span class="xl-k">Experience</span><span class="xl-t">Research positions, education and training</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
