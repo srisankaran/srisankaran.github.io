@@ -1316,6 +1316,14 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 .hwaves,.hwaves *,.phl-card,.phl-emblem,.phl-badge,.phl-badge *,.pulse,.sl-play,.sheet,.sheet.cur,.sheet.pre,svg[class*="arr"],.hcta svg{animation:none!important}
 .phl-card:before,.phl-card:after,.phl-badge:before,.phl-badge:after,.pulse:before,.pulse:after,.sl-play:before,.sl-play:after,.phl-emblem:before,.phl-emblem:after{animation:none!important}
+
+/* fill the screen: content centred in the space, footer pinned to the bottom */
+body{display:flex;flex-direction:column;min-height:calc(100vh / var(--z));min-height:calc(100 * var(--vh) / var(--z))}
+body>nav{flex:none}
+body>main.nf{flex:1 0 auto;display:flex;align-items:center;margin-top:0!important;min-height:0!important;padding-top:clamp(28px,5vh,64px)!important;padding-bottom:clamp(28px,5vh,64px)!important;box-sizing:border-box}
+body>main.nf>*{width:100%}
+body>footer{flex:none;margin-top:0}
+body>main.nf{overflow:clip;overflow-clip-margin:0}
 </style>
 </head>
 <body>
