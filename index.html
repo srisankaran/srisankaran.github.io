@@ -1704,7 +1704,8 @@ section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 .hero .hacts .hcta .cl i:after{content:attr(data-c);position:absolute;left:0;top:100%;color:#ecd59a}
 .hero .hacts .hcta svg{position:relative;z-index:3;width:18px!important;height:18px!important;color:#e2c480!important;overflow:visible;transition:transform .9s cubic-bezier(.16,1,.3,1)!important}
 .hero .hacts .hcta svg path{transition:transform 1s cubic-bezier(.65,0,.1,1),opacity .5s}
-.hero .hacts .hcta:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(214,182,112,.25),0 0 0 6px rgba(201,162,79,.07),0 26px 46px -18px rgba(13,26,58,.8),0 10px 40px -10px rgba(201,162,79,.35)!important}
+.hero .hacts .hcta{outline:1px solid rgba(201,162,79,0);outline-offset:14px;transition:transform .9s cubic-bezier(.16,1,.3,1),box-shadow .9s cubic-bezier(.16,1,.3,1),outline-offset .9s cubic-bezier(.16,1,.3,1),outline-color .9s ease!important}
+.hero .hacts .hcta:hover{outline-color:rgba(201,162,79,.6);outline-offset:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(214,182,112,.25),0 28px 44px -22px rgba(13,26,58,.85)!important}
 .hero .hacts .hcta:hover:before{opacity:1}
 .hero .hacts .hcta:hover:after{opacity:1}
 .hero .hacts .hcta:hover .cl i{transform:translateY(-100%)}
