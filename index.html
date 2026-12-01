@@ -2067,66 +2067,100 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
 <script>(()=>{
 const hero=document.querySelector('.hero.hx'),cv=hero&&hero.querySelector('.hxc');
 if(!cv)return;
-const gl=cv.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
-if(!gl){cv.style.display='none';return}
+const gl=cv.getContext('webgl2',{alpha:false,depth:false,stencil:false,antialias:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+const fail=()=>{cv.style.display='none'};
+if(!gl||!gl.getExtension('EXT_color_buffer_float')){fail();return}
+gl.getExtension('OES_texture_float_linear');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-const FS=`precision mediump float;
-uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uA;uniform vec3 uP[5];
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
-float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
-void main(){
-  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
-  vec2 m=(uM-.5*uR)/uR.y,d=p-m;float r2=dot(d,d);
-  float sw=uA*exp(-r2*5.5);
-  p+=vec2(-d.y,d.x)*sw*.55+d*sw*.08;
-  for(int i=0;i<5;i++){vec3 R=uP[i];float age=uT-R.z;if(age>0.&&age<3.5){vec2 c=(R.xy-.5*uR)/uR.y;vec2 e=p-c;float rr=length(e)+1e-4;float w=rr-age*.5;p+=e/rr*exp(-w*w*40.)*sin(w*34.)*.035*(1.-age/3.5);}}
-  float t=uT*.05;
-  vec2 q=vec2(fb(p*1.1+vec2(0.,t)),fb(p*1.1+vec2(5.2,1.3)-t));
-  vec2 s=vec2(fb(p*1.1+2.3*q+vec2(1.7,9.2)+t*1.3),fb(p*1.1+2.3*q+vec2(8.3,2.8)-t*.9));
-  float f=fb(p*1.1+2.6*s);
-  float tur=fb(p*1.8+q*1.6+vec2(t*.6,0.))*6.5;
-  float m1=sin(p.x*2.6+p.y*1.5+tur);
-  float m2=sin(p.x*6.5-p.y*3.8+fb(p*2.6+s*1.4)*9.);
-  float m3=sin(p.x*1.4+p.y*2.3+fb(p*1.3+vec2(3.1,7.7)+q)*7.5+.6);
-  float v1=1.-smoothstep(0.,.05,abs(m1));
-  float h1=1.-smoothstep(0.,.32,abs(m1));
-  float v2=(1.-smoothstep(0.,.035,abs(m2)))*smoothstep(.35,.7,f);
-  float gv=1.-smoothstep(0.,.028,abs(m3)),gh=1.-smoothstep(0.,.18,abs(m3));
-  float cloud=smoothstep(.45,.95,f);
-  vec3 col=vec3(1.);
-  col=mix(col,vec3(.945,.952,.965),cloud*.6);
-  col=mix(col,vec3(.86,.88,.915),h1*.2);
-  col=mix(col,vec3(.60,.65,.74),v1*.42);
-  col=mix(col,vec3(.72,.76,.83),v2*.28);
-  col=mix(col,vec3(.985,.95,.86),gh*.45);
-  col=mix(col,vec3(.79,.62,.30),gv*(.7+sw*.3));
-  gl_FragColor=vec4(col,1.);
-}`;
-function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
-let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0}catch(e){cv.style.display='none';return}
-gl.useProgram(pr);
-const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-const U={R:gl.getUniformLocation(pr,'uR'),T:gl.getUniformLocation(pr,'uT'),M:gl.getUniformLocation(pr,'uM'),A:gl.getUniformLocation(pr,'uA'),P:gl.getUniformLocation(pr,'uP')};
-let W=0,H=0,S=.6,raf=0,on=true,t0=performance.now(),lw=0,lh=0;const rip=new Float32Array(15).fill(-99);let ri=0;
-const P={x:0,y:0,tx:0,ty:0,a:0,ta:0};
-function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;lw=W;lh=H;S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
-function frame(now){raf=0;const t=(now-t0)/1000;
-  P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);
-  gl.drawArrays(gl.TRIANGLES,0,3);
-  if(on&&!RM)raf=requestAnimationFrame(frame)}
-const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();P.tx=e.clientX-r.left;P.ty=e.clientY-r.top;if(P.a<.02){P.x=P.tx;P.y=P.ty}P.ta=1;kick()},{passive:true});
-hero.addEventListener('pointerleave',()=>{P.ta=0;kick()});
-function ripple(x,y,d){rip[ri*3]=x*S;rip[ri*3+1]=(H-y)*S;rip[ri*3+2]=(performance.now()-t0)/1000+(d||0);ri=(ri+1)%5;kick()}
-hero.addEventListener('pointerdown',e=>{if(RM)return;const r=hero.getBoundingClientRect();ripple(e.clientX-r.left,e.clientY-r.top)},{passive:true});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=hero.getBoundingClientRect();if(Math.abs(r.width-lw)>1||Math.abs(r.height-lh)>120){size();kick()}},180)});
-if('IntersectionObserver'in window)new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)kick()}).observe(hero);
-document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)kick()});
-size();kick();
+const VS=`#version 300 es
+precision highp float;in vec2 a;out vec2 vUv,vL,vR,vT,vB;uniform vec2 tx;
+void main(){vUv=a*.5+.5;vL=vUv-vec2(tx.x,0.);vR=vUv+vec2(tx.x,0.);vT=vUv+vec2(0.,tx.y);vB=vUv-vec2(0.,tx.y);gl_Position=vec4(a,0.,1.);}`;
+const H='#version 300 es\nprecision highp float;precision highp sampler2D;in vec2 vUv,vL,vR,vT,vB;out vec4 o;';
+const FS={
+ splat:H+`uniform sampler2D uT;uniform float asp,rad;uniform vec3 col;uniform vec2 pt;
+  void main(){vec2 p=vUv-pt;p.x*=asp;vec3 s=exp(-dot(p,p)/rad)*col;o=vec4(texture(uT,vUv).xyz+s,1.);}`,
+ adv:H+`uniform sampler2D uV,uS;uniform vec2 stx;uniform float dt,dis;
+  void main(){vec2 c=vUv-dt*texture(uV,vUv).xy*stx;o=texture(uS,c)/(1.+dis*dt);}`,
+ div:H+`uniform sampler2D uV;void main(){float L=texture(uV,vL).x,R=texture(uV,vR).x,T=texture(uV,vT).y,B=texture(uV,vB).y;vec2 C=texture(uV,vUv).xy;
+  if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;o=vec4(.5*(R-L+T-B),0.,0.,1.);}`,
+ curl:H+`uniform sampler2D uV;void main(){float L=texture(uV,vL).y,R=texture(uV,vR).y,T=texture(uV,vT).x,B=texture(uV,vB).x;o=vec4(.5*(R-L-T+B),0.,0.,1.);}`,
+ vort:H+`uniform sampler2D uV,uC;uniform float cs,dt;void main(){float L=texture(uC,vL).x,R=texture(uC,vR).x,T=texture(uC,vT).x,B=texture(uC,vB).x,C=texture(uC,vUv).x;
+  vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=cs*C;f.y*=-1.;vec2 v=texture(uV,vUv).xy+f*dt;o=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
+ pres:H+`uniform sampler2D uP,uD;void main(){float L=texture(uP,vL).x,R=texture(uP,vR).x,T=texture(uP,vT).x,B=texture(uP,vB).x;o=vec4((L+R+B+T-texture(uD,vUv).x)*.25,0.,0.,1.);}`,
+ grad:H+`uniform sampler2D uP,uV;void main(){float L=texture(uP,vL).x,R=texture(uP,vR).x,T=texture(uP,vT).x,B=texture(uP,vB).x;vec2 v=texture(uV,vUv).xy-vec2(R-L,T-B);o=vec4(v,0.,1.);}`,
+ mul:H+`uniform sampler2D uT;uniform float k;void main(){o=k*texture(uT,vUv);}`,
+ show:H+`uniform sampler2D uT;uniform vec2 dtx;
+  void main(){vec3 d=texture(uT,vUv).rgb;
+   /* ink in water: Beer–Lambert absorbance on white paper, with a faint pearl sheen on gradients */
+   float n=max(d.r,0.),g=max(d.g,0.);vec3 c=vec3(1.);
+   c=mix(c,vec3(.975,.95,.9),1.-exp(-g*1.6));          /* champagne wash */
+   c=mix(c,vec3(.76,.58,.25),smoothstep(.12,.9,1.-exp(-g*1.3))*.9);    /* gold ink */
+   c=mix(c,vec3(.12,.21,.42),(1.-exp(-n*1.25))*.9);    /* navy ink */
+   float gx=length(texture(uT,vUv+vec2(dtx.x,0.)).rg-texture(uT,vUv-vec2(dtx.x,0.)).rg)+length(texture(uT,vUv+vec2(0.,dtx.y)).rg-texture(uT,vUv-vec2(0.,dtx.y)).rg);
+   c+=vec3(1.,.96,.86)*clamp(gx*.3,0.,.06);
+   o=vec4(min(c,vec3(1.)),1.);}`
+};
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
+let vs,P={};
+try{vs=sh(gl.VERTEX_SHADER,VS);for(const k in FS){const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS[k]));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw 0;
+  const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const nm=gl.getActiveUniform(p,i).name;u[nm]=gl.getUniformLocation(p,nm)}P[k]={p,u}}}
+catch(e){fail();return}
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,1]),gl.STATIC_DRAW);
+const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,1,2,0,2,3]),gl.STATIC_DRAW);
+gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(0);
+function fbo(w,h){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,gl.RGBA,gl.HALF_FLOAT,null);
+  const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f,w,h}}
+function dbl(w,h){let a=fbo(w,h),b=fbo(w,h);return{get r(){return a},get w(){return b},swap(){const x=a;a=b;b=x},W:w,H:h}}
+let vel,dye,dv,cu,pr,W=0,Hh=0,SW=0,SH=0,DW=0,DH=0,lw=0,lh=0;
+function size(){const r=hero.getBoundingClientRect();W=r.width;Hh=r.height;lw=W;lh=Hh;
+  const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr*.75);cv.height=Math.round(Hh*dpr*.75);
+  const asp=W/Hh,sr=W<720?96:128,dr=W<720?512:768;
+  SW=Math.round(asp>1?sr*asp:sr);SH=Math.round(asp>1?sr:sr/asp);DW=Math.round(asp>1?dr*asp:dr);DH=Math.round(asp>1?dr:dr/asp);
+  vel=dbl(SW,SH);dye=dbl(DW,DH);dv=fbo(SW,SH);cu=fbo(SW,SH);pr=dbl(SW,SH)}
+function use(k,tw,th){const p=P[k];gl.useProgram(p.p);if(p.u.tx)gl.uniform2f(p.u.tx,1/tw,1/th);return p.u}
+let unit=0;function tex(u,name,t){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u[name],unit);unit++}
+function blit(target){unit=0;if(target){gl.viewport(0,0,target.w,target.h);gl.bindFramebuffer(gl.FRAMEBUFFER,target.f)}else{gl.viewport(0,0,cv.width,cv.height);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)}
+const INK=[[0,.55,0],[0,.42,0],[0,.62,0],[0,.36,0]]; // r = navy ink, g = gold ink
+function splat(x,y,dx,dy,c,r){ // x,y in 0..1 (y up)
+  let u=use('splat',SW,SH);tex(u,'uT',vel.r.t);gl.uniform1f(u.asp,W/Hh);gl.uniform2f(u.pt,x,y);gl.uniform3f(u.col,dx,dy,0);gl.uniform1f(u.rad,(r||.0022)*(W<720?1.6:1));blit(vel.w);vel.swap();
+  u=use('splat',DW,DH);tex(u,'uT',dye.r.t);gl.uniform1f(u.asp,W/Hh);gl.uniform2f(u.pt,x,y);gl.uniform3f(u.col,c[0],c[1],c[2]);gl.uniform1f(u.rad,(r||.0022)*(W<720?1.6:1));blit(dye.w);dye.swap()}
+function step(dt){
+  let u=use('curl',SW,SH);tex(u,'uV',vel.r.t);blit(cu);
+  u=use('vort',SW,SH);tex(u,'uV',vel.r.t);tex(u,'uC',cu.t);gl.uniform1f(u.cs,22);gl.uniform1f(u.dt,dt);blit(vel.w);vel.swap();
+  u=use('div',SW,SH);tex(u,'uV',vel.r.t);blit(dv);
+  u=use('mul',SW,SH);tex(u,'uT',pr.r.t);gl.uniform1f(u.k,.8);blit(pr.w);pr.swap();
+  for(let i=0;i<20;i++){u=use('pres',SW,SH);tex(u,'uP',pr.r.t);tex(u,'uD',dv.t);blit(pr.w);pr.swap()}
+  u=use('grad',SW,SH);tex(u,'uP',pr.r.t);tex(u,'uV',vel.r.t);blit(vel.w);vel.swap();
+  u=use('adv',SW,SH);tex(u,'uV',vel.r.t);tex(u,'uS',vel.r.t);gl.uniform2f(u.stx,1/SW,1/SH);gl.uniform1f(u.dt,dt);gl.uniform1f(u.dis,.35);blit(vel.w);vel.swap();
+  u=use('adv',DW,DH);tex(u,'uV',vel.r.t);tex(u,'uS',dye.r.t);gl.uniform2f(u.stx,1/SW,1/SH);gl.uniform1f(u.dt,dt);gl.uniform1f(u.dis,1.05);blit(dye.w);dye.swap()}
+function show(){const u=use('show',DW,DH);tex(u,'uT',dye.r.t);gl.uniform2f(u.dtx,1/DW,1/DH);blit(null)}
+// keep ink away from the text: choose ambient points around the edges and the portrait
+const spots=()=>W<720?[[.15,.9],[.85,.88],[.1,.4],[.9,.3],[.5,.06]]:[[.06,.85],[.2,.55],[.08,.2],[.35,.9],[.94,.85],[.96,.4],[.9,.1],[.5,.05],[.28,.25]];
+let raf=0,on=true,last=0,amb=0,pick=0;
+const M={x:0,y:0,px:0,py:0,moved:false,has:false};
+function frame(now){raf=0;const dt=Math.min(.033,(now-(last||now))/1000)||.016;last=now;
+  if(M.moved){const dx=(M.x-M.px)/W,dy=(M.y-M.py)/Hh;const sp=Math.hypot(dx,dy);if(sp>0){const c=INK[pick%INK.length],k=Math.min(1,sp*28);splat(M.x/W,1-M.y/Hh,dx*5200,-dy*5200,[c[0]*k*.55,c[1]*k*.55,c[2]*k*.55],.0016)}M.px=M.x;M.py=M.y;M.moved=false}
+  amb-=dt;if(amb<=0){amb=2.6+Math.random()*2.2;const s=spots()[(Math.random()*spots().length)|0],a=Math.random()*6.283,v=260+Math.random()*320;pick++;
+    const c=INK[pick%INK.length];splat(s[0]+(Math.random()-.5)*.06,s[1]+(Math.random()-.5)*.06,Math.cos(a)*v,Math.sin(a)*v,[c[0]*.75,c[1]*.75,c[2]*.75],.003)}
+  step(dt);show();
+  if(on)raf=requestAnimationFrame(frame)}
+const kick=()=>{if(on&&!raf){last=0;raf=requestAnimationFrame(frame)}};
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;if(!M.has){M.px=M.x;M.py=M.y;M.has=true;pick++}M.moved=true;kick()},{passive:true});
+hero.addEventListener('pointerleave',()=>{M.has=false});
+hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/W,y=1-(e.clientY-r.top)/Hh;pick++;
+  for(let i=0;i<7;i++){const a=i/7*6.283+Math.random()*.4,c=[0,.5,0];splat(x,y,Math.cos(a)*900,Math.sin(a)*900,c,.0026)}kick()},{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=hero.getBoundingClientRect();if(Math.abs(r.width-lw)>1||Math.abs(r.height-lh)>120){size();kick()}},200)});
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{on=es[0].isIntersecting&&!RM;if(on)kick()}).observe(hero);
+document.addEventListener('visibilitychange',()=>{on=!document.hidden&&!RM;if(on)kick()});
+gl.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
+size();
+// opening flourish: a few gentle strokes of ink
+const S=spots();for(let i=0;i<4;i++){const s=S[i%S.length],a=Math.random()*6.283,c=INK[i%INK.length];splat(s[0],s[1],Math.cos(a)*420,Math.sin(a)*420,[c[0]*.9,c[1]*.9,c[2]*.9],.0045)}
+if(RM){for(let i=0;i<40;i++)step(.016);show()}else kick();
 })();
 </script>
 <script>(()=>{
