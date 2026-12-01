@@ -1444,13 +1444,20 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 .hnet{opacity:.9}
 @media (max-width:1100px){.hnet{opacity:.55}}
 @media (max-width:720px){.hnet{opacity:.32}}
-/* ===== highlight card typography: crisp, modern figures ===== */
-.phl .facts dd{font-family:var(--sans)!important;font-weight:500!important;font-size:clamp(16px,1.25vw,18px)!important;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.005em!important}
-.phl .facts dt{font-family:var(--sans)!important;font-weight:500!important;font-size:11px!important;letter-spacing:.12em!important}
-.phl-eyebrow{font-family:var(--sans)!important;font-weight:500;font-size:13px!important;letter-spacing:.01em!important;font-variant-numeric:lining-nums}
-.phl-badge{font-family:var(--sans)!important;font-weight:600!important;font-size:11px!important;letter-spacing:.16em!important}
-.phl .patent>.ptitle{font-variant-numeric:lining-nums}
-.phl .prose{font-family:var(--sans)!important;font-size:16px!important;line-height:1.7!important}
+/* ===== highlight card typography: engraved-certificate luxury ===== */
+.phl .facts dd{font-family:var(--serif)!important;font-weight:600!important;font-size:clamp(21px,1.75vw,25px)!important;line-height:1.25!important;
+  font-variant-numeric:lining-nums tabular-nums!important;font-feature-settings:"lnum" 1,"tnum" 1!important;letter-spacing:.012em!important;color:#f4f7fc!important}
+.phl .facts div:first-child dd{font-size:clamp(24px,2vw,29px)!important;letter-spacing:.04em!important}
+.phl .facts dt{font-family:var(--sans)!important;font-weight:500!important;font-size:10.5px!important;letter-spacing:.24em!important;text-transform:uppercase;color:#cfae62!important;margin-bottom:6px}
+.phl .facts>div{padding-top:16px!important;padding-bottom:16px!important}
+.phl-eyebrow{font-family:var(--serif)!important;font-style:italic;font-weight:500;font-size:clamp(16px,1.3vw,18px)!important;letter-spacing:.01em!important;
+  font-feature-settings:"lnum" 1!important;color:#d9e3f3!important}
+.phl-badge{font-family:var(--sans)!important;font-style:normal;font-weight:600!important;font-size:10.5px!important;letter-spacing:.24em!important}
+.phl .patent>.ptitle{font-weight:500!important;font-feature-settings:"lnum" 1;letter-spacing:.002em!important}
+.phl .prose{font-family:var(--serif)!important;font-weight:500;font-size:clamp(18px,1.45vw,20.5px)!important;line-height:1.6!important;color:#d3ddef!important;letter-spacing:.005em}
+.phl figcaption,.phl figcaption span{font-family:var(--serif)!important;font-style:italic;font-size:15px!important;color:#9fb3d4!important}
+
+@media (max-width:720px){.phl .facts dd{font-size:19.5px!important}.phl .facts div:first-child dd{font-size:23px!important}.phl .facts dt{font-size:10px!important;letter-spacing:.2em!important}}
 </style>
 </head>
 <body>
