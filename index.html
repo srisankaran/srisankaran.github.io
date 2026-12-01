@@ -1630,6 +1630,10 @@ html.lxon body .lx.in{opacity:1;transform:none;filter:none}
 .item .k .kind{color:#8b97ad!important;opacity:1}
 .item .org{color:#24365a!important;font-weight:500!important;letter-spacing:.005em}
 .item .sup{color:#6a7892!important}
+
+/* silk background: soft veil keeps text crisp */
+.hero.hx .hxg{display:block!important;z-index:0;background-image:radial-gradient(40% 50% at 69% 46%,rgba(255,255,255,.86),rgba(255,255,255,0) 72%),radial-gradient(44% 17% at 50% 88%,rgba(255,255,255,.82),rgba(255,255,255,0) 78%)!important;background-size:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+@media (max-width:720px){.hero.hx .hxg{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55))!important}}
 </style>
 </head>
 <body>
@@ -2062,71 +2066,67 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
 </script>
 <script>(()=>{
 const hero=document.querySelector('.hero.hx'),cv=hero&&hero.querySelector('.hxc');
-if(!cv||!cv.getContext)return;
-const ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,dpr=1,raf=0,on=true,t0=performance.now(),lw=0,lh=0,C=0,Rw=0,U,Z,FE,f=1,hy=0,cam=1,drops=[],avoid=[];
-const NEAR=1.15,FAR=8;let DX=.02,X0=0,NC=0;
-const P={sx:0,sy:0,x:0,z:5,tx:0,tz:5,a:0,ta:0,yaw:0,tyaw:0};
-const LV=10,NB=[...Array(LV)].map(()=>[]),GB=[...Array(LV)].map(()=>[]);
-function rects(){const hr=hero.getBoundingClientRect(),R=[];let u=null;
-  hero.querySelectorAll('.htext>*').forEach(e=>{const b=e.getBoundingClientRect();if(!b.width)return;u=u?{l:Math.min(u.l,b.left),t:Math.min(u.t,b.top),r:Math.max(u.r,b.right),b:Math.max(u.b,b.bottom)}:{l:b.left,t:b.top,r:b.right,b:b.bottom}});
-  if(u)R.push({l:u.l-hr.left-6,t:u.t-hr.top-6,r:u.r-hr.left+6,b:u.b-hr.top+6});
-  const ri=hero.querySelector('.rint-l');if(ri){const b=ri.getBoundingClientRect();R.push({l:b.left-hr.left,t:b.top-hr.top-30,r:b.right-hr.left,b:b.bottom-hr.top})}return R}
-const fade=(x,y)=>{let v=1;for(const q of avoid){const dx=Math.max(q.l-x,0,x-q.r),dy=Math.max(q.t-y,0,y-q.b);v=Math.min(v,.28+.72*Math.min(1,Math.hypot(dx,dy)/56))}return v};
-function build(){
-  const r=hero.getBoundingClientRect();W=r.width;H=r.height;lw=W;lh=H;
-  dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);avoid=rects();
-  f=Math.max(W,700)*.55;hy=-H*.28;cam=(H*1.05-hy)*NEAR/f;
-  const sp=W<720?15:17;DX=sp*NEAR/f;X0=(W/2)*FAR/f*1.15;NC=Math.ceil(2*X0/DX);C=NC;
-  Rw=Math.round(H/(W<720?13:14));
-  Z=new Float32Array(Rw);for(let j=0;j<Rw;j++){const q=j/(Rw-1);Z[j]=1/(1/NEAR+(1/FAR-1/NEAR)*q)}
-  FE=new Float32Array(NC*Rw);
-}
-function project(x,y,z){const s=f/z;return[W/2+x*s,hy+(cam-y)*s]}
-function draw(now){
-  raf=0;const t=(now-t0)/1000;
-  P.x+=(P.tx-P.x)*.12;P.z+=(P.tz-P.z)*.12;P.a+=(P.ta-P.a)*.05;P.yaw+=(P.tyaw-P.yaw)*.04;
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  for(let l=0;l<LV;l++){NB[l].length=0;GB[l].length=0}
-  drops=drops.filter(d=>t-d.t<4.5);
-  const sway=Math.sin(t*.11)*.06+P.yaw;
-  for(let j=0;j<Rw;j++){
-    const z=Z[j],near=(1/z-1/FAR)/(1/NEAR-1/FAR),scr=DX*f/z,st=scr>=11?1:scr>=5.5?2:scr>=2.75?4:8,half=(W/2+30)*z/f;
-    let i0=Math.max(0,Math.floor((P.yaw*z*0-half+X0)/DX)),i1=Math.min(NC-1,Math.ceil((half+X0)/DX));i0-=i0%st;
-    for(let i=i0;i<=i1;i+=st){
-      const x=i*DX-X0+sway*z*.0;
-      // ocean of light: three slow swells plus a fine chop
-      let h=.05*Math.sin(x*.9+z*.55-t*.7)+.04*Math.sin(-x*.55+z*1.1-t*.95+1.3)+.022*Math.sin(x*2.3+z*1.9-t*1.6)+.012*Math.sin(x*4.1-z*3.2+t*2.1);
-      if(P.a>.01){const d=Math.hypot(x-P.x,z-P.z);h+=P.a*.085*Math.exp(-d*.7)*Math.sin(d*5.2-t*4.2)}
-      for(const dp of drops){const age=t-dp.t,R=age*2.4,d=Math.hypot(x-dp.x,z-dp.z),w=d-R;if(Math.abs(w)<1.6){h+=.11*Math.exp(-w*w*3)*Math.cos(w*7)*Math.exp(-age*.75)}}
-      const [sx,sy]=project(x,h,z);
-      if(sx<-4||sx>W+4||sy<-4||sy>H+4)continue;
-      const k=j*C+i;if(!FE[k])FE[k]=fade(sx,sy)+1e-3;  // cached text feather (screen-stable rows)
-      const crest=Math.max(0,h/.08);
-      let a=(.15+.45*near)*(.75+.6*Math.max(-.4,h/.1))*FE[k];a=Math.max(0,Math.min(.85,a));
-      const rad=(.5+1.15*near)*(1+.35*Math.max(0,h/.1));
-      const lvl=Math.min(LV-1,(a/.85*LV)|0);
-      (crest>.6&&FE[k]>.7?GB:NB)[lvl].push(sx,sy,rad);
-    }
-  }
-  ctx.fillStyle='rgb(20,46,96)';
-  for(let l=0;l<LV;l++){const b=NB[l];if(!b.length)continue;ctx.globalAlpha=(l+.5)/LV*.85;ctx.beginPath();for(let q=0;q<b.length;q+=3){ctx.moveTo(b[q]+b[q+2],b[q+1]);ctx.arc(b[q],b[q+1],b[q+2],0,6.283)}ctx.fill()}
-  ctx.fillStyle='rgb(190,148,70)';
-  for(let l=0;l<LV;l++){const b=GB[l];if(!b.length)continue;ctx.globalAlpha=Math.min(1,(l+.5)/LV*1.05);ctx.beginPath();for(let q=0;q<b.length;q+=3){ctx.moveTo(b[q]+b[q+2],b[q+1]);ctx.arc(b[q],b[q+1],b[q+2],0,6.283)}ctx.fill()}
-  ctx.globalAlpha=1;
-  if(on&&!RM)raf=requestAnimationFrame(draw);
-}
-function toWorld(sx,sy){const yy=Math.max(sy-hy,8),z=Math.min(FAR,Math.max(NEAR,cam*f/yy));return{x:(sx-W/2)*z/f-(Math.sin(performance.now()/1000*.11)*.06+P.yaw)*z*0,z}}
-const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(draw)};
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,w=toWorld(sx,sy);
-  P.tx=w.x;P.tz=w.z;if(P.a<.02){P.x=w.x;P.z=w.z}P.ta=1;P.tyaw=((sx/W)-.5)*-.18;kick()},{passive:true});
-hero.addEventListener('pointerleave',()=>{P.ta=0;P.tyaw=0;kick()});
-hero.addEventListener('pointerdown',e=>{if(RM)return;const r=hero.getBoundingClientRect(),w=toWorld(e.clientX-r.left,e.clientY-r.top);drops.push({x:w.x,z:w.z,t:(performance.now()-t0)/1000});kick()},{passive:true});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=hero.getBoundingClientRect();if(Math.abs(r.width-lw)>1||Math.abs(r.height-lh)>120){build();kick()}},180)});
+if(!cv)return;
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
+if(!gl){cv.style.display='none';return}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`precision mediump float;
+uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uA;uniform vec3 uP[5];
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
+float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
+  vec2 m=(uM-.5*uR)/uR.y,d=p-m;float r2=dot(d,d);
+  float sw=uA*exp(-r2*5.5);
+  p+=vec2(-d.y,d.x)*sw*.55+d*sw*.08;
+  for(int i=0;i<5;i++){vec3 R=uP[i];float age=uT-R.z;if(age>0.&&age<3.5){vec2 c=(R.xy-.5*uR)/uR.y;vec2 e=p-c;float rr=length(e)+1e-4;float w=rr-age*.5;p+=e/rr*exp(-w*w*40.)*sin(w*34.)*.035*(1.-age/3.5);}}
+  float t=uT*.05;
+  vec2 q=vec2(fb(p*1.1+vec2(0.,t)),fb(p*1.1+vec2(5.2,1.3)-t));
+  vec2 s=vec2(fb(p*1.1+2.3*q+vec2(1.7,9.2)+t*1.3),fb(p*1.1+2.3*q+vec2(8.3,2.8)-t*.9));
+  float f=fb(p*1.1+2.6*s);
+  float tur=fb(p*1.8+q*1.6+vec2(t*.6,0.))*6.5;
+  float m1=sin(p.x*2.6+p.y*1.5+tur);
+  float m2=sin(p.x*6.5-p.y*3.8+fb(p*2.6+s*1.4)*9.);
+  float m3=sin(p.x*1.4+p.y*2.3+fb(p*1.3+vec2(3.1,7.7)+q)*7.5+.6);
+  float v1=1.-smoothstep(0.,.05,abs(m1));
+  float h1=1.-smoothstep(0.,.32,abs(m1));
+  float v2=(1.-smoothstep(0.,.035,abs(m2)))*smoothstep(.35,.7,f);
+  float gv=1.-smoothstep(0.,.028,abs(m3)),gh=1.-smoothstep(0.,.18,abs(m3));
+  float cloud=smoothstep(.45,.95,f);
+  vec3 col=vec3(1.);
+  col=mix(col,vec3(.945,.952,.965),cloud*.6);
+  col=mix(col,vec3(.86,.88,.915),h1*.2);
+  col=mix(col,vec3(.60,.65,.74),v1*.42);
+  col=mix(col,vec3(.72,.76,.83),v2*.28);
+  col=mix(col,vec3(.985,.95,.86),gh*.45);
+  col=mix(col,vec3(.79,.62,.30),gv*(.7+sw*.3));
+  gl_FragColor=vec4(col,1.);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0}catch(e){cv.style.display='none';return}
+gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+const U={R:gl.getUniformLocation(pr,'uR'),T:gl.getUniformLocation(pr,'uT'),M:gl.getUniformLocation(pr,'uM'),A:gl.getUniformLocation(pr,'uA'),P:gl.getUniformLocation(pr,'uP')};
+let W=0,H=0,S=.6,raf=0,on=true,t0=performance.now(),lw=0,lh=0;const rip=new Float32Array(15).fill(-99);let ri=0;
+const P={x:0,y:0,tx:0,ty:0,a:0,ta:0};
+function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;lw=W;lh=H;S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
+function frame(now){raf=0;const t=(now-t0)/1000;
+  P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  if(on&&!RM)raf=requestAnimationFrame(frame)}
+const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();P.tx=e.clientX-r.left;P.ty=e.clientY-r.top;if(P.a<.02){P.x=P.tx;P.y=P.ty}P.ta=1;kick()},{passive:true});
+hero.addEventListener('pointerleave',()=>{P.ta=0;kick()});
+function ripple(x,y,d){rip[ri*3]=x*S;rip[ri*3+1]=(H-y)*S;rip[ri*3+2]=(performance.now()-t0)/1000+(d||0);ri=(ri+1)%5;kick()}
+hero.addEventListener('pointerdown',e=>{if(RM)return;const r=hero.getBoundingClientRect();ripple(e.clientX-r.left,e.clientY-r.top)},{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=hero.getBoundingClientRect();if(Math.abs(r.width-lw)>1||Math.abs(r.height-lh)>120){size();kick()}},180)});
 if('IntersectionObserver'in window)new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)kick()}).observe(hero);
 document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)kick()});
-const go=()=>{build();if(!RM){const w=toWorld(W*.5,H*.62);drops.push({x:w.x,z:w.z,t:(performance.now()-t0)/1000+.4})}kick()};
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(go));
+size();kick();
 })();
 </script>
 <script>(()=>{
