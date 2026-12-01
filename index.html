@@ -1649,39 +1649,39 @@ section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 @media (max-width:720px){.hero.hx .hx-eye{margin-bottom:16px!important}.hero.hx .htext{padding-top:0}}
 
 /* nav: IIT Bombay emblem in gold */
-.brand-logo{color:#12285a!important}
+.brand-logo{color:#0f1b2d!important}
 
-/* ===== Explore: editorial index ===== */
-.xlinks{display:block!important;counter-reset:xl;border-top:1px solid #d9dfe9}
-.xlinks .xl{counter-increment:xl;position:relative;isolation:isolate;overflow:hidden;display:grid!important;
-  grid-template-columns:64px minmax(0,1fr) minmax(0,1.15fr) 48px;align-items:center;column-gap:20px;
-  padding:30px 22px!important;margin:0!important;border:0!important;border-bottom:1px solid #d9dfe9!important;border-radius:0!important;
-  background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;
-  transition:color .5s ease!important;text-decoration:none}
-.xlinks .xl:before{content:counter(xl,upper-roman) ".";font:italic 500 22px/1 var(--serif);color:#a98443;letter-spacing:.02em;transition:color .5s}
-.xlinks .xl .xl-k{font:500 clamp(28px,2.5vw,36px)/1.05 var(--serif)!important;color:#10213f!important;letter-spacing:-.01em;transition:color .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+/* ===== Explore: simple, luxurious index ===== */
+.xlinks{display:block!important;counter-reset:xl;border-top:1px solid #dde3ec}
+.xlinks .xl{counter-increment:xl;position:relative;display:grid!important;grid-template-columns:56px minmax(0,1fr) 96px;grid-template-rows:auto auto;align-items:baseline;column-gap:18px;row-gap:6px;
+  padding:30px 6px 28px!important;margin:0!important;border:0!important;border-bottom:1px solid #dde3ec!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;text-decoration:none}
+.xlinks .xl:before{content:counter(xl,upper-roman);grid-row:1;font:italic 500 20px/1 var(--serif);color:#a98443;letter-spacing:.04em}
+.xlinks .xl .xl-k{grid-column:2;grid-row:1;font:500 clamp(30px,2.7vw,40px)/1.05 var(--serif)!important;color:#10213f!important;letter-spacing:-.012em;
+  background:linear-gradient(#c9a24f,#c9a24f) left 100%/0 1px no-repeat;padding-bottom:6px;justify-self:start;
+  transition:color .6s ease,background-size .8s cubic-bezier(.2,.8,.2,1)}
 .xlinks .xl .xl-k:before{content:none!important}
-.xlinks .xl .xl-t{font-size:14.5px!important;line-height:1.6!important;color:#5a6984!important;transition:color .5s}
-.xlinks .xl svg{position:static!important;margin:0!important;width:46px!important;height:46px!important;padding:13px;box-sizing:border-box;border-radius:50%;
-  color:#10213f!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(16,33,63,.22)!important;
-  transition:background .5s,color .5s,box-shadow .5s,transform .7s cubic-bezier(.2,.8,.2,1)!important}
-/* navy panel slides in from the left */
-.xlinks .xl:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#0f1d3d 0%,#16295a 70%,#1b3168 100%);
-  transform:scaleX(0);transform-origin:left center;transition:transform .7s cubic-bezier(.7,0,.2,1)!important}
-.xlinks .xl:hover:after,.xlinks .xl:focus-visible:after{transform:scaleX(1)}
-.xlinks .xl:hover .xl-k,.xlinks .xl:focus-visible .xl-k{color:#fff!important;transform:translateX(6px)}
-.xlinks .xl:hover .xl-t,.xlinks .xl:focus-visible .xl-t{color:rgba(226,233,245,.78)!important}
-.xlinks .xl:hover:before,.xlinks .xl:focus-visible:before{color:#e2c480}
-.xlinks .xl:hover svg,.xlinks .xl:focus-visible svg{color:#10213f!important;background:linear-gradient(140deg,#ecd59a,#c9a24f)!important;box-shadow:0 10px 22px -10px rgba(201,162,79,.8)!important;transform:translateX(-4px) rotate(-45deg)}
+.xlinks .xl .xl-t{grid-column:2;grid-row:2;font:italic 400 17px/1.45 var(--serif)!important;color:#6a7690!important;letter-spacing:.005em}
+.xlinks .xl svg{display:none!important}
+/* hairline arrow that lengthens on hover */
+.xlinks .xl:after{content:"";grid-column:3;grid-row:1/3;align-self:center;justify-self:end;width:40px;height:10px;opacity:.75;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1l5 4-5 4' fill='none' stroke='%2310213f' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/8px 8px no-repeat,linear-gradient(#10213f,#10213f) left center/calc(100% - 3px) 1px no-repeat;
+  transition:width .8s cubic-bezier(.2,.8,.2,1),opacity .5s;position:static;inset:auto;transform:none}
+.xlinks .xl:hover .xl-k,.xlinks .xl:focus-visible .xl-k{color:#a98443!important;background-size:100% 1px}
+.xlinks .xl:hover:after,.xlinks .xl:focus-visible:after{width:88px;opacity:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1l5 4-5 4' fill='none' stroke='%23a98443' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/8px 8px no-repeat,linear-gradient(#a98443,#a98443) left center/calc(100% - 3px) 1px no-repeat}
 .xlinks .xl:focus-visible{outline:none}
 @media (max-width:720px){
-.xlinks .xl{grid-template-columns:40px minmax(0,1fr) 40px;row-gap:6px;padding:22px 12px!important}
-.xlinks .xl:before{grid-row:1/3;align-self:start;padding-top:6px;font-size:19px}
-.xlinks .xl .xl-k{grid-column:2;font-size:27px!important}
-.xlinks .xl .xl-t{grid-column:2;grid-row:2;font-size:13.5px!important}
-.xlinks .xl svg{grid-column:3;grid-row:1/3;width:40px!important;height:40px!important;padding:11px}
+.xlinks .xl{grid-template-columns:34px minmax(0,1fr) 44px;padding:24px 2px 22px!important}
+.xlinks .xl:before{font-size:17px}
+.xlinks .xl .xl-k{font-size:28px!important}
+.xlinks .xl .xl-t{font-size:15.5px!important}
+.xlinks .xl:after{width:30px}
+.xlinks .xl:hover:after{width:40px}
 }
-@media (prefers-reduced-motion:reduce){.xlinks .xl:after,.xlinks .xl .xl-k,.xlinks .xl svg{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.xlinks .xl .xl-k,.xlinks .xl:after{transition:none!important}}
+
+/* no decorative header lines */
+.cwaves{display:none!important}
 </style>
 </head>
 <body>
