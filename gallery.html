@@ -1447,7 +1447,11 @@ if(drop&&matchMedia('(min-width:721px)').matches){
     lift(near);if(!raf){lastT=performance.now();raf=requestAnimationFrame(step)}};
   bar.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=menu.getBoundingClientRect();if(e.clientX<r.left-24||e.clientX>r.right+24){return}
     follow(e,false);clearTimeout(settle);settle=setTimeout(()=>follow(e,true),260)});
-  bar.addEventListener('pointerleave',()=>{clearTimeout(settle);if(active)goTo(active);else{drop.classList.remove('on');lift(null)}});
+  const subOwner=()=>{const op=document.querySelector('.hsub.open');return op&&menu.querySelector('a[data-sub="'+op.id+'"]')};
+  const rest=()=>{if(active)goTo(active);else{drop.classList.remove('on');lift(null)}};
+  bar.addEventListener('pointerleave',()=>{clearTimeout(settle);const o=subOwner();if(o){goTo(o);return}rest()});
+  /* while a dropdown is open the bubble stays on its parent; when it closes it returns home */
+  document.querySelectorAll('.hsub').forEach(p=>new MutationObserver(()=>{if(bar.matches(':hover'))return;const o=subOwner();if(o)goTo(o);else rest()}).observe(p,{attributes:true,attributeFilter:['class']}));
   links.forEach(a=>a.addEventListener('focus',()=>goTo(a)));
   /* follow the section on screen */
   const map={};
