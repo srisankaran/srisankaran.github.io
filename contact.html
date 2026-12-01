@@ -1625,6 +1625,16 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  const ta=document.querySelector('.compose textarea');if(ta){const g=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};ta.addEventListener('input',g)}
 })();
 </script>
+<script type="speculationrules">{"prefetch": [{"source": "list", "urls": ["index.html", "research.html", "experience.html", "gallery.html", "cv.html"], "eagerness": "immediate"}], "prerender": [{"source": "document", "where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/files/*"}}, {"not": {"href_matches": "/*.pdf"}}, {"not": {"selector_matches": "[download],[target=_blank]"}}]}, "eagerness": "moderate"}]}</script>
+<script>
+/* instant page switches: once this page has loaded, quietly warm the browser cache with the other pages (all browsers, incl. Safari/iOS) */
+(()=>{
+ const c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return;
+ const urls=["index.html", "research.html", "experience.html", "gallery.html", "cv.html"];const go=()=>urls.forEach((u,i)=>setTimeout(()=>{fetch(u,{credentials:'same-origin',priority:'low'}).catch(()=>{})},i*250));
+ const idle=window.requestIdleCallback||(fn=>setTimeout(fn,1200));
+ if(document.readyState==='complete')idle(go);else addEventListener('load',()=>idle(go),{once:true});
+})();
+</script>
 </body>
 
 </html>
