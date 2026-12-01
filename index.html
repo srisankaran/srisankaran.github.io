@@ -1651,31 +1651,37 @@ section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 /* nav: IIT Bombay emblem in gold */
 .brand-logo{color:#12285a!important}
 
-/* ===== Explore cards: rich finish ===== */
-.xlinks{counter-reset:xl}
-.xlinks .xl{counter-increment:xl;position:relative;isolation:isolate;overflow:hidden;border-radius:20px!important;
-  padding:26px 84px 26px 28px!important;
-  border:1px solid transparent!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(250,251,253,.9)) padding-box,
-             linear-gradient(140deg,rgba(214,182,112,.85),rgba(226,215,190,.35) 38%,rgba(205,214,228,.5) 62%,rgba(201,162,79,.75)) border-box!important;
-  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,29,60,.04),0 18px 36px -26px rgba(16,29,60,.28)!important;
-  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
-  transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s cubic-bezier(.2,.8,.2,1)!important}
-/* roman numeral in gold above each title */
-.xlinks .xl .xl-k:before{content:counter(xl,upper-roman);display:block;margin:0 0 10px;font:500 10.5px/1 var(--sans);letter-spacing:.28em;color:#a98443}
-/* gold-rimmed arrow medallion */
-.xlinks .xl svg{right:24px!important;width:40px!important;height:40px!important;margin-top:-20px!important;padding:10px;box-sizing:border-box;border-radius:50%;
-  color:#9a7430!important;background:radial-gradient(circle at 35% 30%,#fff,#fbf7ee);box-shadow:inset 0 0 0 1px rgba(201,162,79,.55),0 6px 14px -8px rgba(154,116,48,.5);
-  transition:transform .6s cubic-bezier(.2,.8,.2,1),background .5s,color .5s,box-shadow .5s!important}
-/* light sweep */
-.xlinks .xl:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,244,214,.75) 48%,transparent 66%);transform:translateX(-120%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.xlinks .xl:hover{transform:translateY(-4px)!important;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(16,29,60,.05),0 30px 54px -30px rgba(16,29,60,.38),0 0 0 4px rgba(201,162,79,.08)!important}
-.xlinks .xl:hover:after{transform:translateX(120%)}
-.xlinks .xl:hover svg{transform:translateX(4px)!important;color:#fff!important;background:linear-gradient(140deg,#d9b86c,#a98443);box-shadow:0 10px 20px -10px rgba(154,116,48,.7)!important}
-.xlinks .xl:hover .xl-k{color:#10213f!important}
-.xlinks .xl:focus-visible{outline:2px solid rgba(201,162,79,.7);outline-offset:3px}
-@media (max-width:720px){.xlinks .xl{padding:22px 74px 22px 22px!important}.xlinks .xl svg{width:36px!important;height:36px!important;margin-top:-18px!important;right:18px!important}}
-@media (prefers-reduced-motion:reduce){.xlinks .xl:after{display:none}}
+/* ===== Explore: editorial index ===== */
+.xlinks{display:block!important;counter-reset:xl;border-top:1px solid #d9dfe9}
+.xlinks .xl{counter-increment:xl;position:relative;isolation:isolate;overflow:hidden;display:grid!important;
+  grid-template-columns:64px minmax(0,1fr) minmax(0,1.15fr) 48px;align-items:center;column-gap:20px;
+  padding:30px 22px!important;margin:0!important;border:0!important;border-bottom:1px solid #d9dfe9!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;
+  transition:color .5s ease!important;text-decoration:none}
+.xlinks .xl:before{content:counter(xl,upper-roman) ".";font:italic 500 22px/1 var(--serif);color:#a98443;letter-spacing:.02em;transition:color .5s}
+.xlinks .xl .xl-k{font:500 clamp(28px,2.5vw,36px)/1.05 var(--serif)!important;color:#10213f!important;letter-spacing:-.01em;transition:color .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.xlinks .xl .xl-k:before{content:none!important}
+.xlinks .xl .xl-t{font-size:14.5px!important;line-height:1.6!important;color:#5a6984!important;transition:color .5s}
+.xlinks .xl svg{position:static!important;margin:0!important;width:46px!important;height:46px!important;padding:13px;box-sizing:border-box;border-radius:50%;
+  color:#10213f!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(16,33,63,.22)!important;
+  transition:background .5s,color .5s,box-shadow .5s,transform .7s cubic-bezier(.2,.8,.2,1)!important}
+/* navy panel slides in from the left */
+.xlinks .xl:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#0f1d3d 0%,#16295a 70%,#1b3168 100%);
+  transform:scaleX(0);transform-origin:left center;transition:transform .7s cubic-bezier(.7,0,.2,1)!important}
+.xlinks .xl:hover:after,.xlinks .xl:focus-visible:after{transform:scaleX(1)}
+.xlinks .xl:hover .xl-k,.xlinks .xl:focus-visible .xl-k{color:#fff!important;transform:translateX(6px)}
+.xlinks .xl:hover .xl-t,.xlinks .xl:focus-visible .xl-t{color:rgba(226,233,245,.78)!important}
+.xlinks .xl:hover:before,.xlinks .xl:focus-visible:before{color:#e2c480}
+.xlinks .xl:hover svg,.xlinks .xl:focus-visible svg{color:#10213f!important;background:linear-gradient(140deg,#ecd59a,#c9a24f)!important;box-shadow:0 10px 22px -10px rgba(201,162,79,.8)!important;transform:translateX(-4px) rotate(-45deg)}
+.xlinks .xl:focus-visible{outline:none}
+@media (max-width:720px){
+.xlinks .xl{grid-template-columns:40px minmax(0,1fr) 40px;row-gap:6px;padding:22px 12px!important}
+.xlinks .xl:before{grid-row:1/3;align-self:start;padding-top:6px;font-size:19px}
+.xlinks .xl .xl-k{grid-column:2;font-size:27px!important}
+.xlinks .xl .xl-t{grid-column:2;grid-row:2;font-size:13.5px!important}
+.xlinks .xl svg{grid-column:3;grid-row:1/3;width:40px!important;height:40px!important;padding:11px}
+}
+@media (prefers-reduced-motion:reduce){.xlinks .xl:after,.xlinks .xl .xl-k,.xlinks .xl svg{transition:none!important}}
 </style>
 </head>
 <body>
