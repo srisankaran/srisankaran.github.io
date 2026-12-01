@@ -1656,6 +1656,32 @@ nav .menu a.here,nav .menu a[aria-current="page"]{color:#9a7430!important}
 .hsub a:hover,.hsub a:focus-visible{background:rgba(201,162,79,.09)!important}
 .hsub a:hover:before,.hsub a:focus-visible:before{background:#c9a24f!important}
 .scrollbar{background:linear-gradient(90deg,#b8893a,#e2c480 55%,#c9a24f)!important}
+
+/* ===== Explore cards: rich finish ===== */
+.xlinks{counter-reset:xl}
+.xlinks .xl{counter-increment:xl;position:relative;isolation:isolate;overflow:hidden;border-radius:20px!important;
+  padding:26px 84px 26px 28px!important;
+  border:1px solid transparent!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(250,251,253,.9)) padding-box,
+             linear-gradient(140deg,rgba(214,182,112,.85),rgba(226,215,190,.35) 38%,rgba(205,214,228,.5) 62%,rgba(201,162,79,.75)) border-box!important;
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,29,60,.04),0 18px 36px -26px rgba(16,29,60,.28)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s cubic-bezier(.2,.8,.2,1)!important}
+/* roman numeral in gold above each title */
+.xlinks .xl .xl-k:before{content:counter(xl,upper-roman);display:block;margin:0 0 10px;font:500 10.5px/1 var(--sans);letter-spacing:.28em;color:#a98443}
+/* gold-rimmed arrow medallion */
+.xlinks .xl svg{right:24px!important;width:40px!important;height:40px!important;margin-top:-20px!important;padding:10px;box-sizing:border-box;border-radius:50%;
+  color:#9a7430!important;background:radial-gradient(circle at 35% 30%,#fff,#fbf7ee);box-shadow:inset 0 0 0 1px rgba(201,162,79,.55),0 6px 14px -8px rgba(154,116,48,.5);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),background .5s,color .5s,box-shadow .5s!important}
+/* light sweep */
+.xlinks .xl:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,244,214,.75) 48%,transparent 66%);transform:translateX(-120%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.xlinks .xl:hover{transform:translateY(-4px)!important;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(16,29,60,.05),0 30px 54px -30px rgba(16,29,60,.38),0 0 0 4px rgba(201,162,79,.08)!important}
+.xlinks .xl:hover:after{transform:translateX(120%)}
+.xlinks .xl:hover svg{transform:translateX(4px)!important;color:#fff!important;background:linear-gradient(140deg,#d9b86c,#a98443);box-shadow:0 10px 20px -10px rgba(154,116,48,.7)!important}
+.xlinks .xl:hover .xl-k{color:#10213f!important}
+.xlinks .xl:focus-visible{outline:2px solid rgba(201,162,79,.7);outline-offset:3px}
+@media (max-width:720px){.xlinks .xl{padding:22px 74px 22px 22px!important}.xlinks .xl svg{width:36px!important;height:36px!important;margin-top:-18px!important;right:18px!important}}
+@media (prefers-reduced-motion:reduce){.xlinks .xl:after{display:none}}
 </style>
 </head>
 <body>
