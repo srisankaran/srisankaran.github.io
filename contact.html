@@ -1330,6 +1330,20 @@ section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 
 /* no decorative header lines */
 .cwaves{display:none!important}
+
+/* ===== success seal ===== */
+.cs-ok{position:relative;width:76px!important;height:76px!important;margin:6px 0 18px!important;color:#e6c97f!important;
+  background:radial-gradient(circle at 35% 28%,#24396b 0%,#14244a 55%,#0c1834 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(230,201,127,.55),inset 0 0 0 5px #14244a,inset 0 0 0 6px rgba(230,201,127,.28),inset 0 1px 0 6px rgba(255,255,255,.06),
+             0 18px 36px -16px rgba(12,24,52,.65),0 0 0 1px rgba(201,162,79,.0)!important;
+  animation:csIn .9s cubic-bezier(.2,.8,.2,1) both}
+.cs-ok:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(201,162,79,.6);animation:csSpin 26s linear infinite}
+.cs-ok:after{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,196,128,.22),rgba(226,196,128,0));z-index:-1}
+.cs-ok svg{width:28px!important;height:28px!important;stroke:#e6c97f;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+@keyframes csIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes csSpin{to{transform:rotate(360deg)}}
+.cs-again:hover{border-color:#c9a24f!important;color:#8c6a2c!important}
+@media (prefers-reduced-motion:reduce){.cs-ok,.cs-ok:before{animation:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://srisankaran.github.io/contact.html"}]}</script>
 </head>
