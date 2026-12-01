@@ -1356,6 +1356,21 @@ section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 .csend .lq-top{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:inherit;gap:inherit;padding:inherit;pointer-events:none;color:#13234a;
   clip-path:inset(0 calc((1 - var(--lv))*100%) 0 0)}
 .csend .lq-top svg{color:#13234a}
+
+/* ===== navigation: clear glass (see-through, glossy) instead of frosted ===== */
+html.lens nav .lg,html:not(.lens) nav .wrap.lg{
+  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.10) 52%,rgba(255,255,255,.22) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.55),
+             inset 0 12px 16px -14px rgba(255,255,255,.95),inset 0 -10px 18px -16px rgba(120,150,200,.35),
+             0 1px 2px rgba(16,29,60,.06),0 14px 34px -16px rgba(16,29,60,.22)!important}
+html:not(.lens) nav .wrap.lg{-webkit-backdrop-filter:blur(4px) saturate(170%) brightness(1.04)!important;backdrop-filter:blur(4px) saturate(170%) brightness(1.04)!important}
+html.navdark.lens nav .lg,html.navdark nav .wrap.lg{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(12,24,48,.22) 50%,rgba(12,24,48,.3))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18),0 14px 34px -16px rgba(0,0,0,.5)!important}
+
+html.navedge.lens nav .lg,html.navedge nav .wrap.lg{background:rgba(250,252,255,.72)!important}
+html.navdark .brand-logo{color:#fff!important}html.navdark nav .brand span{color:#fff!important}
+
+html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdark .menu .drop .lens-txt a{color:#fff!important;text-shadow:none!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://srisankaran.github.io/contact.html"}]}</script>
 </head>
@@ -1489,7 +1504,7 @@ function build(el){
    <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
    <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>`;
   defs.appendChild(f);
-  el.style.backdropFilter=el.style.webkitBackdropFilter=`url(#${id}) blur(${el.dataset.blur||'.6'}px)`+(el.classList.contains('rim')?'':' saturate(185%) brightness(1.16)');
+  el.style.backdropFilter=el.style.webkitBackdropFilter=`url(#${id}) blur(${el.dataset.blur||'.6'}px)`+(el.classList.contains('rim')?'':' saturate(165%) brightness(1.03)');
 }
 if(ok){
   document.documentElement.classList.add('lens');
@@ -1647,7 +1662,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
 (()=>{const bar=document.querySelector('nav>.wrap');if(!bar)return;const R=document.documentElement,S='.phl-card,.contact,footer,[data-nav-dark]';let raf=0;
  const chk=()=>{raf=0;const r=bar.getBoundingClientRect();let d=0,n=0;
    for(const fy of [.12,.5,.88])for(const fx of [.12,.5,.88]){n++;const els=document.elementsFromPoint(r.left+r.width*fx,r.top+r.height*fy),hit=els.find(e=>!bar.contains(e)&&e!==bar&&e.tagName!=='NAV');if(hit&&hit.closest(S))d++}
-   const k=d/n;R.classList.remove('navdark','navedge')};
+   const k=d/n;R.classList.toggle('navdark',k>=.6);R.classList.toggle('navedge',k>0&&k<.6)};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk()})();
 </script>
 <script>
