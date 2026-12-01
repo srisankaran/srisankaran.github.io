@@ -1389,6 +1389,40 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 .hwaves,.hwaves *,.phl-card,.phl-emblem,.phl-badge,.phl-badge *,.pulse,.sl-play,.sheet,.sheet.cur,.sheet.pre,svg[class*="arr"],.hcta svg{animation:none!important}
 .phl-card:before,.phl-card:after,.phl-badge:before,.phl-badge:after,.pulse:before,.pulse:after,.sl-play:before,.sl-play:after,.phl-emblem:before,.phl-emblem:after{animation:none!important}
+/* ================= luxe: gold accents + type hierarchy (all pages) ================= */
+:root{--g-txt:#a07c3c;--g-rule:#bf9a55;--ink2:#10213f;--body2:#4a5974}
+/* page titles: italic word in gold */
+h1 em{color:#a47e3a!important;font-style:italic}
+.back{color:#8a7448!important}.back:hover{color:var(--g-txt)!important}
+/* section labels: gold kicker + navy serif title */
+.row .label:before{display:none!important}
+.row .label .lk{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--g-txt)}
+.row .label .lk:before{content:"";width:26px;height:1px;background:var(--g-rule);flex:none}
+.row .label b{font-family:var(--serif)!important;font-weight:500!important;font-size:clamp(38px,3.3vw,50px)!important;line-height:1.02!important;letter-spacing:-.012em;color:var(--ink2)!important;margin:0!important}
+/* list items: gold dates, navy titles */
+.item .k{font:500 11px/1.6 var(--sans)!important;letter-spacing:.2em!important;text-transform:uppercase;color:var(--g-txt)!important;padding-top:6px!important}
+.item .k .kind{color:#8593ab!important;letter-spacing:.2em!important;font-size:10px!important;margin-top:8px!important}
+.item h3{font-size:clamp(21px,1.65vw,24px)!important;line-height:1.25!important;color:var(--ink2)!important}
+.item .org{color:var(--g-txt)!important;font-weight:500!important}
+.item .sup{color:#8c6c2e!important}
+.item>div>p:not(.org):not(.sup){color:var(--body2)!important}
+/* card headings (contact) */
+.ch:before{background:linear-gradient(90deg,var(--g-rule),rgba(191,154,85,.15))!important;height:1px!important;width:34px!important}
+.mlink small{color:var(--g-txt)!important;letter-spacing:.2em!important}
+/* gallery album meta */
+.alb-sub{font-size:11px!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--g-txt)!important}
+/* closing call-to-action on navy */
+section.contact h2 em{color:#d8b86e!important}
+section.contact .cgo{border-color:rgba(216,184,110,.55)!important}
+section.contact .cgo:hover{border-color:#d8b86e!important}
+@media (max-width:720px){.row .label .lk{margin-bottom:10px;font-size:10.5px}.row .label b{font-size:36px!important}}
+
+/* ================= luxe: scroll reveal ================= */
+html.lxon body .lx:not(.in){opacity:0!important;transform:translate3d(0,22px,0)!important;filter:blur(3px)}
+html.lxon body .lx{transition:opacity 1.2s cubic-bezier(.22,.7,.2,1),transform 1.3s cubic-bezier(.22,.7,.2,1),filter 1.2s cubic-bezier(.22,.7,.2,1)!important;transition-delay:var(--lxd,0s)!important;will-change:opacity,transform}
+html.lxon body .lx.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){html.lxon body .lx:not(.in){opacity:1!important;transform:none!important;filter:none}}
+@media print{html.lxon body .lx{opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 </head>
 <body>
@@ -1428,7 +1462,7 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 <!-- EXPERIENCE -->
 <section class="row" id="experience">
   <div class="wrap">
-    <div class="label"><b>Experience</b>Research</div>
+    <div class="label"><span class="lk">Research</span><b>Experience</b></div>
     <div class="list reveal">
       <div class="item"><div class="k">Dec 2025 – May 2026<span class="kind">Internship</span></div><div><h3>Project Staff · BayLab</h3><p class="org">Department of Electrical Engineering, IIT Bombay</p><p class="sup">Research under Prof. Anupama Kowli</p><p>Contributed to the development of a distributed experimental infrastructure for thermal comfort research and analysis. Focused on embedded hardware development, firmware architecture, sensor integration, equipment monitoring and control, and supervisory automation. Integrating distributed sensing and control systems with centralized data acquisition, experimental workflow management, and energy analytics.</p></div></div>
       <div class="item"><div class="k">Sep – Nov 2025<span class="kind">Internship</span></div><div><h3>Research Associate</h3><p class="org">Indian Institute of Technology Kharagpur</p><p>Worked on Edge AI and Embedded AI systems for real-time sensing, intelligent decision-making, and autonomous applications. Implemented TinyML models on resource-constrained embedded platforms, exploring neural network optimization techniques such as quantization and pruning. Worked with multimodal sensor fusion, edge computer vision, and RTOS-based inference pipelines, with an emphasis on energy-efficient deployment and hardware-software co-design.</p></div></div>
@@ -1440,7 +1474,7 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 <!-- EDUCATION -->
 <section class="row" id="education">
   <div class="wrap">
-    <div class="label"><b>Education</b>Degrees</div>
+    <div class="label"><span class="lk">Degrees</span><b>Education</b></div>
     <div class="list reveal">
       <div class="item"><div class="k">2026 – Present</div><div><h3>PhD, Electrical Engineering</h3><p>Indian Institute of Technology Bombay, Mumbai</p><p>Coursework: Introduction to MEMS, Solid State Devices, VLSI Technologies, Sensors in Instruments, Reliability and Failure Analysis of Electronic Devices</p></div></div>
       <div class="item"><div class="k">2025</div><div><h3>Integrated M.Sc., Physics</h3><p>Sardar Vallabhbhai National Institute of Technology, Surat</p></div></div>
@@ -1452,7 +1486,7 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 <!-- TRAINING -->
 <section class="row" id="training">
   <div class="wrap">
-    <div class="label"><b>Training</b>Workshops &amp; courses</div>
+    <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
     <div class="list reveal">
       <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div></div>
       <div class="item"><div class="k">Jan 2024</div><div><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p>Ministry of Education GIAN scheme</p></div></div>
@@ -1753,6 +1787,25 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
  const urls=["index.html", "research.html", "gallery.html", "cv.html", "contact.html"];const go=()=>urls.forEach((u,i)=>setTimeout(()=>{fetch(u,{credentials:'same-origin',priority:'low'}).catch(()=>{})},i*250));
  const idle=window.requestIdleCallback||(fn=>setTimeout(fn,1200));
  if(document.readyState==='complete')idle(go);else addEventListener('load',()=>idle(go),{once:true});
+})();
+</script>
+<script>(()=>{
+if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const SEL='h1,h2,h3,h4,p,blockquote,figure,li,dt,dd,address,.label,.k,.xl,.ccard,.ab-orn,.cband,.hacts,.alb-head,.car,.facts>div,.pdfw,.ctl,form';
+const skip=e=>!e.getClientRects().length||e.closest('nav,.msheet,.hsub,footer,.hero,header.hero,script,style,dialog,[hidden],[role="dialog"],[aria-hidden="true"],.sl,.lens-txt,.lb');
+const all=[...document.querySelectorAll('main '+SEL.split(',').join(',main ')+','+SEL)].filter((e,i,a)=>a.indexOf(e)===i&&!skip(e));
+const set=new Set(all),list=all.filter(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(set.has(p))return false;return true});
+if(!list.length)return;
+const vh=innerHeight;
+list.forEach(e=>e.classList.add('lx'));
+document.documentElement.classList.add('lxon');
+let q=[],tm=0;
+const flush=()=>{q.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+  q.forEach((e,i)=>{e.style.setProperty('--lxd',Math.min(i*.09,.6)+'s');e.classList.add('in')});q=[];tm=0};
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);q.push(en.target)}});if(q.length&&!tm)tm=requestAnimationFrame(flush)},{rootMargin:'0px 0px -8% 0px',threshold:.01});
+list.forEach(e=>io.observe(e));
+// anything jumped to directly (anchors) or above the fold never stays hidden
+addEventListener('hashchange',()=>{const t=document.querySelector(location.hash);t&&t.querySelectorAll('.lx').forEach(e=>e.classList.add('in'))});
 })();
 </script>
 </body>
