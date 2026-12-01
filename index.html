@@ -1458,6 +1458,32 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 .phl figcaption,.phl figcaption span{font-family:var(--serif)!important;font-style:italic;font-size:15px!important;color:#9fb3d4!important}
 
 @media (max-width:720px){.phl .facts dd{font-size:19.5px!important}.phl .facts div:first-child dd{font-size:23px!important}.phl .facts dt{font-size:10px!important;letter-spacing:.2em!important}}
+
+/* ===== hero identity: refined serif typography ===== */
+.hrole{margin:20px 0 0!important;font:inherit!important}
+.hr-t{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(22px,1.9vw,27px);line-height:1.2;letter-spacing:.005em;color:#14213d}
+.hr-d{display:block;margin-top:6px;font-family:var(--serif);font-weight:500;font-size:clamp(17.5px,1.4vw,20px);line-height:1.45;color:#3a4a66;letter-spacing:.005em}
+.hr-sep{display:block;height:0}
+.hr-i{display:block;font-style:italic;color:#3a4a66}
+.hlab{display:flex;align-items:center;flex-wrap:wrap;margin:16px 0 0!important;font:500 11px/1.6 var(--sans)!important;letter-spacing:.2em!important;text-transform:uppercase;color:#9a7a34!important}
+.hl-rule{display:inline-block;width:28px;height:1px;background:linear-gradient(90deg,#c9a24f,rgba(201,162,79,.25));margin-right:12px}
+.hl-dot{margin:0 .7em;color:#c9a24f}
+@media (max-width:720px){
+  .hrole{margin:4px 0 0!important}
+  .hr-t{font-size:18px}
+  .hr-d{font-size:14.5px;margin-top:3px;line-height:1.4}
+  .hlab{font-size:9.5px!important;letter-spacing:.16em!important;margin-top:8px!important}
+  .hl-rule{display:none}
+}
+
+@media (max-width:720px){
+  .hr-d.lg-only{display:none!important}.hr-d.sm-only{display:block!important}
+  .hlab{display:block!important;letter-spacing:.14em!important;line-height:1.7!important}
+  .hlab .hl-a,.hlab .hl-b{display:block}.hlab .hl-dot{display:none}
+}
+@media (min-width:721px){.hr-d.sm-only{display:none!important}}
+
+@media (max-width:720px){.hlab .hl-n{display:block}}
 </style>
 </head>
 <body>
@@ -1530,8 +1556,8 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
     <div class="portrait-shell cutout-wrap reveal"><div class="pf"><img class="cutout hp" src="images/hero-portrait.webp?v=4" srcset="images/hero-portrait-sm.webp?v=4 415w, images/hero-portrait.webp?v=4 830w" sizes="(max-width:720px) 46vw, 520px" alt="Sri Sankaran at IIT Bombay" width="830" height="830" fetchpriority="high"></div></div>
     <div class="htext reveal">
       <h1>Sri Sankaran</h1>
-      <p class="hrole">PhD Research Scholar, Electrical Engineering<br>Indian Institute of Technology Bombay</p>
-      <p class="hlab">BayLab&nbsp;· Advisor: Prof.&nbsp;Anupama Kowli</p>
+      <p class="hrole"><span class="hr-t">PhD Research Scholar</span><span class="hr-d lg-only">Department of Electrical Engineering<span class="hr-sep" aria-hidden="true"></span><span class="hr-i">Indian Institute of Technology Bombay</span></span><span class="hr-d sm-only">Electrical Engineering<span class="hr-i">IIT Bombay</span></span></p>
+      <p class="hlab"><span class="hl-rule" aria-hidden="true"></span><span class="hl-a">BayLab</span><span class="hl-dot" aria-hidden="true">·</span><span class="hl-b">Advisor: <span class="hl-n">Prof.&nbsp;Anupama Kowli</span></span></p>
       <p class="intro">Experimental physicist building real-time sensing systems that bring together embedded hardware, signal acquisition, sensor fusion and experimental automation.</p>
       <div class="drops hacts">
         <a class="hcta" href="contact.html"><span>Let’s connect</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
