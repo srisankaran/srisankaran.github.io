@@ -1683,16 +1683,32 @@ section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 /* no decorative header lines */
 .cwaves{display:none!important}
 
-/* ===== hero CTA: simple luxe ===== */
-.hero .hacts .hcta{height:56px!important;padding:0 28px 0 30px!important;gap:18px!important;
-  background:#13234a!important;color:#fff!important;
-  box-shadow:inset 0 0 0 1px rgba(201,162,79,.7),0 14px 28px -16px rgba(13,26,58,.6)!important;
-  transition:box-shadow .45s,background .45s,transform .45s cubic-bezier(.2,.8,.2,1)!important}
-.hero .hacts .hcta span{font:500 14.5px/1 var(--sans)!important;letter-spacing:.08em}
-.hero .hacts .hcta svg{width:18px!important;height:18px!important;color:#d9b86c!important;transition:transform .5s cubic-bezier(.2,.8,.2,1)!important}
-.hero .hacts .hcta:hover{background:#0f1d3d!important;box-shadow:inset 0 0 0 1px #d9b86c,0 18px 32px -16px rgba(13,26,58,.7)!important;transform:translateY(-1px)!important}
-.hero .hacts .hcta:hover svg{transform:translateX(5px)}
-@media (max-width:720px){.hero .hacts .hcta{justify-content:space-between}}
+/* ===== hero CTA: lacquered glass with molten-gold hover ===== */
+.hero .hacts .hcta{--x:50%;--y:50%;position:relative;overflow:hidden;isolation:isolate;height:58px!important;padding:0 30px 0 32px!important;gap:18px!important;
+  background:linear-gradient(180deg,#24396d 0%,#14254f 48%,#0c1834 100%)!important;color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(214,182,112,.6),0 1px 1px rgba(13,26,58,.2),0 18px 34px -16px rgba(13,26,58,.75)!important;
+  transition:box-shadow .6s,transform .6s cubic-bezier(.2,.8,.2,1)!important}
+/* molten gold that pours out from the cursor */
+.hero .hacts .hcta:before{content:"";position:absolute;left:var(--x);top:var(--y);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;z-index:-1;
+  background:linear-gradient(115deg,#9c7027 0%,#e9cd85 18%,#c49a46 34%,#fff0c4 50%,#b8893a 66%,#efd48e 82%,#a77a2c 100%);background-size:260% 100%;
+  transform:scale(0);transition:transform .75s cubic-bezier(.2,.75,.15,1);animation:ctaGold 3.2s linear infinite}
+@keyframes ctaGold{to{background-position:-260% 0}}
+/* glass: glossy top reflection + a specular glint that tracks the cursor */
+.hero .hacts .hcta:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(90px circle at var(--x) var(--y),rgba(255,255,255,.28),rgba(255,255,255,0) 70%),
+             linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 46%,rgba(255,255,255,0) 52%);
+  opacity:.7;transition:opacity .5s}
+.hero .hacts .hcta span,.hero .hacts .hcta svg{position:relative;z-index:2}
+.hero .hacts .hcta span{font:500 14.5px/1 var(--sans)!important;letter-spacing:.08em;transition:color .45s .05s}
+.hero .hacts .hcta svg{width:18px!important;height:18px!important;color:#e2c480!important;transition:color .45s .05s,transform .6s cubic-bezier(.2,.8,.2,1)!important}
+.hero .hacts .hcta:hover{transform:translateY(-2px)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,236,190,.9),0 0 0 4px rgba(201,162,79,.12),0 22px 40px -16px rgba(154,116,48,.55)!important}
+.hero .hacts .hcta:hover:before{transform:scale(28)}
+.hero .hacts .hcta:hover:after{opacity:1}
+.hero .hacts .hcta:hover span{color:#0d1a3a}
+.hero .hacts .hcta:hover svg{color:#0d1a3a!important;transform:translateX(6px)}
+.hero .hacts .hcta:active{transform:translateY(0) scale(.98)!important}
+@media (max-width:720px){.hero .hacts .hcta{justify-content:space-between}.hero .hacts .hcta:hover:before{transform:scale(40)}}
+@media (prefers-reduced-motion:reduce){.hero .hacts .hcta:before{animation:none}}
 </style>
 </head>
 <body>
@@ -2208,6 +2224,7 @@ document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)kick
 size();kick();
 })();
 </script>
+<script>(()=>{const b=document.querySelector('.hero .hacts .hcta');if(!b)return;const s=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px')};b.addEventListener('pointerenter',s);b.addEventListener('pointermove',s);b.addEventListener('pointerleave',s)})();</script>
 </body>
 
 </html>
