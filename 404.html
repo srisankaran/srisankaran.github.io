@@ -1324,6 +1324,21 @@ body>main.nf{flex:1 0 auto;display:flex;align-items:center;margin-top:0!importan
 body>main.nf>*{width:100%}
 body>footer{flex:none;margin-top:0}
 body>main.nf{overflow:clip;overflow-clip-margin:0}
+
+/* tall portrait screens wider than a phone (tablets, phones in desktop mode): one centred, larger composition */
+@media (min-width:600px) and (max-aspect-ratio:4/5){
+  body>main.nf{padding-top:clamp(24px,3vh,56px)!important;padding-bottom:clamp(24px,3vh,56px)!important}
+  .nf-grid{grid-template-columns:1fr!important;gap:clamp(28px,4vh,64px)!important;padding-top:0!important;padding-bottom:0!important;justify-items:center}
+  .nf-txt{text-align:center;max-width:min(92%,760px)}
+  .nf-eye{justify-content:center}
+  .nf h1{font-size:clamp(58px,9.6vw,112px)!important;margin:14px 0 18px!important}
+  .nf .intro{font-size:clamp(18px,2.5vw,25px)!important;line-height:1.55;margin-inline:auto;max-width:34em}
+  .nf-req{margin-top:clamp(20px,2.6vh,34px)!important}
+  .nf-act{justify-content:center;margin-top:clamp(22px,3vh,40px)!important}
+  .nf-home{height:clamp(50px,5.4vw,60px);padding:0 clamp(24px,3.4vw,34px);font-size:clamp(15px,1.9vw,18px)}
+  .nf-fig{width:min(84vw,46vh,720px)!important;margin:0 auto}
+  .nf-fig figcaption{font-size:clamp(17px,2.2vw,22px)}
+}
 </style>
 </head>
 <body>
