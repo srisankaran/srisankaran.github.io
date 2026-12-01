@@ -1485,19 +1485,33 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 
 @media (max-width:720px){.hlab .hl-n{display:block}}
 
-/* hero gold accents */
-.hero .hrole::before{content:"";display:block;width:132px;height:9px;margin:2px 0 14px;background:
- linear-gradient(90deg,transparent,#c9a24f 40%,#e6cd8f) left center/58px 1px no-repeat,
- linear-gradient(270deg,transparent,#c9a24f 40%,#e6cd8f) right center/58px 1px no-repeat,
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f1dca0'/%3E%3Cstop offset='1' stop-color='%23b88a2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='url(%23g)'/%3E%3C/svg%3E") center/9px 9px no-repeat;}
-.hero .hrole::after{content:none}
-.hr-t{background:linear-gradient(100deg,#8a6420 0%,#b98a34 22%,#e9cf8c 45%,#b48331 62%,#8f6a24 80%,#c9a24f 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;letter-spacing:.01em;animation:gsheen 9s ease-in-out infinite alternate}
-@keyframes gsheen{from{background-position:0% 50%}to{background-position:100% 50%}}
-.hr-i{color:#8f6c28}
-.intro .gk{font-style:italic;color:#9a7430}
-.hero h1{text-shadow:0 1px 0 rgba(255,255,255,.6)}
-@media (prefers-reduced-motion:reduce){.hr-t{animation:none}}
-@media (max-width:720px){.hero .hrole::before{width:96px;margin:2px 0 10px;background-size:40px 1px,40px 1px,8px 8px}}
+/* ================= HERO (hx): identity + live sensor mesh ================= */
+.hero.hx{background:radial-gradient(70% 60% at 78% 38%,#eaf2fd 0%,rgba(234,242,253,0) 70%),radial-gradient(50% 50% at 8% 90%,#eef3fa 0%,rgba(238,243,250,0) 70%),#f7f9fc!important}
+.hero.hx .hxc{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.hero.hx .hxg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(31,79,147,.12) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(80% 75% at 50% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(80% 75% at 50% 45%,#000 30%,transparent 100%)}
+.hero.hx>.wrap,.hero.hx>.rint{position:relative;z-index:1}
+.hero.hx .hx-eye{display:inline-flex;align-items:center;gap:11px;margin:0 0 22px!important;padding:8px 16px 8px 13px;border-radius:999px;background:rgba(255,255,255,.66);border:1px solid rgba(31,95,174,.16);box-shadow:inset 0 1px 0 #fff,0 10px 24px -16px rgba(16,38,82,.45);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);font:500 11.5px/1 var(--sans)!important;letter-spacing:.2em!important;text-transform:uppercase;color:#1c4a8c!important;white-space:nowrap}
+.hx-live{position:relative;width:7px;height:7px;border-radius:50%;background:#2f7cf6;box-shadow:0 0 0 3px rgba(47,124,246,.16);flex:none}
+.hx-live:after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #2f7cf6;animation:hxPing 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes hxPing{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3.4);opacity:0}}
+.hero.hx h1{font-family:var(--serif)!important;font-weight:500!important;font-size:clamp(58px,6.3vw,96px)!important;line-height:.98!important;letter-spacing:-.018em!important;margin:0!important;white-space:nowrap;background:linear-gradient(180deg,#0c1a36 0%,#13295a 55%,#1d4486 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;padding-bottom:.06em}
+.hero.hx .hx-dept{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:18px 0 0!important;font:400 15px/1.5 var(--sans)!important;letter-spacing:.01em;color:#4a5a77!important}
+.hero.hx .hx-bar{display:none!important}.hero.hx .hx-dept span{display:block}.hero.hx .hx-dept span+span+span{margin-top:2px;color:#2d3d5c}.hero.hx .hx-dept .hx-s{display:none!important}
+.hero.hx .htext .intro{position:relative;margin-top:30px!important;padding-left:22px;font-family:var(--serif)!important;font-weight:400!important;font-size:clamp(19px,1.55vw,22.5px)!important;line-height:1.55!important;color:#2b3a56!important;max-width:31em}
+.hero.hx .htext .intro:before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:1.5px;border-radius:2px;background:linear-gradient(180deg,#2f7cf6,rgba(47,124,246,.08))}
+.hero.hx .htext .drops{margin-top:34px!important}
+@media (prefers-reduced-motion:reduce){.hx-live:after{animation:none;opacity:0}}
+@media (max-width:1100px) and (min-width:721px){.hero.hx h1{white-space:normal}}
+@media (max-width:720px){
+.hero.hx .hx-eye{grid-column:2;grid-row:1;align-self:end;justify-self:start;margin:0 0 12px!important;padding:6px 11px 6px 10px;gap:8px;font-size:9px!important;letter-spacing:.14em!important}
+.hero.hx .hx-live{width:6px;height:6px}
+.hero.hx .htext h1{grid-column:2!important;grid-row:2!important;align-self:end;white-space:normal;font-size:clamp(36px,10.5vw,48px)!important;margin:0!important}
+.hero.hx .hx-dept{grid-column:2;grid-row:3;align-self:start;display:block;margin:10px 0 0!important;font-size:13.5px!important;line-height:1.5!important}
+.hero.hx .hx-dept .hx-l{display:none!important}.hero.hx .hx-dept .hx-s{display:block!important}
+.hero.hx .htext .intro{grid-column:1/-1!important;grid-row:4!important;margin-top:26px!important;padding-left:16px;font-size:18.5px!important}
+.hero.hx .htext .drops{grid-column:1/-1!important;grid-row:5!important;margin-top:26px!important}
+.hero.hx .cutout-wrap{grid-row:1/4!important}
+}
 </style>
 </head>
 <body>
@@ -1525,53 +1539,16 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 </div>
 
 <!-- HERO -->
-<header class="hero" id="top">
-  <svg class="hnet" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-  <defs>
-    <pattern id="hnDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="hn-dot"/></pattern>
-    <marker id="hnArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hn-ah"/></marker>
-  </defs>
-  <rect width="1440" height="760" fill="url(#hnDots)" class="hn-grid"/>
-  <!-- edge sensor nodes (left) -->
-  <g class="hn-node"><rect x="46" y="118" width="168" height="46" rx="9"/><text x="62" y="138" class="hn-t">THSense</text><text x="62" y="154" class="hn-s">ESP32 · SHT40</text></g>
-  <g class="hn-node"><rect x="22" y="262" width="168" height="46" rx="9"/><text x="38" y="282" class="hn-t">AQSense</text><text x="38" y="298" class="hn-s">ESP32 · SCD40 · BME280</text></g>
-  <g class="hn-node"><rect x="58" y="406" width="168" height="46" rx="9"/><text x="74" y="426" class="hn-t">ENSense</text><text x="74" y="442" class="hn-s">ESP8266 · PZEM-004T</text></g>
-  <g class="hn-node"><rect x="30" y="550" width="168" height="46" rx="9"/><text x="46" y="570" class="hn-t">ACSense</text><text x="46" y="586" class="hn-s">ESP32 · IR control</text></g>
-  <!-- broker -->
-  <g class="hn-hub"><circle cx="352" cy="358" r="34"/><circle cx="352" cy="358" r="46" class="hn-ring"/><text x="352" y="354" text-anchor="middle" class="hn-t">MQTT</text><text x="352" y="369" text-anchor="middle" class="hn-s">broker :1883</text></g>
-  <!-- publish links -->
-  <path d="M214 141H262Q280 141 288 158L322 330" class="hn-l" marker-end="url(#hnArr)"/>
-  <path d="M190 285H250Q268 285 290 318L312 336" class="hn-l" marker-end="url(#hnArr)"/>
-  <path d="M226 429H262Q280 429 296 404L318 378" class="hn-l" marker-end="url(#hnArr)"/>
-  <path d="M198 573H262Q284 573 300 540L330 390" class="hn-l" marker-end="url(#hnArr)"/>
-  <text x="228" y="132" class="hn-topic">lab/th/temp</text>
-  <text x="204" y="276" class="hn-topic">lab/aq/co2</text>
-  <text x="238" y="420" class="hn-topic">lab/en/power</text>
-  <text x="210" y="564" class="hn-topic">lab/ac/cmd</text>
-  <circle cx="300" cy="230" r="3" class="hn-pkt"/><circle cx="252" cy="285" r="3" class="hn-pkt"/><circle cx="292" cy="470" r="3" class="hn-pkt"/>
-  <!-- backbone to the server stack (routed along the top and down the right edge) -->
-  <path d="M352 312V64H1432V532H1204V550" class="hn-l hn-bus" marker-end="url(#hnArr)"/>
-  <text x="560" y="56" class="hn-topic">subscribe · lab/#</text>
-  <text x="1040" y="56" class="hn-topic">QoS 1 · TLS</text>
-  <!-- server stack (lower right, clear of the text) -->
-  <g class="hn-node"><rect x="1132" y="556" width="144" height="44" rx="9"/><text x="1146" y="575" class="hn-t">Ingest</text><text x="1146" y="590" class="hn-s">Python · Linux</text></g>
-  <g class="hn-node"><rect x="1290" y="556" width="134" height="44" rx="9"/><text x="1304" y="575" class="hn-t">InfluxDB</text><text x="1304" y="590" class="hn-s">time-series</text></g>
-  <g class="hn-node"><rect x="1132" y="642" width="144" height="44" rx="9"/><text x="1146" y="661" class="hn-t">Grafana</text><text x="1146" y="676" class="hn-s">dashboards</text></g>
-  <g class="hn-node"><rect x="1290" y="642" width="134" height="44" rx="9"/><text x="1304" y="661" class="hn-t">Raspberry Pi 5</text><text x="1304" y="676" class="hn-s">Home Assistant</text></g>
-  <path d="M1276 578H1286" class="hn-l" marker-end="url(#hnArr)"/>
-  <path d="M1357 600V620H1204V638" class="hn-l" marker-end="url(#hnArr)"/>
-  <path d="M1276 664H1286" class="hn-l hn-dash" marker-end="url(#hnArr)"/>
-  <!-- control path back to the edge (routed along the bottom) -->
-  <path d="M1357 686V724H114V600" class="hn-l hn-dash" marker-end="url(#hnArr)"/>
-  <text x="560" y="716" class="hn-topic">control · OTA firmware updates</text>
-</svg>
+<header class="hero hx" id="top">
+  <canvas class="hxc" aria-hidden="true"></canvas><div class="hxg" aria-hidden="true"></div>
   <div class="wrap">
     <!-- Portrait (left) -->
     <div class="portrait-shell cutout-wrap reveal"><div class="pf"><img class="cutout hp" src="images/hero-portrait.webp?v=4" srcset="images/hero-portrait-sm.webp?v=4 415w, images/hero-portrait.webp?v=4 830w" sizes="(max-width:720px) 46vw, 520px" alt="Sri Sankaran at IIT Bombay" width="830" height="830" fetchpriority="high"></div></div>
     <div class="htext reveal">
+      <p class="hx-eye"><span class="hx-live" aria-hidden="true"></span>PhD Research Scholar</p>
       <h1>Sri Sankaran</h1>
-      <p class="hrole"><span class="hr-t">PhD Research Scholar</span><span class="hr-d lg-only">Department of Electrical Engineering<span class="hr-sep" aria-hidden="true"></span><span class="hr-i">Indian Institute of Technology Bombay</span></span><span class="hr-d sm-only">Electrical Engineering<span class="hr-i">IIT Bombay</span></span></p>
-      <p class="intro">Experimental physicist building <em class="gk">real-time sensing systems</em> that bring together embedded hardware, signal acquisition, sensor fusion and experimental automation.</p>
+      <p class="hx-dept"><span class="hx-l">Department of Electrical Engineering</span><span class="hx-bar" aria-hidden="true"></span><span class="hx-l">Indian Institute of Technology Bombay</span><span class="hx-s">Electrical Engineering</span><span class="hx-s">IIT Bombay</span></p>
+      <p class="intro">Experimental physicist building real-time sensing systems that bring together embedded hardware, signal acquisition, sensor fusion and experimental automation.</p>
       <div class="drops hacts">
         <a class="hcta" href="contact.html"><span>Let’s connect</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <span class="hsep" aria-hidden="true"></span>
@@ -1963,6 +1940,121 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
  const urls=["research.html", "experience.html", "gallery.html", "cv.html", "contact.html"];const go=()=>urls.forEach((u,i)=>setTimeout(()=>{fetch(u,{credentials:'same-origin',priority:'low'}).catch(()=>{})},i*250));
  const idle=window.requestIdleCallback||(fn=>setTimeout(fn,1200));
  if(document.readyState==='complete')idle(go);else addEventListener('load',()=>idle(go),{once:true});
+})();
+</script>
+<script>(()=>{
+const hero=document.querySelector('.hero.hx'),cv=hero&&hero.querySelector('.hxc');
+if(!cv||!cv.getContext)return;
+const ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LABELS=['lab/aq/co2','lab/th/temp','lab/en/power','lab/ac/state','ESP32-S3','SCD40','SHT40','BME280','PZEM-004T','ESP8266','QoS 1','TLS 1.3','OTA · fw 2.4','RPi 5 · edge','InfluxDB','Grafana','I²C · 400 kHz','Modbus RTU','UART · 115200','ADC · 24-bit'];
+let W=0,H=0,dpr=1,nodes=[],edges=[],hubs=[],adj=[],packets=[],ripples=[],avoid=[],raf=0,on=true,last=0,lw=0,lh=0;
+const P={x:-9999,y:-9999,tx:-9999,ty:-9999,in:false};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function rects(){
+  const hr=hero.getBoundingClientRect(),out=[];
+  const els=hero.querySelectorAll('.htext>*');let r=null;
+  els.forEach(e=>{const b=e.getBoundingClientRect();if(!b.width)return;r=r?{l:Math.min(r.l,b.left),t:Math.min(r.t,b.top),r:Math.max(r.r,b.right),b:Math.max(r.b,b.bottom)}:{l:b.left,t:b.top,r:b.right,b:b.bottom}});
+  if(r)out.push({l:r.l-hr.left-56,t:r.t-hr.top-28,r:r.r-hr.left+40,b:r.b-hr.top+28});
+  const ri=hero.querySelector('.rint');if(ri){const b=ri.getBoundingClientRect();out.push({l:b.left-hr.left,t:b.top-hr.top,r:b.right-hr.left,b:b.bottom-hr.top})}
+  const pf=hero.querySelector('.cutout-wrap img');if(pf){const b=pf.getBoundingClientRect();out.push({l:b.left-hr.left+20,t:b.top-hr.top+10,r:b.right-hr.left-20,b:b.bottom-hr.top-30,soft:1})}
+  out.push({l:0,t:0,r:hr.width,b:Math.max(0,(document.querySelector('nav')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom-hr.top)+14});
+  return out;
+}
+const hit=(l,t,r,b)=>avoid.some(a=>l<a.r&&r>a.l&&t<a.b&&b>a.t);
+const labOK=(n,s)=>{const w=s.length*6.2+12,x=n.x+(n.hub?12:9);return x+w<W-8&&n.y>24&&n.y<H-24&&!hit(n.x-10,n.y-10,x+w,n.y+10)};
+const inAvoid=(x,y)=>avoid.some(a=>!a.soft&&x>a.l&&x<a.r&&y>a.t&&y<a.b);
+function build(){
+  const r=hero.getBoundingClientRect();W=r.width;H=r.height;lw=W;lh=H;
+  dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  avoid=rects();nodes=[];edges=[];packets=[];
+  const s=W<720?74:Math.max(78,Math.min(112,W/15));
+  for(let y=s*.5;y<H;y+=s)for(let x=s*.5;x<W;x+=s){
+    if(Math.random()>.8)continue;
+    const nx=x+rnd(-.36,.36)*s,ny=y+rnd(-.36,.36)*s,dim=inAvoid(nx,ny);
+    nodes.push({x:nx,y:ny,dim,dev:!dim&&Math.random()<.16,r:rnd(1.1,1.9),ph:rnd(0,6.28),glow:0,lab:null});
+  }
+  // brokers: devices away from text, spread out
+  const cand=nodes.filter(n=>!n.dim).sort(()=>Math.random()-.5);hubs=[];
+  for(const n of cand){if(hubs.length>=(W<720?2:3))break;if(labOK(n,'broker :1883')&&hubs.every(h=>Math.hypot(h.x-n.x,h.y-n.y)>W*.3)){n.hub=true;n.dev=true;n.lab='broker :1883';hubs.push(n)}}
+  let li=0;nodes.forEach(n=>{if(n.dev&&!n.hub){const L=LABELS[li%LABELS.length];if(labOK(n,L)){n.lab=L;li++}}});
+  // edges: k nearest within range
+  adj=nodes.map(()=>[]);const R=s*1.65,seen=new Set();
+  nodes.forEach((a,i)=>{
+    const near=[];nodes.forEach((b,j)=>{if(i===j)return;const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<R)near.push([d,j])});
+    near.sort((p,q)=>p[0]-q[0]).slice(0,3).forEach(([d,j])=>{const k=i<j?i+'-'+j:j+'-'+i;if(seen.has(k))return;seen.add(k);edges.push([i,j]);adj[i].push(j);adj[j].push(i)});
+  });
+  // next hop toward nearest broker (BFS from hubs)
+  const dist=nodes.map(()=>1e9),q=[];hubs.forEach(h=>{const i=nodes.indexOf(h);dist[i]=0;q.push(i)});
+  while(q.length){const i=q.shift();adj[i].forEach(j=>{if(dist[j]>dist[i]+1){dist[j]=dist[i]+1;q.push(j)}})}
+  nodes.forEach((n,i)=>{n.d=dist[i];n.next=adj[i].reduce((b,j)=>dist[j]<(b<0?dist[i]:dist[b])?j:b,-1)});
+}
+function spawn(i){const n=nodes[i];if(!n||n.next<0)return;const m=nodes[n.next];packets.push({a:i,b:n.next,t:0,dur:Math.hypot(m.x-n.x,m.y-n.y)/rnd(70,110)})}
+function frame(ts){
+  raf=0;const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+  P.x+=(P.tx-P.x)*.18;P.y+=(P.ty-P.y)*.18;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const ox=P.in?(P.x-W/2)*-.012:0,oy=P.in?(P.y-H/2)*-.012:0;
+  ctx.save();ctx.translate(ox,oy);
+  // cursor halo
+  if(P.in){const g=ctx.createRadialGradient(P.x-ox,P.y-oy,0,P.x-ox,P.y-oy,240);g.addColorStop(0,'rgba(47,124,246,.10)');g.addColorStop(1,'rgba(47,124,246,0)');ctx.fillStyle=g;ctx.fillRect(P.x-ox-240,P.y-oy-240,480,480)}
+  const PR=W<720?130:180,px=P.x-ox,py=P.y-oy;
+  nodes.forEach(n=>{
+    const d=P.in?Math.hypot(n.x-px,n.y-py):1e9,k=d<PR?Math.pow(1-d/PR,2):0;
+    let rk=0;ripples.forEach(r=>{const rr=Math.max(0,(ts-r.t0)/1000*560),e=Math.abs(Math.hypot(n.x-r.x,n.y-r.y)-rr);if(e<46)rk=Math.max(rk,(1-e/46)*Math.max(0,1-rr/r.max))});
+    n.glow+=(Math.max(k,rk)-n.glow)*.2;
+  });
+  // edges
+  ctx.lineWidth=1;ctx.strokeStyle='rgba(31,79,147,.075)';ctx.beginPath();
+  edges.forEach(([i,j])=>{const a=nodes[i],b=nodes[j];if(a.dim&&b.dim)return;ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)});ctx.stroke();
+  edges.forEach(([i,j])=>{const a=nodes[i],b=nodes[j],g=Math.min(a.glow,b.glow);if(g<.04)return;ctx.strokeStyle=`rgba(37,104,214,${(g*.55).toFixed(3)})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()});
+  // cursor tethers
+  if(P.in){const near=nodes.map(n=>[Math.hypot(n.x-px,n.y-py),n]).filter(v=>v[0]<PR&&!v[1].dim).sort((a,b)=>a[0]-b[0]).slice(0,4);
+    near.forEach(([d,n])=>{ctx.strokeStyle=`rgba(37,104,214,${(.35*(1-d/PR)).toFixed(3)})`;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(n.x,n.y);ctx.stroke()});ctx.setLineDash([]);
+    if(near.length){ctx.fillStyle='rgba(37,104,214,.85)';ctx.beginPath();ctx.arc(px,py,2.2,0,6.283);ctx.fill()}}
+  // packets
+  if(!RM){
+    if(Math.random()<dt*(W<720?2.2:4.2)){const i=(Math.random()*nodes.length)|0;if(!nodes[i].dim||Math.random()<.3)spawn(i)}
+    for(let p=packets.length-1;p>=0;p--){const k=packets[p];k.t+=dt/k.dur;
+      if(k.t>=1){packets.splice(p,1);const b=nodes[k.b];b.glow=Math.max(b.glow,.55);if(b.hub){b.flash=ts}else spawn(k.b);continue}
+      const a=nodes[k.a],b=nodes[k.b],e=k.t<.5?2*k.t*k.t:1-Math.pow(-2*k.t+2,2)/2,x=a.x+(b.x-a.x)*e,y=a.y+(b.y-a.y)*e,dm=(a.dim&&b.dim)?.35:1;
+      const tl=Math.max(0,e-.18),tx=a.x+(b.x-a.x)*tl,ty=a.y+(b.y-a.y)*tl,gr=ctx.createLinearGradient(tx,ty,x,y);
+      gr.addColorStop(0,'rgba(47,124,246,0)');gr.addColorStop(1,`rgba(47,124,246,${.55*dm})`);ctx.strokeStyle=gr;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.stroke();ctx.lineWidth=1;
+      ctx.fillStyle=`rgba(47,124,246,${.95*dm})`;ctx.beginPath();ctx.arc(x,y,1.9,0,6.283);ctx.fill();
+    }
+  }
+  // nodes
+  ctx.font='500 10px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';ctx.textBaseline='middle';
+  nodes.forEach(n=>{
+    const g=n.glow,base=n.dim?.16:.34,tw=RM?0:Math.sin(ts/1400+n.ph)*.08,a=Math.min(1,base+tw+g*.66);
+    if(n.hub){
+      const f=n.flash?Math.max(0,1-(ts-n.flash)/900):0,pr=RM?0:((ts/2600+n.ph)%1);
+      ctx.strokeStyle=`rgba(31,95,174,${(.28*(1-pr)).toFixed(3)})`;ctx.beginPath();ctx.arc(n.x,n.y,6+pr*22,0,6.283);ctx.stroke();
+      ctx.fillStyle=`rgba(255,255,255,.9)`;ctx.strokeStyle=`rgba(31,95,174,${.55+f*.4})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(n.x,n.y,6.5+f*2,0,6.283);ctx.fill();ctx.stroke();ctx.lineWidth=1;
+      ctx.fillStyle=`rgba(31,95,174,${.85})`;ctx.beginPath();ctx.arc(n.x,n.y,2.4,0,6.283);ctx.fill();
+    }else if(n.dev){
+      ctx.strokeStyle=`rgba(31,95,174,${(a*.8).toFixed(3)})`;ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(n.x,n.y,3.6+g*1.6,0,6.283);ctx.fill();ctx.stroke();
+      ctx.fillStyle=`rgba(31,95,174,${a.toFixed(3)})`;ctx.beginPath();ctx.arc(n.x,n.y,1.3,0,6.283);ctx.fill();
+    }else{ctx.fillStyle=`rgba(31,79,147,${a.toFixed(3)})`;ctx.beginPath();ctx.arc(n.x,n.y,n.r+g*1.2,0,6.283);ctx.fill()}
+    if(n.lab&&!n.dim){const la=n.hub?.5+g*.5:g*1.1;if(la>.03){ctx.fillStyle=`rgba(28,60,112,${Math.min(.85,la).toFixed(3)})`;ctx.fillText(n.lab,n.x+(n.hub?12:9),n.y)}}
+  });
+  ctx.restore();
+  ripples=ripples.filter(r=>(ts-r.t0)/1000*560<r.max);
+  ripples.forEach(r=>{const rr=Math.max(0,(ts-r.t0)/1000*560),a=.22*(1-rr/r.max);ctx.strokeStyle=`rgba(47,124,246,${a.toFixed(3)})`;ctx.beginPath();ctx.arc(r.x,r.y,rr,0,6.283);ctx.stroke()});
+  if(on&&(!RM||ripples.length||Math.abs(P.tx-P.x)>.5))raf=requestAnimationFrame(frame);
+}
+const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();P.tx=e.clientX-r.left;P.ty=e.clientY-r.top;if(!P.in){P.x=P.tx;P.y=P.ty}P.in=true;kick()},{passive:true});
+hero.addEventListener('pointerleave',()=>{P.in=false;kick()});
+hero.addEventListener('pointerdown',e=>{
+  const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  ripples.push({x,y,t0:performance.now(),max:Math.max(W,H)*.75});
+  nodes.map((n,i)=>[Math.hypot(n.x-x,n.y-y),i]).sort((a,b)=>a[0]-b[0]).slice(0,6).forEach(v=>spawn(v[1]));kick();
+},{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=hero.getBoundingClientRect();if(Math.abs(r.width-lw)>1||Math.abs(r.height-lh)>120){build();kick()}},180)});
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)kick()}).observe(hero);
+document.addEventListener('visibilitychange',()=>{on=!document.hidden;last=0;if(on)kick()});
+const go=()=>{build();kick()};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(go));
 })();
 </script>
 </body>
