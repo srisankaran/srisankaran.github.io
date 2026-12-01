@@ -2093,11 +2093,11 @@ const FS={
   void main(){vec3 d=texture(uT,vUv).rgb;
    /* ink in water: Beer–Lambert absorbance on white paper, with a faint pearl sheen on gradients */
    float n=max(d.r,0.),g=max(d.g,0.);vec3 c=vec3(1.);
-   c=mix(c,vec3(.975,.95,.9),1.-exp(-g*1.6));          /* champagne wash */
-   c=mix(c,vec3(.76,.58,.25),smoothstep(.12,.9,1.-exp(-g*1.3))*.9);    /* gold ink */
+   c=mix(c,vec3(.93,.955,.995),1.-exp(-g*1.6));          /* champagne wash */
+   c=mix(c,vec3(.13,.38,.78),smoothstep(.12,.9,1.-exp(-g*1.3))*.9);    /* gold ink */
    c=mix(c,vec3(.12,.21,.42),(1.-exp(-n*1.25))*.9);    /* navy ink */
    float gx=length(texture(uT,vUv+vec2(dtx.x,0.)).rg-texture(uT,vUv-vec2(dtx.x,0.)).rg)+length(texture(uT,vUv+vec2(0.,dtx.y)).rg-texture(uT,vUv-vec2(0.,dtx.y)).rg);
-   c+=vec3(1.,.96,.86)*clamp(gx*.3,0.,.06);
+   c+=vec3(.92,.96,1.)*clamp(gx*.3,0.,.06);
    o=vec4(min(c,vec3(1.)),1.);}`
 };
 function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x}
