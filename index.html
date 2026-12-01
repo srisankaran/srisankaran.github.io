@@ -1413,6 +1413,44 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 .xl.xs .xl-k{font-size:clamp(26px,2.4vw,32px)}
 @media (max-width:900px){.xlinks .xl.xs:last-child{grid-column:span 3!important}}
 @media (max-width:720px){.xlinks .xl,.xlinks .xl.xs,.xlinks .xl.xs:last-child{grid-column:auto!important}}
+
+/* ===== hero: professional identity block ===== */
+.hero h1{white-space:nowrap;font-size:clamp(46px,5.4vw,80px)!important;line-height:1.02!important;margin:0!important;letter-spacing:-.01em}
+.hrole{margin:18px 0 0;font:400 17.5px/1.55 var(--sans);color:#1f2c46}
+.hlab{margin:6px 0 0;font:400 15.5px/1.5 var(--sans);color:#56657e}
+.hero .htext .intro{margin-top:22px!important;font-size:clamp(17px,1.4vw,19px)!important;line-height:1.62!important;color:#36445e!important;max-width:33em}
+.hero .htext .drops{margin-top:28px!important}
+@media (max-width:720px){
+  .hero h1{grid-column:2;grid-row:1;align-self:end;white-space:normal;font-size:clamp(34px,10vw,44px)!important;margin:0 0 6px!important}
+  .hrole{grid-column:2;grid-row:2;font-size:13.5px;line-height:1.45;margin:0}
+  .hlab{grid-column:2;grid-row:3;font-size:13px;margin:6px 0 0}
+  .cutout-wrap{grid-row:1/4!important}
+}
+/* ===== hero background: IoT / MQTT system architecture ===== */
+.hnet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>.wrap,.hero>.rint{position:relative;z-index:1}
+.hn-dot{fill:#c9d6e8;opacity:.55}
+.hn-node rect{fill:rgba(255,255,255,.55);stroke:#b9cbe3;stroke-width:1}
+.hn-hub circle{fill:rgba(255,255,255,.6);stroke:#9fb8da;stroke-width:1.2}
+.hn-hub .hn-ring{fill:none;stroke:#c9d7ea;stroke-dasharray:3 5}
+.hn-t{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#7d95b8;letter-spacing:.02em}
+.hn-s{font:400 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#9fb1ca}
+.hn-topic{font:400 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#a9bad2;letter-spacing:.02em}
+.hn-l{fill:none;stroke:#bccde4;stroke-width:1.1}
+.hn-bus{stroke:#c3d2e7}
+.hn-dash{stroke-dasharray:5 5}
+.hn-ah{fill:#b3c6e0}
+.hn-pkt{fill:#8fb0dc}
+.hnet{opacity:.9}
+@media (max-width:1100px){.hnet{opacity:.55}}
+@media (max-width:720px){.hnet{opacity:.32}}
+/* ===== highlight card typography: crisp, modern figures ===== */
+.phl .facts dd{font-family:var(--sans)!important;font-weight:500!important;font-size:clamp(16px,1.25vw,18px)!important;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.005em!important}
+.phl .facts dt{font-family:var(--sans)!important;font-weight:500!important;font-size:11px!important;letter-spacing:.12em!important}
+.phl-eyebrow{font-family:var(--sans)!important;font-weight:500;font-size:13px!important;letter-spacing:.01em!important;font-variant-numeric:lining-nums}
+.phl-badge{font-family:var(--sans)!important;font-weight:600!important;font-size:11px!important;letter-spacing:.16em!important}
+.phl .patent>.ptitle{font-variant-numeric:lining-nums}
+.phl .prose{font-family:var(--sans)!important;font-size:16px!important;line-height:1.7!important}
 </style>
 </head>
 <body>
@@ -1441,13 +1479,52 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <svg class="hwaves" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M120 600C260 470 420 420 800 120" /><path d="M260 600C380 500 520 450 800 260"/><path d="M420 600C520 540 640 500 800 420"/></svg>
+  <svg class="hnet" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hnDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="hn-dot"/></pattern>
+    <marker id="hnArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="hn-ah"/></marker>
+  </defs>
+  <rect width="1440" height="760" fill="url(#hnDots)" class="hn-grid"/>
+  <!-- edge sensor nodes (left) -->
+  <g class="hn-node"><rect x="46" y="118" width="168" height="46" rx="9"/><text x="62" y="138" class="hn-t">THSense</text><text x="62" y="154" class="hn-s">ESP32 · SHT40</text></g>
+  <g class="hn-node"><rect x="22" y="262" width="168" height="46" rx="9"/><text x="38" y="282" class="hn-t">AQSense</text><text x="38" y="298" class="hn-s">ESP32 · SCD40 · BME280</text></g>
+  <g class="hn-node"><rect x="58" y="406" width="168" height="46" rx="9"/><text x="74" y="426" class="hn-t">ENSense</text><text x="74" y="442" class="hn-s">ESP8266 · PZEM-004T</text></g>
+  <g class="hn-node"><rect x="30" y="550" width="168" height="46" rx="9"/><text x="46" y="570" class="hn-t">ACSense</text><text x="46" y="586" class="hn-s">ESP32 · IR control</text></g>
+  <!-- broker -->
+  <g class="hn-hub"><circle cx="352" cy="358" r="34"/><circle cx="352" cy="358" r="46" class="hn-ring"/><text x="352" y="354" text-anchor="middle" class="hn-t">MQTT</text><text x="352" y="369" text-anchor="middle" class="hn-s">broker :1883</text></g>
+  <!-- publish links -->
+  <path d="M214 141H262Q280 141 288 158L322 330" class="hn-l" marker-end="url(#hnArr)"/>
+  <path d="M190 285H250Q268 285 290 318L312 336" class="hn-l" marker-end="url(#hnArr)"/>
+  <path d="M226 429H262Q280 429 296 404L318 378" class="hn-l" marker-end="url(#hnArr)"/>
+  <path d="M198 573H262Q284 573 300 540L330 390" class="hn-l" marker-end="url(#hnArr)"/>
+  <text x="228" y="132" class="hn-topic">lab/th/temp</text>
+  <text x="204" y="276" class="hn-topic">lab/aq/co2</text>
+  <text x="238" y="420" class="hn-topic">lab/en/power</text>
+  <text x="210" y="564" class="hn-topic">lab/ac/cmd</text>
+  <circle cx="300" cy="230" r="3" class="hn-pkt"/><circle cx="252" cy="285" r="3" class="hn-pkt"/><circle cx="292" cy="470" r="3" class="hn-pkt"/>
+  <!-- backbone to the server stack (routed along the top and down the right edge) -->
+  <path d="M352 312V64H1432V532H1204V550" class="hn-l hn-bus" marker-end="url(#hnArr)"/>
+  <text x="560" y="56" class="hn-topic">subscribe · lab/#</text>
+  <text x="1040" y="56" class="hn-topic">QoS 1 · TLS</text>
+  <!-- server stack (lower right, clear of the text) -->
+  <g class="hn-node"><rect x="1132" y="556" width="144" height="44" rx="9"/><text x="1146" y="575" class="hn-t">Ingest</text><text x="1146" y="590" class="hn-s">Python · Linux</text></g>
+  <g class="hn-node"><rect x="1290" y="556" width="134" height="44" rx="9"/><text x="1304" y="575" class="hn-t">InfluxDB</text><text x="1304" y="590" class="hn-s">time-series</text></g>
+  <g class="hn-node"><rect x="1132" y="642" width="144" height="44" rx="9"/><text x="1146" y="661" class="hn-t">Grafana</text><text x="1146" y="676" class="hn-s">dashboards</text></g>
+  <g class="hn-node"><rect x="1290" y="642" width="134" height="44" rx="9"/><text x="1304" y="661" class="hn-t">Raspberry Pi 5</text><text x="1304" y="676" class="hn-s">Home Assistant</text></g>
+  <path d="M1276 578H1286" class="hn-l" marker-end="url(#hnArr)"/>
+  <path d="M1357 600V620H1204V638" class="hn-l" marker-end="url(#hnArr)"/>
+  <path d="M1276 664H1286" class="hn-l hn-dash" marker-end="url(#hnArr)"/>
+  <!-- control path back to the edge (routed along the bottom) -->
+  <path d="M1357 686V724H114V600" class="hn-l hn-dash" marker-end="url(#hnArr)"/>
+  <text x="560" y="716" class="hn-topic">control · OTA firmware updates</text>
+</svg>
   <div class="wrap">
     <!-- Portrait (left) -->
     <div class="portrait-shell cutout-wrap reveal"><div class="pf"><img class="cutout hp" src="images/hero-portrait.webp?v=4" srcset="images/hero-portrait-sm.webp?v=4 415w, images/hero-portrait.webp?v=4 830w" sizes="(max-width:720px) 46vw, 520px" alt="Sri Sankaran at IIT Bombay" width="830" height="830" fetchpriority="high"></div></div>
     <div class="htext reveal">
-      <div class="kicker">PhD Research Scholar <b class="dot">·</b><span class="br"></span> <span class="lg-only">Electrical Engineering, IIT Bombay</span><span class="sm-only">IIT Bombay&nbsp;· EE</span></div>
-      <h1>Sri<br>Sankaran</h1>
+      <h1>Sri Sankaran</h1>
+      <p class="hrole">PhD Research Scholar, Electrical Engineering<br>Indian Institute of Technology Bombay</p>
+      <p class="hlab">BayLab&nbsp;· Advisor: Prof.&nbsp;Anupama Kowli</p>
       <p class="intro">Experimental physicist building real-time sensing systems that bring together embedded hardware, signal acquisition, sensor fusion and experimental automation.</p>
       <div class="drops hacts">
         <a class="hcta" href="contact.html"><span>Let’s connect</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
