@@ -1554,6 +1554,9 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 
 .hero.hx .rint-l li.ri-br{all:unset;flex-basis:100%;height:0}
 @media (max-width:720px){.hero.hx .rint-l li.ri-br{display:none!important}}
+
+.hero.hx{background:#fff!important}
+html,body{background:#fff!important}
 </style>
 </head>
 <body>
@@ -2005,7 +2008,7 @@ function draw(now){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   const M=Math.max(W,H);
   // soft light
-  for(const o of ORBS){
+  for(const o of []){
     let x=(o.cx+o.ax*Math.sin(t*o.fx*6.283+o.p))*W,y=(o.cy+o.ay*Math.cos(t*o.fy*6.283+o.p*2))*H;
     if(P.a>.01){x+=(P.x-x)*.08*P.a;y+=(P.y-y)*.08*P.a}
     const R=o.r*M,g=ctx.createRadialGradient(x,y,0,x,y,R);
