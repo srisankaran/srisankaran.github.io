@@ -1346,11 +1346,11 @@ body>main.nf{overflow:clip;overflow-clip-margin:0}
 
 /* ===== navigation: clear glass (see-through, glossy) instead of frosted ===== */
 html.lens nav .lg,html:not(.lens) nav .wrap.lg{
-  background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.10) 52%,rgba(255,255,255,.22) 100%)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 46%,rgba(255,255,255,0) 54%,rgba(255,255,255,.07) 100%)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.55),
              inset 0 12px 16px -14px rgba(255,255,255,.95),inset 0 -10px 18px -16px rgba(120,150,200,.35),
              0 1px 2px rgba(16,29,60,.06),0 14px 34px -16px rgba(16,29,60,.22)!important}
-html:not(.lens) nav .wrap.lg{-webkit-backdrop-filter:blur(4px) saturate(170%) brightness(1.04)!important;backdrop-filter:blur(4px) saturate(170%) brightness(1.04)!important}
+html:not(.lens) nav .wrap.lg{-webkit-backdrop-filter:blur(1.5px) saturate(150%)!important;backdrop-filter:blur(1.5px) saturate(150%)!important}
 html.navdark.lens nav .lg,html.navdark nav .wrap.lg{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(12,24,48,.22) 50%,rgba(12,24,48,.3))!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18),0 14px 34px -16px rgba(0,0,0,.5)!important}
 
@@ -1445,7 +1445,7 @@ let n=0;
 function build(el){
   const b=el.getBoundingClientRect(),w=Math.round(b.width),h=Math.round(b.height);if(w<4||h<4)return;
   const key=w+'x'+h;if(el.dataset.lgKey===key)return;el.dataset.lgKey=key;
-  const r=radius(el,w,h),bevel=Math.min(+el.dataset.bevel||22,h/2.2,w/2.2),S=+el.dataset.depth||46;
+  const r=radius(el,w,h),bevel=Math.min(+el.dataset.bevel||22,h/2.2,w/2.2),S=+el.dataset.depth||64;
   const id=el.dataset.lgId||('lg'+(n++));el.dataset.lgId=id;
   let f=document.getElementById(id);if(f)f.remove();
   f=document.createElementNS(NS,'filter');f.id=id;
@@ -1460,7 +1460,7 @@ function build(el){
    <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
    <feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>`;
   defs.appendChild(f);
-  el.style.backdropFilter=el.style.webkitBackdropFilter=`url(#${id}) blur(${el.dataset.blur||'.6'}px)`+(el.classList.contains('rim')?'':' saturate(165%) brightness(1.03)');
+  el.style.backdropFilter=el.style.webkitBackdropFilter=`url(#${id}) blur(${el.dataset.blur||'.6'}px)`+(el.classList.contains('rim')?'':' saturate(150%)');
 }
 if(ok){
   document.documentElement.classList.add('lens');
@@ -1564,7 +1564,7 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
 (()=>{const bar=document.querySelector('nav>.wrap');if(!bar)return;const R=document.documentElement,S='.phl-card,.contact,footer,[data-nav-dark]';let raf=0;
  const chk=()=>{raf=0;const r=bar.getBoundingClientRect();let d=0,n=0;
    for(const fy of [.12,.5,.88])for(const fx of [.12,.5,.88]){n++;const els=document.elementsFromPoint(r.left+r.width*fx,r.top+r.height*fy),hit=els.find(e=>!bar.contains(e)&&e!==bar&&e.tagName!=='NAV');if(hit&&hit.closest(S))d++}
-   const k=d/n;R.classList.toggle('navdark',k>=.6);R.classList.toggle('navedge',k>0&&k<.6)};
+   const k=d/n;R.classList.remove('navdark','navedge')};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk()})();
 </script>
 <script>
