@@ -1407,6 +1407,12 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 .hero .rint-l li.drop-chip .ri-i{color:#1f5fae!important}
 .hero .rint-l li.drop-chip:hover{transform:scale(1.045);box-shadow:inset 0 2px 2px -1px #fff,inset 0 -8px 14px -6px rgba(31,95,174,.28),inset 6px 0 10px -7px rgba(70,150,255,.6),inset -6px 0 10px -7px rgba(255,110,170,.4),
     0 16px 28px -14px rgba(20,40,80,.45),0 2px 6px rgba(20,40,80,.08)!important}
+
+/* explore: four cards in a 2 x 2 grid */
+.xlinks .xl.xs{grid-column:span 3!important}
+.xl.xs .xl-k{font-size:clamp(26px,2.4vw,32px)}
+@media (max-width:900px){.xlinks .xl.xs:last-child{grid-column:span 3!important}}
+@media (max-width:720px){.xlinks .xl,.xlinks .xl.xs,.xlinks .xl.xs:last-child{grid-column:auto!important}}
 </style>
 </head>
 <body>
@@ -1537,7 +1543,6 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
       <a class="xl" href="research.html"><span class="xl-k">Research</span><span class="xl-t">Selected work, expertise and recognition</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="xl" href="experience.html"><span class="xl-k">Experience</span><span class="xl-t">Research positions, education and training</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="xl xs" href="gallery.html"><span class="xl-k">Gallery</span><span class="xl-t">Moments from the lab</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="xl xs" href="cv.html"><span class="xl-k">CV</span><span class="xl-t">View or download</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="xl xs" href="contact.html"><span class="xl-k">Contact</span><span class="xl-t">Get in touch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
