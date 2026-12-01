@@ -1556,7 +1556,7 @@ html.js .reveal,html.js .reveal.in,.mv,.mv.in,html .hero .htext.reveal{opacity:1
 @media (max-width:720px){.hero.hx .rint-l li.ri-br{display:none!important}}
 
 .hero.hx{background:#fff!important}
-html,body{background:#fff!important}
+
 
 /* ================= home: type hierarchy ================= */
 :root{--g-txt:#a07c3c;--g-rule:#bf9a55;--ink2:#10213f;--body2:#4a5974}
@@ -1634,6 +1634,14 @@ html.lxon body .lx.in{opacity:1;transform:none;filter:none}
 /* silk background: soft veil keeps text crisp */
 .hero.hx .hxg{display:block!important;z-index:0;background-image:radial-gradient(40% 50% at 69% 46%,rgba(255,255,255,.86),rgba(255,255,255,0) 72%),radial-gradient(44% 17% at 50% 88%,rgba(255,255,255,.82),rgba(255,255,255,0) 78%)!important;background-size:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
 @media (max-width:720px){.hero.hx .hxg{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55))!important}}
+
+/* ===== page-wide living marble background ===== */
+.bgm{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block;opacity:.78}
+html,body{background:#fff}
+body{position:relative;z-index:0}
+.hero.hx,.hero,section.row,section.phl,header.ghead,main,.gwrap{background:transparent!important}
+.ghead:before{opacity:.5}
+section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 </style>
 </head>
 <body>
@@ -2064,9 +2072,29 @@ if(img&&wrap&&pf&&h1){const HEAD=0.0795, BASE=0.84, RFADE=0.16; /* fractions of 
  if(document.readyState==='complete')idle(go);else addEventListener('load',()=>idle(go),{once:true});
 })();
 </script>
+
 <script>(()=>{
-const hero=document.querySelector('.hero.hx'),cv=hero&&hero.querySelector('.hxc');
-if(!cv)return;
+if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const SEL='h1,h2,h3,h4,p,blockquote,figure,li,dt,dd,address,.label,.k,.xl,.ccard,.ab-orn,.cband,.hacts,.alb-head,.car,.facts>div,.pdfw,.ctl,form';
+const skip=e=>!e.getClientRects().length||e.closest('nav,.msheet,.hsub,footer,.hero,header.hero,script,style,dialog,[hidden],[role="dialog"],[aria-hidden="true"],.sl,.lens-txt,.lb');
+const all=[...document.querySelectorAll('main '+SEL.split(',').join(',main ')+','+SEL)].filter((e,i,a)=>a.indexOf(e)===i&&!skip(e));
+const set=new Set(all),list=all.filter(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(set.has(p))return false;return true});
+if(!list.length)return;
+const vh=innerHeight;
+list.forEach(e=>e.classList.add('lx'));
+document.documentElement.classList.add('lxon');
+let q=[],tm=0;
+const flush=()=>{q.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+  q.forEach((e,i)=>{e.style.setProperty('--lxd',Math.min(i*.09,.6)+'s');e.classList.add('in')});q=[];tm=0};
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);q.push(en.target)}});if(q.length&&!tm)tm=requestAnimationFrame(flush)},{rootMargin:'0px 0px -8% 0px',threshold:.01});
+list.forEach(e=>io.observe(e));
+// anything jumped to directly (anchors) or above the fold never stays hidden
+addEventListener('hashchange',()=>{const t=document.querySelector(location.hash);t&&t.querySelectorAll('.lx').forEach(e=>e.classList.add('in'))});
+})();
+</script>
+<script>(()=>{
+const old=document.querySelector('.hero.hx .hxc');if(old)old.remove();
+const cv=document.createElement('canvas');cv.className='bgm';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);const hero=window;
 const gl=cv.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
 if(!gl){cv.style.display='none';return}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2112,40 +2140,21 @@ const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAt
 const U={R:gl.getUniformLocation(pr,'uR'),T:gl.getUniformLocation(pr,'uT'),M:gl.getUniformLocation(pr,'uM'),A:gl.getUniformLocation(pr,'uA'),P:gl.getUniformLocation(pr,'uP')};
 let W=0,H=0,S=.6,raf=0,on=true,t0=performance.now(),lw=0,lh=0;const rip=new Float32Array(15).fill(-99);let ri=0;
 const P={x:0,y:0,tx:0,ty:0,a:0,ta:0};
-function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;lw=W;lh=H;S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
+function size(){W=innerWidth;H=innerHeight;lw=W;lh=H;S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
 function frame(now){raf=0;const t=(now-t0)/1000;
   P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(on&&!RM)raf=requestAnimationFrame(frame)}
 const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();P.tx=e.clientX-r.left;P.ty=e.clientY-r.top;if(P.a<.02){P.x=P.tx;P.y=P.ty}P.ta=1;kick()},{passive:true});
-hero.addEventListener('pointerleave',()=>{P.ta=0;kick()});
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;P.tx=e.clientX;P.ty=e.clientY;if(P.a<.02){P.x=P.tx;P.y=P.ty}P.ta=1;kick()},{passive:true});
+document.addEventListener('pointerleave',()=>{P.ta=0;kick()});document.documentElement.addEventListener('mouseleave',()=>{P.ta=0;kick()});
 function ripple(x,y,d){rip[ri*3]=x*S;rip[ri*3+1]=(H-y)*S;rip[ri*3+2]=(performance.now()-t0)/1000+(d||0);ri=(ri+1)%5;kick()}
-hero.addEventListener('pointerdown',e=>{if(RM)return;const r=hero.getBoundingClientRect();ripple(e.clientX-r.left,e.clientY-r.top)},{passive:true});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=hero.getBoundingClientRect();if(Math.abs(r.width-lw)>1||Math.abs(r.height-lh)>120){size();kick()}},180)});
-if('IntersectionObserver'in window)new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)kick()}).observe(hero);
+hero.addEventListener('pointerdown',e=>{if(RM)return;ripple(e.clientX,e.clientY)},{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth-lw)>1||Math.abs(innerHeight-lh)>120){size();kick()}},180)});
+
 document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)kick()});
 size();kick();
-})();
-</script>
-<script>(()=>{
-if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const SEL='h1,h2,h3,h4,p,blockquote,figure,li,dt,dd,address,.label,.k,.xl,.ccard,.ab-orn,.cband,.hacts,.alb-head,.car,.facts>div,.pdfw,.ctl,form';
-const skip=e=>!e.getClientRects().length||e.closest('nav,.msheet,.hsub,footer,.hero,header.hero,script,style,dialog,[hidden],[role="dialog"],[aria-hidden="true"],.sl,.lens-txt,.lb');
-const all=[...document.querySelectorAll('main '+SEL.split(',').join(',main ')+','+SEL)].filter((e,i,a)=>a.indexOf(e)===i&&!skip(e));
-const set=new Set(all),list=all.filter(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(set.has(p))return false;return true});
-if(!list.length)return;
-const vh=innerHeight;
-list.forEach(e=>e.classList.add('lx'));
-document.documentElement.classList.add('lxon');
-let q=[],tm=0;
-const flush=()=>{q.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
-  q.forEach((e,i)=>{e.style.setProperty('--lxd',Math.min(i*.09,.6)+'s');e.classList.add('in')});q=[];tm=0};
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);q.push(en.target)}});if(q.length&&!tm)tm=requestAnimationFrame(flush)},{rootMargin:'0px 0px -8% 0px',threshold:.01});
-list.forEach(e=>io.observe(e));
-// anything jumped to directly (anchors) or above the fold never stays hidden
-addEventListener('hashchange',()=>{const t=document.querySelector(location.hash);t&&t.querySelectorAll('.lx').forEach(e=>e.classList.add('in'))});
 })();
 </script>
 </body>
