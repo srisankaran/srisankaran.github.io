@@ -1344,6 +1344,18 @@ section.row:nth-of-type(even){background:rgba(240,245,252,.5)!important}
 @keyframes csSpin{to{transform:rotate(360deg)}}
 .cs-again:hover{border-color:#c9a24f!important;color:#8c6a2c!important}
 @media (prefers-reduced-motion:reduce){.cs-ok,.cs-ok:before{animation:none}}
+
+/* ===== send button: navy pill that fills with rippling liquid gold, left to right ===== */
+.csend{--lv:0;position:relative;isolation:isolate;overflow:hidden;background:#13234a!important;color:#fff!important;
+  box-shadow:inset 0 0 0 1px rgba(201,162,79,.6),0 14px 28px -18px rgba(13,26,58,.7)!important;transition:box-shadow .8s!important}
+.csend:hover{background:#13234a!important;box-shadow:inset 0 0 0 1px rgba(236,213,154,.95),0 18px 32px -18px rgba(120,86,24,.55)!important}
+.csend canvas.lq{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.csend>span,.csend>svg{position:relative;z-index:1}
+.csend svg{color:#e2c480}
+.csend:hover svg{transform:none}
+.csend .lq-top{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:inherit;gap:inherit;padding:inherit;pointer-events:none;color:#13234a;
+  clip-path:inset(0 calc((1 - var(--lv))*100%) 0 0)}
+.csend .lq-top svg{color:#13234a}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sri Sankaran", "item": "https://srisankaran.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://srisankaran.github.io/contact.html"}]}</script>
 </head>
@@ -1784,6 +1796,37 @@ document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)kick
 size();kick();
 })();
 </script>
+<script>(()=>{const b=document.querySelector('.csend');if(!b)return;
+const cv=document.createElement('canvas');cv.className='lq';cv.setAttribute('aria-hidden','true');b.prepend(cv);
+const top=document.createElement('span');top.className='lq-top';top.setAttribute('aria-hidden','true');
+b.querySelectorAll(':scope>span:not(.lq-top),:scope>svg').forEach(n=>top.appendChild(n.cloneNode(true)));b.appendChild(top);const src=b.querySelector(':scope>span.cs-t'),dst=top.querySelector('.cs-t');if(src&&dst)new MutationObserver(()=>{dst.textContent=src.textContent}).observe(src,{childList:true,characterData:true,subtree:true});
+const ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,d=1,L=0,T=0,raf=0,agit=0,last=0;
+const size=()=>{const r=b.getBoundingClientRect();d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d)};
+function edge(x0,amp,k,ph,y){return x0+Math.sin(y*k+ph)*amp+Math.sin(y*k*2.1-ph*1.3)*amp*.4}
+function wave(x0,amp,k,ph,fill){ctx.beginPath();ctx.moveTo(0,0);for(let y=0;y<=H+3;y+=3)ctx.lineTo(edge(x0,amp,k,ph,y),y);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+function crest(x0,amp,k,ph){ctx.beginPath();for(let y=0;y<=H+3;y+=3){const x=edge(x0,amp,k,ph,y);y?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='rgba(255,246,220,.9)';ctx.lineWidth=1.2;ctx.stroke()}
+function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;
+  const tgt=b.matches(':hover')||b===document.activeElement?1:0;const rate=tgt>L?.5:.7;    /* slow: ~2s to fill */
+  const prev=L;L+=Math.sign(tgt-L)*Math.min(Math.abs(tgt-L),rate*dt);if(RM)L=tgt;
+  if(dt>0)agit=Math.max(agit*.97,Math.min(1,Math.abs(L-prev)/dt*.9));
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+  const e=L*L*(3-2*L),x0=-14+e*(W+28),amp=(3+agit*4)*(L<.999?1:.3),k=6.283/(H*1.25);
+  if(L>0.001){
+    const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#a97b2f');g.addColorStop(.45,'#d8b464');g.addColorStop(.7,'#f0d899');g.addColorStop(1,'#c49a4a');
+    wave(x0+5,amp*.9,k*.85,T*1.5+2.2,'rgba(201,158,72,.9)');   /* trailing wave */
+    wave(x0,amp,k,-T*1.9,g);                                    /* leading wave */
+    if(L<.995)crest(x0,amp,k,-T*1.9);
+    const sh=ctx.createLinearGradient(0,0,W,0),p=(T*.16)%1.6-.3,C=v=>Math.max(0,Math.min(1,v));
+    sh.addColorStop(C(p-.12),'rgba(255,255,255,0)');sh.addColorStop(C(p),'rgba(255,250,232,.3)');sh.addColorStop(C(p+.12),'rgba(255,255,255,0)');
+    ctx.globalCompositeOperation='source-atop';ctx.fillStyle=sh;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
+  }
+  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));
+  if(L>0.001||tgt)raf=requestAnimationFrame(f)}
+const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};
+['pointerenter','pointerleave','focus','blur'].forEach(ev=>b.addEventListener(ev,kick));
+addEventListener('resize',size);size();
+})();</script>
 </body>
 
 </html>
