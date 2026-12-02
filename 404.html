@@ -1358,6 +1358,12 @@ html.navedge.lens nav .lg,html.navedge nav .wrap.lg{background:rgba(250,252,255,
 html.navdark .brand-logo{color:#fff!important}html.navdark nav .brand span{color:#fff!important}
 
 html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdark .menu .drop .lens-txt a{color:#fff!important;text-shadow:none!important}
+/* over dark sections only the letters and emblem turn white (each one decides for itself); the glass itself never changes */
+nav .brand span,nav .brand-logo,nav .menu a,nav .menu .lens-txt a,nav .mbtn i{transition:color .45s ease,background-color .45s ease,text-shadow .45s ease}
+nav .brand span.nw,nav .brand .brand-logo.nw{color:#fff!important}
+nav .menu a.nw{color:rgba(255,255,255,.9)!important;text-shadow:0 1px 6px rgba(8,18,40,.35)!important}
+nav .menu a.nw.here,nav .menu a.nw[aria-current],nav .menu a.nw:hover,nav .menu .lens-txt a.nw{color:#fff!important}
+nav .mbtn.nw i{background:#fff!important}
 </style>
 
 <meta name="theme-color" content="#13234a">
@@ -1572,7 +1578,13 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
 (()=>{const bar=document.querySelector('nav>.wrap');if(!bar)return;const R=document.documentElement,S='.phl-card,.contact,footer,[data-nav-dark]';let raf=0;
  const chk=()=>{raf=0;const r=bar.getBoundingClientRect();let d=0,n=0;
    for(const fy of [.12,.5,.88])for(const fx of [.12,.5,.88]){n++;const els=document.elementsFromPoint(r.left+r.width*fx,r.top+r.height*fy),hit=els.find(e=>!bar.contains(e)&&e!==bar&&e.tagName!=='NAV');if(hit&&hit.closest(S))d++}
-   const k=d/n;R.classList.remove('navdark','navedge')};
+   const k=d/n;R.classList.remove('navdark','navedge');
+   /* each word turns white only when it sits fully over a dark area */
+   const items=[...bar.querySelectorAll('.brand-logo,.brand span,.menu>a,.menu .keep,.mbtn')].filter(e=>e.offsetWidth&&!e.closest('.lens-txt'));
+   const dark=(x,y)=>{const h=document.elementsFromPoint(x,y).find(e=>!bar.contains(e)&&e!==bar&&e.tagName!=='NAV');return !!(h&&h.closest(S))};
+   items.forEach(e=>{const q=e.getBoundingClientRect(),y=q.top+q.height/2;e.classList.toggle('nw',dark(q.left+q.width*.2,y)&&dark(q.left+q.width/2,y)&&dark(q.left+q.width*.8,y))});
+   const ma=[...bar.querySelectorAll('.menu>a')],la=[...bar.querySelectorAll('.lens-txt a')];
+   if(la.length===ma.length)la.forEach((a,i)=>a.classList.toggle('nw',ma[i].classList.contains('nw')))};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk()})();
 </script>
 <script>
