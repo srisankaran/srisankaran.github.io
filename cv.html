@@ -1833,6 +1833,41 @@ document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)kick
 size();kick();
 })();
 </script>
+<script>
+/* ===== Background warm-up: once this page has fully shown and the browser is idle, quietly download the other
+   pages and every picture on them, a couple at a time at low priority, so moving between pages is instant.
+   Skipped for visitors on Data Saver or very slow connections. ===== */
+(()=>{
+ const c=navigator.connection||{};
+ if(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))return;
+ const base=new URL('.',document.baseURI||location.href);
+ const PAGES=['index.html','research.html','experience.html','gallery.html','contact.html','cv.html'];
+ const here=(location.pathname.split('/').pop()||'index.html');
+ const done=new Set();
+ [...document.images].forEach(i=>{if(i.currentSrc)done.add(i.currentSrc)});
+ const abs=u=>{try{return new URL(u,base).href}catch(e){return null}};
+ const jobs=[];
+ const addImg=(src,srcset,sizes)=>{const k=srcset||src;if(!k)return;const key=abs(src||'')+'|'+(srcset||'');if(done.has(key))return;done.add(key);jobs.push({src,srcset,sizes})};
+ const loadImg=j=>new Promise(r=>{const im=new Image();im.decoding='async';try{im.fetchPriority='low'}catch(e){}
+   if(j.sizes)im.sizes=j.sizes; if(j.srcset)im.srcset=j.srcset.replace(/(^|,\s*)([^\s,]+)/g,(m,a,u)=>a+abs(u)); if(j.src)im.src=abs(j.src);
+   im.onload=im.onerror=()=>r(); setTimeout(r,15000)});
+ const fetchPage=async p=>{try{const r=await fetch(abs(p),{credentials:'same-origin',priority:'low'});if(!r.ok)return;
+   const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+   doc.querySelectorAll('img').forEach(i=>addImg(i.getAttribute('src'),i.getAttribute('srcset'),i.getAttribute('sizes')));
+   doc.querySelectorAll('[data-full]').forEach(e=>jobs.push({src:e.getAttribute('data-full'),late:1}));
+  }catch(e){}};
+ const fast=!c.effectiveType||c.effectiveType==='4g';
+ const go=async()=>{
+   for(const p of PAGES){if(p!==here)await fetchPage(p)}
+   const first=jobs.filter(j=>!j.late), late=fast?jobs.filter(j=>j.late):[];
+   const queue=[...first,...late]; let i=0;
+   const worker=async()=>{while(i<queue.length){const j=queue[i++];await loadImg(j);await new Promise(r=>setTimeout(r,60))}};
+   await Promise.all([worker(),worker()]);
+ };
+ const start=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(go,{timeout:3000}):go()),1200);
+ if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
+})();
+</script>
 </body>
 
 </html>
