@@ -1777,6 +1777,14 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* selected menu item in gold */
 .menu .drop .lens-txt a{color:#9a7330!important;text-shadow:0 0 .6px rgba(154,115,48,.45)!important}
 .hsub a.cur,.msheet a.sub.here{color:#9a7330!important}
+
+/* patent certificate: rests at a gentle 3D tilt, straightens on hover; the float moves to the figure so the two never fight */
+@media (min-width:1100px){
+ .phl .cert-doc .cert-sheet{animation:none!important;transform:perspective(900px) rotateY(-7deg) rotateX(2deg);transform-origin:center;transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s}
+ .phl .cert-doc{animation:luxFloat 8s ease-in-out infinite}
+}
+@media (min-width:1100px) and (hover:hover){.phl .cert-doc .cert-sheet:hover,.phl .cert-doc .cert-sheet:focus-visible{transform:perspective(900px) rotateY(0) rotateX(0) translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.phl .cert-doc{animation:none!important}}
 </style>
 
 <meta name="theme-color" content="#13234a">
