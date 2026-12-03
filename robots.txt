@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://srisankaran.github.io/sitemap.xml
+Sitemap: https://srisankaran.com/sitemap.xml
