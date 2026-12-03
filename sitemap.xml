@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://srisankaran.github.io/</loc>
-    <lastmod>2026-12-03T21:20:00+05:30</lastmod>
+    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://srisankaran.github.io/images/hero-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://srisankaran.github.io/images/patent-certificate.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srisankaran.github.io/research.html</loc>
-    <lastmod>2026-12-02T19:30:00+05:30</lastmod>
+    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srisankaran.github.io/experience.html</loc>
-    <lastmod>2026-12-02T17:25:00+05:30</lastmod>
+    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srisankaran.github.io/cv.html</loc>
-    <lastmod>2026-12-02T17:25:00+05:30</lastmod>
+    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://srisankaran.github.io/files/cv-p1.webp</image:loc></image:image>
     <image:image><image:loc>https://srisankaran.github.io/files/cv-p2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srisankaran.github.io/gallery.html</loc>
-    <lastmod>2026-12-02T17:25:00+05:30</lastmod>
+    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://srisankaran.github.io/images/gallery/g6.jpg</image:loc></image:image>
     <image:image><image:loc>https://srisankaran.github.io/images/gallery/g5.jpg</image:loc></image:image>
@@ -37,7 +37,7 @@
   </url>
   <url>
     <loc>https://srisankaran.github.io/contact.html</loc>
-    <lastmod>2026-12-02T17:25:00+05:30</lastmod>
+    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
