@@ -2239,7 +2239,7 @@ if(img&&wrap&&pf&&h1){const AR=1140/1000;
 
 <script>(()=>{
 if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const SEL='h1,h2,h3,h4,p,blockquote,figure,li,dt,dd,address,.label,.k,.xl,.ccard,.ab-orn,.cband,.hacts,.alb-head,.car,.facts>div,.pdfw,.ctl,form';
+const SEL='.ab-body,h1,h2,h3,h4,p,blockquote,figure,li,dt,dd,address,.label,.k,.xl,.ccard,.ab-orn,.cband,.hacts,.alb-head,.car,.facts>div,.pdfw,.ctl,form';
 const skip=e=>!e.getClientRects().length||e.closest('nav,.msheet,.hsub,footer,.hero,header.hero,script,style,dialog,[hidden],[role="dialog"],[aria-hidden="true"],.sl,.lens-txt,.lb');
 const all=[...document.querySelectorAll('main '+SEL.split(',').join(',main ')+','+SEL)].filter((e,i,a)=>a.indexOf(e)===i&&!skip(e));
 const set=new Set(all),list=all.filter(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(set.has(p))return false;return true});
