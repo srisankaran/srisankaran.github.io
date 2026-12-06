@@ -1345,6 +1345,16 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .45s ease,transform .6s ease,filter
 .albums-on .alb-head{margin-bottom:14px}
 @media (max-width:720px){.albums-on .alb-t .alb-sub{font-size:12px}}
 .albums-on .alb-t:not(:has(.alb-sub)){display:none!important}
+
+/* selected album: every photo shown, flowing down in even rows (no sideways scrolling) */
+.albums-on .album .alb-rail{display:flex!important;flex-wrap:wrap!important;gap:30px var(--g)!important;overflow:visible!important;scroll-snap-type:none!important;margin:0!important;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.albums-on .album .alb-rail{--bh:220px}
+.albums-on .album .alb-rail .gi{flex:calc(var(--ar)) 1 calc(var(--bh) * var(--ar))!important;width:auto!important;max-width:calc(var(--bh) * var(--ar) * 1.2)!important;min-width:0}
+@media (max-width:1024px){.albums-on .album .alb-rail{--bh:170px}}
+.albums-on .album .alb-rail .gi-btn{height:auto!important;aspect-ratio:var(--ar)}
+.albums-on .album .alb-nav{display:none!important}
+.albums-on .album .alb-rail .gi figcaption{-webkit-line-clamp:3}
+@media (max-width:720px){.albums-on .album .alb-rail{--bh:115px;gap:20px 10px!important}.albums-on .album .alb-rail .gi{max-width:100%!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
