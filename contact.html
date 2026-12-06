@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* seamless navigation (1/2): remembers what each page's own scripts set up (listeners, timers, observers), so it can be taken down cleanly when the page changes in place without a reload */
+(()=>{if(window.__Z)return;
+const KEEP=["if(!R.classList.contains('ssl-on'))return","classList.add('js')","Liquid glass: edge-refraction","const b=document.querySelector('.mbtn')","menu bar turns to dark glass","section dropdowns (Home","water-drop lens","instant page switches","const old=document.querySelector('.hero.hx .hxc')","Background warm-up","seamless navigation (2/2)"];
+const WK=new WeakMap();
+const isKeep=s=>{if(!s)return true;let v=WK.get(s);if(v===undefined){const t=s.textContent||'';v=s.type==='speculationrules'||KEEP.some(k=>t.indexOf(k)>=0);WK.set(s,v)}return v};
+const mk=nav=>({l:[],t:new Set(),i:new Set(),r:new Set(),o:[],dead:false,nav});
+const Z={active:undefined,page:mk(false),isKeep};window.__Z=Z;
+const cur=()=>{if(Z.active!==undefined)return Z.active;const s=document.currentScript;return s&&!isKeep(s)?Z.page:null};
+const run=(z,f,th,a)=>{if(z&&z.dead)return;const p=Z.active;Z.active=z;try{return f.apply(th,a)}finally{Z.active=p}};
+const ET=EventTarget.prototype,oA=ET.addEventListener,oR=ET.removeEventListener,WR=new WeakMap();
+ET.addEventListener=function(type,fn,opt){if(!fn)return oA.call(this,type,fn,opt);const z=cur();
+  if(z&&z.nav&&((this===window&&type==='load')||(this===document&&type==='DOMContentLoaded'))){const t=this;setTimeout(()=>{typeof fn==='function'?fn.call(t,new Event(type)):fn.handleEvent(new Event(type))},0);return}
+  let w=WR.get(fn);if(!w){w=function(){return run(z,typeof fn==='function'?fn:fn.handleEvent,typeof fn==='function'?this:fn,arguments)};WR.set(fn,w)}
+  if(z)z.l.push([this,type,w,opt]);return oA.call(this,type,w,opt)};
+ET.removeEventListener=function(type,fn,opt){return oR.call(this,type,(fn&&WR.get(fn))||fn,opt)};
+const oST=window.setTimeout,oSI=window.setInterval,oCT=window.clearTimeout,oCI=window.clearInterval,oRAF=window.requestAnimationFrame,oCAF=window.cancelAnimationFrame;
+window.setTimeout=function(f,ms,...a){if(typeof f!=='function')return oST(f,ms);const z=cur();let id;id=oST(function(){if(z)z.t.delete(id);return run(z,f,this,a)},ms);if(z)z.t.add(id);return id};
+window.setInterval=function(f,ms,...a){if(typeof f!=='function')return oSI(f,ms);const z=cur();const id=oSI(function(){return run(z,f,this,a)},ms);if(z)z.i.add(id);return id};
+window.requestAnimationFrame=function(f){const z=cur();let id;id=oRAF(ts=>{if(z)z.r.delete(id);run(z,f,window,[ts])});if(z)z.r.add(id);return id};
+if(window.requestIdleCallback){const oRIC=window.requestIdleCallback;window.requestIdleCallback=function(f,o){const z=cur();return oRIC(d=>run(z,f,window,[d]),o)}}
+['IntersectionObserver','MutationObserver','ResizeObserver'].forEach(n=>{const O=window[n];if(!O)return;window[n]=class extends O{constructor(cb,o){const z=cur();super(function(){return run(z,cb,this,arguments)},o);if(z)z.o.push(this)}}});
+const oT=Promise.prototype.then;Promise.prototype.then=function(a,b){const z=cur();return oT.call(this,typeof a==='function'?function(v){return run(z,a,this,[v])}:a,typeof b==='function'?function(v){return run(z,b,this,[v])}:b)};
+Z.dispose=()=>{const z=Z.page;z.dead=true;z.l.forEach(([t,ty,w,o])=>{try{oR.call(t,ty,w,o)}catch(e){}});z.t.forEach(i=>oCT(i));z.i.forEach(i=>oCI(i));z.r.forEach(i=>oCAF(i));z.o.forEach(o=>{try{o.disconnect()}catch(e){}});Z.page=mk(true)};
+})();</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Contact Sri Sankaran | IIT Bombay</title>
@@ -1619,7 +1644,7 @@ if(ok){
 const menu=document.querySelector('.menu'),drop=menu&&menu.querySelector('.drop');
 if(drop&&matchMedia('(min-width:721px)').matches){
   const links=[...menu.querySelectorAll('a')];
-  let x=0,v=0,target=0,w=80,tw=80,active=null,raf=0,lastT=0;
+  let x=(()=>{const m=/translateX\(([-\d.]+)px/.exec(drop.style.transform||'');return m?+m[1]:0})(),v=0,target=0,w=parseFloat(drop.style.width)||80,tw=80,active=null,raf=0,lastT=0;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let goTo=function(a){if(!a)return;
     /* offsetLeft/offsetWidth are in CSS pixels, so this stays correct when the page is zoomed */
@@ -1816,7 +1841,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  const ta=document.querySelector('.compose textarea');if(ta){const g=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};ta.addEventListener('input',g)}
 })();
 </script>
-<script type="speculationrules">{"prefetch": [{"source": "list", "urls": ["index.html", "research.html", "experience.html", "gallery.html"], "eagerness": "immediate"}], "prerender": [{"source": "document", "where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/files/*"}}, {"not": {"href_matches": "/*.pdf"}}, {"not": {"selector_matches": "[download],[target=_blank]"}}]}, "eagerness": "moderate"}]}</script>
+<script type="speculationrules">{"prefetch": [{"source": "list", "urls": ["index.html", "research.html", "experience.html", "gallery.html"], "eagerness": "immediate"}]}</script>
 <script>
 /* instant page switches: once this page has loaded, quietly warm the browser cache with the other pages (all browsers, incl. Safari/iOS) */
 (()=>{
@@ -1976,6 +2001,75 @@ addEventListener('resize',size);size();
  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 })();
 </script>
+<script>/* seamless navigation (2/2): after the first page has shown, the other pages are fetched quietly in the background;
+   moving between them then swaps the content in place (no reload), while the menu bar and the marble background keep running */
+(()=>{const Z=window.__Z,D=document,R=D.documentElement;if(!Z||window.__R||!history.pushState||!window.DOMParser||!D.querySelector('nav'))return;window.__R=1;
+const PAGES=['index.html','research.html','experience.html','gallery.html','contact.html'];
+const dir=u=>u.pathname.slice(0,u.pathname.lastIndexOf('/')+1);
+const key=u=>{const p=u.pathname.split('/').pop()||'index.html';return PAGES.includes(p)?p:null};
+const HOME=dir(location);let curK=key(location);
+const C=new Map();
+const get=k=>{if(!C.has(k)){const p=fetch(new URL(k,location.origin+HOME),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('http');return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html'));p.catch(()=>C.delete(k));C.set(k,p)}return C.get(k)};
+const KS='#ssl,#lg-defs,a.skip,nav,#msheet,canvas.bgm';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let busy=0;
+async function go(u,push,y){
+  const k=key(u);if(!k||dir(u)!==HOME){location.href=u.href;return}
+  if(busy)return;busy=1;
+  try{
+    const doc=await get(k);
+    const on=D.querySelector('nav'),nn=doc.querySelector('nav');
+    const oa=[...on.querySelectorAll('a')].filter(a=>!a.closest('.lens-txt')),na=nn?[...nn.querySelectorAll('a')]:[];
+    if(!nn||oa.length!==na.length)throw new Error('nav');
+    const nodes=[],scripts=[];
+    [...doc.body.childNodes].forEach(n=>{if(n.nodeType===1){if(n.matches(KS))return;if(n.tagName==='SCRIPT'){scripts.push(n);return}}nodes.push(D.importNode(n,true))});
+    /* let the first pictures decode before showing the page, so nothing pops in */
+    const imgs=[];nodes.forEach(n=>{if(n.nodeType===1){if(n.tagName==='IMG')imgs.push(n);imgs.push(...n.querySelectorAll('img'))}});
+    await Promise.race([Promise.all(imgs.filter(i=>i.loading!=='lazy').slice(0,8).map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,350))]);
+    if(push){try{history.replaceState(Object.assign({},history.state,{y:scrollY}),'')}catch(e){}history.pushState({spa:1},'',u.href)}
+    let err=null;
+    const swap=()=>{try{
+      Z.dispose();
+      const mb=D.querySelector('.mbtn');if(mb&&mb.getAttribute('aria-expanded')==='true')mb.click();
+      D.title=doc.title;
+      ['meta[name="description"]','link[rel="canonical"]','meta[property="og:url"]','meta[property="og:title"]','meta[property="og:description"]','script[type="application/ld+json"]'].forEach(s=>{const a=D.head.querySelector(s),b=doc.head.querySelector(s);if(a&&b)a.replaceWith(D.importNode(b,true))});
+      const os=[...D.head.querySelectorAll('style')],ns=[...doc.head.querySelectorAll('style')];
+      if(os.length===ns.length)os.forEach((s,i)=>{if(s.textContent!==ns[i].textContent)s.textContent=ns[i].textContent});
+      else{os.forEach(s=>s.remove());ns.forEach(s=>D.head.appendChild(D.importNode(s,true)))}
+      oa.forEach((a,i)=>{const b=na[i];['href','aria-current'].forEach(x=>{const v=b.getAttribute(x);v==null?a.removeAttribute(x):a.setAttribute(x,v)});a.classList.toggle('here',b.classList.contains('here'))});
+      const ms=D.getElementById('msheet'),nm=doc.getElementById('msheet');if(ms&&nm)ms.innerHTML=nm.innerHTML;
+      const sk=D.querySelector('a.skip'),nk=doc.querySelector('a.skip');if(sk&&nk)sk.setAttribute('href',nk.getAttribute('href'));
+      [...D.body.childNodes].forEach(n=>{if(n.nodeType===1&&n.matches(KS))return;n.remove()});
+      R.classList.remove('hgo','lxon');
+      D.body.append(...nodes);
+      const h=u.hash&&D.getElementById(decodeURIComponent(u.hash.slice(1)));
+      scrollTo({top:y!=null?y:0,left:0,behavior:'instant'});
+      for(const s of scripts){const t=s.getAttribute('type');if(t&&t!=='text/javascript'&&t!=='module')continue;if(Z.isKeep(s))continue;
+        const e=D.createElement('script');if(t)e.type=t;e.textContent=s.textContent;Z.active=Z.page;try{D.body.appendChild(e)}finally{Z.active=undefined}}
+      if(h&&y==null)h.scrollIntoView({behavior:'instant'});
+      curK=k;dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));
+    }catch(e){err=e}};
+    if(D.startViewTransition&&!RM.matches){const vt=D.startViewTransition(swap);try{await vt.updateCallbackDone}catch(e){}}else swap();
+    if(err)throw err;
+  }catch(e){try{console.warn('page swap fell back to a normal load:',e&&e.message)}catch(x){}location.href=u.href}finally{busy=0}
+}
+try{history.replaceState(Object.assign({},history.state,{spa:1}),'')}catch(e){}
+D.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||R.classList.contains('ssl-on'))return;
+  const a=e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+  let u;try{u=new URL(a.href,location.href)}catch(x){return}
+  if(u.origin!==location.origin||!key(u)||dir(u)!==HOME)return;
+  if(key(u)===curK)return;  /* same page: let the browser scroll to the section */
+  e.preventDefault();go(u,true)});
+addEventListener('popstate',e=>{const u=new URL(location.href);if(key(u)===curK)return;history.scrollRestoration='manual';go(u,false,e.state&&e.state.y)});
+/* the phone menu closes when one of its links is used, also after its links have been refreshed */
+{const ms=D.getElementById('msheet'),mb=D.querySelector('.mbtn');if(ms&&mb)ms.addEventListener('click',e=>{if(e.target.closest('a')&&mb.getAttribute('aria-expanded')==='true')mb.click()})}
+/* warm up: fetch every page once the first one is on screen, and the one under the pointer straight away */
+D.addEventListener('pointerover',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;try{const u=new URL(a.href,location.href);const k=key(u);if(k&&u.origin===location.origin)get(k)}catch(x){}},{passive:true});
+const c=navigator.connection||{};
+const warm=()=>PAGES.forEach((k,i)=>setTimeout(()=>get(k),200*i));
+if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventListener('load',()=>setTimeout(warm,600),{once:true})}
+})();</script>
+
 </body>
 
 </html>
