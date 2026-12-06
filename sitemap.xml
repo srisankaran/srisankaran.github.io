@@ -2,31 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://srisankaran.com/</loc>
-    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
+    <lastmod>2026-12-06T10:15:00+05:30</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://srisankaran.com/images/hero-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://srisankaran.com/images/patent-certificate.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srisankaran.com/research.html</loc>
-    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
+    <lastmod>2026-12-06T10:15:00+05:30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srisankaran.com/experience.html</loc>
-    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
+    <lastmod>2026-12-06T10:15:00+05:30</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://srisankaran.com/cv.html</loc>
-    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://srisankaran.com/files/cv-p1.webp</image:loc></image:image>
-    <image:image><image:loc>https://srisankaran.com/files/cv-p2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srisankaran.com/gallery.html</loc>
-    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
+    <lastmod>2026-12-06T10:15:00+05:30</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://srisankaran.com/images/gallery/g6.jpg</image:loc></image:image>
     <image:image><image:loc>https://srisankaran.com/images/gallery/g5.jpg</image:loc></image:image>
@@ -37,13 +30,8 @@
   </url>
   <url>
     <loc>https://srisankaran.com/contact.html</loc>
-    <lastmod>2026-12-03T22:20:00+05:30</lastmod>
+    <lastmod>2026-12-06T10:15:00+05:30</lastmod>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://srisankaran.com/files/Sri_Sankaran_CV.pdf</loc>
-    <lastmod>2026-12-01T20:15:00+05:30</lastmod>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://srisankaran.com/files/Patent_609298.pdf</loc>

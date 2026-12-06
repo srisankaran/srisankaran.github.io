@@ -1395,7 +1395,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://srisankaran.com/contact.html#webpage","url":"https://srisankaran.com/contact.html","name":"Contact Sri Sankaran | IIT Bombay","description":"Get in touch with Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, for research collaborations, PhD/academic discussions and instrumentation work.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/contact.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-03T22:20:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://srisankaran.com/contact.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://srisankaran.com/contact.html#webpage","url":"https://srisankaran.com/contact.html","name":"Contact Sri Sankaran | IIT Bombay","description":"Get in touch with Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, for research collaborations, PhD/academic discussions and instrumentation work.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/contact.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-06T10:15:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://srisankaran.com/contact.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -1404,8 +1404,43 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Sri Sankaran, PhD Research Scholar, Department of Electrical Engineering, IIT Bombay">
 <meta name="twitter:image:alt" content="Sri Sankaran, PhD Research Scholar, Department of Electrical Engineering, IIT Bombay">
+<!-- intro loader: once per visit -->
+<style>
+#ssl{display:none}
+html.ssl-on{overflow:hidden}
+html.ssl-on #ssl{display:flex;position:fixed;inset:0;z-index:2147483000;align-items:center;justify-content:center;flex-direction:column;
+ background:radial-gradient(120% 90% at 50% 42%,#ffffff 0%,#fbf9f4 48%,#f3eee3 100%);
+ clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1) .28s}
+#ssl .ssl-mark{position:relative;width:min(40vw,196px);aspect-ratio:1;filter:drop-shadow(0 10px 22px rgba(120,86,30,.16))}
+#ssl .ssl-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ -webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 45%,transparent 55%);
+ -webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;
+ animation:sslInk 1.35s cubic-bezier(.55,.1,.25,1) .15s forwards}
+#ssl .ssl-mark:after{content:"";position:absolute;inset:0;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,250,232,.95) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;
+ -webkit-mask:url(/images/loader-ss.webp) center/contain no-repeat;mask:url(/images/loader-ss.webp) center/contain no-repeat;
+ mix-blend-mode:screen;animation:sslSheen 1.1s ease-in-out 1.45s forwards}
+#ssl .ssl-rule{width:0;height:1px;margin:26px 0 16px;background:linear-gradient(90deg,transparent,#bf9a55,transparent);animation:sslRule 1s cubic-bezier(.65,0,.35,1) .9s forwards}
+#ssl .ssl-name{font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.62em;text-indent:.62em;text-transform:uppercase;color:#13234a;opacity:0;animation:sslName 1.1s cubic-bezier(.16,1,.3,1) 1.15s forwards}
+html.ssl-out #ssl{clip-path:inset(0 0 100% 0)}
+html.ssl-out #ssl .ssl-mark,html.ssl-out #ssl .ssl-rule,html.ssl-out #ssl .ssl-name{transform:translateY(-14px);opacity:0;transition:transform .7s cubic-bezier(.6,0,.4,1),opacity .55s ease}
+@keyframes sslInk{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes sslSheen{to{background-position:-50% 0}}
+@keyframes sslRule{to{width:112px}}
+@keyframes sslName{from{opacity:0;letter-spacing:.9em;text-indent:.9em}to{opacity:.88;letter-spacing:.62em;text-indent:.62em}}
+@media (prefers-reduced-motion:reduce){html.ssl-on #ssl{display:none}}
+</style>
+<script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
+document.documentElement.classList.add('ssl-on');setTimeout(()=>{const R=document.documentElement;if(!document.getElementById('ssl')||R.classList.contains('ssl-on')&&!R.classList.contains('ssl-out'))R.classList.remove('ssl-on')},6500)})();</script>
+<link rel="preload" href="/images/loader-ss.webp" as="image" type="image/webp">
 </head>
 <body>
+<div id="ssl" aria-hidden="true"><div class="ssl-mark"><img src="/images/loader-ss.webp" alt="" width="440" height="440" decoding="sync"></div><span class="ssl-rule"></span><span class="ssl-name">Sri Sankaran</span></div>
+<script>(()=>{const R=document.documentElement;if(!R.classList.contains('ssl-on'))return;const t0=performance.now();let done=0;
+const out=()=>{if(done)return;done=1;R.classList.add('ssl-out');setTimeout(()=>{R.classList.remove('ssl-on','ssl-out');const e=document.getElementById('ssl');e&&e.remove()},1500)};
+const go=()=>setTimeout(out,Math.max(0,2900-(performance.now()-t0)));
+if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});setTimeout(out,5000)})();</script>
+
 <script>document.documentElement.classList.add('js')</script>
 <svg id="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
 
@@ -1748,12 +1783,12 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  const ta=document.querySelector('.compose textarea');if(ta){const g=()=>{ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};ta.addEventListener('input',g)}
 })();
 </script>
-<script type="speculationrules">{"prefetch": [{"source": "list", "urls": ["index.html", "research.html", "experience.html", "gallery.html", "cv.html"], "eagerness": "immediate"}], "prerender": [{"source": "document", "where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/files/*"}}, {"not": {"href_matches": "/*.pdf"}}, {"not": {"selector_matches": "[download],[target=_blank]"}}]}, "eagerness": "moderate"}]}</script>
+<script type="speculationrules">{"prefetch": [{"source": "list", "urls": ["index.html", "research.html", "experience.html", "gallery.html"], "eagerness": "immediate"}], "prerender": [{"source": "document", "where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/files/*"}}, {"not": {"href_matches": "/*.pdf"}}, {"not": {"selector_matches": "[download],[target=_blank]"}}]}, "eagerness": "moderate"}]}</script>
 <script>
 /* instant page switches: once this page has loaded, quietly warm the browser cache with the other pages (all browsers, incl. Safari/iOS) */
 (()=>{
  const c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return;
- const urls=["index.html", "research.html", "experience.html", "gallery.html", "cv.html"];const go=()=>urls.forEach((u,i)=>setTimeout(()=>{fetch(u,{credentials:'same-origin',priority:'low'}).catch(()=>{})},i*250));
+ const urls=["index.html", "research.html", "experience.html", "gallery.html"];const go=()=>urls.forEach((u,i)=>setTimeout(()=>{fetch(u,{credentials:'same-origin',priority:'low'}).catch(()=>{})},i*250));
  const idle=window.requestIdleCallback||(fn=>setTimeout(fn,1200));
  if(document.readyState==='complete')idle(go);else addEventListener('load',()=>idle(go),{once:true});
 })();
@@ -1881,7 +1916,7 @@ addEventListener('resize',size);size();
  const c=navigator.connection||{};
  if(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))return;
  const base=new URL('.',document.baseURI||location.href);
- const PAGES=['index.html','research.html','experience.html','gallery.html','contact.html','cv.html'];
+ const PAGES=['index.html','research.html','experience.html','gallery.html','contact.html'];
  const here=(location.pathname.split('/').pop()||'index.html');
  const done=new Set();
  [...document.images].forEach(i=>{if(i.currentSrc)done.add(i.currentSrc)});
