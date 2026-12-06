@@ -1356,6 +1356,34 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .45s ease,transform .6s ease,filter
 .albums-on .album .alb-rail .gi figcaption{-webkit-line-clamp:3}
 @media (max-width:720px){.albums-on .album .alb-rail{--bh:115px;gap:20px 10px!important}.albums-on .album .alb-rail .gi{max-width:100%!important}}
 sub{font:inherit;font-size:.66em;line-height:0;vertical-align:-.22em;letter-spacing:0}
+
+/* ===== album stacks ===== */
+.stacks-on .alb-stacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:clamp(40px,4vw,60px) clamp(28px,3vw,44px);margin-top:clamp(56px,6vw,90px)}
+.stk{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:22px;color:inherit;font:inherit}
+.stk-pile{position:relative;display:block;aspect-ratio:4/3;margin:16px 18px 0}
+.stk-card{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#e9edf3;box-shadow:0 1px 2px rgba(16,33,63,.10),0 14px 30px -14px rgba(16,33,63,.38);outline:1px solid rgba(255,255,255,.7);outline-offset:-1px;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s ease}
+.stk-card img{width:100%;height:100%;object-fit:cover;display:block}
+.stk-c0{z-index:3}
+.stk-c1{z-index:2;transform:rotate(-7deg) translate(-10px,6px) scale(.96)}
+.stk-c2{z-index:1;transform:rotate(8deg) translate(12px,8px) scale(.94)}
+.stk-c1 img,.stk-c2 img{filter:saturate(.85) brightness(.97)}
+.stk:hover .stk-c0,.stk:focus-visible .stk-c0{transform:translateY(-6px);box-shadow:0 2px 4px rgba(16,33,63,.10),0 26px 40px -18px rgba(16,33,63,.5)}
+.stk:hover .stk-c1,.stk:focus-visible .stk-c1{transform:rotate(-11deg) translate(-26px,0) scale(.97)}
+.stk:hover .stk-c2,.stk:focus-visible .stk-c2{transform:rotate(12deg) translate(30px,2px) scale(.95)}
+.stk-meta{display:flex;flex-direction:column;gap:5px;padding:0 4px}
+.stk-t{font-family:var(--serif);font-size:clamp(21px,1.8vw,24px);font-weight:500;line-height:1.15;color:#16264a}
+.stk-s{font-family:var(--sans);font-size:13px;color:#6b7a93;letter-spacing:.01em;min-height:1em}
+.stk-n{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#a07c3c;margin-top:4px}
+.stk:focus-visible{outline:2px solid #bf9a55;outline-offset:8px;border-radius:16px}
+.alb-stacks.has-open .stk:not(.on) .stk-pile{opacity:.55;filter:grayscale(.35);transition:opacity .5s ease,filter .5s ease}
+.alb-stacks .stk .stk-pile{transition:opacity .5s ease,filter .5s ease}
+.stk.on .stk-t{color:#16264a}
+.stk.on .stk-n:after{content:"  ·  open";color:#8a99b2;letter-spacing:.18em}
+.stacks-on .album{margin-top:clamp(44px,5vw,64px)!important;padding-top:clamp(28px,3vw,40px);border-top:1px solid rgba(22,38,74,.1)}
+.stacks-on .album .alb-t{font-size:clamp(24px,2.2vw,30px)!important;gap:14px!important}
+.stacks-on .album .alb-t .alb-sub{font-size:13px}
+@media (max-width:720px){.stacks-on .alb-stacks{grid-template-columns:1fr 1fr;gap:34px 18px}.stk{gap:16px}.stk-pile{margin:6px 8px 0}.stk-t{font-size:18px}.stk-s{font-size:12px}.stk-card{border-radius:11px}}
+@media (prefers-reduced-motion:reduce){.stk-card{transition:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2035,31 +2063,28 @@ size();kick();
  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 })();
 </script>
-<script>/* album switcher: builds one tab per album and shows a single album at a time */
+<script>/* album stacks: every album shows as a stack of photo cards; opening one reveals its photos below */
 {const albs=[...document.querySelectorAll('section.album')];
-if(albs.length>1){const host=albs[0].parentNode;host.classList.add('albums-on');
-const bar=document.createElement('div');bar.className='alb-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Photo albums');
-const ink=document.createElement('span');ink.className='alb-ink';ink.setAttribute('aria-hidden','true');
-const tabs=albs.map((a,i)=>{const name=a.getAttribute('aria-label')||('Album '+(i+1));const n=a.querySelectorAll('figure.gi').length;
-  a.id=a.id||('alb-'+i);a.setAttribute('role','tabpanel');
-  const t=document.createElement('button');t.type='button';t.className='alb-tab';t.id=a.id+'-tab';t.setAttribute('role','tab');t.setAttribute('aria-controls',a.id);
-  t.innerHTML='<span></span><sup></sup>';t.firstChild.textContent=name;t.lastChild.textContent=String(n).padStart(2,'0');
-  a.setAttribute('aria-labelledby',t.id);bar.appendChild(t);return t});
-bar.appendChild(ink);host.insertBefore(bar,albs[0]);
+if(albs.length){const host=albs[0].parentNode;host.classList.add('albums-on','stacks-on');
+const grid=document.createElement('div');grid.className='alb-stacks';
+const cards=albs.map((a,i)=>{const name=a.getAttribute('aria-label')||('Album '+(i+1));const sub=(a.querySelector('.alb-sub')||{}).textContent||'';
+  const imgs=[...a.querySelectorAll('figure.gi img')].slice(0,3);a.id=a.id||('alb-'+i);a.hidden=true;
+  const c=document.createElement('button');c.type='button';c.className='stk';c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',a.id);
+  const pile=document.createElement('span');pile.className='stk-pile';pile.setAttribute('aria-hidden','true');
+  imgs.slice().reverse().forEach((im,k)=>{const f=document.createElement('span');f.className='stk-card stk-c'+(imgs.length-1-k);const m=document.createElement('img');m.src=im.getAttribute('src');m.alt='';m.loading='lazy';m.decoding='async';f.appendChild(m);pile.appendChild(f)});
+  const n=a.querySelectorAll('figure.gi').length;
+  const meta=document.createElement('span');meta.className='stk-meta';
+  meta.innerHTML='<span class="stk-t"></span><span class="stk-s"></span><span class="stk-n"></span>';
+  meta.children[0].textContent=name;meta.children[1].textContent=sub;meta.children[2].textContent=n+(n===1?' photo':' photos');
+  c.append(pile,meta);grid.appendChild(c);return c});
+host.insertBefore(grid,albs[0]);
 let cur=-1;
-const place=()=>{const t=tabs[cur];if(!t)return;ink.style.width=t.firstChild.offsetWidth+'px';ink.style.transform='translateX('+t.offsetLeft+'px)'};
-const show=(i,focus)=>{if(i===cur)return;const first=cur<0;cur=i;
-  tabs.forEach((t,k)=>{const on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
-  albs.forEach((a,k)=>{const on=k===i;a.hidden=!on;a.classList.toggle('alb-in',on&&!first)});
-  place();if(focus)tabs[i].focus();
-  const r=albs[i].querySelector('.alb-rail');if(r)r.scrollLeft=0;
-  requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
-  try{sessionStorage.setItem('alb',albs[i].getAttribute('aria-label')||'')}catch(e){}};
-tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
-bar.addEventListener('keydown',e=>{const k=e.key;let n=cur;if(k==='ArrowRight')n=(cur+1)%tabs.length;else if(k==='ArrowLeft')n=(cur-1+tabs.length)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;else return;e.preventDefault();show(n,true)});
-let start=0;try{const v=sessionStorage.getItem('alb');const k=albs.findIndex(a=>a.getAttribute('aria-label')===v);if(k>=0)start=k}catch(e){}
-show(start);
-window.addEventListener('resize',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);}}
+const show=i=>{const open=i!==cur;cur=open?i:-1;
+  cards.forEach((c,k)=>{const on=k===cur;c.setAttribute('aria-expanded',on);c.classList.toggle('on',on)});
+  albs.forEach((a,k)=>{const on=k===cur;a.hidden=!on;a.classList.toggle('alb-in',on)});
+  grid.classList.toggle('has-open',cur>=0);
+  if(cur>=0){requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));const y=albs[cur].getBoundingClientRect().top+scrollY-110;if(y>scrollY+innerHeight*.55||y<scrollY)scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}};
+cards.forEach((c,i)=>c.addEventListener('click',()=>show(i)));}}
 </script>
 <script>/* seamless navigation (2/2): after the first page has shown, the other pages are fetched quietly in the background;
    moving between them then swaps the content in place (no reload), while the menu bar and the marble background keep running */
