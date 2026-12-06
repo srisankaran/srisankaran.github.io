@@ -1816,50 +1816,52 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 <!-- intro loader: once per visit -->
 <link rel="preload" href="/images/loader-ss.webp" as="image" type="image/webp">
 <style>
+@property --vr{syntax:'<length>';inherits:false;initial-value:-200px}
 #ssl{display:none}
 html.ssl-on{overflow:hidden}
-html.ssl-on #ssl{display:block;position:fixed;inset:0;z-index:2147483000;pointer-events:none}
-#ssl .ssl-bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 44%,#ffffff 0%,#fdfcf8 46%,#f6f2e9 100%);transition:opacity 1.15s cubic-bezier(.4,0,.2,1) .2s}
-#ssl .ssl-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(226,196,128,.16),rgba(226,196,128,0) 34%)}
+html.ssl-on body>*:not(#ssl):not(.bgm):not(script):not(style){opacity:0}
+html.ssl-out body>*:not(#ssl):not(.bgm):not(script):not(style){opacity:1;transition:opacity 1.1s cubic-bezier(.4,0,.2,1) .2s}
+html.ssl-on #ssl{display:block;position:fixed;inset:0;z-index:2147483000;pointer-events:none;--cx:50%;--cy:42%}
+#ssl .ssl-bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 44%,#ffffff 0%,#fdfcf9 55%,#f7f4ee 100%);
+ -webkit-mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--vr),#000 calc(var(--vr) + 220px));mask:radial-gradient(circle at var(--cx) var(--cy),transparent var(--vr),#000 calc(var(--vr) + 220px));
+ animation:sslVeins 2.2s cubic-bezier(.55,.05,.25,1) 1.45s forwards}
 #ssl .ssl-c{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
-#ssl .ssl-logo{position:relative;width:min(44vw,236px);aspect-ratio:1;will-change:transform,filter,opacity;transform-origin:50% 50%;
- opacity:0;filter:blur(16px);transform:scale(1.1);animation:sslIn 1.6s cubic-bezier(.16,1,.3,1) .15s forwards}
-#ssl .ssl-logo img{display:block;width:100%;height:100%;filter:drop-shadow(0 14px 28px rgba(140,104,40,.16))}
-#ssl .ssl-logo:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,252,240,.95) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:160% 0;
- -webkit-mask:url(/images/loader-ss.webp) center/contain no-repeat;mask:url(/images/loader-ss.webp) center/contain no-repeat;animation:sslGlint 1.25s cubic-bezier(.45,0,.2,1) 1.35s forwards}
-#ssl .ssl-lines{display:flex;align-items:center;gap:14px;margin:30px 0 20px}
-#ssl .ssl-lines i{display:block;width:0;height:1px;background:linear-gradient(90deg,rgba(191,154,85,0),#bf9a55);animation:sslLine 1.1s cubic-bezier(.65,0,.35,1) 1.25s forwards}
+#ssl .ssl-logo{position:relative;width:min(30vw,148px);aspect-ratio:1;transform-origin:50% 50%;transform:scale(1.04);animation:sslSettle 1.6s cubic-bezier(.16,1,.3,1) .15s forwards}
+#ssl .ssl-logo img{display:block;width:100%;height:100%;
+ -webkit-mask-image:linear-gradient(115deg,#000 40%,transparent 60%);mask-image:linear-gradient(115deg,#000 40%,transparent 60%);
+ -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:sslWrite 1.45s cubic-bezier(.5,.05,.3,1) .15s forwards}
+#ssl .ssl-lines{display:flex;align-items:center;gap:12px;margin:24px 0 16px}
+#ssl .ssl-lines i{display:block;width:0;height:1px;background:linear-gradient(90deg,rgba(191,154,85,0),#bf9a55);animation:sslLine 1s cubic-bezier(.65,0,.35,1) .95s forwards}
 #ssl .ssl-lines i:last-child{background:linear-gradient(90deg,#bf9a55,rgba(191,154,85,0))}
-#ssl .ssl-lines b{width:5px;height:5px;border:1px solid #bf9a55;transform:rotate(45deg) scale(0);animation:sslDia .7s cubic-bezier(.2,.9,.3,1.3) 1.6s forwards}
-#ssl .ssl-name{font:500 clamp(17px,2.7vw,22px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.62em;text-indent:.62em;text-transform:uppercase;color:#13234a;opacity:0;filter:blur(5px);animation:sslName 1.5s cubic-bezier(.16,1,.3,1) 1.5s forwards}
-#ssl .ssl-sub{margin-top:14px;font:500 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:#a07c3c;opacity:0;animation:sslSub 1.2s ease 2s forwards}
-html.ssl-out #ssl .ssl-bg{opacity:0}
-html.ssl-out #ssl .ssl-lines,html.ssl-out #ssl .ssl-name,html.ssl-out #ssl .ssl-sub{opacity:0!important;transform:translateY(-8px);filter:blur(3px);transition:opacity .45s ease,transform .6s ease,filter .5s ease}
-html.ssl-out #ssl .ssl-logo{animation:none;opacity:1;filter:none;transition:transform 1.25s cubic-bezier(.72,0,.16,1) .12s;transform:translate(var(--tx,0),var(--ty,-60vh)) scale(var(--sc,.16))}
-html.ssl-out #ssl .ssl-logo img{transition:filter 1s ease;filter:none}
-@keyframes sslIn{to{opacity:1;filter:blur(0);transform:scale(1)}}
-@keyframes sslGlint{to{background-position:-60% 0}}
-@keyframes sslLine{to{width:min(18vw,96px)}}
+#ssl .ssl-lines b{width:5px;height:5px;border:1px solid #bf9a55;transform:rotate(45deg) scale(0);animation:sslDia .6s cubic-bezier(.2,.9,.3,1.3) 1.25s forwards}
+#ssl .ssl-name{white-space:nowrap;font:500 clamp(16px,2.4vw,20px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.62em;text-indent:.62em;text-transform:uppercase;color:#13234a;opacity:0;filter:blur(5px);animation:sslName 1.4s cubic-bezier(.16,1,.3,1) 1.15s forwards}
+html.ssl-out #ssl .ssl-bg{opacity:0;transition:opacity .9s ease .2s}
+html.ssl-out #ssl .ssl-lines,html.ssl-out #ssl .ssl-name{opacity:0!important;transform:translateY(-6px);filter:blur(3px);transition:opacity .4s ease,transform .5s ease,filter .4s ease}
+html.ssl-out #ssl .ssl-logo{animation:none;transition:transform 1.2s cubic-bezier(.72,0,.16,1) .1s;transform:translate(var(--tx,0),var(--ty,-60vh)) scale(var(--sc,.2))}
+html.ssl-out #ssl .ssl-logo img{animation:none;-webkit-mask:none;mask:none}
+@keyframes sslWrite{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes sslSettle{to{transform:scale(1)}}
+@keyframes sslVeins{to{--vr:150vmax}}
+@keyframes sslLine{to{width:min(16vw,78px)}}
 @keyframes sslDia{to{transform:rotate(45deg) scale(1)}}
 @keyframes sslName{to{opacity:1;filter:blur(0);letter-spacing:.46em;text-indent:.46em}}
-@keyframes sslSub{to{opacity:.92}}
-#ssl .ssl-name,#ssl .ssl-sub{white-space:nowrap}
-@media (max-width:520px){#ssl .ssl-name{font-size:16px;letter-spacing:.42em;text-indent:.42em}#ssl .ssl-sub{font-size:8.5px;letter-spacing:.26em;text-indent:.26em}@keyframes sslName{to{opacity:1;filter:blur(0);letter-spacing:.32em;text-indent:.32em}}}
-@media (prefers-reduced-motion:reduce){html.ssl-on #ssl{display:none}}
+@media (max-width:520px){#ssl .ssl-name{font-size:15px;letter-spacing:.42em;text-indent:.42em}@keyframes sslName{to{opacity:1;filter:blur(0);letter-spacing:.32em;text-indent:.32em}}}
+@media (prefers-reduced-motion:reduce){html.ssl-on #ssl{display:none}html.ssl-on body>*{opacity:1!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
-setTimeout(()=>{if(!document.getElementById('ssl')||!R.classList.contains('ssl-out'))R.classList.remove('ssl-on')},8000)})();</script>
+setTimeout(()=>{if(!document.getElementById('ssl')||!R.classList.contains('ssl-out'))R.classList.remove('ssl-on')},8500)})();</script>
 </head>
 <body>
-<div id="ssl" aria-hidden="true"><div class="ssl-bg"></div><div class="ssl-c"><div class="ssl-logo"><img src="/images/loader-ss.webp" alt="" width="520" height="520" decoding="sync"></div><div class="ssl-lines"><i></i><b></b><i></i></div><span class="ssl-name">Sri Sankaran</span><span class="ssl-sub">PhD Research Scholar · IIT Bombay</span></div></div>
+<div id="ssl" aria-hidden="true"><div class="ssl-bg"></div><div class="ssl-c"><div class="ssl-logo"><img src="/images/loader-ss.webp" alt="" width="520" height="520" decoding="sync"></div><div class="ssl-lines"><i></i><b></b><i></i></div><span class="ssl-name">Sri Sankaran</span></div></div>
 <script>(()=>{const R=document.documentElement;if(!R.classList.contains('ssl-on'))return;const t0=performance.now();let done=0;
-const out=()=>{if(done)return;done=1;const L=document.querySelector('#ssl .ssl-logo'),T=document.querySelector('nav .brand-logo');
- if(L&&T){const a=L.getBoundingClientRect(),b=T.getBoundingClientRect();if(b.width>0){const s=Math.min(b.width,b.height)/a.width;
+const S=document.getElementById('ssl'),L=S.querySelector('.ssl-logo');{const a=L.getBoundingClientRect();S.style.setProperty('--cx',(a.left+a.width/2)+'px');S.style.setProperty('--cy',(a.top+a.height/2)+'px')}
+const out=()=>{if(done)return;done=1;const T=document.querySelector('nav .brand-logo');
+ if(T){const a=L.getBoundingClientRect(),b=T.getBoundingClientRect();if(b.width>0){const s=Math.min(b.width,b.height)/a.width;
   L.style.setProperty('--tx',(b.left+b.width/2-(a.left+a.width/2))+'px');L.style.setProperty('--ty',(b.top+b.height/2-(a.top+a.height/2))+'px');L.style.setProperty('--sc',s.toFixed(4))}}
- R.classList.add('ssl-out');setTimeout(()=>{R.classList.remove('ssl-on','ssl-out');const e=document.getElementById('ssl');e&&e.remove()},1500)};
-const go=()=>setTimeout(out,Math.max(0,3300-(performance.now()-t0)));
-if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});setTimeout(out,6000)})();</script>
+ R.classList.add('ssl-out');setTimeout(()=>{R.classList.remove('ssl-on','ssl-out');S.remove()},1550)};
+const go=()=>setTimeout(out,Math.max(0,3700-(performance.now()-t0)));
+if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});setTimeout(out,6500)})();</script>
 
 <script>document.documentElement.classList.add('js')</script>
 <svg id="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
