@@ -1897,7 +1897,7 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .45s ease,transform .6s ease,filter
 @keyframes pgDis{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){:root::view-transition-new(root){animation:none!important}}
 </style>
-<script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
+<script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
 setTimeout(()=>{if(!document.getElementById('ssl')||!R.classList.contains('ssl-out'))R.classList.remove('ssl-on')},10000)})();</script>
 </head>
