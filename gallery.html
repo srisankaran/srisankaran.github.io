@@ -2071,7 +2071,7 @@ const cards=albs.map((a,i)=>{const name=a.getAttribute('aria-label')||('Album '+
   const imgs=[...a.querySelectorAll('figure.gi img')].slice(0,3);a.id=a.id||('alb-'+i);a.hidden=true;
   const c=document.createElement('button');c.type='button';c.className='stk';c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',a.id);
   const pile=document.createElement('span');pile.className='stk-pile';pile.setAttribute('aria-hidden','true');
-  imgs.slice().reverse().forEach((im,k)=>{const f=document.createElement('span');f.className='stk-card stk-c'+(imgs.length-1-k);const m=document.createElement('img');m.src=im.getAttribute('src');m.alt='';m.loading='lazy';m.decoding='async';f.appendChild(m);pile.appendChild(f)});
+  imgs.slice().reverse().forEach((im,k)=>{const f=document.createElement('span');f.className='stk-card stk-c'+(imgs.length-1-k);const m=document.createElement('img');m.src=im.getAttribute('src');m.alt='';m.loading='lazy';m.decoding='async';const fig=im.closest('figure');const ar=(fig&&fig.style.getPropertyValue('--ar')||'4/3').split('/').map(Number);const r=ar[0]/(ar[1]||1);m.style.objectPosition=fig&&fig.dataset.focus?fig.dataset.focus:(r<1?'50% 18%':r<1.2?'50% 30%':'50% 45%');f.appendChild(m);pile.appendChild(f)});
   const n=a.querySelectorAll('figure.gi').length;
   const meta=document.createElement('span');meta.className='stk-meta';
   meta.innerHTML='<span class="stk-t"></span><span class="stk-s"></span><span class="stk-n"></span>';
