@@ -1896,6 +1896,8 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .45s ease,transform .6s ease,filter
 :root::view-transition-new(root){animation:pgDis .28s cubic-bezier(.33,0,.2,1) both!important}
 @keyframes pgDis{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){:root::view-transition-new(root){animation:none!important}}
+.hero .hacts .hicon:after{top:auto!important;bottom:calc(100% + 8px)!important;transform:translate(-50%,4px)!important}
+.hero .hacts .hicon:hover:after,.hero .hacts .hicon:focus-visible:after{transform:translate(-50%,0)!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
