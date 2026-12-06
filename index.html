@@ -1865,32 +1865,16 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .45s ease,transform .6s ease,filter
 .hero .hacts .hicon{width:46px!important;height:46px!important;min-width:46px;flex:0 0 46px!important;border-radius:50%!important;border:1px solid #dbe4f0!important;background:rgba(255,255,255,.7)!important;margin:0!important}}
 @media (max-width:360px){.hero .hacts{gap:8px!important}.hero .hacts .hcta{padding:0 16px 0 20px!important;gap:10px!important}.hero .hacts .hicon{width:44px!important;height:44px!important;min-width:44px;flex:0 0 44px!important}}
 
-/* ===== luxurious page-to-page transition ===== */
+/* ===== seamless page change: new page quietly dissolves over the old, nothing moves ===== */
 @view-transition{navigation:auto}
-:root::view-transition-old(root){animation:pgVtOut .5s cubic-bezier(.4,0,.2,1) both!important}
-:root::view-transition-new(root){animation:pgVtIn .5s cubic-bezier(.4,0,.2,1) both!important}
-@keyframes pgVtOut{to{opacity:0}}@keyframes pgVtIn{from{opacity:0}}
-html.pg-out body>*:not(nav):not(.bgm):not(#ssl):not(script):not(style):not(.pg-line){opacity:0!important;transform:translateY(-10px)!important;filter:blur(6px)!important;transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1),filter .45s ease!important}
-html.pg-wait body>*:not(nav):not(.bgm):not(#ssl):not(script):not(style):not(.pg-line){opacity:0;transform:translateY(18px);filter:blur(8px)}
-html.pg-in body>*:not(nav):not(.bgm):not(#ssl):not(script):not(style):not(.pg-line){animation:pgRise 1.05s cubic-bezier(.16,1,.3,1) .08s both}
-@keyframes pgRise{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.pg-line{position:fixed;left:0;right:0;top:0;height:2px;z-index:2147483000;pointer-events:none;background:linear-gradient(90deg,rgba(226,196,128,0),#c9a45e 30%,#f3dfae 50%,#c9a45e 70%,rgba(226,196,128,0));transform:scaleX(0);opacity:0}
-html.pg-out .pg-line{transform:scaleX(1);opacity:1;transition:transform .55s cubic-bezier(.65,0,.35,1),opacity .2s}
-html.pg-in .pg-line{animation:pgLine 1s cubic-bezier(.4,0,.2,1) both}
-@keyframes pgLine{0%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){html.pg-out body>*,html.pg-wait body>*,html.pg-in body>*{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}.pg-line{display:none}:root::view-transition-old(root),:root::view-transition-new(root){animation:none!important}}
+:root::view-transition-old(root){animation:none!important}
+:root::view-transition-new(root){animation:pgDis .28s cubic-bezier(.33,0,.2,1) both!important}
+@keyframes pgDis{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){:root::view-transition-new(root){animation:none!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
 setTimeout(()=>{if(!document.getElementById('ssl')||!R.classList.contains('ssl-out'))R.classList.remove('ssl-on')},10000)})();</script>
-<script>/* page transition: hide content until the page is revealed when arriving from another page of this site */
-(function(){try{var d=document.documentElement,r=document.referrer,n=performance.getEntriesByType('navigation')[0];
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.classList.contains('ssl-on'))return;
-if(r&&new URL(r).origin===location.origin&&!(n&&(n.type==='reload'||n.type==='back_forward'))){d.classList.add('pg-wait');
-var go=function(){d.classList.add('pg-in');d.classList.remove('pg-wait');setTimeout(function(){d.classList.remove('pg-in')},1400)};
-if(document.prerendering)document.addEventListener('prerenderingchange',function(){requestAnimationFrame(go)},{once:true});
-else requestAnimationFrame(function(){requestAnimationFrame(go)});
-setTimeout(function(){if(!document.prerendering&&d.classList.contains('pg-wait'))go()},2500)}}catch(e){}})();</script>
 </head>
 <body>
 <div id="ssl" aria-hidden="true"><div class="ssl-bg"></div><div class="ssl-c"><div class="ssl-logo"><div class="ssl-lw"><img src="/images/loader-ss.webp" alt="" width="520" height="520" decoding="sync"></div></div><div class="ssl-lines"><i></i><b></b><i></i></div><span class="ssl-nw"><span class="ssl-name">Sri Sankaran</span></span></div></div>
@@ -2485,17 +2469,6 @@ addEventListener('resize',size);size();
  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 })();
 </script>
-<div class="pg-line" aria-hidden="true"></div>
-<script>/* page transition: elegant exit before moving to another page of this site */
-(function(){var d=document.documentElement,busy=false;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-addEventListener('pageshow',function(){busy=false;d.classList.remove('pg-out','pg-wait')});
-document.addEventListener('click',function(e){if(busy||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target&&a.target!=='_self'||a.hasAttribute('download'))return;
-var u;try{u=new URL(a.href,location.href)}catch(x){return}
-if(u.origin!==location.origin||/\.(pdf|png|jpe?g|webp|zip)$/i.test(u.pathname)||u.pathname.indexOf('/files/')===0)return;
-if(u.pathname===location.pathname&&u.search===location.search)return;
-e.preventDefault();busy=true;d.classList.add('pg-out');setTimeout(function(){location.href=u.href},460)},false)})();</script>
 </body>
 
 </html>
