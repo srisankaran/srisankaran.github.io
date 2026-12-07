@@ -1693,8 +1693,8 @@ section.ch.ch-in .wrap>*:nth-child(2){animation-delay:.06s}section.ch.ch-in .wra
 .ix-art svg polyline:not([stroke-dasharray]),.ix-art svg path:not([stroke-dasharray]){stroke-dasharray:var(--L,600);stroke-dashoffset:0;transition:stroke-dashoffset 0s}
 .ix-stacks .stk:hover .ix-art svg polyline:not([stroke-dasharray]),.ix-stacks .stk:hover .ix-art svg path:not([stroke-dasharray]){animation:ixDraw 1.4s cubic-bezier(.4,.1,.2,1) both}
 @keyframes ixDraw{from{stroke-dashoffset:var(--L,600)}to{stroke-dashoffset:0}}
-.ix-art svg circle,.ix-art svg rect{transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
-.ix-stacks .stk:hover .ix-art svg circle{transform:scale(1.12)}
+.ix-art svg circle{transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.ix-stacks .stk:not([data-ch=distributed]):hover .ix-art svg circle:not(.ix-pk){transform:scale(1.12)}
 .ix-stacks .stk-t{min-height:calc(2.3em + 13px);display:flex;flex-direction:column;justify-content:flex-end}
 .ix-stacks .stk-t:before{content:"";display:block;width:22px;height:1px;background:#bf9a55;margin-bottom:12px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .ix-stacks .stk-meta{gap:6px}
@@ -2012,6 +2012,41 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <div class="wrap"><span>© 2026 Sri Sankaran&nbsp;· Indian Institute of Technology Bombay</span><span>Last updated December 2026</span></div>
 </footer>
 
+<script>
+/* hover animations: packets flowing to the sink; nodes reaching consensus */
+{const D=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+ const w=D.querySelector('.stk[data-ch=wsn] svg'),d=D.querySelector('.stk[data-ch=distributed] svg');
+ if(w&&!RM){const ls=[...w.querySelectorAll('line')],key=(x,y)=>Math.round(x)+','+Math.round(y),par={},sink=[120,92];
+  ls.forEach(l=>{par[key(+l.getAttribute('x1'),+l.getAttribute('y1'))]=[+l.getAttribute('x2'),+l.getAttribute('y2')]});
+  const path=k=>{const p=[];let c=k.split(',').map(Number),g=0;p.push(c);while(g++<20){const n=par[key(c[0],c[1])];if(!n)break;p.push(n);c=n;if(Math.abs(c[0]-sink[0])<1&&Math.abs(c[1]-sink[1])<1)break}return p};
+  const starts=Object.keys(par),layer=D.createElementNS(NS,'g');w.appendChild(layer);
+  const ring=D.createElementNS(NS,'circle');ring.setAttribute('cx',120);ring.setAttribute('cy',92);ring.setAttribute('r',8);ring.setAttribute('fill','none');ring.setAttribute('stroke','#b8914a');ring.setAttribute('class','ix-pk');ring.style.opacity=0;w.appendChild(ring);
+  let on=false,raf=0,pk=[],last=0,spawn=0,rp=0;
+  const step=ts=>{const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;spawn-=dt;
+   if(on&&spawn<=0){spawn=.09;const p=path(starts[Math.floor(Math.random()*starts.length)]);if(p.length>1){const c=D.createElementNS(NS,'circle');c.setAttribute('r',3.2);c.setAttribute('fill','#b8914a');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1.2');c.setAttribute('class','ix-pk');layer.appendChild(c);pk.push({p,i:0,f:0,c})}}
+   pk=pk.filter(q=>{const a=q.p[q.i],b=q.p[q.i+1],len=Math.hypot(b[0]-a[0],b[1]-a[1])||1;q.f+=dt*95/len;
+    while(q.f>=1&&q.i<q.p.length-2){q.f-=1;q.i++}
+    if(q.f>=1){q.c.remove();rp=1;return false}
+    const A=q.p[q.i],B=q.p[q.i+1];q.c.setAttribute('cx',A[0]+(B[0]-A[0])*q.f);q.c.setAttribute('cy',A[1]+(B[1]-A[1])*q.f);return true});
+   rp=Math.max(0,rp-dt*1.6);ring.setAttribute('r',8+(1-rp)*14);ring.style.opacity=rp*.8;
+   if(on||pk.length||rp>0)raf=requestAnimationFrame(step);else{raf=0;last=0}};
+  const card=w.closest('.stk');card.addEventListener('mouseenter',()=>{on=true;if(!raf)raf=requestAnimationFrame(step)});card.addEventListener('mouseleave',()=>{on=false});
+  card.addEventListener('focus',()=>{on=true;if(!raf)raf=requestAnimationFrame(step)});card.addEventListener('blur',()=>{on=false})}
+ if(d&&!RM){const cs=[...d.querySelectorAll('circle')],pos=cs.map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]),n=cs.length;
+  const adj=pos.map(()=>[]);d.querySelectorAll('line').forEach(l=>{const f=(x,y)=>pos.findIndex(p=>Math.abs(p[0]-x)<1.5&&Math.abs(p[1]-y)<1.5);const a=f(+l.getAttribute('x1'),+l.getAttribute('y1')),b=f(+l.getAttribute('x2'),+l.getAttribute('y2'));if(a>=0&&b>=0){adj[a].push(b);adj[b].push(a)}});
+  const x0=[0,.1,1,1,.85,.3,1,.95,.2,1,.9,1],lines=d.querySelector('g');let x=x0.slice(),on=false,raf=0,last=0,acc=0;
+  const col=f=>{const a=[19,35,74],m=[138,150,176],b=[191,148,72],u=f<.5?f*2:(f-.5)*2,A=f<.5?a:m,B=f<.5?m:b;return`rgb(${A.map((c,i)=>Math.round(c+(B[i]-c)*u))})`};
+  const paint=()=>{const sp=Math.max(...x)-Math.min(...x),ok=on&&sp<.06;cs.forEach((c,i)=>{c.setAttribute('fill',col(x[i]));c.setAttribute('stroke',ok?'#e2c480':'#fff')})};cs.forEach(c=>c.style.transition='stroke .5s')
+  const step=ts=>{const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;acc+=dt*3;let moved=0;
+   while(acc>=1){acc--;if(on){const nx=x.map((v,i)=>v+.14*adj[i].reduce((s,j)=>s+(x[j]-v),0));x=nx}else{x=x.map((v,i)=>v+(x0[i]-v)*.18)}}
+   moved=x.reduce((s,v,i)=>s+Math.abs(v-(on?x.reduce((a,b)=>a+b,0)/n:x0[i])),0);paint();
+   lines.style.transition='stroke .6s';lines.setAttribute('stroke',on&&moved>.05?'rgba(184,145,74,.55)':'rgba(19,35,74,.22)');
+   if(moved>.004||on)raf=requestAnimationFrame(step);else{raf=0;last=0;lines.setAttribute('stroke','rgba(19,35,74,.22)')}};
+  const go=v=>{on=v;if(!raf)raf=requestAnimationFrame(step)};
+  const card=d.closest('.stk');card.addEventListener('mouseenter',()=>go(true));card.addEventListener('mouseleave',()=>go(false));card.addEventListener('focus',()=>go(true));card.addEventListener('blur',()=>go(false));
+  paint()}
+}
+</script>
 <script>
 /* topics open one at a time, like the gallery albums */
 {const D=document,R=D.documentElement,box=D.querySelector('.ix-stacks');if(box){
