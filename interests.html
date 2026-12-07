@@ -2032,17 +2032,38 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
    if(on||pk.length||rp>0)raf=requestAnimationFrame(step);else{raf=0;last=0}};
   const card=w.closest('.stk');card.addEventListener('mouseenter',()=>{on=true;if(!raf)raf=requestAnimationFrame(step)});card.addEventListener('mouseleave',()=>{on=false});
   card.addEventListener('focus',()=>{on=true;if(!raf)raf=requestAnimationFrame(step)});card.addEventListener('blur',()=>{on=false})}
- if(d&&!RM){const cs=[...d.querySelectorAll('circle')],pos=cs.map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]),n=cs.length;
-  const adj=pos.map(()=>[]);d.querySelectorAll('line').forEach(l=>{const f=(x,y)=>pos.findIndex(p=>Math.abs(p[0]-x)<1.5&&Math.abs(p[1]-y)<1.5);const a=f(+l.getAttribute('x1'),+l.getAttribute('y1')),b=f(+l.getAttribute('x2'),+l.getAttribute('y2'));if(a>=0&&b>=0){adj[a].push(b);adj[b].push(a)}});
-  const x0=[0,.1,1,1,.85,.3,1,.95,.2,1,.9,1],lines=d.querySelector('g');let x=x0.slice(),on=false,raf=0,last=0,acc=0;
-  const col=f=>{const a=[19,35,74],m=[138,150,176],b=[191,148,72],u=f<.5?f*2:(f-.5)*2,A=f<.5?a:m,B=f<.5?m:b;return`rgb(${A.map((c,i)=>Math.round(c+(B[i]-c)*u))})`};
-  const paint=()=>{const sp=Math.max(...x)-Math.min(...x),ok=on&&sp<.06;cs.forEach((c,i)=>{c.setAttribute('fill',col(x[i]));c.setAttribute('stroke',ok?'#e2c480':'#fff')})};cs.forEach(c=>c.style.transition='stroke .5s')
-  const step=ts=>{const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;acc+=dt*3;let moved=0;
-   while(acc>=1){acc--;if(on){const nx=x.map((v,i)=>v+.14*adj[i].reduce((s,j)=>s+(x[j]-v),0));x=nx}else{x=x.map((v,i)=>v+(x0[i]-v)*.18)}}
-   moved=x.reduce((s,v,i)=>s+Math.abs(v-(on?x.reduce((a,b)=>a+b,0)/n:x0[i])),0);paint();
-   lines.style.transition='stroke .6s';lines.setAttribute('stroke',on&&moved>.05?'rgba(184,145,74,.55)':'rgba(19,35,74,.22)');
-   if(moved>.004||on)raf=requestAnimationFrame(step);else{raf=0;last=0;lines.setAttribute('stroke','rgba(19,35,74,.22)')}};
-  const go=v=>{on=v;if(!raf)raf=requestAnimationFrame(step)};
+ if(d){const cs=[...d.querySelectorAll('circle')],pos=cs.map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]),n=cs.length,RN=9.5;
+  const edges=[];d.querySelectorAll('line').forEach(l=>{const f=(x,y)=>pos.findIndex(p=>Math.abs(p[0]-x)<1.5&&Math.abs(p[1]-y)<1.5);const a=f(+l.getAttribute('x1'),+l.getAttribute('y1')),b=f(+l.getAttribute('x2'),+l.getAttribute('y2'));if(a>=0&&b>=0)edges.push([a,b,l])});
+  const adj=pos.map(()=>[]);edges.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
+  /* each node becomes a small gauge: navy vessel, gold level = its reading */
+  const uid='cg'+Math.random().toString(36).slice(2,7),defs=D.createElementNS(NS,'defs');d.insertBefore(defs,d.firstChild);
+  const lv=cs.map((c,i)=>{const cp=D.createElementNS(NS,'clipPath');cp.id=uid+i;const cc=D.createElementNS(NS,'circle');cc.setAttribute('cx',pos[i][0]);cc.setAttribute('cy',pos[i][1]);cc.setAttribute('r',RN);cp.appendChild(cc);defs.appendChild(cp);
+    c.setAttribute('r',RN);c.setAttribute('fill','#13234a');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2.5');
+    const r=D.createElementNS(NS,'rect');r.setAttribute('x',pos[i][0]-RN);r.setAttribute('width',RN*2);r.setAttribute('fill','#c9a45d');r.setAttribute('clip-path',`url(#${uid+i})`);c.after(r);return r});
+  const x0=[.1,.2,.95,.9,.7,.3,.92,.85,.22,.95,.75,.9];
+  const halo=D.createElementNS(NS,'circle');halo.setAttribute('cx',120);halo.setAttribute('cy',90);halo.setAttribute('r',58);halo.setAttribute('fill','none');halo.setAttribute('stroke','#c9a45d');halo.setAttribute('stroke-width','2');halo.style.opacity=0;defs.after(halo);
+  const ml=D.createElementNS(NS,'g');d.insertBefore(ml,cs[0]);
+  const dots=edges.flatMap(([a,b])=>[[a,b],[b,a]].map(([u,v])=>{const c=D.createElementNS(NS,'circle');c.setAttribute('r',2.8);c.setAttribute('fill','#b8914a');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1');c.style.opacity=0;ml.appendChild(c);return{u,v,c}}));
+  let x=x0.slice(),on=false,raf=0,last=0,ph='rest',t=0,IT=.5,glow=0;
+  const scramble=()=>{const R=Math.random;x=x.map(()=>R()<.5?.08+R()*.2:.72+R()*.23)};
+  const paint=()=>{lv.forEach((r,i)=>{const h=2*RN*Math.max(0,Math.min(1,x[i]));r.setAttribute('y',(pos[i][1]+RN-h).toFixed(2));r.setAttribute('height',h.toFixed(2))});
+   cs.forEach(c=>{c.setAttribute('stroke',glow>.05?`rgba(201,164,93,${Math.min(1,glow).toFixed(2)})`:'#fff')});
+   edges.forEach(([a,b,l])=>{const k=ph==='talk'?.85:glow;l.setAttribute('stroke',k>.05?`rgba(184,145,74,${(.25+.6*k).toFixed(2)})`:'rgba(19,35,74,.22)');l.setAttribute('stroke-width',ph==='talk'?'1.6':'1.2')})};
+  const step=ts=>{const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;t+=dt;
+   if(ph==='talk'){const f=Math.min(1,t/IT),e=f<.5?2*f*f:1-2*(1-f)*(1-f);
+     dots.forEach(q=>{const A=pos[q.u],B=pos[q.v];q.c.setAttribute('cx',(A[0]+(B[0]-A[0])*e).toFixed(1));q.c.setAttribute('cy',(A[1]+(B[1]-A[1])*e).toFixed(1));q.c.style.opacity=Math.sin(Math.PI*f).toFixed(2)});
+     if(t>=IT){t=0;const nx=x.map((v,i)=>v+.2*adj[i].reduce((s2,j)=>s2+(x[j]-v),0));tw.from=x;tw.to=nx;tw.t=0;x=nx;
+       if(Math.max(...x)-Math.min(...x)<.03){ph='agree';t=0;dots.forEach(q=>q.c.style.opacity=0)}}}
+   else if(ph==='agree'){glow=Math.min(1,t*2.5);const h=Math.min(1,t/1.2);halo.setAttribute('r',(58+h*28).toFixed(1));halo.style.opacity=((1-h)*.9).toFixed(2);
+     if(t>2&&on){ph='talk';t=0;glow=0;tw.from=x.slice();scramble();tw.to=x.slice();tw.t=0}}
+   else if(ph==='back'){glow=Math.max(0,glow-dt*3);dots.forEach(q=>q.c.style.opacity=0);halo.style.opacity=0;x=x.map((v,i)=>v+(x0[i]-v)*Math.min(1,dt*5))}
+   /* smooth the level changes so the liquid flows rather than jumps */
+   let shown=x;if(tw.to&&ph!=='back'){tw.t=Math.min(1,tw.t+dt/.35);const e=1-Math.pow(1-tw.t,3);shown=tw.to.map((v,i)=>tw.from[i]+(v-tw.from[i])*e)}
+   const keep=x;x=shown;paint();x=keep;
+   if(ph==='back'&&glow===0&&x.every((v,i)=>Math.abs(v-x0[i])<.003)){ph='rest';raf=0;last=0;x=x0.slice();tw.to=null;paint();return}
+   raf=requestAnimationFrame(step)};
+  const tw={from:null,to:null,t:1};
+  const go=v=>{if(RM)return;on=v;if(v){if(ph==='rest'||ph==='back'){ph='talk';t=0;glow=0;tw.to=null}}else{ph='back';tw.to=null}if(!raf){last=0;raf=requestAnimationFrame(step)}};
   const card=d.closest('.stk');card.addEventListener('mouseenter',()=>go(true));card.addEventListener('mouseleave',()=>go(false));card.addEventListener('focus',()=>go(true));card.addEventListener('blur',()=>go(false));
   paint()}
 }
