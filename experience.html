@@ -1966,10 +1966,7 @@ void main(){
   vec2 p0=p;vec2 m=(uM-.5*uR)/uR.y,d=p-m;float r2=dot(d,d);
   float sw=uA*exp(-r2*5.5);
   p+=vec2(-d.y,d.x)*sw*.55+d*sw*.08;
-  float L=0.,Sh=0.;vec3 ir=vec3(0.);
-  for(int i=0;i<5;i++){vec3 R=uP[i];float age=uT-R.z;if(age>0.&&age<3.5){vec2 c=(R.xy-.5*uR)/uR.y;vec2 e=p-c;float rr=length(e)+1e-4;float w=rr-age*.5;float k=1.-age/3.5;float ring=exp(-w*w*40.)*k;p+=e/rr*ring*sin(w*34.)*.035;
-    for(int j=0;j<3;j++){float o=float(j)*.075;float a=k*k*(1.-float(j)*.28);float wc=w+o;float crest=exp(-wc*wc*900.)*a;float tr=exp(-(wc+.022)*(wc+.022)*700.)*a;L=max(L,crest);Sh=max(Sh,tr);
-    ir+=crest*(.5+.5*cos(6.2832*(rr*2.2-age*.4+float(j)*.21+vec3(0.,.33,.67))));}}}
+  for(int i=0;i<5;i++){vec3 R=uP[i];float age=uT-R.z;if(age>0.&&age<3.5){vec2 c=(R.xy-.5*uR)/uR.y;vec2 e=p-c;float rr=length(e)+1e-4;float w=rr-age*.5;p+=e/rr*exp(-w*w*40.)*sin(w*34.)*.035*(1.-age/3.5);}}
   float t=uT*.05;
   vec2 q=vec2(fb(p*1.1+vec2(0.,t)),fb(p*1.1+vec2(5.2,1.3)-t));
   vec2 s=vec2(fb(p*1.1+2.3*q+vec2(1.7,9.2)+t*1.3),fb(p*1.1+2.3*q+vec2(8.3,2.8)-t*.9));
@@ -1990,10 +1987,6 @@ void main(){
   col=mix(col,vec3(.72,.76,.83),v2*.28);
   col=mix(col,vec3(.985,.95,.86),gh*.45);
   col=mix(col,vec3(.79,.62,.30),gv*(.7+sw*.3));
-  /* a click: a ring of light ripples across the polished stone, with a faint pearl sheen */
-  col=mix(col,col*vec3(.86,.88,.93),Sh*.85);
-  col=mix(col,vec3(1.),L*.55);
-  col=mix(col,vec3(.90,.92,.98)+(ir-L*.5)*.32,L*.42);
   gl_FragColor=vec4(col,1.);
 }`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
