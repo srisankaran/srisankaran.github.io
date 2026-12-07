@@ -1872,19 +1872,17 @@ if(!gl){cv.style.display='none';return}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision mediump float;
-uniform vec2 uR;uniform float uT;uniform vec3 uP[5];uniform vec4 uW[20];uniform float uWt[20];
+uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uA;uniform vec3 uP[5];
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
 float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
 void main(){
-  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;vec2 p0=p;
-  /* fluid: the marble is dragged along with the pointer and slowly settles back */
-  for(int i=0;i<20;i++){float age=uT-uWt[i];if(age>=0.&&age<3.){vec4 W=uW[i];vec2 c=(W.xy-.5*uR)/uR.y;vec2 v=W.zw/uR.y;vec2 e=p0-c;float fall=exp(-dot(e,e)*11.)*exp(-age*1.1)*(1.-age/3.);p-=v*fall*2.1;p-=vec2(-v.y,v.x)*fall*.6*sin(age*2.2);}}
-  /* a click stirs the marble: veins wind into a spiral like marbled paper, ripple, then slowly unwind */
-  for(int i=0;i<5;i++){vec3 R=uP[i];float age=uT-R.z;if(age>0.&&age<5.){vec2 c=(R.xy-.5*uR)/uR.y;vec2 e=p-c;float rr=length(e)+1e-4;
-    float env=smoothstep(0.,.9,age)*(1.-smoothstep(1.4,5.,age));float ang=3.2*exp(-rr*rr*7.)*env;float cs=cos(ang),sn=sin(ang);
-    p=c+vec2(cs*e.x-sn*e.y,sn*e.x+cs*e.y);
-    if(age<2.){float w=rr-age*.42;p+=e/rr*exp(-w*w*70.)*sin(w*42.)*.018*(1.-age/2.);}}}
+  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
+  vec2 p0=p;vec2 m=(uM-.5*uR)/uR.y,d=p-m;float r2=dot(d,d);
+  float sw=uA*exp(-r2*5.5);
+  p+=vec2(-d.y,d.x)*sw*.55+d*sw*.08;
+  float G=0.;
+  for(int i=0;i<5;i++){vec3 R=uP[i];float age=uT-R.z;if(age>0.&&age<3.5){vec2 c=(R.xy-.5*uR)/uR.y;vec2 e=p-c;float rr=length(e)+1e-4;float w=rr-age*.5;float ring=exp(-w*w*40.)*(1.-age/3.5);p+=e/rr*ring*sin(w*34.)*.035;G=max(G,exp(-w*w*170.)*(1.-age/3.5)*.75);}}
   float t=uT*.05;
   vec2 q=vec2(fb(p*1.1+vec2(0.,t)),fb(p*1.1+vec2(5.2,1.3)-t));
   vec2 s=vec2(fb(p*1.1+2.3*q+vec2(1.7,9.2)+t*1.3),fb(p*1.1+2.3*q+vec2(8.3,2.8)-t*.9));
@@ -1904,7 +1902,15 @@ void main(){
   col=mix(col,vec3(.60,.65,.74),v1*.42);
   col=mix(col,vec3(.72,.76,.83),v2*.28);
   col=mix(col,vec3(.985,.95,.86),gh*.45);
-  col=mix(col,vec3(.79,.62,.30),gv*.7);
+  col=mix(col,vec3(.79,.62,.30),gv*(.7+sw*.3));
+  /* a click sends a ring of molten gold through the veins */
+  float c1=1.-smoothstep(0.,.05,abs(sin(p.x*7.+p.y*4.+fb(p*3.1+s*1.3)*10.)));float c2=1.-smoothstep(0.,.04,abs(sin(-p.x*3.5+p.y*8.+fb(p*2.6+q*2.)*9.)));float vm=max(max(max(v1,v2*.95),gv),max(c1,c2*.85));float wide=max(h1*.55,gh*.6);
+  float gild=smoothstep(.02,.9,G);
+  float sh=n(p*22.+vec2(uT*1.1,-uT*.6))*.6+n(p*7.-uT*.3)*.4;
+  vec3 gold=mix(vec3(.62,.45,.17),vec3(1.,.87,.55),clamp(sh*.85+gild*.35,0.,1.));
+  col=mix(col,vec3(.995,.96,.88),gild*(.16+wide*.4));
+  col=mix(col,gold,gild*vm);
+  col+=vec3(.10,.07,.0)*gild*vm*sh;
   gl_FragColor=vec4(col,1.);
 }`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
@@ -1914,18 +1920,16 @@ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRA
 const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
 const U={R:gl.getUniformLocation(pr,'uR'),T:gl.getUniformLocation(pr,'uT'),M:gl.getUniformLocation(pr,'uM'),A:gl.getUniformLocation(pr,'uA'),P:gl.getUniformLocation(pr,'uP')};
 let W=0,H=0,S=.6,raf=0,on=true,t0=performance.now(),lw=0,lh=0;const rip=new Float32Array(15).fill(-99);let ri=0;
-const wk=new Float32Array(80),wt=new Float32Array(20).fill(-99);let wi=0,lx=null,ly=null;
-const UW=gl.getUniformLocation(pr,'uW'),UWT=gl.getUniformLocation(pr,'uWt');
+const P={x:0,y:0,tx:0,ty:0,a:0,ta:0};
 function size(){W=innerWidth;H=innerHeight;lw=W;lh=H;S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
 function frame(now){raf=0;const t=(now-t0)/1000;
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform3fv(U.P,rip);gl.uniform4fv(UW,wk);gl.uniform1fv(UWT,wt);
+  P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(on&&!RM)raf=requestAnimationFrame(frame)}
 const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||RM)return;const x=e.clientX,y=e.clientY;if(lx===null){lx=x;ly=y;return}
-  const dx=x-lx,dy=y-ly,dd=Math.hypot(dx,dy);if(dd<10)return;const k=Math.min(1,48/dd);
-  wk[wi*4]=x*S;wk[wi*4+1]=(H-y)*S;wk[wi*4+2]=dx*k*S;wk[wi*4+3]=-dy*k*S;wt[wi]=(performance.now()-t0)/1000;wi=(wi+1)%20;lx=x;ly=y;kick()},{passive:true});
-document.addEventListener('pointerleave',()=>{lx=null});document.documentElement.addEventListener('mouseleave',()=>{lx=null});
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;P.tx=e.clientX;P.ty=e.clientY;if(P.a<.02){P.x=P.tx;P.y=P.ty}P.ta=1;kick()},{passive:true});
+document.addEventListener('pointerleave',()=>{P.ta=0;kick()});document.documentElement.addEventListener('mouseleave',()=>{P.ta=0;kick()});
 function ripple(x,y,d){rip[ri*3]=x*S;rip[ri*3+1]=(H-y)*S;rip[ri*3+2]=(performance.now()-t0)/1000+(d||0);ri=(ri+1)%5;kick()}
 hero.addEventListener('pointerdown',e=>{if(RM)return;ripple(e.clientX,e.clientY)},{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth-lw)>1||Math.abs(innerHeight-lh)>120){size();kick()}},180)});
