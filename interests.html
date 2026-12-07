@@ -1684,6 +1684,36 @@ section.ch.ch-in .wrap>*:nth-child(2){animation-delay:.06s}section.ch.ch-in .wra
 @media (max-width:1080px){.ix-stacks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:720px){.ix-stacks{grid-template-columns:1fr 1fr;gap:34px 18px}.ix-stacks .stk{gap:14px}.ix-stacks .stk-t{font-size:18px}.ix-stacks .stk-s{font-size:12px}.ix-stacks .stk-card{border-radius:11px}}
 @media (prefers-reduced-motion:reduce){.ix-stacks .stk-card{transition:none}section.ch.ch-in .wrap>*{animation:none}}
+
+/* refinement: instrument-paper cards, draw-on hover, clearer selection, topic switcher */
+.ix-stacks .stk-c0{background:linear-gradient(160deg,#fff,#f1f4f9);border:1px solid rgba(16,33,63,.07)}
+.ix-stacks .stk-c0:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(19,35,74,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(19,35,74,.045) 1px,transparent 1px);background-size:16px 16px;-webkit-mask:radial-gradient(120% 90% at 50% 45%,#000 40%,transparent 85%);mask:radial-gradient(120% 90% at 50% 45%,#000 40%,transparent 85%)}
+.ix-art svg{z-index:1}
+.ix-art svg polyline:not([stroke-dasharray]),.ix-art svg path:not([stroke-dasharray]){stroke-dasharray:var(--L,600);stroke-dashoffset:0;transition:stroke-dashoffset 0s}
+.ix-stacks .stk:hover .ix-art svg polyline:not([stroke-dasharray]),.ix-stacks .stk:hover .ix-art svg path:not([stroke-dasharray]){animation:ixDraw 1.4s cubic-bezier(.4,.1,.2,1) both}
+@keyframes ixDraw{from{stroke-dashoffset:var(--L,600)}to{stroke-dashoffset:0}}
+.ix-art svg circle,.ix-art svg rect{transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.ix-stacks .stk:hover .ix-art svg circle{transform:scale(1.12)}
+.ix-stacks .stk-t{min-height:calc(2.3em + 13px);display:flex;flex-direction:column;justify-content:flex-end}
+.ix-stacks .stk-t:before{content:"";display:block;width:22px;height:1px;background:#bf9a55;margin-bottom:12px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ix-stacks .stk-meta{gap:6px}
+.ix-stacks .stk:hover .stk-t:before,.ix-stacks .stk.on .stk-t:before{width:48px}
+.ix-stacks .stk.on .stk-c0{border-color:rgba(191,154,85,.55);box-shadow:0 0 0 4px rgba(191,154,85,.1),0 26px 40px -18px rgba(16,33,63,.45);transform:translateY(-6px)}
+.ix-stacks .stk-n:after{content:"  →";opacity:0;transition:opacity .4s}
+.ix-stacks .stk:hover .stk-n:after{opacity:1}
+.ix-stacks .stk.on .stk-n:after{content:"  ·  open";opacity:1;color:#8a99b2}
+.ix-bar{position:sticky;top:92px;z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:10px 16px 0;pointer-events:none;height:0;overflow:visible}
+.ix-bar[hidden]{display:none}
+.ix-bar-in{pointer-events:auto;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(16,33,63,.08);box-shadow:0 12px 30px -18px rgba(19,35,74,.45);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);max-width:100%;overflow-x:auto;scrollbar-width:none;opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.ix-bar.vis .ix-bar-in{opacity:1;transform:none}
+.ix-bar-in::-webkit-scrollbar{display:none}
+.ix-bar button{flex:none;appearance:none;border:0;background:transparent;border-radius:999px;padding:8px 14px;font:500 12.5px/1 var(--sans);color:#56627a;cursor:pointer;white-space:nowrap;transition:background .35s,color .35s}
+.ix-bar button i{font:italic 500 14px/1 var(--serif);color:#a07c3c;margin-right:7px}
+.ix-bar button:hover{color:#13234a}
+.ix-bar button[aria-selected=true]{background:#13234a;color:#fff}
+.ix-bar button[aria-selected=true] i{color:#e2c480}
+@media (max-width:720px){.eq .tag{float:none;display:block;line-height:1;margin:0 0 10px}.ix-bar{top:76px;padding:8px 10px 0;justify-content:flex-start}.ix-bar button{padding:8px 11px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.ix-stacks .stk:hover .ix-art svg polyline,.ix-stacks .stk:hover .ix-art svg path{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1736,6 +1766,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 </header>
 
 <main id="main">
+<div class="ix-bar" hidden><div class="ix-bar-in" role="tablist" aria-label="Topics"><button type="button" data-ch="sensing"><i>i</i>Sensing</button><button type="button" data-ch="cps"><i>ii</i>CPS</button><button type="button" data-ch="wsn"><i>iii</i>WSN</button><button type="button" data-ch="iot"><i>iv</i>IoT</button><button type="button" data-ch="distributed"><i>v</i>Distributed</button></div></div>
 
 <!-- I. INTELLIGENT SENSING -->
 <section class="row ch" id="sensing">
@@ -1986,11 +2017,15 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
  const show=(id,scroll)=>{let el=null;chs.forEach(c=>{const on=c.id===id;c.hidden=!on;c.classList.remove('ch-in');if(on)el=c});
   cards.forEach(b=>{const on=b.dataset.ch===id;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
   box.classList.toggle('has-open',!!el);
+  const bar=D.querySelector('.ix-bar');if(bar){bar.hidden=!el;bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.ch===id));setTimeout(()=>bar.classList.toggle('vis',!!el&&box.getBoundingClientRect().bottom<60),700)}
   if(el){void el.offsetWidth;el.classList.add('ch-in');try{history.replaceState(history.state,'','#'+id)}catch(e){}
    if(scroll)requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}))}
   dispatchEvent(new Event('resize'))};
  chs.forEach(c=>c.hidden=true);
  cards.forEach(b=>b.addEventListener('click',()=>show(b.dataset.ch,true)));
+ D.querySelectorAll('.ix-bar button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.ch,true)));
+ const barVis=()=>{const bar=D.querySelector('.ix-bar');if(bar&&!bar.hidden)bar.classList.toggle('vis',box.getBoundingClientRect().bottom<60)};addEventListener('scroll',barVis,{passive:true});
+ D.querySelectorAll('.ix-art svg').forEach(sv=>sv.querySelectorAll('polyline,path').forEach(p=>{try{p.style.setProperty('--L',Math.ceil(p.getTotalLength()+2))}catch(e){}}));
  D.querySelectorAll('.ch-go').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.go;if(g==='top'){box.scrollIntoView({behavior:'smooth',block:'center'})}else show(g,true)}));
  const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(ids.includes(h)){show(h,false);requestAnimationFrame(()=>D.getElementById(h).scrollIntoView({behavior:'instant',block:'start'}))}};
  fromHash();addEventListener('hashchange',fromHash);
