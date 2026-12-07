@@ -2006,7 +2006,7 @@ const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAt
 const U={R:gl.getUniformLocation(pr,'uR'),T:gl.getUniformLocation(pr,'uT'),M:gl.getUniformLocation(pr,'uM'),A:gl.getUniformLocation(pr,'uA'),P:gl.getUniformLocation(pr,'uP')};
 let W=0,H=0,S=.6,raf=0,on=true,t0=performance.now(),lw=0,lh=0;const rip=new Float32Array(15).fill(-99);let ri=0;
 const P={x:0,y:0,tx:0,ty:0,a:0,ta:0};
-function size(){W=innerWidth;H=innerHeight;lw=W;lh=H;S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
+function size(){W=innerWidth;H=innerHeight;lw=W;lh=H;const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;cv.style.width=(W/z)+'px';cv.style.height=(H/z)+'px';S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
 function frame(now){raf=0;const t=(now-t0)/1000;
   P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);
