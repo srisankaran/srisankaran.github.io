@@ -1757,7 +1757,7 @@ try{
   }
   let zoom=1,gen=0,cur=0;const Z=[.75,1,1.25,1.5,2,2.5,3,4];
   const base=()=>Math.min(doc.clientWidth-8,1000);
-  const lay=()=>{const w=Math.round(base()*zoom);P.forEach(p=>{p.s.style.width=w+'px'});$('zfit').textContent=Math.round(zoom*100)+'%';
+  const lay=()=>{if(!doc.isConnected)return 0;const w=Math.round(base()*zoom);P.forEach(p=>{p.s.style.width=w+'px'});$('zfit').textContent=Math.round(zoom*100)+'%';
     $('zout').disabled=zoom<=Z[0];$('zin').disabled=zoom>=Z[Z.length-1];return w};
   /* sharp text: draw at least 2x (3x on phones) of the on-screen size, so it stays crisp when zoomed or pinched */
   const qual=()=>{const dpr=window.devicePixelRatio||1,phone=matchMedia('(max-width:720px)').matches;return Math.max(dpr,phone?3:2)};
@@ -1770,7 +1770,7 @@ try{
     if(p.text)p.text.remove();const tl=document.createElement('div');tl.className='textLayer';p.s.appendChild(tl);p.text=tl;
     try{await new pdfjs.TextLayer({textContentSource:p.page.streamTextContent(),container:tl,viewport:p.page.getViewport({scale})}).render()}catch(_){}};
   /* current page first, then the others in the background so "next" is instant */
-  const render=()=>{const w=lay(),g=++gen;[P[cur],...P.filter((_,i)=>i!==cur)].reduce((q,p)=>q.then(()=>g===gen&&draw(p,w,g)),Promise.resolve())};
+  const render=()=>{if(!doc.isConnected)return;const w=lay(),g=++gen;[P[cur],...P.filter((_,i)=>i!==cur)].reduce((q,p)=>q.then(()=>g===gen&&draw(p,w,g)),Promise.resolve())};
   const show=(n,dir)=>{n=Math.max(0,Math.min(N-1,n));if(n===cur&&dir)return;pages.classList.toggle('back',dir<0);
     P.forEach((p,i)=>{p.s.classList.toggle('cur',i===n);p.s.setAttribute('aria-hidden',i!==n)});cur=n;
     pg.innerHTML='Page <b>'+(n+1)+'</b> of '+N;$('cvpn').textContent=(n+1)+' / '+N;$('pprev').disabled=n===0;$('pnext').disabled=n===N-1;
