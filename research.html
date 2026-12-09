@@ -2048,7 +2048,7 @@ try{if(!RM){const tf=gl.getExtension('OES_texture_float'),tfl=gl.getExtension('O
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     if(!ok){tx.forEach(t=>gl.deleteTexture(t));fb.forEach(f=>gl.deleteFramebuffer(f));continue}
     const pd=mk('uniform sampler2D t;uniform vec2 ce;uniform float ra,st,asp;varying vec2 c;void main(){vec4 i=texture2D(t,c);vec2 d=c-ce;d.x*=asp;float k=max(0.,1.-length(d)/ra);k=.5-cos(k*3.14159265)*.5;i.r+=k*st;gl_FragColor=i;}');
-    const pu=mk('uniform sampler2D t;uniform vec2 dl;varying vec2 c;void main(){vec4 i=texture2D(t,c);float av=(texture2D(t,c-vec2(dl.x,0.)).r+texture2D(t,c+vec2(dl.x,0.)).r+texture2D(t,c-vec2(0.,dl.y)).r+texture2D(t,c+vec2(0.,dl.y)).r)*.25;i.g+=(av-i.r)*2.;i.g*=.995;i.r+=i.g;gl_FragColor=i;}');
+    const pu=mk('uniform sampler2D t;uniform vec2 dl;varying vec2 c;void main(){vec4 i=texture2D(t,c);float av=(texture2D(t,c-vec2(dl.x,0.)).r+texture2D(t,c+vec2(dl.x,0.)).r+texture2D(t,c-vec2(0.,dl.y)).r+texture2D(t,c+vec2(0.,dl.y)).r)*.25;i.g+=(av-i.r)*2.;i.g*=.995;i.r+=i.g;vec2 e=min(c,1.-c);float sp=smoothstep(0.,.14,min(e.x,e.y));float dk=mix(.93,1.,sp*sp*(3.-2.*sp));i.r*=dk;i.g*=dk;gl_FragColor=i;}');
     for(let i=0;i<2;i++){gl.bindFramebuffer(gl.FRAMEBUFFER,fb[i]);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     SIM={tx,fb,cur:0,pd,pu,q:[],ad:gl.getAttribLocation(pd,'a'),au:gl.getAttribLocation(pu,'a'),L:{dt:gl.getUniformLocation(pd,'t'),ce:gl.getUniformLocation(pd,'ce'),ra:gl.getUniformLocation(pd,'ra'),st:gl.getUniformLocation(pd,'st'),asp:gl.getUniformLocation(pd,'asp'),ut:gl.getUniformLocation(pu,'t'),dl:gl.getUniformLocation(pu,'dl')}};break}}}catch(e){SIM=null}
 gl.useProgram(pr);window.__water=!!SIM;
