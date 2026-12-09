@@ -1484,6 +1484,11 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 .cstat .pulse:after{inset:-1px!important;border:1px solid #c9a25a!important;animation:cPing 2.4s cubic-bezier(.2,.6,.3,1) infinite!important}
 @keyframes cPing{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cstat .pulse:after{animation:none!important;opacity:0}}
+
+.bgm{transition:opacity .6s ease}
+
+/* text-heavy page: a quieter marble so reading comes first */
+canvas.bgm{opacity:.3}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1928,13 +1933,13 @@ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRA
 const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
 const U={R:gl.getUniformLocation(pr,'uR'),T:gl.getUniformLocation(pr,'uT'),M:gl.getUniformLocation(pr,'uM'),A:gl.getUniformLocation(pr,'uA'),P:gl.getUniformLocation(pr,'uP'),D:gl.getUniformLocation(pr,'uD')};
 /* the gallery shows the same marble in dark */
-const dkT=()=>/\/gallery(\.html)?$/.test(location.pathname)?1:0;let DK=dkT();
+const R0=document.documentElement,dkT=()=>document.getElementById('image-use')?1:0;let DK=dkT();
 let W=0,H=0,S=.6,raf=0,on=true,t0=performance.now(),lw=0,lh=0;const rip=new Float32Array(15).fill(-99);let ri=0;
 const P={x:0,y:0,tx:0,ty:0,a:0,ta:0};
 function size(){W=innerWidth;H=innerHeight;lw=W;lh=H;const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;cv.style.width=(W/z)+'px';cv.style.height=(H/z)+'px';S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
 function frame(now){raf=0;const t=(now-t0)/1000;
   P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
-  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);{const tg=dkT();DK=RM?tg:DK+(tg-DK)*.09;if(Math.abs(tg-DK)<.002)DK=tg;gl.uniform1f(U.D,DK)}
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);{const tg=dkT();DK=(RM||R0.classList.contains('vt-flip'))?tg:DK+(tg-DK)*.09;if(Math.abs(tg-DK)<.002)DK=tg;gl.uniform1f(U.D,DK)}
   gl.drawArrays(gl.TRIANGLES,0,3);
   if(on&&!RM)raf=requestAnimationFrame(frame)}
 const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
@@ -1981,6 +1986,9 @@ const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};
 addEventListener('resize',size);size();
 })();</script>
 <script>
+/* remember where a page switch started, for the theme reveal */
+addEventListener('pointerdown',e=>{window.__vtp={x:e.clientX,y:e.clientY}},{capture:true,passive:true});addEventListener('popstate',()=>{window.__vtp=null});
+
 /* ===== Background warm-up: once this page has fully shown and the browser is idle, quietly download the other
    pages and every picture on them, a couple at a time at low priority, so moving between pages is instant.
    Skipped for visitors on Data Saver or very slow connections. ===== */
@@ -2063,7 +2071,7 @@ async function go(u,push,y){
       if(h&&y==null)h.scrollIntoView({behavior:'instant'});
       curK=k;dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));
     }catch(e){err=e}};
-    if(D.startViewTransition&&!RM.matches){const vt=D.startViewTransition(swap);try{await vt.updateCallbackDone}catch(e){}}else swap();
+    const G=x=>x==='gallery.html',flip=G(k)!==G(curK);if(flip&&!RM.matches){/* light <-> dark: the new theme spreads as an ink circle with a gold rim from where you clicked */const z=parseFloat(getComputedStyle(R).zoom)||1,P=window.__vtp||{x:innerWidth/2,y:innerHeight/2},rr=Math.hypot(Math.max(P.x,innerWidth-P.x),Math.max(P.y,innerHeight-P.y))+24,dk=G(k);const o=D.createElement('div');o.className='vt-ink';o.setAttribute('aria-hidden','true');o.style.cssText=`position:fixed;left:${(P.x-rr)/z}px;top:${(P.y-rr)/z}px;width:${2*rr/z}px;height:${2*rr/z}px;border-radius:50%;z-index:2147482000;pointer-events:none;background:${dk?'radial-gradient(circle,#0b0b0c 0%,#0b0b0c 93%,#141210 100%)':'radial-gradient(circle,#ffffff 0%,#ffffff 93%,#f6efe1 100%)'};box-shadow:0 0 0 1.5px rgba(226,196,128,.8),0 0 70px 10px rgba(226,196,128,.32);transform:scale(0);will-change:transform,opacity`;R.appendChild(o);try{await o.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:720,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).finished}catch(e){}R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));try{await o.animate([{opacity:1},{opacity:0}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished}catch(e){}o.remove();R.classList.remove('vt-flip')}else if(D.startViewTransition&&!RM.matches){const vt=D.startViewTransition(swap);try{await vt.updateCallbackDone}catch(e){}}else swap();
     if(err)throw err;
   }catch(e){try{console.warn('page swap fell back to a normal load:',e&&e.message)}catch(x){}location.href=u.href}finally{busy=0}
 }
