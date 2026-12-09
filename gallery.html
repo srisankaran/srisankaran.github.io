@@ -1387,7 +1387,7 @@ sub{font:inherit;font-size:.66em;line-height:0;vertical-align:-.22em;letter-spac
 /* ================= gallery: dark edition (same marble, night palette) ================= */
 html{background:#0b0b0c!important;color-scheme:dark}
 body{background:transparent!important;color:#cfcbc3}
-canvas.bgm{opacity:.92!important}
+canvas.bgm{opacity:.82!important}
 html:not(.lens) nav .wrap.lg{background:rgba(20,20,22,.56)!important}
 html.lens nav .lg,html nav .wrap.lg{background:rgba(20,20,22,.52)!important}
 html nav .wrap.lg{border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.08),0 14px 34px -16px rgba(0,0,0,.55)!important}
@@ -1438,7 +1438,7 @@ footer,footer span{color:rgba(214,210,202,.62)!important}
 a.skip{background:#151516!important;color:#fff!important}
 #ssl .ssl-bg{background:radial-gradient(ellipse 75% 65% at 50% 44%,#19191b 0%,#111112 55%,#0b0b0c 100%)!important}
 #ssl .ssl-name{color:#f1ede4!important}
-.ghead.gh2:before{background:radial-gradient(closest-side,rgba(11,11,12,.55) 0%,rgba(11,11,12,.25) 45%,rgba(11,11,12,0) 100%)!important}
+.ghead.gh2:before{background:radial-gradient(closest-side,rgba(11,11,12,.78) 0%,rgba(11,11,12,.45) 50%,rgba(11,11,12,0) 100%)!important}
 html nav .wrap.lg{border-color:rgba(255,255,255,.16)!important}
 .hsub-in{background:rgba(16,16,18,.86)!important}.hsub-in:before,.hsub-in:after{opacity:.18!important}
 .hsub-in{-webkit-backdrop-filter:blur(16px) saturate(1.2) brightness(.55)!important;backdrop-filter:blur(16px) saturate(1.2) brightness(.55)!important}
@@ -1466,10 +1466,10 @@ html .msheet a.here,html .msheet a[aria-current],html .msheet .here{background:r
 .bgm{transition:opacity .6s ease}
 
 /* ink-drop theme change: the page steps aside while the marble changes colour */
-html.vt-ink body>*:not(canvas.bgm):not(#ssl){opacity:0!important;transition:opacity .32s ease!important;pointer-events:none}
-html.vt-ink canvas.bgm{opacity:1!important}
-html.vt-inkin body>*:not(canvas.bgm):not(#ssl){animation:vtInkIn .6s cubic-bezier(.3,0,.2,1) both}
-@keyframes vtInkIn{from{opacity:0;transform:translateY(6px)}}
+html.vt-ink body>*:not(canvas.bgm):not(#ssl){opacity:0!important;transition:opacity .46s cubic-bezier(.4,0,.2,1)!important;pointer-events:none}
+html.vt-ink canvas.bgm{opacity:1!important;transition:opacity .46s ease!important}
+html.vt-inkin body>*:not(canvas.bgm):not(#ssl){animation:vtInkIn .9s cubic-bezier(.22,.61,.36,1) both}
+@keyframes vtInkIn{from{opacity:0;transform:translateY(10px)}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2112,19 +2112,22 @@ void main(){
   vec3 dk=vec3(.03,.03,.032);
   dk=mix(dk,vec3(.062,.061,.064),cloud*.7);
   dk=mix(dk,vec3(.09,.089,.092),h1*.25);
-  dk=mix(dk,vec3(.44,.44,.45),v1*.48);
-  dk=mix(dk,vec3(.3,.3,.31),v2*.34);
+  dk=mix(dk,vec3(.36,.36,.37),v1*.34);
+  dk=mix(dk,vec3(.26,.26,.27),v2*.24);
   dk=mix(dk,vec3(.17,.135,.075),gh*.5);
-  dk=mix(dk,vec3(.86,.69,.37),gv*(.78+sw*.22));
+  dk=mix(dk,vec3(.84,.67,.36),gv*(.66+sw*.3));
   float dd=uD,edge=0.;
   if(uKS.x>.5){float ink=0.;
-    for(int i=0;i<4;i++){vec4 K=uK[i];float age=uT-K.z;if(age>0.){vec2 c=(K.xy-.5*uR)/uR.y;vec2 e=p-c;float rr=length(e);
-      float rad=K.w*(1.-exp(-age*1.9));
-      float wob=(fb(e*2.4+vec2(K.z*3.,age*.35))-.5)*.78*rad+(fb(p*7.5+vec2(age*.3,-age*.25))-.5)*.22*rad+(tur/6.5-.5)*.1*rad;
-      float m=1.-smoothstep(rad-.035,rad+.035,rr+wob);ink=max(ink,m);}}
-    dd=mix(uKS.y,uKS.z,ink);edge=ink*(1.-ink)*4.;}
+    float N1=fb(p*2.2+vec2(0.,uT*.22))-.5,N2=fb(p*6.8+vec2(uT*.18,-uT*.15))-.5;
+    float m0=0.;
+    for(int i=0;i<4;i++){vec4 K=uK[i];float age=uT-K.z;if(age>0.){vec2 c=(K.xy-.5*uR)/uR.y;float rr=length(p-c);
+      float x=clamp(age/2.3,0.,1.);float rad=K.w*x*x*(3.-2.*x);
+      float dist=rr+N1*.62*rad+N2*.16*rad+N2*.025+(tur/6.5-.5)*.08*rad-rad;
+      float m=1.-smoothstep(-.08,.08,dist);if(i==0)m0=m;ink=max(ink,m);
+      edge=max(edge,exp(-dist*dist*1400.)*(1.-x)*step(.001,rad)*(i==0?1.:1.-m0));}}
+    dd=mix(uKS.y,uKS.z,ink);}
   col=mix(col,dk,dd);
-  col=mix(col,vec3(.86,.69,.37),edge*.35);
+  col=mix(col,vec3(.93,.78,.48),edge*.55);
   gl_FragColor=vec4(col,1.);
 }`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
@@ -2142,9 +2145,9 @@ const INK={on:0,to:0,end:0,d:new Float32Array(16).fill(-99)};
 window.__ink=(toDark,x,y)=>{if(RM||!gl)return 0;const now=(performance.now()-t0)/1000;
   const far=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))/H*1.55;
   const rnd=(a,b)=>a+Math.random()*(b-a);
-  const ds=[[x,y,0,far],[rnd(.12,.42)*W,rnd(.15,.85)*H,.28,rnd(.45,.7)],[rnd(.58,.9)*W,rnd(.15,.85)*H,.46,rnd(.45,.7)],[rnd(.3,.7)*W,rnd(.2,.8)*H,.66,rnd(.35,.55)]];
-  ds.forEach((q,i)=>{INK.d[i*4]=q[0]*S;INK.d[i*4+1]=(H-q[1])*S;INK.d[i*4+2]=now+q[2];INK.d[i*4+3]=q[3];ripple(q[0],q[1],q[2])});
-  INK.on=1;INK.to=toDark?1:0;INK.end=now+1.85;kick();return 1700};
+  const ds=[[x,y,0,far],[rnd(.1,.38)*W,rnd(.25,.85)*H,.16,rnd(.3,.45)],[rnd(.62,.9)*W,rnd(.25,.85)*H,.3,rnd(.3,.45)],[rnd(.38,.62)*W,rnd(.55,.9)*H,.44,rnd(.24,.36)]];
+  ds.forEach((q,i)=>{INK.d[i*4]=q[0]*S;INK.d[i*4+1]=(H-q[1])*S;INK.d[i*4+2]=now+q[2];INK.d[i*4+3]=q[3];if(i<2)ripple(q[0],q[1],q[2])});
+  INK.on=1;INK.to=toDark?1:0;INK.end=now+2.5;kick();return 2050};
 function size(){W=innerWidth;H=innerHeight;lw=W;lh=H;const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;cv.style.width=(W/z)+'px';cv.style.height=(H/z)+'px';S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
 function frame(now){raf=0;const t=(now-t0)/1000;
   P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
@@ -2273,7 +2276,7 @@ async function go(u,push,y){
       if(h&&y==null)h.scrollIntoView({behavior:'instant'});
       curK=k;dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));
     }catch(e){err=e}};
-    const G=x=>x==='gallery.html',flip=G(k)!==G(curK);if(flip&&!RM.matches&&window.__ink&&document.querySelector('canvas.bgm')&&getComputedStyle(document.querySelector('canvas.bgm')).display!=='none'){/* light <-> dark: ink drops fall into the marble and the whole liquid changes colour */const P=window.__vtp||{x:innerWidth/2,y:innerHeight*.45},w=ms=>new Promise(r=>setTimeout(r,ms));R.classList.add('vt-ink');await w(340);const d=window.__ink(G(k),P.x,P.y)||0;await w(d);R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));R.classList.add('vt-inkin');R.classList.remove('vt-ink');setTimeout(()=>R.classList.remove('vt-inkin','vt-flip'),750)}else if(flip&&!RM.matches){/* light <-> dark: the new theme spreads as an ink circle with a gold rim from where you clicked */const z=parseFloat(getComputedStyle(R).zoom)||1,P=window.__vtp||{x:innerWidth/2,y:innerHeight/2},rr=Math.hypot(Math.max(P.x,innerWidth-P.x),Math.max(P.y,innerHeight-P.y))+24,dk=G(k);const o=D.createElement('div');o.className='vt-ink';o.setAttribute('aria-hidden','true');o.style.cssText=`position:fixed;left:${(P.x-rr)/z}px;top:${(P.y-rr)/z}px;width:${2*rr/z}px;height:${2*rr/z}px;border-radius:50%;z-index:2147482000;pointer-events:none;background:${dk?'radial-gradient(circle,#0b0b0c 0%,#0b0b0c 93%,#141210 100%)':'radial-gradient(circle,#ffffff 0%,#ffffff 93%,#f6efe1 100%)'};box-shadow:0 0 0 1.5px rgba(226,196,128,.8),0 0 70px 10px rgba(226,196,128,.32);transform:scale(0);will-change:transform,opacity`;R.appendChild(o);try{await o.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:720,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).finished}catch(e){}R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));try{await o.animate([{opacity:1},{opacity:0}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished}catch(e){}o.remove();R.classList.remove('vt-flip')}else if(D.startViewTransition&&!RM.matches){const vt=D.startViewTransition(swap);try{await vt.updateCallbackDone}catch(e){}}else swap();
+    const G=x=>x==='gallery.html',flip=G(k)!==G(curK);if(flip&&!RM.matches&&window.__ink&&document.querySelector('canvas.bgm')&&getComputedStyle(document.querySelector('canvas.bgm')).display!=='none'){/* light <-> dark: ink drops fall into the marble and the whole liquid changes colour */const P=window.__vtp||{x:innerWidth/2,y:innerHeight*.45},w=ms=>new Promise(r=>setTimeout(r,ms));R.classList.add('vt-ink');await w(480);const d=window.__ink(G(k),P.x,P.y)||0;await w(d);R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));R.classList.add('vt-inkin');R.classList.remove('vt-ink');setTimeout(()=>R.classList.remove('vt-inkin','vt-flip'),1000)}else if(flip&&!RM.matches){/* light <-> dark: the new theme spreads as an ink circle with a gold rim from where you clicked */const z=parseFloat(getComputedStyle(R).zoom)||1,P=window.__vtp||{x:innerWidth/2,y:innerHeight/2},rr=Math.hypot(Math.max(P.x,innerWidth-P.x),Math.max(P.y,innerHeight-P.y))+24,dk=G(k);const o=D.createElement('div');o.className='vt-ink';o.setAttribute('aria-hidden','true');o.style.cssText=`position:fixed;left:${(P.x-rr)/z}px;top:${(P.y-rr)/z}px;width:${2*rr/z}px;height:${2*rr/z}px;border-radius:50%;z-index:2147482000;pointer-events:none;background:${dk?'radial-gradient(circle,#0b0b0c 0%,#0b0b0c 93%,#141210 100%)':'radial-gradient(circle,#ffffff 0%,#ffffff 93%,#f6efe1 100%)'};box-shadow:0 0 0 1.5px rgba(226,196,128,.8),0 0 70px 10px rgba(226,196,128,.32);transform:scale(0);will-change:transform,opacity`;R.appendChild(o);try{await o.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:720,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).finished}catch(e){}R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));try{await o.animate([{opacity:1},{opacity:0}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished}catch(e){}o.remove();R.classList.remove('vt-flip')}else if(D.startViewTransition&&!RM.matches){const vt=D.startViewTransition(swap);try{await vt.updateCallbackDone}catch(e){}}else swap();
     if(err)throw err;
   }catch(e){try{console.warn('page swap fell back to a normal load:',e&&e.message)}catch(x){}location.href=u.href}finally{busy=0}
 }
