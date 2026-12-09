@@ -1906,12 +1906,16 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 .bgm{transition:opacity .6s ease}
 
 /* ===== private access (opens after ten taps on the portrait) ===== */
-html.vault-on body>*:not(canvas.bgm):not(#vault):not(#ssl){opacity:0!important;filter:blur(6px);transform:scale(.99);pointer-events:none!important;transition:opacity .6s cubic-bezier(.4,0,.2,1),filter .6s,transform .8s cubic-bezier(.4,0,.2,1)!important}
+html.vault-anim body>*:not(canvas.bgm):not(#vault):not(#ssl){transition:opacity 1s cubic-bezier(.4,0,.2,1),filter 1s cubic-bezier(.4,0,.2,1),transform 1.2s cubic-bezier(.16,1,.3,1)!important;will-change:opacity,filter,transform}
+html.vault-on body>*:not(canvas.bgm):not(#vault):not(#ssl){opacity:0!important;filter:blur(10px);transform:scale(.985);pointer-events:none!important}
+html.vault-anim canvas.bgm{transition:opacity 1.1s ease!important}
 html.vault-on canvas.bgm{opacity:1!important}
-#vault{position:fixed;inset:0;z-index:2147481000;display:grid;place-items:center;padding:24px;visibility:hidden;opacity:0;transition:opacity .7s cubic-bezier(.22,.61,.36,1),visibility 0s linear .7s}
+#vault{position:fixed;inset:0;z-index:2147481000;display:grid;place-items:center;padding:24px;visibility:hidden;opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1),visibility 0s linear .9s}
 #vault.show{visibility:visible;opacity:1;transition:opacity .8s cubic-bezier(.22,.61,.36,1)}
 .vlt-card{position:relative;width:min(400px,100%);box-sizing:border-box;padding:48px 42px 34px;border-radius:22px;background:linear-gradient(160deg,rgba(16,15,17,.9),rgba(24,19,12,.86));border:1px solid rgba(226,196,128,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,236,196,.14),0 50px 110px -30px rgba(20,12,0,.75),0 0 0 6px rgba(20,14,4,.08);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);transform:translateY(18px) scale(.98);filter:blur(4px);transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter 1s cubic-bezier(.16,1,.3,1)}
 #vault.show .vlt-card{transform:none;filter:none}
+#vault.out .vlt-card{transform:translateY(10px) scale(.985);filter:blur(6px);transition:transform .9s cubic-bezier(.4,0,.2,1),filter .9s cubic-bezier(.4,0,.2,1)}
+#vault.out .vlt-card>*{opacity:0;transform:translateY(-4px);transition:opacity .45s ease,transform .6s ease;transition-delay:0s!important}
 .vlt-card:before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#f0d9a4,transparent)}
 .vlt-card>*{opacity:0;transform:translateY(8px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 #vault.show .vlt-card>*{opacity:1;transform:none}
@@ -2665,11 +2669,12 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
 {const D=document,R=D.documentElement,img=D.querySelector('.hero img.hp'),V=D.getElementById('vault');
 if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   const f=V.querySelector('form'),msg=V.querySelector('.vlt-msg'),w=ms=>new Promise(r=>setTimeout(r,ms));
-  const open=async()=>{if(busy)return;busy=true;R.classList.add('vault-on');await w(520);
-    const d=window.__ink?window.__ink(true,P.x,P.y):0;await w(d?d-500:200);
-    V.hidden=false;void V.offsetWidth;V.classList.add('show');msg.textContent='';f.reset();setTimeout(()=>V.querySelector('input').focus({preventScroll:true}),300);busy=false};
-  const close=async()=>{if(busy||V.hidden)return;busy=true;V.classList.remove('show');await w(500);V.hidden=true;
-    const d=window.__ink?window.__ink(false,innerWidth/2,innerHeight/2):0;await w(d?d-350:0);R.classList.remove('vault-on');busy=false;img.focus&&img.focus({preventScroll:true})};
+  const open=async()=>{if(busy)return;busy=true;R.classList.add('vault-anim');void R.offsetWidth;R.classList.add('vault-on');await w(420);
+    const d=window.__ink?window.__ink(true,P.x,P.y):0;await w(d?d-450:600);
+    V.hidden=false;V.classList.remove('out');void V.offsetWidth;V.classList.add('show');msg.textContent='';f.reset();setTimeout(()=>V.querySelector('input').focus({preventScroll:true}),300);busy=false};
+  const close=async()=>{if(busy||V.hidden)return;busy=true;V.classList.add('out');V.classList.remove('show');await w(650);
+    const d=window.__ink?window.__ink(false,innerWidth/2,innerHeight/2):0;await w(d?Math.max(0,d-1100):0);
+    R.classList.remove('vault-on');setTimeout(()=>{V.hidden=true;V.classList.remove('out')},400);await w(1250);R.classList.remove('vault-anim');busy=false;img.focus&&img.focus({preventScroll:true})};
   img.addEventListener('pointerdown',e=>{const t=performance.now();n=(t-last<900)?n+1:1;last=t;P={x:e.clientX,y:e.clientY};if(n>=10){n=0;open()}});
   V.querySelector('.vlt-back').addEventListener('click',close);
   D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)close()});
