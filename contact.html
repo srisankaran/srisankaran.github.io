@@ -1491,10 +1491,11 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 canvas.bgm{opacity:.3}
 
 /* ink-drop theme change: the page steps aside while the marble changes colour */
-html.vt-ink body>*:not(canvas.bgm):not(#ssl){opacity:0!important;transition:opacity .46s cubic-bezier(.4,0,.2,1)!important;pointer-events:none}
+html.vt-ink body>*:not(canvas.bgm):not(#ssl):not(nav):not(#msheet):not(.skip){opacity:0!important;transition:opacity .28s cubic-bezier(.33,0,.2,1)!important;pointer-events:none}
+nav .wrap.lg,nav .menu a,nav .brand,nav .brand span,.hsub-in{transition:background-color .7s ease,color .7s ease,border-color .7s ease,box-shadow .7s ease}
 html.vt-ink canvas.bgm{opacity:1!important;transition:opacity .46s ease!important}
-html.vt-inkin body>*:not(canvas.bgm):not(#ssl){animation:vtInkIn .9s cubic-bezier(.22,.61,.36,1) both}
-@keyframes vtInkIn{from{opacity:0;transform:translateY(10px)}}
+html.vt-inkin body>*:not(canvas.bgm):not(#ssl):not(nav):not(#msheet):not(.skip){animation:vtInkIn .34s cubic-bezier(.33,0,.2,1) both}
+@keyframes vtInkIn{from{opacity:0}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1892,7 +1893,7 @@ if(!gl){cv.style.display='none';return}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision mediump float;
-uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uA;uniform vec3 uP[5];uniform float uD;uniform vec4 uK[4];uniform vec3 uKS;
+uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uA;uniform vec3 uP[5];uniform float uD;uniform vec4 uK[8];uniform vec3 uKS;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
 float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
@@ -1922,25 +1923,26 @@ void main(){
   col=mix(col,vec3(.72,.76,.83),v2*.28);
   col=mix(col,vec3(.985,.95,.86),gh*.45);
   col=mix(col,vec3(.79,.62,.30),gv*(.7+sw*.3));
-  vec3 dk=vec3(.03,.03,.032);
-  dk=mix(dk,vec3(.062,.061,.064),cloud*.7);
-  dk=mix(dk,vec3(.09,.089,.092),h1*.25);
-  dk=mix(dk,vec3(.36,.36,.37),v1*.34);
-  dk=mix(dk,vec3(.26,.26,.27),v2*.24);
-  dk=mix(dk,vec3(.17,.135,.075),gh*.5);
+  vec3 dk=vec3(.014,.014,.016);
+  dk=mix(dk,vec3(.032,.031,.034),cloud*.55);
+  dk+=vec3(.026,.024,.021)*exp(-pow((p0.x*.55+p0.y-.18)*1.5,2.));
+  dk=mix(dk,vec3(.5,.5,.52),v1*.2);
+  dk=mix(dk,vec3(.3,.3,.32),v2*.1);
+  dk=mix(dk,vec3(.11,.085,.045),gh*.32);
   dk=mix(dk,vec3(.84,.67,.36),gv*(.66+sw*.3));
   float dd=uD,edge=0.;
   if(uKS.x>.5){float ink=0.;
     float N1=fb(p*2.2+vec2(0.,uT*.22))-.5,N2=fb(p*6.8+vec2(uT*.18,-uT*.15))-.5;
-    float m0=0.;
-    for(int i=0;i<4;i++){vec4 K=uK[i];float age=uT-K.z;if(age>0.){vec2 c=(K.xy-.5*uR)/uR.y;float rr=length(p-c);
-      float x=clamp(age/2.3,0.,1.);float rad=K.w*x*x*(3.-2.*x);
-      float dist=rr+N1*.62*rad+N2*.16*rad+N2*.025+(tur/6.5-.5)*.08*rad-rad;
-      float m=1.-smoothstep(-.08,.08,dist);if(i==0)m0=m;ink=max(ink,m);
-      edge=max(edge,exp(-dist*dist*1400.)*(1.-x)*step(.001,rad)*(i==0?1.:1.-m0));}}
+    float M[8],E[8];
+    for(int i=0;i<8;i++){M[i]=0.;E[i]=0.;vec4 K=uK[i];float age=uT-K.z;if(age>0.&&K.w>0.){vec2 c=(K.xy-.5*uR)/uR.y;float rr=length(p-c);
+      float x=clamp(age/1.75,0.,1.);float rad=K.w*x*x*(3.-2.*x);
+      float dist=rr+N1*.55*rad+N2*.05*rad+N2*.012+(tur/6.5-.5)*.05*rad-rad;
+      M[i]=1.-smoothstep(-.022,.022,dist);ink=max(ink,M[i]);
+      E[i]=exp(-dist*dist*9000.)*(1.-x*.7)*step(.001,rad);}}
+    for(int i=0;i<8;i++){float o=0.;for(int j=0;j<8;j++){if(j!=i)o=max(o,M[j]);}edge=max(edge,E[i]*(1.-o));}
     dd=mix(uKS.y,uKS.z,ink);}
   col=mix(col,dk,dd);
-  col=mix(col,vec3(.93,.78,.48),edge*.55);
+  col=mix(col,vec3(.95,.8,.5),edge*.5);
   gl_FragColor=vec4(col,1.);
 }`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
@@ -1954,13 +1956,18 @@ const R0=document.documentElement,dkT=()=>document.getElementById('image-use')?1
 let W=0,H=0,S=.6,raf=0,on=true,t0=performance.now(),lw=0,lh=0;const rip=new Float32Array(15).fill(-99);let ri=0;
 const P={x:0,y:0,tx:0,ty:0,a:0,ta:0};
 /* ink drops: the theme changes like drops of ink (or milk) falling into the marble water */
-const INK={on:0,to:0,end:0,d:new Float32Array(16).fill(-99)};
+const INK={on:0,to:0,end:0,d:new Float32Array(32).fill(-99)};
 window.__ink=(toDark,x,y)=>{if(RM||!gl)return 0;const now=(performance.now()-t0)/1000;
   const far=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))/H*1.55;
   const rnd=(a,b)=>a+Math.random()*(b-a);
-  const ds=[[x,y,0,far],[rnd(.1,.38)*W,rnd(.25,.85)*H,.16,rnd(.3,.45)],[rnd(.62,.9)*W,rnd(.25,.85)*H,.3,rnd(.3,.45)],[rnd(.38,.62)*W,rnd(.55,.9)*H,.44,rnd(.24,.36)]];
-  ds.forEach((q,i)=>{INK.d[i*4]=q[0]*S;INK.d[i*4+1]=(H-q[1])*S;INK.d[i*4+2]=now+q[2];INK.d[i*4+3]=q[3];if(i<2)ripple(q[0],q[1],q[2])});
-  INK.on=1;INK.to=toDark?1:0;INK.end=now+2.5;kick();return 2050};
+  /* drops scattered over the screen, each blooming until they merge */
+  const port=W<H,cols=port?2:3,rows=port?3:2,cw=W/cols,ch=H/rows,cells=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([(c+.5)*cw+rnd(-.18,.18)*cw,(r+.5)*ch+rnd(-.18,.18)*ch]);
+  cells.sort(()=>Math.random()-.5);
+  const cov=Math.hypot(cw,ch)/H*.5*1.42+.1,ds=[[x,y,0,cov*.8]];
+  cells.forEach((q,i)=>ds.push([q[0],q[1],.1+i*.09+rnd(0,.05),cov*rnd(.95,1.12)]));
+  INK.d.fill(0);ds.slice(0,8).forEach((q,i)=>{INK.d[i*4]=q[0]*S;INK.d[i*4+1]=(H-q[1])*S;INK.d[i*4+2]=now+q[2];INK.d[i*4+3]=q[3];if(i<3)ripple(q[0],q[1],q[2])});
+  INK.on=1;INK.to=toDark?1:0;INK.end=now+2.45;kick();return 2250};
 function size(){W=innerWidth;H=innerHeight;lw=W;lh=H;const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;cv.style.width=(W/z)+'px';cv.style.height=(H/z)+'px';S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
 function frame(now){raf=0;const t=(now-t0)/1000;
   P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
@@ -2097,7 +2104,7 @@ async function go(u,push,y){
       if(h&&y==null)h.scrollIntoView({behavior:'instant'});
       curK=k;dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'));
     }catch(e){err=e}};
-    const G=x=>x==='gallery.html',flip=G(k)!==G(curK);if(flip&&!RM.matches&&window.__ink&&document.querySelector('canvas.bgm')&&getComputedStyle(document.querySelector('canvas.bgm')).display!=='none'){/* light <-> dark: ink drops fall into the marble and the whole liquid changes colour */const P=window.__vtp||{x:innerWidth/2,y:innerHeight*.45},w=ms=>new Promise(r=>setTimeout(r,ms));R.classList.add('vt-ink');await w(480);const d=window.__ink(G(k),P.x,P.y)||0;await w(d);R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));R.classList.add('vt-inkin');R.classList.remove('vt-ink');setTimeout(()=>R.classList.remove('vt-inkin','vt-flip'),1000)}else if(flip&&!RM.matches){/* light <-> dark: the new theme spreads as an ink circle with a gold rim from where you clicked */const z=parseFloat(getComputedStyle(R).zoom)||1,P=window.__vtp||{x:innerWidth/2,y:innerHeight/2},rr=Math.hypot(Math.max(P.x,innerWidth-P.x),Math.max(P.y,innerHeight-P.y))+24,dk=G(k);const o=D.createElement('div');o.className='vt-ink';o.setAttribute('aria-hidden','true');o.style.cssText=`position:fixed;left:${(P.x-rr)/z}px;top:${(P.y-rr)/z}px;width:${2*rr/z}px;height:${2*rr/z}px;border-radius:50%;z-index:2147482000;pointer-events:none;background:${dk?'radial-gradient(circle,#0b0b0c 0%,#0b0b0c 93%,#141210 100%)':'radial-gradient(circle,#ffffff 0%,#ffffff 93%,#f6efe1 100%)'};box-shadow:0 0 0 1.5px rgba(226,196,128,.8),0 0 70px 10px rgba(226,196,128,.32);transform:scale(0);will-change:transform,opacity`;R.appendChild(o);try{await o.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:720,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).finished}catch(e){}R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));try{await o.animate([{opacity:1},{opacity:0}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished}catch(e){}o.remove();R.classList.remove('vt-flip')}else if(D.startViewTransition&&!RM.matches){const vt=D.startViewTransition(swap);try{await vt.updateCallbackDone}catch(e){}}else swap();
+    const G=x=>x==='gallery.html',flip=G(k)!==G(curK);if(flip&&!RM.matches&&window.__ink&&document.querySelector('canvas.bgm')&&getComputedStyle(document.querySelector('canvas.bgm')).display!=='none'){/* light <-> dark: ink drops fall into the marble and the whole liquid changes colour */const P=window.__vtp||{x:innerWidth/2,y:innerHeight*.45},w=ms=>new Promise(r=>setTimeout(r,ms));R.classList.add('vt-ink');await w(120);const d=window.__ink(G(k),P.x,P.y)||0;if(G(k))setTimeout(()=>R.classList.add('navdark'),Math.round(d*.5));await w(d);R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));R.classList.add('vt-inkin');R.classList.remove('vt-ink','navdark');setTimeout(()=>R.classList.remove('vt-inkin','vt-flip'),1000)}else if(flip&&!RM.matches){/* light <-> dark: the new theme spreads as an ink circle with a gold rim from where you clicked */const z=parseFloat(getComputedStyle(R).zoom)||1,P=window.__vtp||{x:innerWidth/2,y:innerHeight/2},rr=Math.hypot(Math.max(P.x,innerWidth-P.x),Math.max(P.y,innerHeight-P.y))+24,dk=G(k);const o=D.createElement('div');o.className='vt-ink';o.setAttribute('aria-hidden','true');o.style.cssText=`position:fixed;left:${(P.x-rr)/z}px;top:${(P.y-rr)/z}px;width:${2*rr/z}px;height:${2*rr/z}px;border-radius:50%;z-index:2147482000;pointer-events:none;background:${dk?'radial-gradient(circle,#0b0b0c 0%,#0b0b0c 93%,#141210 100%)':'radial-gradient(circle,#ffffff 0%,#ffffff 93%,#f6efe1 100%)'};box-shadow:0 0 0 1.5px rgba(226,196,128,.8),0 0 70px 10px rgba(226,196,128,.32);transform:scale(0);will-change:transform,opacity`;R.appendChild(o);try{await o.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:720,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).finished}catch(e){}R.classList.add('vt-flip');swap();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));try{await o.animate([{opacity:1},{opacity:0}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished}catch(e){}o.remove();R.classList.remove('vt-flip')}else if(D.startViewTransition&&!RM.matches){const vt=D.startViewTransition(swap);try{await vt.updateCallbackDone}catch(e){}}else swap();
     if(err)throw err;
   }catch(e){try{console.warn('page swap fell back to a normal load:',e&&e.message)}catch(x){}location.href=u.href}finally{busy=0}
 }
