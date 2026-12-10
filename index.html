@@ -2654,7 +2654,7 @@ D.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctr
   if(u.origin!==location.origin||!key(u)||dir(u)!==HOME)return;
   if(key(u)===curK)return;  /* same page: let the browser scroll to the section */
   e.preventDefault();go(u,true)});
-addEventListener('popstate',e=>{const u=new URL(location.href);if(key(u)===curK)return;history.scrollRestoration='manual';go(u,false,e.state&&e.state.y)});
+addEventListener('popstate',e=>{const u=new URL(location.href);if(/\/login(\.html)?$/.test(u.pathname)||(e.state&&e.state.vault))return;if(key(u)===curK)return;history.scrollRestoration='manual';go(u,false,e.state&&e.state.y)});
 /* the phone menu closes when one of its links is used, also after its links have been refreshed */
 {const ms=D.getElementById('msheet'),mb=D.querySelector('.mbtn');if(ms&&mb)ms.addEventListener('click',e=>{if(e.target.closest('a')&&mb.getAttribute('aria-expanded')==='true')mb.click()})}
 /* warm up: fetch every page once the first one is on screen, and the one under the pointer straight away */
@@ -2675,9 +2675,20 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   const close=async()=>{if(busy||V.hidden)return;busy=true;V.classList.add('out');V.classList.remove('show');await w(650);
     const d=window.__ink?window.__ink(false,innerWidth/2,innerHeight/2):0;await w(d?Math.max(0,d-1100):0);
     R.classList.remove('vault-on');setTimeout(()=>{V.hidden=true;V.classList.remove('out')},400);await w(1250);R.classList.remove('vault-anim');busy=false;img.focus&&img.focus({preventScroll:true})};
-  img.addEventListener('pointerdown',e=>{const t=performance.now();n=(t-last<900)?n+1:1;last=t;P={x:e.clientX,y:e.clientY};if(n>=10){n=0;open()}});
-  V.querySelector('.vlt-back').addEventListener('click',close);
-  D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)close()});
+  /* the sign-in card has its own address, srisankaran.com/login, so the browser's back button returns to the home page */
+  const HOME=location.pathname.slice(0,location.pathname.lastIndexOf('/')+1),LOGIN=HOME+'login',isL=()=>/\/login(\.html)?$/.test(location.pathname);
+  const toL=()=>{if(!isL())try{history.pushState({vault:1,spa:1},'',LOGIN)}catch(e){}};
+  const shut=async()=>{while(busy)await w(60);if(!V.hidden)close()};
+  const leave=()=>{if(history.state&&history.state.vault&&isL())history.back();else{try{history.replaceState({spa:1},'',HOME)}catch(e){}shut()}};
+  addEventListener('popstate',()=>{if(isL()){if(V.hidden&&!busy)open()}else shut()});
+  img.addEventListener('pointerdown',e=>{const t=performance.now();n=(t-last<900)?n+1:1;last=t;P={x:e.clientX,y:e.clientY};if(n>=10){n=0;toL();open()}});
+  V.querySelector('.vlt-back').addEventListener('click',leave);
+  D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)leave()});
+  /* arriving at /login directly: the home page loads, then the card opens with the home page one step back in history */
+  let fromL=false;try{fromL=sessionStorage.getItem('ss-login')==='1';sessionStorage.removeItem('ss-login')}catch(e){}
+  if(fromL){try{history.replaceState({spa:1},'',HOME);history.pushState({vault:1,spa:1},'',LOGIN)}catch(e){}
+    const go=async()=>{await w(300);while(R.classList.contains('ssl-on'))await w(100);await w(250);open()};
+    if(D.readyState==='complete')go();else addEventListener('load',go,{once:true})}
   f.addEventListener('submit',e=>{e.preventDefault();msg.textContent='Sign-in is not available yet.'});
 }}
 </script>
