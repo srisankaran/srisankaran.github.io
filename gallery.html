@@ -2002,8 +2002,6 @@ uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uA;uniform vec3 u
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
 float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
-float GH(vec2 p,float t){vec2 w=vec2(n(p*.8+vec2(t*.03,0.)),n(p*.8+vec2(4.2,t*.025)))-.5;p+=w*1.1;
-  return sin(p.x*2.1+p.y*1.2+t*.05)*.55+sin(-p.x*1.4+p.y*2.9-t*.035)*.32+sin((p.x+p.y*.6)*4.4+w.x*4.)*.09;}
 void main(){
   vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
   vec2 p0=p;vec2 m=(uM-.5*uR)/uR.y,d=p-m;float r2=dot(d,d);
@@ -2043,20 +2041,18 @@ void main(){
     for(int i=0;i<8;i++){float o=0.;for(int j=0;j<8;j++){if(j!=i)o=max(o,M[j]);}edge=max(edge,E[i]*(1.-o));}
     dd=mix(uKS.y,uKS.z,ink);}
   if(dd>.001||edge>.001){
-    /* draped gold silk: real folds lit like polished metal, a slow light gliding over them */
-    vec2 gp=p0*1.55;float ge=.012,g0=GH(gp,uT),gx=GH(gp+vec2(ge,0.),uT),gy=GH(gp+vec2(0.,ge),uT);
-    vec3 Nn=normalize(vec3(-(gx-g0)/ge*.6,-(gy-g0)/ge*.6,1.));
-    vec3 Lt=normalize(vec3(-.5+.28*sin(uT*.06),.55+.12*cos(uT*.05),.72)),Hv=normalize(Lt+vec3(0.,0.,1.));
-    float df=max(dot(Nn,Lt),0.),nh=max(dot(Nn,Hv),0.),sp=pow(nh,40.),sp2=pow(nh,9.),fr=1.-Nn.z;
-    df=df*df*(3.-2.*df);
-    vec3 gd=mix(vec3(.25,.15,.055),vec3(.74,.54,.23),df);
-    gd=mix(gd,vec3(.88,.70,.38),smoothstep(.6,1.,df)*.55);
-    gd+=vec3(.95,.74,.40)*sp2*.22+vec3(1.,.9,.7)*sp*.32;
-    gd+=vec3(.5,.34,.13)*fr*.35;
-    float br=n(vec2(dot(p0,vec2(.82,-.57))*2.5,dot(p0,vec2(.57,.82))*220.));
-    gd*=.985+.03*br;
-    gd*=1.-.42*smoothstep(.4,1.35,length(p0*vec2(.7,1.)));
-    gd=min(gd,vec3(.96,.84,.62))+(h(gl_FragCoord.xy+fract(uT)*61.)-.5)*.012;
+    /* gold silk: broad slow folds of satin gold, soft champagne sheen, deep bronze edges */
+    float w1=fb(p0*.62+vec2(uT*.018,-uT*.012)),w2=fb(p0*1.15+w1*1.6+vec2(3.1,uT*.015));
+    float band=p0.x*.85+p0.y*.55+w2*1.35+w1*.7-uT*.025;
+    float fold=.5+.5*sin(band*4.6);fold=fold*fold*(3.-2.*fold);
+    float sheen=pow(.5+.5*sin(band*4.6+1.15),7.),soft=pow(.5+.5*sin(band*2.3-.6),3.);
+    vec3 gd=mix(vec3(.33,.215,.085),vec3(.72,.53,.24),fold);
+    gd=mix(gd,vec3(.86,.68,.40),soft*.35);
+    gd+=vec3(1.,.88,.64)*sheen*.42;
+    gd*=.78+.38*exp(-dot(p0-vec2(-.35,.32),p0-vec2(-.35,.32))*1.1);
+    gd=mix(gd,vec3(.98,.88,.66),gv*.22+gh*.05);
+    gd*=1.-.5*smoothstep(.3,1.25,length(p0*vec2(.7,1.)));
+    gd=min(gd,vec3(.98,.9,.74))+(h(gl_FragCoord.xy+fract(uT)*61.)-.5)*.014;
     col=mix(col,gd,dd);
     col=mix(col,vec3(1.,.95,.8),edge*.6);}
   gl_FragColor=vec4(col,1.);
