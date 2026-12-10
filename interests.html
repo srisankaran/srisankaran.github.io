@@ -1725,7 +1725,7 @@ const a0=L.getBoundingClientRect(),cx=a0.left+a0.width/2,cy=a0.top+a0.height/2;S
 
 const out=()=>{if(done)return;done=1;
  const T=document.querySelector('nav .brand-logo');
- if(T){const a=L.getBoundingClientRect(),b=T.getBoundingClientRect();if(b.width>0){L.style.setProperty('--tx',(b.left+b.width/2-(a.left+a.width/2))+'px');L.style.setProperty('--ty',(b.top+b.height/2-(a.top+a.height/2))+'px');L.style.setProperty('--sc',(Math.min(b.width,b.height)/a.width).toFixed(4))}}
+ if(T){const a=L.getBoundingClientRect(),b=T.getBoundingClientRect();if(b.width>0){const z=parseFloat(getComputedStyle(R).zoom)||1;/* screen pixels to page pixels: the page is zoomed on large monitors */L.style.setProperty('--tx',(b.left+b.width/2-(a.left+a.width/2))/z+'px');L.style.setProperty('--ty',(b.top+b.height/2-(a.top+a.height/2))/z+'px');L.style.setProperty('--sc',(Math.min(b.width,b.height)/a.width).toFixed(4))}}
  R.classList.add('ssl-out');let fin=0;const end=()=>{if(fin)return;fin=1;R.classList.remove('ssl-on','ssl-out');S.remove()};L.addEventListener('transitionend',ev=>{if(ev.target===L&&ev.propertyName==='transform')end()});setTimeout(end,1050)};
 const go=()=>setTimeout(out,Math.max(0,2250-(performance.now()-t0)));
 if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});setTimeout(out,4200)})();</script>
