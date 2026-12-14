@@ -1942,6 +1942,16 @@ html.vault-on canvas.bgm{opacity:1!important}
 .vlt-back:hover{color:#f4efe4}
 @media (max-width:480px){.vlt-card{padding:40px 26px 26px;border-radius:20px}.vlt-card h2{font-size:31px}}
 @media (prefers-reduced-motion:reduce){.vlt-card,.vlt-card>*{transition:none!important;filter:none!important;transform:none!important}}
+
+/* patent number watermark: hairline engraved gold numerals, faint gilt fill, a slow light passing across, melting upward into the card */
+.phl-card .phl-mark{color:transparent!important;-webkit-text-stroke:.7px rgba(214,170,82,.2)!important;font-weight:300;font-size:clamp(84px,10.5vw,160px)!important;letter-spacing:.015em;font-variant-numeric:lining-nums;
+  background:linear-gradient(100deg,rgba(201,154,64,.025) 0%,rgba(201,154,64,.025) 40%,rgba(255,226,160,.16) 50%,rgba(201,154,64,.025) 60%,rgba(201,154,64,.025) 100%);
+  background-size:260% 100%;background-position:125% 0;-webkit-background-clip:text;background-clip:text;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,#000 34%,rgba(0,0,0,.35) 78%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 34%,rgba(0,0,0,.35) 78%,transparent 100%);
+  animation:phlSheen 10s cubic-bezier(.45,0,.2,1) 2.5s infinite}
+@keyframes phlSheen{0%{background-position:125% 0}42%,100%{background-position:-25% 0}}
+@media (max-width:720px){.phl-card .phl-mark{font-size:68px!important}}
+@media (prefers-reduced-motion:reduce){.phl-card .phl-mark{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
