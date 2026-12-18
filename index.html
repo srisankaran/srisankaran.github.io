@@ -2095,6 +2095,12 @@ section.explore .xlinks .xl svg.xart{display:none!important}
 .xlinks:hover .xl:not(:hover) .xl-k{color:#9aa4b8!important}
 }
 @media (min-width:1024px) and (prefers-reduced-motion:reduce){.xlinks .xl{transition:none!important}}
+
+/* Scholar / LinkedIn: unhurried colour change */
+.hero .hacts .hicon{transition:background .6s ease,border-color .6s ease,color .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)!important}
+.hero .hacts .hicon svg{transition:color .6s ease!important}
+.hero .hacts .hicon:after{transition:opacity .45s ease,transform .45s ease!important}
+@media (prefers-reduced-motion:reduce){.hero .hacts .hicon{transition:none!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
