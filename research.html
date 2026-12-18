@@ -1861,6 +1861,20 @@ canvas.bgm{opacity:.3}
 .pj-list .pj-item{padding-top:6px}
 }
 @media (max-width:699px) and (max-height:560px){.pj .pj-stage .pj-frame{height:180px;min-height:0}}
+
+/* ===== Visual hierarchy: page title > section titles > item titles > body. Item headings step down so each section title leads ===== */
+.pj-item h3{font-size:clamp(26px,2.6vw,38px)!important;line-height:1.1!important}
+.ex-t .ex-w{font-size:clamp(26px,2.5vw,36px)!important}
+.ex-d{font-size:clamp(18px,1.6vw,23px)!important;line-height:1.5!important}
+.tl-y{font-size:clamp(34px,3.3vw,46px)!important;line-height:1!important}
+.tl-i h3{font-size:clamp(20px,1.7vw,25px)!important}
+@media (max-width:699px){
+.pj-item h3{font-size:27px!important}
+.ex-p h3{font-size:25px!important}
+.ex-d{font-size:18px!important}
+.tl-y{font-size:32px!important}
+.tl-i h3{font-size:21px!important}
+}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
