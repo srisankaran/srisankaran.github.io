@@ -96,6 +96,9 @@ h1{view-transition-name:greet}
 @keyframes vtrOut{to{opacity:0}}@keyframes vtrIn{from{opacity:0}}
 .vt.enter h1{animation:none!important}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
+*,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
 </style>
 </head>
 <body>

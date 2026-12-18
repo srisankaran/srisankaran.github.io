@@ -1712,6 +1712,9 @@ section.ch.ch-in .wrap>*:nth-child(2){animation-delay:.06s}section.ch.ch-in .wra
 /* text-heavy page: a quieter marble so reading comes first */
 canvas.bgm{opacity:.3}
 .bgm{transition:opacity .45s ease}
+
+/* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
+*,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');

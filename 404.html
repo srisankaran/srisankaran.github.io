@@ -1449,6 +1449,9 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 :root::view-transition-new(root){animation:pgDis .2s cubic-bezier(.33,0,.2,1) both!important}
 @keyframes pgDis{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){:root::view-transition-new(root){animation:none!important}}
+
+/* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
+*,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
