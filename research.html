@@ -1846,6 +1846,21 @@ canvas.bgm{opacity:.3}
 .pj-list .pj-item>.pj-art-m{grid-column:1;grid-row:1/span 12;margin:0!important;align-self:start}
 .pj-list .pj-item>*:not(.pj-art-m){grid-column:2;min-width:0}
 }
+
+/* ===== Selected work, phones: a compact drawing board pinned under the menu that switches as you read ===== */
+@media (max-width:699px){
+.pj-art-m{display:none!important}
+.pj .pj-stage{display:block!important;position:sticky!important;top:66px;z-index:5;margin:0 -20px 10px;padding:10px 20px 18px;
+  background:linear-gradient(180deg,rgba(247,250,253,.98) 0,rgba(247,250,253,.97) 88%,rgba(247,250,253,0) 100%);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pj .pj-stage .pj-frame{aspect-ratio:auto!important;height:min(36vh,300px);min-height:210px;border-radius:18px}
+.pj .pj-stage .pj-top{left:16px;right:16px;top:12px}
+.pj .pj-stage .pj-top .pj-count,.pj .pj-stage .pj-top .pj-count b,.pj .pj-stage .pj-top .pj-cur{font-size:22px!important;line-height:1!important}.pj .pj-stage .pj-top .pj-count i{font-size:12px!important}
+.pj .pj-stage .pj-top .pj-cap{font-size:9.5px;letter-spacing:.2em}
+.pj .pj-stage .pj-art{inset:46px 14px 12px!important;width:calc(100% - 28px)!important;height:calc(100% - 58px)!important}
+.pj-list .pj-item{padding-top:6px}
+}
+@media (max-width:699px) and (max-height:560px){.pj .pj-stage .pj-frame{height:180px;min-height:0}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2698,6 +2713,15 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
 /* Selected work (phones/tablets): trim each drawing's empty margins so it fills its frame */
 (()=>{const fit=()=>{document.querySelectorAll('.pj-art-m svg.pj-art').forEach(sv=>{if(sv.dataset.fit||!sv.getBoundingClientRect().width)return;try{const g=sv.getBBox();if(!g.width)return;const p=14;sv.setAttribute('viewBox',[g.x-p,g.y-p,g.width+2*p,g.height+2*p].map(v=>v.toFixed(1)).join(' '));sv.dataset.fit=1}catch(e){}})};
 addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,400)})();
+</script>
+<script>
+/* phones: crop the pinned board's drawings to their content so they read large; restore on wider screens */
+(()=>{const arts=[...document.querySelectorAll('.pj-stage svg.pj-art')];if(!arts.length)return;
+arts.forEach(a=>a.dataset.vb=a.getAttribute('viewBox'));
+const apply=()=>{const ph=innerWidth<700;arts.forEach(a=>{if(!ph){a.setAttribute('viewBox',a.dataset.vb);return}
+ if(!a.dataset.cr){try{const g=a.getBBox();if(g.width)a.dataset.cr=[g.x-10,g.y-10,g.width+20,g.height+20].map(v=>v.toFixed(1)).join(' ')}catch(e){}}
+ if(a.dataset.cr)a.setAttribute('viewBox',a.dataset.cr)})};
+addEventListener('load',apply);addEventListener('resize',apply);setTimeout(apply,300)})();
 </script>
 </body>
 
