@@ -2077,6 +2077,24 @@ section.explore .xlinks .xl:hover svg.xart,section.explore .xlinks .xl:focus-vis
 
 /* Explore: no line drawings */
 section.explore .xlinks .xl svg.xart{display:none!important}
+
+/* ===== Explore, liquid gold: the open panel slowly fills with molten gold from below (same language as the Let's connect button) ===== */
+@keyframes xlGold{0%{background-position:0 0,130% 0}100%{background-position:0 0,-30% 0}}
+@media (min-width:1024px){
+.xlinks .xl .xspot{display:none!important}
+.xlinks .xl.lx,.xlinks .xl.lx.in{background-color:transparent!important;
+  background-image:linear-gradient(180deg,rgba(255,240,200,.9) 0,rgba(255,240,200,0) 2px),radial-gradient(120% 80% at 30% 0%,rgba(255,236,186,.55),rgba(255,236,186,0) 60%),linear-gradient(115deg,#a9853f 0%,#caa45a 28%,#e9cf8f 46%,#c9a254 62%,#9d7a36 100%)!important;
+  background-size:100% 0%,100% 0%,100% 0%!important;background-position:0 100%,0 100%,0 100%!important;background-repeat:no-repeat!important;
+  transition:flex-grow 1s cubic-bezier(.65,0,.2,1),background-size 1.15s cubic-bezier(.7,0,.2,1)!important}
+.xlinks .xl.lx:hover,.xlinks .xl.lx:focus-visible{background-image:linear-gradient(180deg,rgba(255,240,200,.9) 0,rgba(255,240,200,0) 2px),radial-gradient(120% 80% at 30% 0%,rgba(255,236,186,.55),rgba(255,236,186,0) 60%),linear-gradient(115deg,#a9853f 0%,#caa45a 28%,#e9cf8f 46%,#c9a254 62%,#9d7a36 100%)!important;background-size:100% 100%,100% 100%,100% 100%!important;background-color:transparent!important}
+.xlinks .xl .xl-k,.xlinks .xl .xl-t{transition:color .6s ease .35s,max-height .9s cubic-bezier(.65,0,.2,1),margin .9s cubic-bezier(.65,0,.2,1),opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)!important}
+.xlinks .xl:hover .xl-k,.xlinks .xl:focus-visible .xl-k{color:#10213f!important}
+.xlinks .xl:hover .xl-t,.xlinks .xl:focus-visible .xl-t{color:#2b2414!important;opacity:.85}
+.xlinks .xl:hover:before,.xlinks .xl:focus-visible:before{animation:none!important;opacity:1;background:linear-gradient(180deg,rgba(16,33,63,.0),rgba(16,33,63,0));color:transparent!important;-webkit-text-stroke:0!important;color:rgba(110,80,28,.32)!important;text-shadow:0 1px 0 rgba(255,240,200,.45);transition:opacity .6s ease .35s,-webkit-text-stroke-color .6s ease .35s,transform 1s cubic-bezier(.65,0,.2,1)!important}
+.xlinks .xl:hover:after,.xlinks .xl:focus-visible:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1l5 4-5 4' fill='none' stroke='%2310213f' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/8px 8px no-repeat,linear-gradient(#10213f,#10213f) left center/calc(100% - 3px) 1px no-repeat!important}
+.xlinks:hover .xl:not(:hover) .xl-k{color:#9aa4b8!important}
+}
+@media (min-width:1024px) and (prefers-reduced-motion:reduce){.xlinks .xl{transition:none!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
