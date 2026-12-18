@@ -1548,6 +1548,52 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 /* text-heavy page: a quieter marble so reading comes first */
 canvas.bgm{opacity:.3}
 .bgm{transition:opacity .45s ease}
+
+/* ===== research page: varied rhythm. Projects as cards (one featured), expertise with fine gold icons, recognition as award cards ===== */
+#work .wrap,#recognition .wrap,#expertise .wrap{grid-template-columns:minmax(0,1fr)!important;gap:clamp(26px,3vw,40px)!important}
+#work .label,#recognition .label,#expertise .label{display:block}
+#expertise .skg{border-bottom:0!important}
+.wk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
+.wk,.rc{position:relative;display:flex;flex-direction:column;padding:clamp(22px,2.2vw,30px);border-radius:18px;background:rgba(255,255,255,.74);border:1px solid #e4e8f0;box-shadow:0 1px 0 rgba(16,33,63,.03),0 22px 44px -32px rgba(16,33,63,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s cubic-bezier(.16,1,.3,1),border-color .5s ease}
+.wk:before,.rc:before{content:"";position:absolute;left:clamp(22px,2.2vw,30px);right:clamp(22px,2.2vw,30px);top:-1px;height:1px;background:linear-gradient(90deg,#bf9a55,rgba(191,154,85,0));transform:scaleX(.22);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.wk:hover,.rc:hover{transform:translateY(-3px);border-color:#dcc9a0;box-shadow:0 1px 0 rgba(16,33,63,.03),0 30px 56px -34px rgba(16,33,63,.35)}
+.wk:hover:before,.rc:hover:before{transform:scaleX(1)}
+.wk-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.wk-n{font:italic 400 34px/1 var(--serif);color:#bf9a55;letter-spacing:.01em}
+.wk-d,.rc-d{font:500 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#7c879a;text-align:right}
+.wk h3,.rc h3{margin:0 0 10px;font:500 clamp(21px,1.7vw,24px)/1.2 var(--serif);color:#10213f}
+.wk p,.rc p{margin:0;font-size:14.5px;line-height:1.65;color:#4a5974}
+.wk-feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.wk-feat h3{font-size:clamp(25px,2.3vw,32px)}
+.wk-feat p{font-size:15.5px}
+.wk-facts{margin:6px 0 0;padding:0;display:grid;gap:0;border-left:1px solid #e4e8f0;padding-left:clamp(20px,3vw,40px)}
+.wk-facts div{padding:12px 0;border-bottom:1px solid #edf0f5}
+.wk-facts div:last-child{border-bottom:0}
+.wk-facts dt{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a07c3c;margin-bottom:6px}
+.wk-facts dd{margin:0;font:400 17px/1.4 var(--serif);color:#10213f}
+.wk-stat{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px}
+.wk-stat b{font:500 34px/1 var(--serif);color:#10213f;letter-spacing:-.01em}
+.wk-stat span{font-size:12px;line-height:1.45;color:#6b778a;padding-left:14px;border-left:1px solid #e1e7f0}
+.wk-tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:20px 0 0;list-style:none}
+.wk-tags li{font:500 11px/1 var(--sans);letter-spacing:.04em;color:#38465f;padding:7px 11px;border-radius:999px;background:#f3f5f9;border:1px solid #e4e8f0}
+#expertise .skgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
+#expertise .skg{border-top:0!important;padding:4px clamp(16px,1.8vw,26px) 6px!important;border-left:1px solid var(--line)}
+#expertise .skg:first-child{border-left:0;padding-left:0!important}
+.sk-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid #e6d7b6;background:rgba(255,255,255,.7);margin-bottom:18px;transition:transform .6s cubic-bezier(.16,1,.3,1),border-color .4s}
+.sk-ic svg,.rc-ic svg{width:20px;height:20px;fill:none;stroke:#a07c3c;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.skg:hover .sk-ic{transform:translateY(-2px);border-color:#bf9a55}
+#expertise .skg h3{margin-bottom:10px}
+#expertise .skg small{display:block;margin-top:14px}
+.rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
+.rc{overflow:hidden}
+.rc-y{position:absolute;right:-6px;bottom:-22px;font:italic 400 110px/1 var(--serif);color:rgba(191,154,85,.09);pointer-events:none;letter-spacing:-.02em}
+.rc-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #e6d7b6;background:rgba(255,255,255,.8);margin-bottom:18px}
+.rc-d{text-align:left;margin-bottom:8px}
+.rc p{position:relative}
+@media (max-width:1100px){#expertise .skgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 0!important}#expertise .skg:nth-child(3){border-left:0;padding-left:0!important}}
+@media (max-width:1024px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-feat{grid-template-columns:minmax(0,1fr)}.wk-facts{border-left:0;padding-left:0;border-top:1px solid #e4e8f0;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.wk-facts div:nth-last-child(2){border-bottom:0}.wk:last-child{grid-column:1/-1}.rc-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.wk-grid{grid-template-columns:minmax(0,1fr)}.wk:last-child{grid-column:auto}.wk-facts{grid-template-columns:minmax(0,1fr)}.wk-facts div:nth-last-child(2){border-bottom:1px solid #edf0f5}#expertise .skgrid{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}#expertise .skg{border-left:0;padding:0!important}.wk-n{font-size:30px}.rc-y{font-size:90px}}
+@media (prefers-reduced-motion:reduce){.wk,.rc,.wk:before,.rc:before,.sk-ic{transition:none}.wk:hover,.rc:hover{transform:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1603,11 +1649,39 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 <section class="row" id="work">
   <div class="wrap">
     <div class="label"><span class="lk">Projects</span><b>Selected work</b></div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Dec 2025 – Jul 2026</div><div><h3>Sense Series: Lab-Scale IoT Sensor Network</h3><p>With Prof. Anupama Kowli, IIT Bombay. A family of MQTT sensing devices for temperature, humidity, air quality and energy on ESP32, ESP8266 and Raspberry Pi, with InfluxDB, Grafana, secure OTA updates and round-the-clock device health monitoring.</p></div></div>
-      <div class="item"><div class="k">Oct 2023 – Jun 2025</div><div><h3>Standalone Van der Pauw &amp; Hall Measurement System</h3><p>Final-year major project (Integrated M.Sc.) with Prof. Vipul Kheraj, SVNIT Surat. Fully automated characterization with linear actuators, permanent magnets, a touchscreen interface and a Wi-Fi access point that lets users download results by QR code.</p><div class="note">0.19% coefficient of variation&nbsp;· Shapiro–Wilk p = 0.973</div></div></div>
-      <div class="item"><div class="k">Sep 2024</div><div><h3>In-Situ Optical Monitoring of Nucleation</h3><p>With Prof. Vipul Kheraj, SVNIT Surat. A dual-photodiode laser transmission setup with a custom LabVIEW instrument for real-time, non-invasive tracking of nucleation kinetics in saturated NaCl–ethanol systems.</p></div></div>
-      <div class="item"><div class="k">Dec 2023</div><div><h3>Autonomous Lane-Following RC Car</h3><p>SVNIT Surat. A smartphone camera streams the road to OpenCV for real-time lane detection, and ESP32 firmware steers the car: a low-cost driver-assistance proof of concept.</p></div></div>
+    <div class="wk-grid reveal">
+      <article class="wk wk-feat">
+        <div class="wk-main">
+          <div class="wk-top"><span class="wk-n">01</span><span class="wk-d">Dec 2025 – Jul 2026</span></div>
+          <h3>Sense Series: Lab-Scale IoT Sensor Network</h3>
+          <p>With Prof. Anupama Kowli, IIT Bombay. A family of MQTT sensing devices for temperature, humidity, air quality and energy on ESP32, ESP8266 and Raspberry Pi, with InfluxDB, Grafana, secure OTA updates and round-the-clock device health monitoring.</p>
+        </div>
+        <dl class="wk-facts">
+          <div><dt>Measures</dt><dd>Temperature, humidity, air quality, energy</dd></div>
+          <div><dt>Hardware</dt><dd>ESP32, ESP8266, Raspberry Pi</dd></div>
+          <div><dt>Data</dt><dd>MQTT, InfluxDB, Grafana</dd></div>
+          <div><dt>Operations</dt><dd>Secure OTA updates, round-the-clock health monitoring</dd></div>
+        </dl>
+      </article>
+      <article class="wk">
+        <div class="wk-top"><span class="wk-n">02</span><span class="wk-d">Oct 2023 – Jun 2025</span></div>
+        <h3>Standalone Van der Pauw &amp; Hall Measurement System</h3>
+        <p>Final-year major project (Integrated M.Sc.) with Prof. Vipul Kheraj, SVNIT Surat. Fully automated characterization with linear actuators, permanent magnets, a touchscreen interface and a Wi-Fi access point that lets users download results by QR code.</p>
+        <div class="wk-stat"><b>0.19%</b><span>coefficient of variation<br>Shapiro–Wilk p = 0.973</span></div>
+      </article>
+      <article class="wk">
+        <div class="wk-top"><span class="wk-n">03</span><span class="wk-d">Sep 2024</span></div>
+        <h3>In-Situ Optical Monitoring of Nucleation</h3>
+        <p>With Prof. Vipul Kheraj, SVNIT Surat. A dual-photodiode laser transmission setup with a custom LabVIEW instrument for real-time, non-invasive tracking of nucleation kinetics in saturated NaCl–ethanol systems.</p>
+        <ul class="wk-tags"><li>Laser transmission</li><li>Photodiodes</li><li>LabVIEW</li></ul>
+      </article>
+      <article class="wk">
+        <div class="wk-top"><span class="wk-n">04</span><span class="wk-d">Dec 2023</span></div>
+        <h3>Autonomous Lane-Following RC Car</h3>
+        <p>SVNIT Surat. A smartphone camera streams the road to OpenCV for real-time lane detection, and ESP32 firmware steers the car: a low-cost driver-assistance proof of concept.</p>
+        <ul class="wk-tags"><li>OpenCV</li><li>ESP32</li><li>Computer vision</li></ul>
+      </article>
+    </div>
     </div>
   </div>
 </section>
@@ -1616,10 +1690,10 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <div class="wrap">
     <div class="label"><span class="lk">Core areas</span><b>Expertise</b></div>
     <div class="skgrid reveal">
-      <div class="skg"><h3>Instrumentation</h3><p>Automated systems for electrical characterization of materials, from Van der Pauw resistivity and Hall effect to lock-in and source-measure techniques, built for high repeatability.</p><small>SR830 lock-in, Keithley SourceMeter, NI&nbsp;VirtualBench, LabVIEW</small></div>
-      <div class="skg"><h3>Embedded sensing</h3><p>Firmware and hardware for multi-node sensor networks: high-resolution ADC front-ends, sensor interfacing, wireless telemetry and secure over-the-air updates.</p><small>ESP32, ESP8266, Raspberry Pi, MQTT, LoRa, C/C++</small></div>
-      <div class="skg"><h3>Data systems</h3><p>End-to-end pipelines from sensor to dashboard: time-series storage, live visualisation and device-health monitoring on self-hosted Linux servers.</p><small>Python, InfluxDB, Grafana, MySQL, Ubuntu Linux</small></div>
-      <div class="skg"><h3>Thin-film devices</h3><p>Fabrication and testing of perovskite solar cells, from spin and slot-die coating in inert atmosphere to optical, structural and device-level characterization.</p><small>UV–Vis, photoluminescence, XRD, <span class="nw">solar simulator I–V</span>, SCAPS</small></div>
+      <div class="skg"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/><path d="M4 20h16"/></svg></span><h3>Instrumentation</h3><p>Automated systems for electrical characterization of materials, from Van der Pauw resistivity and Hall effect to lock-in and source-measure techniques, built for high repeatability.</p><small>SR830 lock-in, Keithley SourceMeter, NI&nbsp;VirtualBench, LabVIEW</small></div>
+      <div class="skg"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><h3>Embedded sensing</h3><p>Firmware and hardware for multi-node sensor networks: high-resolution ADC front-ends, sensor interfacing, wireless telemetry and secure over-the-air updates.</p><small>ESP32, ESP8266, Raspberry Pi, MQTT, LoRa, C/C++</small></div>
+      <div class="skg"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg></span><h3>Data systems</h3><p>End-to-end pipelines from sensor to dashboard: time-series storage, live visualisation and device-health monitoring on self-hosted Linux servers.</p><small>Python, InfluxDB, Grafana, MySQL, Ubuntu Linux</small></div>
+      <div class="skg"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 16l9 4 9-4"/></svg></span><h3>Thin-film devices</h3><p>Fabrication and testing of perovskite solar cells, from spin and slot-die coating in inert atmosphere to optical, structural and device-level characterization.</p><small>UV–Vis, photoluminescence, XRD, <span class="nw">solar simulator I–V</span>, SCAPS</small></div>
     </div>
   </div>
 </section>
@@ -1627,10 +1701,11 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 <section class="row" id="recognition">
   <div class="wrap">
     <div class="label"><span class="lk">Awards &amp; grants</span><b>Recognition</b></div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Nov 2026</div><div><h3>Indian Patent Granted</h3><p>Patent No. 609298, for the standalone electrical characterization system.</p></div></div>
-      <div class="item"><div class="k">Apr 2025</div><div><h3>Best Project Recognition</h3><p>Research &amp; Innovation Conclave 2025, organized by the Research &amp; Innovation Affairs Council, SVNIT Surat. Presented during a panel with industry leaders.</p></div></div>
-      <div class="item"><div class="k">Oct 2023</div><div><h3><span class="inr">₹</span>1.3 Lakh Research Grant</h3><p>ASHINE, SVNIT Surat, under the Government of Gujarat’s Student Startup and Innovation Policy (SSIP 2.0), IGNITION 3.0.</p></div></div>
+    <div class="rc-grid reveal">
+      <article class="rc"><span class="rc-y" aria-hidden="true">2026</span><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14.5L7.5 21l4.5-2.4 4.5 2.4L15 14.5"/></svg></span><div class="rc-d">Nov 2026</div><h3>Indian Patent Granted</h3><p>Patent No. 609298, for the standalone electrical characterization system.</p></article>
+      <article class="rc"><span class="rc-y" aria-hidden="true">2025</span><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg></span><div class="rc-d">Apr 2025</div><h3>Best Project Recognition</h3><p>Research &amp; Innovation Conclave 2025, organized by the Research &amp; Innovation Affairs Council, SVNIT Surat. Presented during a panel with industry leaders.</p></article>
+      <article class="rc"><span class="rc-y" aria-hidden="true">2023</span><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.2 5.5.8-4 3.9 1 5.6L12 15.8 7 18.5l1-5.6-4-3.9 5.5-.8z"/></svg></span><div class="rc-d">Oct 2023</div><h3><span class="inr">₹</span>1.3 Lakh Research Grant</h3><p>ASHINE, SVNIT Surat, under the Government of Gujarat’s Student Startup and Innovation Policy (SSIP 2.0), IGNITION 3.0.</p></article>
+    </div>
     </div>
   </div>
 </section>
