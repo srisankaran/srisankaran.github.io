@@ -1834,6 +1834,18 @@ canvas.bgm{opacity:.3}
 /* selected work: quiet frame (hairline, no gold) */
 .pj-frame:after,.pj-art-m:after{background:none!important;padding:0!important;-webkit-mask:none!important;mask:none!important;box-shadow:inset 0 0 0 1px rgba(16,33,63,.09)!important}
 .pj-frame,.pj-art-m{box-shadow:0 1px 2px rgba(16,33,63,.04),0 30px 60px -38px rgba(16,33,63,.26)!important}
+
+/* ===== Selected work, phones and tablets: each drawing belongs clearly to its own project and fills its frame ===== */
+@media (max-width:1024px){
+.pj-list .pj-item{padding-bottom:clamp(40px,7vw,60px)!important;margin-bottom:clamp(56px,10vw,92px)!important}
+.pj-art-m{aspect-ratio:auto!important;margin:0 0 22px!important;padding:clamp(16px,4.5vw,32px)!important}
+.pj-art-m .pj-art{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;max-height:460px;margin:0 auto}
+}
+@media (min-width:700px) and (max-width:1024px){
+.pj-list .pj-item{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(28px,4.4vw,52px);align-items:start}
+.pj-list .pj-item>.pj-art-m{grid-column:1;grid-row:1/span 12;margin:0!important;align-self:start}
+.pj-list .pj-item>*:not(.pj-art-m){grid-column:2;min-width:0}
+}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2681,6 +2693,11 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
  root.addEventListener('focusin',()=>paused=true);root.addEventListener('focusout',()=>paused=false);
  if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)t0=performance.now()-(parseFloat(tabs[cur].style.getPropertyValue('--exp'))||0)*D},{threshold:.35}).observe(root);else vis=true;
  show(0);if(!rm)raf=requestAnimationFrame(tick)})();
+</script>
+<script>
+/* Selected work (phones/tablets): trim each drawing's empty margins so it fills its frame */
+(()=>{const fit=()=>{document.querySelectorAll('.pj-art-m svg.pj-art').forEach(sv=>{if(sv.dataset.fit||!sv.getBoundingClientRect().width)return;try{const g=sv.getBBox();if(!g.width)return;const p=14;sv.setAttribute('viewBox',[g.x-p,g.y-p,g.width+2*p,g.height+2*p].map(v=>v.toFixed(1)).join(' '));sv.dataset.fit=1}catch(e){}})};
+addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,400)})();
 </script>
 </body>
 
