@@ -1792,6 +1792,28 @@ canvas.bgm{opacity:.3}
 .pj-art .pjl text.vm{font:500 12px var(--serif);letter-spacing:0;fill:#e2c480}
 .pj-art.on .d:nth-child(7n){transition-delay:.48s}.pj-art.on .d:nth-child(11n){transition-delay:.6s}
 @media (prefers-reduced-motion:reduce){.pj-art .d.dashq{transition:none}}
+/* white-and-gold drawing board */
+.pj-frame,.pj-art-m{color:#9a8460!important;background:radial-gradient(520px 380px at 85% 0%,rgba(226,196,128,.09),transparent 62%),linear-gradient(165deg,#ffffff 0%,#fdfcfa 65%,#faf8f3 100%)!important;
+  box-shadow:0 1px 0 #fff inset,0 34px 70px -38px rgba(90,70,30,.32),0 10px 24px -18px rgba(16,33,63,.18)!important}
+.pj-frame:after{box-shadow:inset 0 0 0 1px rgba(191,154,85,.45),inset 0 0 0 6px rgba(255,255,255,.6),inset 0 0 0 7px rgba(191,154,85,.16)!important}
+.pj-art-m{box-shadow:inset 0 0 0 1px rgba(191,154,85,.45),0 24px 50px -30px rgba(90,70,30,.3)!important}
+.pj-frame:before,.pj-art-m:before{background-image:linear-gradient(rgba(150,130,95,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(150,130,95,.075) 1px,transparent 1px),
+    linear-gradient(rgba(150,130,95,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(150,130,95,.03) 1px,transparent 1px)!important}
+.pj-count{color:#10213f!important}.pj-count i{color:#a07c3c!important}.pj-cap{color:#a07c3c!important}
+.pj-frame .pj-reg{filter:saturate(1.1) brightness(.8)}
+.pj-frame .pj-ruler{background:repeating-linear-gradient(90deg,rgba(130,110,80,.45) 0 1px,transparent 1px 12px) left bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,rgba(176,136,60,.9) 0 1px,transparent 1px 60px) left bottom/100% 7px no-repeat!important}
+.pj-art .g,.pj-art .pulse{stroke:#b8862e!important}
+.pj-art .d{stroke-width:1.15}
+.pj-art .d.fine{opacity:.75}
+.pj-art .d.grid{opacity:.3}
+.pj-art .pjl text{fill:#7d6d55!important}
+.pj-art .pjl text.nm{fill:#8f8070!important}
+.pj-art .pjl text.lbg,.pj-art .pjl text.lbg2,.pj-art .pjl text.bl,.pj-art .pjl text.vm{fill:#a8792a!important}
+.pj-art .pjl text.eq{fill:#3a3326!important}
+.pj-art .pjl text.tier{font:500 8px var(--sans);letter-spacing:.2em;text-transform:uppercase;fill:#10213f!important;text-anchor:start}
+.pj-art .xt path{fill:#b8862e!important}
+.pj-art .bf{stroke:rgba(150,124,80,.45)!important}
+.pj-art.on .fillq,.pj-art.on .lane{fill:rgba(201,162,79,.10)!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1852,79 +1874,61 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
         <div class="pj-frame"><span class="pj-reg"></span><span class="pj-ruler"></span>
           <div class="pj-top"><span class="pj-count"><span class="pj-cur"><b>01</b></span><i>/ 04</i></span><span class="pj-cap">Sense Series</span></div>
           <svg class="pj-art on" data-i="0" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="d" pathLength="1" d="M136 135h128q6 0 6 6v108q0 6-6 6h-128q-6 0-6-6v-108q0-6 6-6z"/>
-<path class="d fine dashq" pathLength="1" d="M140 139h120v112h-120z"/>
-<circle class="d fine" pathLength="1" cx="140" cy="145" r="3.2"/>
-<circle class="d fine" pathLength="1" cx="260" cy="145" r="3.2"/>
-<circle class="d fine" pathLength="1" cx="140" cy="245" r="3.2"/>
-<circle class="d fine" pathLength="1" cx="260" cy="245" r="3.2"/>
-<path class="d g" pathLength="1" d="M236 139v-4M236 135v-14h7v9h7v-9h7v9h7v-9h7v13"/>
-<path class="d fine" pathLength="1" d="M148 146h6v6h-6zM157 146h6v6h-6zM166 146h6v6h-6zM175 146h6v6h-6zM184 146h6v6h-6zM193 146h6v6h-6zM202 146h6v6h-6zM211 146h6v6h-6zM220 146h6v6h-6z"/>
-<path class="d" pathLength="1" d="M176 170h48v48h-48z"/>
-<path class="d fine" pathLength="1" d="M182.0 170v-6M188.0 170v-6M194.0 170v-6M200.0 170v-6M206.0 170v-6M212.0 170v-6M218.0 170v-6M224 176.0h6M224 182.0h6M224 188.0h6M224 194.0h6M224 200.0h6M224 206.0h6M224 212.0h6M182.0 218v6M188.0 218v6M194.0 218v6M200.0 218v6M206.0 218v6M212.0 218v6M218.0 218v6M176 176.0h-6M176 182.0h-6M176 188.0h-6M176 194.0h-6M176 200.0h-6M176 206.0h-6M176 212.0h-6"/>
-<path class="d" pathLength="1" d="M181 175h0"/>
-<circle class="d g" pathLength="1" cx="182" cy="176" r="1.6"/>
-<path class="d fine dashq" pathLength="1" d="M188 182h24v24h-24z"/>
-<path class="d fine" pathLength="1" d="M150 222h14v8h-14zM157 218v4M157 230v4"/>
-<path class="d fine" pathLength="1" d="M236 226h3v8h-3zM244 226h3v8h-3zM236 240h3v8h-3z"/>
-<path class="d" pathLength="1" d="M186 255h28v9h-28z"/>
-<path class="d fine" pathLength="1" d="M190 259h20"/>
-<path class="d fine g" pathLength="1" d="M176 182H162L152 172V160M176 206H160L150 216M224 182H240L248 174V160M224 206H252L258 212V226M196 218V240L200 244V255M204 218V236L210 242H222"/>
-<circle class="d fine" pathLength="1" cx="152" cy="160" r="2"/>
-<circle class="d fine" pathLength="1" cx="248" cy="160" r="2"/>
-<circle class="d fine" pathLength="1" cx="258" cy="226" r="2"/>
-<circle class="d fine" pathLength="1" cx="222" cy="242" r="2"/>
-<circle class="d fine" pathLength="1" cx="150" cy="216" r="2"/>
-<circle class="d" pathLength="1" cx="70" cy="112" r="21"/>
-<circle class="d fine dashq" pathLength="1" cx="70" cy="112" r="26"/>
-<circle class="d" pathLength="1" cx="330" cy="112" r="21"/>
-<circle class="d fine dashq" pathLength="1" cx="330" cy="112" r="26"/>
-<circle class="d" pathLength="1" cx="330" cy="292" r="21"/>
-<circle class="d fine dashq" pathLength="1" cx="330" cy="292" r="26"/>
-<circle class="d" pathLength="1" cx="70" cy="292" r="21"/>
-<circle class="d fine dashq" pathLength="1" cx="70" cy="292" r="26"/>
-<path class="d" pathLength="1" d="M70 100v14M70 114a5 5 0 1 0 .1 0"/>
-<path class="d fine" pathLength="1" d="M66 102h-3M66 106h-3M66 110h-3"/>
-<path class="d" pathLength="1" d="M330 99c-7 9-10 14-10 18a10 10 0 0 0 20 0c0-4-3-9-10-18z"/>
-<path class="d fine g" pathLength="1" d="M324 118a6 6 0 0 0 5 5"/>
-<path class="d" pathLength="1" d="M320 288c3-3 6 3 9 0s6 3 9 0M320 296c3-3 6 3 9 0s6 3 9 0"/>
-<circle class="d g" pathLength="1" cx="325" cy="281" r="1.8"/>
-<circle class="d g" pathLength="1" cx="334" cy="279" r="1.2"/>
-<circle class="d g" pathLength="1" cx="338" cy="303" r="1.6"/>
-<path class="d" pathLength="1" d="M74 278l-10 17h9l-5 15 12-19h-9z"/>
-<path class="d flow" pathLength="1" d="M70 138V178L86 194H130"/>
-<path class="d flow" pathLength="1" d="M330 138V178L314 194H270"/>
-<path class="d flow" pathLength="1" d="M330 266V232L314 216H270"/>
-<path class="d flow" pathLength="1" d="M70 266V232L86 216H130"/>
-<circle class="d g" pathLength="1" cx="130" cy="194" r="2.2"/>
-<circle class="d g" pathLength="1" cx="130" cy="216" r="2.2"/>
-<circle class="d g" pathLength="1" cx="270" cy="194" r="2.2"/>
-<circle class="d g" pathLength="1" cx="270" cy="216" r="2.2"/>
-<path class="g pulse" pathLength="1" d="M266 104a18 18 0 0 1 26 0M259 95a30 30 0 0 1 40 0M252 86a42 42 0 0 1 54 0"/>
-<path class="d fine" pathLength="1" d="M130 278H179.2M220.8 278H270"/>
-<path class="d fine g" pathLength="1" d="M127 281l6-6M267 281l6-6"/>
-<path class="d fine" pathLength="1" d="M130 258V282M270 258V282"/>
-<path class="d fine" pathLength="1" d="M116 135V188.0M116 202.0V255"/>
-<path class="d fine g" pathLength="1" d="M113 138l6-6M113 258l6-6"/>
-<path class="d fine" pathLength="1" d="M126 135H120M126 255H120"/>
-<circle class="d g" pathLength="1" cx="296" cy="146" r="7"/>
-<path class="d fine g" pathLength="1" d="M289.6 143.2L254 128"/>
-<circle class="d g" pathLength="1" cx="254" cy="128" r="1.4"/>
-<circle class="d g" pathLength="1" cx="104" cy="248" r="7"/>
-<path class="d fine g" pathLength="1" d="M110.3 245.0L150 226"/>
-<circle class="d g" pathLength="1" cx="150" cy="226" r="1.4"/>
-<circle class="d g" pathLength="1" cx="296" cy="252" r="7"/>
-<path class="d fine g" pathLength="1" d="M289.0 252.7L214 260"/>
-<circle class="d g" pathLength="1" cx="214" cy="260" r="1.4"/>
-<path class="d" pathLength="1" d="M140 306V366H300"/>
-<path class="d fine grid" pathLength="1" d="M140 346.0H300M140 326.0H300M140 306.0H300"/>
-<path class="d fine" pathLength="1" d="M140.0 366v3M156.0 366v3M172.0 366v3M188.0 366v3M204.0 366v3M220.0 366v3M236.0 366v3M252.0 366v3M268.0 366v3M284.0 366v3M300.0 366v3M140 366.0h-3M140 346.0h-3M140 326.0h-3M140 306.0h-3"/>
-<path class="d g" pathLength="1" d="M140 350L156 344L172 347L188 334L204 338L220 324L236 330L252 318L268 322L284 312L300 316"/>
-<path class="d fine dashq" pathLength="1" d="M140 358L160 356L180 357L200 352L220 354L240 349L260 351L280 347L300 348"/>
-<circle class="d g" pathLength="1" cx="172" cy="347" r="1.8"/>
-<circle class="d g" pathLength="1" cx="220" cy="324" r="1.8"/>
-<circle class="d g" pathLength="1" cx="268" cy="322" r="1.8"/>
-</g><g class="pjl"><text x="200.0" y="280.5" class="nm">52.0 mm</text><text x="116" y="197.5" class="nm" transform="rotate(-90 116 195.0)">40.0</text><text x="296" y="148.6" class="nm bl">1</text><text x="104" y="250.6" class="nm bl">2</text><text x="296" y="254.6" class="nm bl">3</text><text x="70" y="74">Temperature</text><text x="330" y="74">Humidity</text><text x="70" y="336">Energy</text><text x="330" y="336">Air quality</text><text x="220" y="386">Live telemetry · MQTT</text><text x="200" y="196" class="nm lbg2">ESP32</text></g></svg>
+<path class="d fine grid" pathLength="1" d="M92 132H372M92 204H372M92 256H372M92 316H372"/>
+<path class="d fine" pathLength="1" d="M92 74V388"/>
+<path class="d fine g" pathLength="1" d="M89 103h6"/>
+<path class="d fine g" pathLength="1" d="M89 168h6"/>
+<path class="d fine g" pathLength="1" d="M89 230h6"/>
+<path class="d fine g" pathLength="1" d="M89 286h6"/>
+<path class="d fine g" pathLength="1" d="M89 352h6"/>
+<circle class="d" pathLength="1" cx="132" cy="100" r="13"/>
+<circle class="d" pathLength="1" cx="196" cy="100" r="13"/>
+<circle class="d" pathLength="1" cx="260" cy="100" r="13"/>
+<circle class="d" pathLength="1" cx="324" cy="100" r="13"/>
+<path class="d" pathLength="1" d="M132 92v9M132 101a3.5 3.5 0 1 0 .1 0"/>
+<path class="d" pathLength="1" d="M196 91c-5 6-7 9-7 12a7 7 0 0 0 14 0c0-3-2-6-7-12z"/>
+<path class="d" pathLength="1" d="M253 98c2-2 4 2 6 0s4 2 6 0M253 104c2-2 4 2 6 0s4 2 6 0"/>
+<path class="d" pathLength="1" d="M327 90l-7 11h6l-3 10 8-12h-6z"/>
+<path class="d" pathLength="1" d="M118 146h96v44h-96z"/>
+<path class="d fine" pathLength="1" d="M126 146v-4M134 146v-4M142 146v-4M150 146v-4M158 146v-4M166 146v-4M174 146v-4M182 146v-4M190 146v-4M198 146v-4M206 146v-4"/>
+<path class="d fine" pathLength="1" d="M134 156h22v22h-22z"/>
+<path class="d fine grid" pathLength="1" d="M166 158h36M166 166h28"/>
+<path class="d" pathLength="1" d="M244 146h96v44h-96z"/>
+<path class="d fine" pathLength="1" d="M252 156h16v16h-16zM274 156h16v16h-16zM296 156h36v8h-36zM296 168h36v8h-36z"/>
+<path class="d flow" pathLength="1" d="M132 113V146M196 113V128H180V146M260 113V128H276V146M324 113V146"/>
+<path class="d fillq" pathLength="1" d="M118 220h222q8 0 8 8v0q0 8-8 8h-222q-8 0-8-8v0q0-8 8-8z"/>
+<path class="d flow" pathLength="1" d="M166 190V220M292 190V220"/>
+<path class="d fine g" pathLength="1" d="M163 214l3 5 3-5"/>
+<circle class="d g" pathLength="1" cx="166" cy="220" r="2"/>
+<path class="d fine g" pathLength="1" d="M289 214l3 5 3-5"/>
+<circle class="d g" pathLength="1" cx="292" cy="220" r="2"/>
+<path class="d" pathLength="1" d="M140 272a28 7 0 0 0 56 0a28 7 0 0 0-56 0v28a28 7 0 0 0 56 0v-28"/>
+<path class="d fine" pathLength="1" d="M140 286a28 7 0 0 0 56 0"/>
+<path class="d flow" pathLength="1" d="M168 236V265"/>
+<path class="d" pathLength="1" d="M244 268h96v36h-96z"/>
+<path class="d g" pathLength="1" d="M252 288h18l6-12 8 22 7-16 5 6h36"/>
+<path class="d flow" pathLength="1" d="M292 236V268"/>
+<path class="d g dashq" pathLength="1" d="M340 286H366V168H340"/>
+<path class="d fine g" pathLength="1" d="M346 165l-6 3 6 3"/>
+<path class="d" pathLength="1" d="M118 330h222v50h-222z"/>
+<path class="d fine" pathLength="1" d="M118 338h222"/>
+<circle class="d fine" pathLength="1" cx="124" cy="334" r="1.2"/>
+<circle class="d fine" pathLength="1" cx="129" cy="334" r="1.2"/>
+<circle class="d fine" pathLength="1" cx="134" cy="334" r="1.2"/>
+<path class="d fine" pathLength="1" d="M126 372h86M126 372V344"/>
+<path class="d g" pathLength="1" d="M126 366l12-6 12 3 12-10 12 4 12-8 12 2 12-6"/>
+<path class="d" pathLength="1" d="M226 372a22 22 0 0 1 44 0"/>
+<path class="d g" pathLength="1" d="M248 372l12-14"/>
+<path class="d g" pathLength="1" d="M282 372v-10M292 372v-18M302 372v-13M312 372v-22M322 372v-16M332 372v-9"/>
+<path class="d flow" pathLength="1" d="M168 312V330"/>
+<path class="d fine g" pathLength="1" d="M168 326l-3-5h6z"/>
+<circle class="d g" pathLength="1" cx="372" cy="100" r="7"/>
+<path class="d fine g" pathLength="1" d="M365.0 100.0L336 100"/>
+<circle class="d g" pathLength="1" cx="336" cy="100" r="1.4"/>
+<circle class="d g" pathLength="1" cx="372" cy="330" r="7"/>
+<path class="d fine g" pathLength="1" d="M365.6 332.8L340 344"/>
+<circle class="d g" pathLength="1" cx="340" cy="344" r="1.4"/>
+</g><g class="pjl"><text x="22" y="102.0" class="ls tier">Sense</text><text x="22" y="113.0" class="nm ls bl">L1</text><text x="22" y="167.0" class="ls tier">Edge</text><text x="22" y="178.0" class="nm ls bl">L2</text><text x="22" y="229.0" class="ls tier">Transport</text><text x="22" y="240.0" class="nm ls bl">L3</text><text x="22" y="285.0" class="ls tier">Store</text><text x="22" y="296.0" class="nm ls bl">L4</text><text x="22" y="351.0" class="ls tier">Present</text><text x="22" y="362.0" class="nm ls bl">L5</text><text x="132" y="83" class="nm">Temp</text><text x="196" y="83" class="nm">Humidity</text><text x="260" y="83" class="nm">Air quality</text><text x="324" y="83" class="nm">Energy</text><text x="186" y="185" class="nm">ESP32 nodes</text><text x="292" y="186" class="nm">Raspberry Pi gateway</text><text x="229" y="231" class="nm lbg2">MQTT broker · TLS</text><text x="203" y="292" class="nm ls">InfluxDB</text><text x="292" y="316" class="nm">Health · OTA</text><text x="374" y="230" class="nm bl" transform="rotate(90 374 230)">Secure OTA updates</text><text x="372" y="102.6" class="nm bl">1</text><text x="372" y="332.6" class="nm bl">2</text><text x="229" y="397" class="nm">Grafana · round-the-clock monitoring</text></g></svg>
           <svg class="pj-art" data-i="1" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path class="d fillq" pathLength="1" d="M200 158a54 54 0 1 1 0 108a54 54 0 1 1 0 -108"/>
 <path class="d" pathLength="1" d="M214.1 226.1L238.2 250.2M185.9 226.1L161.8 250.2M185.9 197.9L161.8 173.8M214.1 197.9L238.2 173.8"/>
