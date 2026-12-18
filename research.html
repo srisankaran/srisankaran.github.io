@@ -54,7 +54,7 @@ Z.dispose=()=>{const z=Z.page;z.dead=true;z.l.forEach(([t,ty,w,o])=>{try{oR.call
 <link rel="shortcut icon" href="/favicon.ico?v=6">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=6">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/research.html#webpage","url":"https://srisankaran.com/research.html","name":"Research | Sri Sankaran, IIT Bombay","description":"Selected research work, core expertise and recognition of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: instrumentation, embedded sensing and experimental systems.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/research.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-06T10:15:00+05:30","hasPart":{"@id":"https://srisankaran.com/#patent-609298"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/research.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://srisankaran.com/research.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630},{"@type":"CreativeWork","@id":"https://srisankaran.com/#patent-609298","name":"Standalone Van der Pauw resistivity and Hall effect measurement system","alternateName":"Indian Patent No. 609298","creator":{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"},"url":"https://srisankaran.com/files/Patent_609298.pdf"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/research.html#webpage","url":"https://srisankaran.com/research.html","name":"Research | Sri Sankaran, IIT Bombay","description":"Selected research work, core expertise and recognition of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: instrumentation, embedded sensing and experimental systems.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/research.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-19T02:25:00+05:30","hasPart":{"@id":"https://srisankaran.com/#patent-609298"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/research.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://srisankaran.com/research.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630},{"@type":"CreativeWork","@id":"https://srisankaran.com/#patent-609298","name":"Standalone Van der Pauw resistivity and Hall effect measurement system","alternateName":"Indian Patent No. 609298","creator":{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"},"url":"https://srisankaran.com/files/Patent_609298.pdf"}]}</script>
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/images/brand-ss.png?v=1" as="image" type="image/png">
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1699,6 +1699,68 @@ canvas.bgm{opacity:.3}
 #expertise .skg,#expertise .skg:nth-child(2n){border-color:#e6ebf2!important}
 #expertise .skgrid{background-image:linear-gradient(90deg,#d9c9a3,#d9c9a3)!important}
 .sk-ic svg{stroke:#a07c3c!important}
+/* ===== Expertise: editorial showcase (Dec 2026) ===== */
+#expertise.xex .wrap{display:block!important}
+#expertise.xex .label{margin-bottom:clamp(36px,4.4vw,56px)}
+.ex{--xn:#10213f;--xs:#4a5974;--xg:#a07c3c;--xgl:#bf9a55;--xgh:#e2c480;--xm:#56688a;--xe:cubic-bezier(.16,1,.3,1);
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:stretch}
+.ex-nav{display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(16,33,63,.08)}
+.ex-t{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;
+  padding:clamp(20px,2.2vw,28px) 0;border-bottom:1px solid rgba(16,33,63,.08);-webkit-tap-highlight-color:transparent}
+.ex-n{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;color:#9aa5b8;transition:color .6s var(--xe)}
+.ex-w{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(30px,3.3vw,48px);line-height:1.04;letter-spacing:-.012em;
+  color:rgba(16,33,63,.3);transition:color .7s var(--xe),transform .9s var(--xe);transform-origin:left center;display:inline-block}
+.ex-t:hover .ex-w{color:rgba(16,33,63,.62)}
+.ex-t[aria-selected="true"] .ex-w{color:var(--xn);transform:translateX(10px)}
+.ex-t[aria-selected="true"] .ex-n{color:var(--xg)}
+.ex-t:focus-visible{outline:2px solid #1f5fae;outline-offset:4px;border-radius:4px}
+.ex-bar{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--xg),var(--xgh));transform:scaleX(0);transform-origin:left center}
+.ex-t[aria-selected="true"] .ex-bar{transform:scaleX(var(--exp,1))}
+.ex-stage{position:relative;display:grid;border-radius:20px;min-height:100%;
+  background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.62));
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid rgba(16,33,63,.075);overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(16,33,63,.04),0 34px 70px -36px rgba(16,33,63,.3)}
+.ex-stage:before{content:"";position:absolute;left:clamp(30px,3.6vw,52px);top:0;width:44px;height:1px;background:linear-gradient(90deg,var(--xgl),rgba(191,154,85,0))}
+.ex-stage:after{content:"";position:absolute;right:-18%;top:-30%;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(226,196,128,.16),rgba(226,196,128,0))}
+.ex-p{grid-area:1/1;position:relative;z-index:1;padding:clamp(34px,3.8vw,54px) clamp(30px,3.6vw,52px) clamp(36px,4vw,56px);
+  opacity:0;visibility:hidden;transition:opacity .5s var(--xe),visibility 0s .5s}
+.ex-p.on{opacity:1;visibility:visible;transition:opacity .7s var(--xe) .08s,visibility 0s}
+.ex-p>*{transform:translateY(12px);transition:transform .9s var(--xe)}
+.ex-p.on>*{transform:none}
+.ex-p.on>*:nth-child(3){transition-delay:.06s}.ex-p.on>*:nth-child(4),.ex-p.on>*:nth-child(5){transition-delay:.12s}
+.ex-top{display:flex;align-items:center;justify-content:space-between}
+.ex-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1px solid rgba(191,154,85,.4);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.7),inset 0 0 0 7px rgba(191,154,85,.16)}
+.ex-ic svg{width:30px;height:30px;fill:none;stroke:var(--xg);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.ex-ic svg *{stroke-dasharray:90;stroke-dashoffset:90;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1) .15s}
+.ex-p.on .ex-ic svg *{stroke-dashoffset:0}
+.ex-ct{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;color:var(--xn);letter-spacing:.02em;font-variant-numeric:lining-nums}
+.ex-ct i{font-style:normal;color:var(--xgl);margin:0 .3em}
+.ex-p h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ex-d{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(22px,1.95vw,27px);line-height:1.45;color:var(--xn);margin-top:clamp(26px,3vw,38px);text-wrap:pretty}
+.ex-k{font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--xm);margin-top:clamp(26px,3vw,36px);display:flex;align-items:center;gap:12px}
+.ex-k:after{content:"";flex:1;height:1px;background:rgba(16,33,63,.08)}
+.ex-tools{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ex-tools li{font:400 13.5px/1.3 Inter,system-ui,sans-serif;color:#24365a;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(16,33,63,.1)}
+@media (max-width:900px){
+  .ex{grid-template-columns:minmax(0,1fr);gap:22px}
+  .ex-nav{display:none}
+  .ex-stage{display:flex;flex-direction:column;gap:18px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;border-radius:0}
+  .ex-stage:before,.ex-stage:after{display:none}
+  .ex-p{opacity:1!important;visibility:visible!important;border-radius:18px;padding:28px 24px 30px;
+    background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.64));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border:1px solid rgba(16,33,63,.075);box-shadow:inset 0 1px 0 #fff,0 26px 50px -30px rgba(16,33,63,.24)}
+  .ex-p>*{transform:none!important}
+  .ex-p .ex-ic svg *{stroke-dashoffset:0}
+  .ex-ic{width:52px;height:52px}.ex-ic svg{width:24px;height:24px}
+  .ex-p h3{position:static;width:auto;height:auto;clip:auto;white-space:normal;font:400 32px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--xn);margin-top:20px}
+  .ex-d{font-size:20px;margin-top:12px}
+}
+@media (max-width:480px){.ex-d{font-size:19px}.ex-tools li{font-size:13px;padding:7px 12px}.ex-p h3{font-size:29px}}
+@media (prefers-reduced-motion:reduce){.ex-p,.ex-p>*,.ex-w,.ex-ic svg *{transition:none!important}.ex-ic svg *{stroke-dashoffset:0!important}}
+@media print{.ex-nav{display:none}.ex-stage{display:block;box-shadow:none}.ex-p{opacity:1!important;visibility:visible!important;break-inside:avoid}.ex-p h3{position:static;width:auto;height:auto;clip:auto}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1832,14 +1894,12 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   </div>
 </section>
 <!-- SKILLS -->
-<section class="row skills" id="expertise">
+<section class="row xex" id="expertise">
   <div class="wrap">
     <div class="label"><span class="lk">Core areas</span><b>Expertise</b></div>
-    <div class="skgrid reveal">
-      <div class="skg"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/><path d="M4 20h16"/></svg></span><h3>Instrumentation</h3><p>Automated systems for electrical characterization of materials, from Van der Pauw resistivity and Hall effect to lock-in and source-measure techniques, built for high repeatability.</p><small>SR830 lock-in, Keithley SourceMeter, NI&nbsp;VirtualBench, LabVIEW</small></div>
-      <div class="skg"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><h3>Embedded sensing</h3><p>Firmware and hardware for multi-node sensor networks: high-resolution ADC front-ends, sensor interfacing, wireless telemetry and secure over-the-air updates.</p><small>ESP32, ESP8266, Raspberry Pi, MQTT, LoRa, C/C++</small></div>
-      <div class="skg"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg></span><h3>Data systems</h3><p>End-to-end pipelines from sensor to dashboard: time-series storage, live visualisation and device-health monitoring on self-hosted Linux servers.</p><small>Python, InfluxDB, Grafana, MySQL, Ubuntu Linux</small></div>
-      <div class="skg"><span class="sk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 16l9 4 9-4"/></svg></span><h3>Thin-film devices</h3><p>Fabrication and testing of perovskite solar cells, from spin and slot-die coating in inert atmosphere to optical, structural and device-level characterization.</p><small>UV–Vis, photoluminescence, XRD, <span class="nw">solar simulator I–V</span>, SCAPS</small></div>
+    <div class="ex">
+      <div class="ex-nav" role="tablist" aria-label="Areas of expertise"><button class="ex-t" role="tab" id="ex-t1" aria-controls="ex-p1" aria-selected="true" tabindex="0"><span class="ex-n">01</span><span class="ex-w">Instrumentation</span><span class="ex-bar" aria-hidden="true"></span></button><button class="ex-t" role="tab" id="ex-t2" aria-controls="ex-p2" aria-selected="false" tabindex="-1"><span class="ex-n">02</span><span class="ex-w">Embedded sensing</span><span class="ex-bar" aria-hidden="true"></span></button><button class="ex-t" role="tab" id="ex-t3" aria-controls="ex-p3" aria-selected="false" tabindex="-1"><span class="ex-n">03</span><span class="ex-w">Data systems</span><span class="ex-bar" aria-hidden="true"></span></button><button class="ex-t" role="tab" id="ex-t4" aria-controls="ex-p4" aria-selected="false" tabindex="-1"><span class="ex-n">04</span><span class="ex-w">Thin-film devices</span><span class="ex-bar" aria-hidden="true"></span></button></div>
+      <div class="ex-stage"><div class="ex-p on" role="tabpanel" id="ex-p1" aria-labelledby="ex-t1"><div class="ex-top"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/><path d="M4 20h16"/></svg></span><span class="ex-ct">01<i>/</i>04</span></div><h3>Instrumentation</h3><p class="ex-d">Automated systems for electrical characterization of materials, from Van der Pauw resistivity and Hall effect to lock-in and source-measure techniques, built for high repeatability.</p><p class="ex-k">Tools &amp; methods</p><ul class="ex-tools"><li>SR830 lock-in</li><li>Keithley SourceMeter</li><li>NI&nbsp;VirtualBench</li><li>LabVIEW</li></ul></div><div class="ex-p" role="tabpanel" id="ex-p2" aria-labelledby="ex-t2"><div class="ex-top"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="ex-ct">02<i>/</i>04</span></div><h3>Embedded sensing</h3><p class="ex-d">Firmware and hardware for multi-node sensor networks: high-resolution ADC front-ends, sensor interfacing, wireless telemetry and secure over-the-air updates.</p><p class="ex-k">Tools &amp; methods</p><ul class="ex-tools"><li>ESP32</li><li>ESP8266</li><li>Raspberry Pi</li><li>MQTT</li><li>LoRa</li><li>C/C++</li></ul></div><div class="ex-p" role="tabpanel" id="ex-p3" aria-labelledby="ex-t3"><div class="ex-top"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg></span><span class="ex-ct">03<i>/</i>04</span></div><h3>Data systems</h3><p class="ex-d">End-to-end pipelines from sensor to dashboard: time-series storage, live visualisation and device-health monitoring on self-hosted Linux servers.</p><p class="ex-k">Tools &amp; methods</p><ul class="ex-tools"><li>Python</li><li>InfluxDB</li><li>Grafana</li><li>MySQL</li><li>Ubuntu Linux</li></ul></div><div class="ex-p" role="tabpanel" id="ex-p4" aria-labelledby="ex-t4"><div class="ex-top"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 16l9 4 9-4"/></svg></span><span class="ex-ct">04<i>/</i>04</span></div><h3>Thin-film devices</h3><p class="ex-d">Fabrication and testing of perovskite solar cells, from spin and slot-die coating in inert atmosphere to optical, structural and device-level characterization.</p><p class="ex-k">Tools &amp; methods</p><ul class="ex-tools"><li>UV–Vis</li><li>Photoluminescence</li><li>XRD</li><li>Solar simulator I–V</li><li>SCAPS</li></ul></div></div>
     </div>
   </div>
 </section>
@@ -2400,6 +2460,21 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
   addEventListener('scroll',onScroll,{passive:true});onScroll()}
  const watch=el=>{if(!el)return;if(!('IntersectionObserver' in window)){el.classList.add('inview');return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('inview');o.disconnect()}}),{threshold:.25});o.observe(el)};
  watch(document.getElementById('expertise'));watch(document.getElementById('recognition'))}
+</script>
+<script>
+/* expertise showcase: tabs that cycle slowly while on screen; pause on hover, focus or after a click */
+(()=>{const root=document.querySelector('.ex');if(!root)return;
+ const tabs=[...root.querySelectorAll('.ex-t')],pans=[...root.querySelectorAll('.ex-p')];let cur=0,t0=0,raf=0,paused=false,stopped=false,vis=false;
+ const D=6500,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const show=(i,focus)=>{cur=(i+tabs.length)%tabs.length;tabs.forEach((t,k)=>{const on=k===cur;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.style.setProperty('--exp',on&&!stopped&&!rm?0:1)});
+   pans.forEach((p,k)=>p.classList.toggle('on',k===cur));if(focus)tabs[cur].focus();t0=performance.now()};
+ const tick=now=>{raf=requestAnimationFrame(tick);if(paused||stopped||!vis||rm)return;const k=Math.min(1,(now-t0)/D);tabs[cur].style.setProperty('--exp',k.toFixed(4));if(k>=1)show(cur+1)};
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>{stopped=true;show(i)});t.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){stopped=true;show(i)}})});
+ root.querySelector('.ex-nav').addEventListener('keydown',e=>{const m={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(m){e.preventDefault();stopped=true;show(cur+m,true)}else if(e.key==='Home'){e.preventDefault();stopped=true;show(0,true)}else if(e.key==='End'){e.preventDefault();stopped=true;show(tabs.length-1,true)}});
+ root.addEventListener('mouseenter',()=>paused=true);root.addEventListener('mouseleave',()=>paused=false);
+ root.addEventListener('focusin',()=>paused=true);root.addEventListener('focusout',()=>paused=false);
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)t0=performance.now()-(parseFloat(tabs[cur].style.getPropertyValue('--exp'))||0)*D},{threshold:.35}).observe(root);else vis=true;
+ show(0);if(!rm)raf=requestAnimationFrame(tick)})();
 </script>
 </body>
 
