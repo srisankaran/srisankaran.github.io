@@ -1622,6 +1622,35 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 .ed-c .ed-inst{font-size:14px;font-weight:400;color:var(--xs);margin-top:8px}
 .ed-meta{font:500 10.5px/1.5 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7d8aa3;margin-top:auto;padding-top:14px}
 
+
+/* --- Training: single glass ledger --- */
+.tl{position:relative;border-radius:18px;padding:8px clamp(10px,1.4vw,16px);
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.64));
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid rgba(16,33,63,.075);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(16,33,63,.04),0 26px 50px -30px rgba(16,33,63,.24)}
+.tl:before{content:"";position:absolute;left:clamp(30px,3.4vw,44px);top:0;width:38px;height:1px;background:linear-gradient(90deg,var(--xgl),rgba(191,154,85,0))}
+.tl-r{position:relative;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center;
+  padding:30px clamp(18px,2.2vw,30px);border-radius:12px;transition:background .7s var(--xe)}
+.tl-r+.tl-r:after{content:"";position:absolute;top:0;left:clamp(18px,2.2vw,30px);right:clamp(18px,2.2vw,30px);height:1px;background:rgba(16,33,63,.075)}
+.tl-r:before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--xgh),var(--xg));
+  transform:scaleY(0);transition:transform .8s var(--xe)}
+@media (hover:hover){.tl-r:hover{background:rgba(255,255,255,.75)}.tl-r:hover:before{transform:scaleY(1)}
+  .tl-r:hover .tl-kind{border-color:rgba(191,154,85,.5);color:#24365a}}
+.tl-when{display:flex;flex-direction:column;gap:8px}
+.tl-yr{font-family:var(--serif);font-weight:400;font-size:clamp(40px,3.6vw,50px);line-height:.9;color:var(--xn);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.tl-mo{font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--xm)}
+.tl-body h3{font-size:clamp(21px,1.9vw,25px);line-height:1.25;text-wrap:balance}
+.tl-by{font:400 14.5px/1.55 Inter,system-ui,sans-serif;color:var(--xs);margin-top:7px}
+.tl-kind{justify-self:end;white-space:nowrap;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7d8aa3;
+  padding:8px 13px 7px;border:1px solid rgba(16,33,63,.12);border-radius:999px;background:rgba(255,255,255,.6);transition:border-color .6s var(--xe),color .6s var(--xe)}
+@media (max-width:900px){.tl-r{grid-template-columns:minmax(0,120px) minmax(0,1fr)}.tl-kind{grid-column:2;justify-self:start;margin-top:-6px}}
+@media (max-width:560px){
+  .tl-r{grid-template-columns:minmax(0,1fr);gap:12px;padding:26px 18px}
+  .tl-when{flex-direction:row;align-items:baseline;gap:12px}.tl-yr{font-size:36px}
+  .tl-kind{grid-column:1;margin-top:2px}
+}
+@media (prefers-reduced-motion:reduce){.tl-r,.tl-r:before,.tl-kind{transition:none!important}}
+@media print{.tl{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}.tl-r{break-inside:avoid}}
 /* responsive */
 @media (max-width:1024px){.xp{--wc:160px;--sc:48px}}
 @media (max-width:900px){
@@ -1784,13 +1813,25 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   </div>
 </section>
 <!-- TRAINING -->
-<section class="row" id="training">
+<section class="row xs" id="training">
   <div class="wrap">
     <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div></div>
-      <div class="item"><div class="k">Jan 2024</div><div><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p>Ministry of Education GIAN scheme</p></div></div>
-      <div class="item"><div class="k">Sep 2023</div><div><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p>Short-term course sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></div></div>
+    <div class="tl">
+      <article class="tl-r">
+        <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">December</span></div>
+        <div class="tl-body"><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="tl-by">Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div>
+        <span class="tl-kind">Winter School</span>
+      </article>
+      <article class="tl-r">
+        <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">January</span></div>
+        <div class="tl-body"><h3>Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="tl-by">Ministry of Education GIAN scheme</p></div>
+        <span class="tl-kind">GIAN Course</span>
+      </article>
+      <article class="tl-r">
+        <div class="tl-when"><span class="tl-yr">2023</span><span class="tl-mo">September</span></div>
+        <div class="tl-body"><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tl-by">Sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></div>
+        <span class="tl-kind">Short-term Course</span>
+      </article>
     </div>
   </div>
 </section>
