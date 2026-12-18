@@ -54,7 +54,7 @@ Z.dispose=()=>{const z=Z.page;z.dead=true;z.l.forEach(([t,ty,w,o])=>{try{oR.call
 <link rel="shortcut icon" href="/favicon.ico?v=6">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=6">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://srisankaran.com/experience.html#webpage","url":"https://srisankaran.com/experience.html","name":"Experience | Sri Sankaran, IIT Bombay","description":"Research positions, education and training of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, across IIT Bombay, IIT Kharagpur, HBCSE-TIFR and SVNIT Surat.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/experience.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-06T10:15:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/experience.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Experience","item":"https://srisankaran.com/experience.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://srisankaran.com/experience.html#webpage","url":"https://srisankaran.com/experience.html","name":"Experience | Sri Sankaran, IIT Bombay","description":"Research positions, education and training of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, across IIT Bombay, IIT Kharagpur, HBCSE-TIFR and SVNIT Surat.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/experience.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-19T02:10:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/experience.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Experience","item":"https://srisankaran.com/experience.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/images/brand-ss.png?v=1" as="image" type="image/png">
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1551,6 +1551,132 @@ canvas.bgm{opacity:.3}
 
 /* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
 *,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
+/* ===== Experience, Education, Training: premium layout (Dec 2026) ===== */
+section.row.xs .wrap{display:block!important}
+section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
+.xs{--xn:#10213f;--xs:#4a5974;--xg:#a07c3c;--xgl:#bf9a55;--xgh:#e2c480;--xm:#56688a;--xe:cubic-bezier(.16,1,.3,1)}
+.xs h3{font-family:var(--serif);font-weight:500;color:var(--xn);letter-spacing:-.003em}
+.xs .xcard,.xp-card,.ed-hero,.ed-c,.tr-c{position:relative;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.64));
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid rgba(16,33,63,.075);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(16,33,63,.04),0 26px 50px -30px rgba(16,33,63,.24);
+  transition:transform .8s var(--xe),box-shadow .8s var(--xe),border-color .8s var(--xe)}
+@media (hover:hover){
+  .xp-card:hover,.ed-hero:hover,.ed-c:hover,.tr-c:hover{transform:translateY(-4px);border-color:rgba(191,154,85,.32);
+    box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(16,33,63,.05),0 36px 64px -30px rgba(16,33,63,.32)}}
+
+/* --- Experience: timeline --- */
+.xp{position:relative;--wc:200px;--sc:56px}
+.xp-rail{position:absolute;top:10px;bottom:10px;left:calc(var(--wc) + var(--sc)/2);width:1px;transform:translateX(-.5px);
+  background:linear-gradient(180deg,rgba(16,33,63,0),rgba(16,33,63,.13) 6%,rgba(16,33,63,.13) 94%,rgba(16,33,63,0))}
+.xp-rail i{position:absolute;left:0;top:0;width:1px;height:calc(var(--xpp,0) * 100%);
+  background:linear-gradient(180deg,rgba(191,154,85,0),var(--xgl) 40px,var(--xgl));box-shadow:0 0 8px rgba(226,196,128,.55)}
+.xp-rail i:after{content:"";position:absolute;left:50%;bottom:-3px;width:5px;height:5px;border-radius:50%;transform:translateX(-50%);
+  background:var(--xgh);box-shadow:0 0 10px 2px rgba(226,196,128,.7);opacity:calc(var(--xpp,0) * 40 - .2)}
+.xp-i{position:relative;display:grid;grid-template-columns:var(--wc) var(--sc) minmax(0,1fr);align-items:start}
+.xp-i+.xp-i{margin-top:clamp(26px,3vw,38px)}
+.xp-when{padding-top:34px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.xp-date{font:600 12px/1.3 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--xm);white-space:nowrap}
+.xp-tag{font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7d8aa3;
+  padding:6px 10px 5px;border:1px solid rgba(16,33,63,.12);border-radius:999px;background:rgba(255,255,255,.55)}
+.xp-node{justify-self:center;margin-top:36px;width:11px;height:11px;transform:rotate(45deg);position:relative;z-index:1;
+  background:#fff;border:1px solid var(--xgl);box-shadow:0 0 0 5px rgba(255,255,255,.85),0 0 0 6px rgba(191,154,85,.18);
+  transition:background .6s var(--xe),box-shadow .6s var(--xe)}
+.xp-i.lit .xp-node{background:linear-gradient(135deg,var(--xgh),var(--xg));box-shadow:0 0 0 5px rgba(255,255,255,.9),0 0 0 6px rgba(191,154,85,.4),0 0 16px 2px rgba(226,196,128,.55)}
+.xp-card{padding:30px clamp(24px,3vw,38px) 32px}
+.xp-card:before{content:"";position:absolute;left:clamp(24px,3vw,38px);top:0;height:1px;width:38px;
+  background:linear-gradient(90deg,var(--xgl),rgba(191,154,85,0));transition:width 1.1s var(--xe)}
+@media (hover:hover){.xp-i:hover .xp-card:before{width:calc(100% - 2*clamp(24px,3vw,38px))}}
+.xp-card h3{font-size:clamp(24px,2.1vw,29px);line-height:1.2}
+.xp-sep{color:var(--xgl);margin:0 .12em}
+.xp-org{font:500 14.5px/1.5 Inter,system-ui,sans-serif;color:#24365a;margin-top:8px;letter-spacing:.005em}
+.xp-sup{font-family:var(--serif);font-style:italic;font-size:16.5px;color:#6a7892;margin-top:3px}
+.xp-d{font-size:15.5px;line-height:1.78;color:var(--xs);margin-top:16px;padding-top:16px;border-top:1px solid rgba(16,33,63,.07);max-width:68ch}
+
+/* --- Education --- */
+.ed-hero{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);overflow:hidden}
+.ed-hero:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--xgh),var(--xg) 55%,rgba(160,124,60,.2))}
+.ed-yr{padding:40px 32px 36px 40px;border-right:1px solid rgba(16,33,63,.07);display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(180deg,rgba(16,33,63,.018),rgba(16,33,63,0))}
+.ed-num{font-family:var(--serif);font-weight:400;color:var(--xn);font-size:clamp(52px,5vw,72px);line-height:.9;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.ed-to{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--xm)}
+.ed-body{padding:38px clamp(26px,3.4vw,46px) 40px}
+.ed-now{display:inline-flex;align-items:center;gap:9px;font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#1f5fae;
+  padding:7px 12px 6px 10px;border-radius:999px;background:rgba(31,95,174,.06);border:1px solid rgba(31,95,174,.16)}
+.ed-now i{width:6px;height:6px;border-radius:50%;background:#1f5fae;box-shadow:0 0 0 0 rgba(31,95,174,.45);animation:edp 2.4s var(--xe) infinite}
+@keyframes edp{0%{box-shadow:0 0 0 0 rgba(31,95,174,.45)}70%,100%{box-shadow:0 0 0 8px rgba(31,95,174,0)}}
+.ed-hero h3{font-size:clamp(28px,2.7vw,36px);line-height:1.15;margin-top:16px}
+.ed-inst{font:500 14.5px/1.5 Inter,system-ui,sans-serif;color:#24365a;margin-top:8px}
+.ed-ck{font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--xm);margin-top:26px;display:flex;align-items:center;gap:12px}
+.ed-ck:after{content:"";flex:1;height:1px;background:rgba(16,33,63,.08)}
+.ed-chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ed-chips li{font:400 13.5px/1.3 Inter,system-ui,sans-serif;color:#24365a;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.8);
+  border:1px solid rgba(16,33,63,.1);box-shadow:0 1px 0 rgba(255,255,255,.9) inset;transition:border-color .5s var(--xe),transform .5s var(--xe)}
+@media (hover:hover){.ed-chips li:hover{border-color:rgba(191,154,85,.55);transform:translateY(-1px)}}
+.ed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.ed-c{padding:30px 28px 30px;display:flex;flex-direction:column}
+.ed-c .ed-num{font-size:44px}
+.ed-c .ed-num:after{content:"";display:block;width:24px;height:1px;background:var(--xgl);margin:18px 0 16px}
+.ed-c h3{font-size:21px;line-height:1.25}
+.ed-c .ed-inst{font-size:14px;font-weight:400;color:var(--xs);margin-top:8px}
+.ed-meta{font:500 10.5px/1.5 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7d8aa3;margin-top:auto;padding-top:14px}
+
+/* --- Training: certificate cards --- */
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tr-c{padding:40px 30px 34px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.tr-c:after{content:"";position:absolute;inset:7px;border-radius:12px;border:1px solid rgba(191,154,85,.24);pointer-events:none;transition:border-color .8s var(--xe),inset .8s var(--xe)}
+@media (hover:hover){.tr-c:hover:after{border-color:rgba(191,154,85,.5);inset:9px}}
+.tr-orn{display:flex;align-items:center;gap:10px}
+.tr-orn:before,.tr-orn:after{content:"";width:28px;height:1px;background:linear-gradient(90deg,rgba(191,154,85,0),var(--xgl))}
+.tr-orn:after{transform:scaleX(-1)}
+.tr-orn i{width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,var(--xgh),var(--xg));animation:trw 5s ease-in-out infinite}
+.tr-c:nth-child(2) .tr-orn i{animation-delay:-1.6s}.tr-c:nth-child(3) .tr-orn i{animation-delay:-3.2s}
+@keyframes trw{0%,100%{box-shadow:0 0 0 rgba(226,196,128,0)}50%{box-shadow:0 0 10px 2px rgba(226,196,128,.65)}}
+.tr-date{font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--xm);margin-top:20px}
+.tr-c h3{font-size:21px;line-height:1.3;margin-top:14px;text-wrap:balance}
+.tr-by{font-size:14px;line-height:1.6;color:var(--xs);margin-top:auto;padding-top:18px;text-wrap:balance}
+.tr-c h3+.tr-by{margin-top:auto}
+
+/* responsive */
+@media (max-width:1024px){.xp{--wc:160px;--sc:48px}}
+@media (max-width:900px){
+  .ed-grid,.tr{grid-template-columns:minmax(0,1fr)}
+  .ed-c{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:22px;align-items:start}
+  .ed-c .ed-num{grid-row:1/4;font-size:40px}.ed-c .ed-num:after{margin:14px 0 0}
+  .ed-c .ed-meta{margin-top:0}
+  .tr-c{padding:34px 28px 30px}
+}
+@media (max-width:760px){
+  .xp{--sc:30px}
+  .xp-rail{left:15px}
+  .xp-i{grid-template-columns:30px minmax(0,1fr)}
+  .xp-when{grid-column:2;grid-row:1;text-align:left;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;padding:0 0 12px 6px}
+  .xp-node{grid-column:1;grid-row:1;margin-top:3px}
+  .xp-card{grid-column:2;grid-row:2;padding:24px 22px 26px}
+  .xp-card:before{left:22px}
+  .ed-hero{grid-template-columns:minmax(0,1fr)}
+  .ed-yr{flex-direction:row;align-items:baseline;gap:14px;padding:28px 24px 18px 28px;border-right:0;border-bottom:1px solid rgba(16,33,63,.07)}
+  .ed-num{font-size:48px}
+  .ed-body{padding:22px 24px 30px 28px}
+}
+@media (max-width:480px){
+  .xp-d{font-size:15px;line-height:1.72}
+  .xp-card h3{font-size:23px}
+  .ed-hero h3{font-size:27px}
+  .ed-c{grid-template-columns:72px minmax(0,1fr);padding:24px 22px;column-gap:16px}
+  .ed-c .ed-num{font-size:34px}
+  .ed-chips li{font-size:13px;padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ed-now i,.tr-orn i{animation:none}
+  .xp-card,.ed-hero,.ed-c,.tr-c,.xp-card:before,.tr-c:after,.ed-chips li,.xp-node{transition:none!important}
+  .xp-rail i{height:100%!important}
+}
+@media print{
+  .xp-card,.ed-hero,.ed-c,.tr-c{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;break-inside:avoid}
+  .xp-rail i{height:100%!important}
+}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1603,37 +1729,85 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 
 <main id="main">
 <!-- EXPERIENCE -->
-<section class="row" id="experience">
+<section class="row xs" id="experience">
   <div class="wrap">
     <div class="label"><span class="lk">Research</span><b>Experience</b></div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Dec 2025 – Jul 2026<span class="kind">Internship</span></div><div><h3>Project Staff · BayLab</h3><p class="org">Department of Electrical Engineering, IIT Bombay</p><p class="sup">Research under Prof. Anupama Kowli</p><p>Contributed to the development of a distributed experimental infrastructure for thermal comfort research and analysis. Focused on embedded hardware development, firmware architecture, sensor integration, equipment monitoring and control, and supervisory automation. Integrating distributed sensing and control systems with centralized data acquisition, experimental workflow management, and energy analytics.</p></div></div>
-      <div class="item"><div class="k">Sep – Nov 2025<span class="kind">Internship</span></div><div><h3>Research Associate</h3><p class="org">Indian Institute of Technology Kharagpur</p><p>Worked on Edge AI and Embedded AI systems for real-time sensing, intelligent decision-making, and autonomous applications. Implemented TinyML models on resource-constrained embedded platforms, exploring neural network optimization techniques such as quantization and pruning. Worked with multimodal sensor fusion, edge computer vision, and RTOS-based inference pipelines, with an emphasis on energy-efficient deployment and hardware-software co-design.</p></div></div>
-      <div class="item"><div class="k">Jun – Aug 2025<span class="kind">Internship</span></div><div><h3>Research Assistant</h3><p class="org">Ultracold Atoms and Molecules Laboratory, HBCSE, TIFR</p><p>Developed and integrated custom scientific instrumentation for precision atomic, molecular, and optical physics experiments. Worked on laboratory electronic systems, including lock-in amplifiers, low-noise analog front-ends, PID controllers, precision sources, and data acquisition modules. Gained hands-on experience in PCB design, analog and mixed-signal integration, LabVIEW-based automation, embedded systems, digital signal processing, instrumentation debugging, calibration, and system validation.</p></div></div>
-      <div class="item"><div class="k">2022 – 2025</div><div><h3>Undergraduate Research Assistant</h3><p class="org">Optoelectronic Materials and Devices Laboratory, SVNIT Surat</p><p class="sup">Research under Prof. Vipul Kheraj</p><p>Worked on the fabrication, characterization, and testing of lead-based and lead-free (Bi, Sb) perovskite solar cells. Developed and assisted in integrating ESP32-based automated measurement systems for laboratory experiments, with a focus on measurement automation, electronic instrumentation, and experimental data acquisition.</p></div></div>
+    <div class="xp">
+      <span class="xp-rail" aria-hidden="true"><i></i></span>
+      <article class="xp-i">
+        <div class="xp-when"><span class="xp-date">Dec 2025 – Jul 2026</span><span class="xp-tag">Internship</span></div>
+        <span class="xp-node" aria-hidden="true"></span>
+        <div class="xp-card">
+          <h3>Project Staff <span class="xp-sep">·</span> BayLab</h3>
+          <p class="xp-org">Department of Electrical Engineering, IIT Bombay</p>
+          <p class="xp-sup">Research under Prof. Anupama Kowli</p>
+          <p class="xp-d">Contributed to the development of a distributed experimental infrastructure for thermal comfort research and analysis. Focused on embedded hardware development, firmware architecture, sensor integration, equipment monitoring and control, and supervisory automation. Integrating distributed sensing and control systems with centralized data acquisition, experimental workflow management, and energy analytics.</p>
+        </div>
+      </article>
+      <article class="xp-i">
+        <div class="xp-when"><span class="xp-date">Sep – Nov 2025</span><span class="xp-tag">Internship</span></div>
+        <span class="xp-node" aria-hidden="true"></span>
+        <div class="xp-card">
+          <h3>Research Associate</h3>
+          <p class="xp-org">Indian Institute of Technology Kharagpur</p>
+          <p class="xp-d">Worked on Edge AI and Embedded AI systems for real-time sensing, intelligent decision-making, and autonomous applications. Implemented TinyML models on resource-constrained embedded platforms, exploring neural network optimization techniques such as quantization and pruning. Worked with multimodal sensor fusion, edge computer vision, and RTOS-based inference pipelines, with an emphasis on energy-efficient deployment and hardware-software co-design.</p>
+        </div>
+      </article>
+      <article class="xp-i">
+        <div class="xp-when"><span class="xp-date">Jun – Aug 2025</span><span class="xp-tag">Internship</span></div>
+        <span class="xp-node" aria-hidden="true"></span>
+        <div class="xp-card">
+          <h3>Research Assistant</h3>
+          <p class="xp-org">Ultracold Atoms and Molecules Laboratory, HBCSE, TIFR</p>
+          <p class="xp-d">Developed and integrated custom scientific instrumentation for precision atomic, molecular, and optical physics experiments. Worked on laboratory electronic systems, including lock-in amplifiers, low-noise analog front-ends, PID controllers, precision sources, and data acquisition modules. Gained hands-on experience in PCB design, analog and mixed-signal integration, LabVIEW-based automation, embedded systems, digital signal processing, instrumentation debugging, calibration, and system validation.</p>
+        </div>
+      </article>
+      <article class="xp-i">
+        <div class="xp-when"><span class="xp-date">2022 – 2025</span></div>
+        <span class="xp-node" aria-hidden="true"></span>
+        <div class="xp-card">
+          <h3>Undergraduate Research Assistant</h3>
+          <p class="xp-org">Optoelectronic Materials and Devices Laboratory, SVNIT Surat</p>
+          <p class="xp-sup">Research under Prof. Vipul Kheraj</p>
+          <p class="xp-d">Worked on the fabrication, characterization, and testing of lead-based and lead-free (Bi, Sb) perovskite solar cells. Developed and assisted in integrating ESP32-based automated measurement systems for laboratory experiments, with a focus on measurement automation, electronic instrumentation, and experimental data acquisition.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 <!-- EDUCATION -->
-<section class="row" id="education">
+<section class="row xs" id="education">
   <div class="wrap">
     <div class="label"><span class="lk">Degrees</span><b>Education</b></div>
-    <div class="list reveal">
-      <div class="item"><div class="k">2026 – Present</div><div><h3>PhD, Electrical Engineering</h3><p>Indian Institute of Technology Bombay, Mumbai</p><p>Coursework: Introduction to MEMS, Solid State Devices, VLSI Technologies, Sensors in Instruments, Reliability and Failure Analysis of Electronic Devices</p></div></div>
-      <div class="item"><div class="k">2025</div><div><h3>Integrated M.Sc., Physics</h3><p>Sardar Vallabhbhai National Institute of Technology, Surat</p></div></div>
-      <div class="item"><div class="k">2020</div><div><h3>Higher Secondary, Class XII (Computer Science)</h3><p>Kuriakose Elias English Medium School, Mannanam (DHSE&nbsp;Kerala)</p></div></div>
-      <div class="item"><div class="k">2018</div><div><h3>Secondary School, Class X</h3><p>Rajagiri Higher Secondary School, Kalamassery (Kerala&nbsp;State&nbsp;Board)</p></div></div>
+    <div class="ed">
+      <article class="ed-hero">
+        <div class="ed-yr"><span class="ed-num">2026</span><span class="ed-to">to present</span></div>
+        <div class="ed-body">
+          <span class="ed-now"><i aria-hidden="true"></i>In progress</span>
+          <h3>PhD, Electrical Engineering</h3>
+          <p class="ed-inst">Indian Institute of Technology Bombay, Mumbai</p>
+          <p class="ed-ck">Coursework</p>
+          <ul class="ed-chips">
+            <li>Introduction to MEMS</li><li>Solid State Devices</li><li>VLSI Technologies</li><li>Sensors in Instruments</li><li>Reliability and Failure Analysis of Electronic Devices</li>
+          </ul>
+        </div>
+      </article>
+      <div class="ed-grid">
+        <article class="ed-c"><span class="ed-num">2025</span><h3>Integrated M.Sc., Physics</h3><p class="ed-inst">Sardar Vallabhbhai National Institute of Technology, Surat</p></article>
+        <article class="ed-c"><span class="ed-num">2020</span><h3>Higher Secondary, Class&nbsp;XII</h3><p class="ed-inst">Kuriakose Elias English Medium School, Mannanam</p><p class="ed-meta">Computer Science · DHSE&nbsp;Kerala</p></article>
+        <article class="ed-c"><span class="ed-num">2018</span><h3>Secondary School, Class&nbsp;X</h3><p class="ed-inst">Rajagiri Higher Secondary School, Kalamassery</p><p class="ed-meta">Kerala State Board</p></article>
+      </div>
     </div>
   </div>
 </section>
 <!-- TRAINING -->
-<section class="row" id="training">
+<section class="row xs" id="training">
   <div class="wrap">
     <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
-    <div class="list reveal">
-      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div></div>
-      <div class="item"><div class="k">Jan 2024</div><div><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p>Ministry of Education GIAN scheme</p></div></div>
-      <div class="item"><div class="k">Sep 2023</div><div><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p>Short-term course sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></div></div>
+    <div class="tr">
+      <article class="tr-c"><span class="tr-orn" aria-hidden="true"><i></i></span><p class="tr-date">Dec 2024</p><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="tr-by">Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></article>
+      <article class="tr-c"><span class="tr-orn" aria-hidden="true"><i></i></span><p class="tr-date">Jan 2024</p><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="tr-by">Ministry of Education GIAN scheme</p></article>
+      <article class="tr-c"><span class="tr-orn" aria-hidden="true"><i></i></span><p class="tr-date">Sep 2023</p><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tr-by">Short-term course sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></article>
     </div>
   </div>
 </section>
@@ -2165,6 +2339,16 @@ const warm=()=>PAGES.forEach((k,i)=>setTimeout(()=>get(k),200*i));
 if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventListener('load',()=>setTimeout(warm,600),{once:true})}
 })();</script>
 
+<script>
+/* experience timeline: gold thread fills as the reader scrolls; diamonds light up as it passes them */
+(()=>{const xp=document.querySelector('.xp');if(!xp)return;const rail=xp.querySelector('.xp-rail'),items=[...xp.querySelectorAll('.xp-i')];
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(rm){rail.style.setProperty('--xpp',1);items.forEach(i=>i.classList.add('lit'));return}
+ let raf=0;const up=()=>{raf=0;const r=rail.getBoundingClientRect(),y=innerHeight*.62;
+   const p=Math.max(0,Math.min(1,(y-r.top)/r.height));rail.style.setProperty('--xpp',p.toFixed(4));
+   items.forEach(i=>{const n=i.querySelector('.xp-node').getBoundingClientRect();i.classList.toggle('lit',n.top+n.height/2<=r.top+p*r.height+2)})};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})();
+</script>
 </body>
 
 </html>
