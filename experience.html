@@ -1717,34 +1717,31 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 }
 /* no detached gold line above cards: a soft inner sheen instead */
 .xp-card:before,.tl:before,.ex-stage:before{content:none!important;display:none!important}
-/* education plaque: polished gold leaf with navy engraving */
+/* education plaque: white diploma with gold foil */
 #education .eq-plq{color:#10213f;
-  background:
-    linear-gradient(115deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.0) 38%,rgba(255,250,232,.55) 50%,rgba(255,255,255,0) 62%) -150% 0/60% 100% no-repeat,
-    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(120,84,20,.035) 1px 3px),
-    radial-gradient(120% 160% at 0% 0%,#fbf0cf 0%,rgba(251,240,207,0) 55%),
-    linear-gradient(135deg,#f4e3b2 0%,#e2c47e 28%,#f2dfa6 46%,#c99d4c 70%,#e5c983 88%,#d2ab5e 100%)!important;
-  box-shadow:0 2px 4px rgba(90,64,20,.12),0 40px 80px -42px rgba(120,86,24,.55),inset 0 1px 0 rgba(255,252,240,.85),inset 0 -1px 0 rgba(120,84,20,.25)!important;
-  animation:eqgl 9s cubic-bezier(.45,0,.2,1) 1.2s infinite}
-@keyframes eqgl{0%{background-position:-150% 0,0 0,0 0,0 0}38%,100%{background-position:250% 0,0 0,0 0,0 0}}
-#education .eq-plq:before{border-color:rgba(98,70,22,.42)!important}
-#education .eq-plq:after{border-color:rgba(98,70,22,.18)!important}
-#education .eq-when{color:#5a4318}
-#education .eq-when i{background:#10213f;box-shadow:0 0 0 0 rgba(16,33,63,.4);animation:eqpn 2.6s cubic-bezier(.16,1,.3,1) infinite}
-@keyframes eqpn{0%{box-shadow:0 0 0 0 rgba(16,33,63,.35)}70%,100%{box-shadow:0 0 0 9px rgba(16,33,63,0)}}
+  background:radial-gradient(90% 120% at 100% 0%,rgba(226,196,128,.14),rgba(226,196,128,0) 55%),linear-gradient(180deg,#ffffff,#fdfbf6)!important;
+  box-shadow:0 1px 2px rgba(16,33,63,.05),0 40px 80px -44px rgba(16,33,63,.32),inset 0 1px 0 #fff!important}
+#education .eq-plq:before{border-color:rgba(191,154,85,.55)!important}
+#education .eq-plq:after{border-color:rgba(191,154,85,.22)!important}
+#education .eq-when{color:#56688a}
+#education .eq-when i{background:#bf9a55}
 #education .eq-plq h3{color:#10213f!important}
-#education .eq-plq h3 em{color:#5c3f0f}
-#education .eq-inst{color:#2a3550}
-#education .eq-ck{color:#5a4318}
-#education .eq-ck:after{background:linear-gradient(90deg,rgba(90,64,20,.45),rgba(90,64,20,0))}
+#education .eq-plq h3 em{color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,#9a7330 0%,#c9a24f 22%,#f1dc9e 38%,#b8893a 52%,#a07c3c 70%,#e2c480 86%,#a07c3c 100%);background-size:220% 100%;
+  animation:eqfoil 7s ease-in-out infinite}
+@keyframes eqfoil{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+#education .eq-inst{color:#24365a;font-weight:500}
+#education .eq-ck{color:#56688a}
+#education .eq-ck:after{background:linear-gradient(90deg,rgba(191,154,85,.5),rgba(191,154,85,0))}
 #education .eq-cw{color:#10213f}
-#education .eq-cw li:before{background:#10213f}
-#education .eq-seal .r1{stroke:rgba(16,33,63,.7)}
-#education .eq-seal .r2{stroke:rgba(16,33,63,.35)}
-#education .eq-rot text{fill:#10213f}
+#education .eq-cw li:before{background:#bf9a55}
+#education .eq-seal .r1{stroke:url(#eqfoilg)}
+#education .eq-seal .r2{stroke:rgba(191,154,85,.55)}
+#education .eq-rot text{fill:url(#eqfoilg)}
 #education .eq-y{fill:#10213f}
-#education .eq-ys{fill:#5c3f0f}
-@media (prefers-reduced-motion:reduce){#education .eq-plq{animation:none}}
+#education .eq-ys{fill:#a07c3c}
+#education .eq-seal{filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+@media (prefers-reduced-motion:reduce){#education .eq-plq h3 em{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1857,7 +1854,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
           <ul class="eq-cw"><li>Introduction to MEMS</li><li>Solid State Devices</li><li>VLSI Technologies</li><li>Sensors in Instruments</li><li>Reliability and Failure Analysis of Electronic Devices</li></ul>
         </div>
         <div class="eq-seal" aria-hidden="true">
-          <svg viewBox="0 0 200 200"><defs><path id="eqc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+          <svg viewBox="0 0 200 200"><defs><linearGradient id="eqfoilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".35" stop-color="#f1dc9e"/><stop offset=".55" stop-color="#a97b2c"/><stop offset=".8" stop-color="#e2c480"/><stop offset="1" stop-color="#9a7330"/></linearGradient><path id="eqc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
             <circle cx="100" cy="100" r="96" class="r1"/><circle cx="100" cy="100" r="89" class="r2"/><circle cx="100" cy="100" r="58" class="r1"/>
             <g class="eq-rot"><text><textPath href="#eqc" startOffset="0" textLength="458" lengthAdjust="spacing">PHD RESEARCH SCHOLAR ◆ ELECTRICAL ENGINEERING ◆</textPath></text></g>
             <text x="100" y="98" class="eq-y">2026</text><text x="100" y="118" class="eq-ys">PH.D.</text></svg>
