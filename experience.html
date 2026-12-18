@@ -1689,6 +1689,8 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
   .xp-card,.ed-hero,.ed-c{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;break-inside:avoid}
   .xp-rail i{height:100%!important}
 }
+/* no detached gold line above cards: a soft inner sheen instead */
+.xp-card:before,.tl:before,.ex-stage:before{content:none!important;display:none!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');

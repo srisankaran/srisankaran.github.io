@@ -1761,6 +1761,8 @@ canvas.bgm{opacity:.3}
 @media (max-width:480px){.ex-d{font-size:19px}.ex-tools li{font-size:13px;padding:7px 12px}.ex-p h3{font-size:29px}}
 @media (prefers-reduced-motion:reduce){.ex-p,.ex-p>*,.ex-w,.ex-ic svg *{transition:none!important}.ex-ic svg *{stroke-dashoffset:0!important}}
 @media print{.ex-nav{display:none}.ex-stage{display:block;box-shadow:none}.ex-p{opacity:1!important;visibility:visible!important;break-inside:avoid}.ex-p h3{position:static;width:auto;height:auto;clip:auto}}
+/* no detached gold line above cards: a soft inner sheen instead */
+.xp-card:before,.tl:before,.ex-stage:before{content:none!important;display:none!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
