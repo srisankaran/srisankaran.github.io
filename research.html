@@ -1549,54 +1549,76 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 canvas.bgm{opacity:.3}
 .bgm{transition:opacity .45s ease}
 
-/* ===== research page: varied rhythm. Projects as cards (one featured), expertise with fine gold icons, recognition as award cards ===== */
-#work .wrap,#recognition .wrap,#expertise .wrap{grid-template-columns:minmax(0,1fr)!important;gap:clamp(26px,3vw,40px)!important}
-#work .label,#recognition .label,#expertise .label{display:block}
-#expertise .skg{border-bottom:0!important}
-.wk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
-.wk,.rc{position:relative;display:flex;flex-direction:column;padding:clamp(22px,2.2vw,30px);border-radius:18px;background:rgba(255,255,255,.74);border:1px solid #e4e8f0;box-shadow:0 1px 0 rgba(16,33,63,.03),0 22px 44px -32px rgba(16,33,63,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s cubic-bezier(.16,1,.3,1),border-color .5s ease}
-.wk:before,.rc:before{content:"";position:absolute;left:clamp(22px,2.2vw,30px);right:clamp(22px,2.2vw,30px);top:-1px;height:1px;background:linear-gradient(90deg,#bf9a55,rgba(191,154,85,0));transform:scaleX(.22);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1)}
-.wk:hover,.rc:hover{transform:translateY(-3px);border-color:#dcc9a0;box-shadow:0 1px 0 rgba(16,33,63,.03),0 30px 56px -34px rgba(16,33,63,.35)}
-.wk:hover:before,.rc:hover:before{transform:scaleX(1)}
-.wk-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
-.wk-n{font:italic 400 34px/1 var(--serif);color:#bf9a55;letter-spacing:.01em}
-.wk-d,.rc-d{font:500 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#7c879a;text-align:right}
-.wk h3,.rc h3{margin:0 0 10px;font:500 clamp(21px,1.7vw,24px)/1.2 var(--serif);color:#10213f}
-.wk p,.rc p{margin:0;font-size:14.5px;line-height:1.65;color:#4a5974}
-.wk-feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.wk-feat h3{font-size:clamp(25px,2.3vw,32px)}
-.wk-feat p{font-size:15.5px}
-.wk-facts{margin:6px 0 0;padding:0;display:grid;gap:0;border-left:1px solid #e4e8f0;padding-left:clamp(20px,3vw,40px)}
-.wk-facts div{padding:12px 0;border-bottom:1px solid #edf0f5}
-.wk-facts div:last-child{border-bottom:0}
-.wk-facts dt{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a07c3c;margin-bottom:6px}
-.wk-facts dd{margin:0;font:400 17px/1.4 var(--serif);color:#10213f}
-.wk-stat{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px}
-.wk-stat b{font:500 34px/1 var(--serif);color:#10213f;letter-spacing:-.01em}
-.wk-stat span{font-size:12px;line-height:1.45;color:#6b778a;padding-left:14px;border-left:1px solid #e1e7f0}
-.wk-tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:20px 0 0;list-style:none}
-.wk-tags li{font:500 11px/1 var(--sans);letter-spacing:.04em;color:#38465f;padding:7px 11px;border-radius:999px;background:#f3f5f9;border:1px solid #e4e8f0}
-#expertise .skgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
-#expertise .skg{border-top:0!important;padding:4px clamp(16px,1.8vw,26px) 6px!important;border-left:1px solid var(--line)}
-#expertise .skg:first-child{border-left:0;padding-left:0!important}
-.sk-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid #e6d7b6;background:rgba(255,255,255,.7);margin-bottom:18px;transition:transform .6s cubic-bezier(.16,1,.3,1),border-color .4s}
-.sk-ic svg,.rc-ic svg{width:20px;height:20px;fill:none;stroke:#a07c3c;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.skg:hover .sk-ic{transform:translateY(-2px);border-color:#bf9a55}
-#expertise .skg h3{margin-bottom:10px}
-#expertise .skg small{display:block;margin-top:14px}
-.rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
-.rc{overflow:hidden}
-.rc-y{position:absolute;right:-6px;bottom:-22px;font:italic 400 110px/1 var(--serif);color:rgba(191,154,85,.09);pointer-events:none;letter-spacing:-.02em}
-.rc-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #e6d7b6;background:rgba(255,255,255,.8);margin-bottom:18px}
-.rc-d{text-align:left;margin-bottom:8px}
-.rc p{position:relative}
-@media (max-width:1100px){#expertise .skgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 0!important}#expertise .skg:nth-child(3){border-left:0;padding-left:0!important}}
-@media (max-width:1024px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-feat{grid-template-columns:minmax(0,1fr)}.wk-facts{border-left:0;padding-left:0;border-top:1px solid #e4e8f0;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.wk-facts div:nth-last-child(2){border-bottom:0}.wk:last-child{grid-column:1/-1}.rc-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:720px){.wk-grid{grid-template-columns:minmax(0,1fr)}.wk:last-child{grid-column:auto}.wk-facts{grid-template-columns:minmax(0,1fr)}.wk-facts div:nth-last-child(2){border-bottom:1px solid #edf0f5}#expertise .skgrid{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}#expertise .skg{border-left:0;padding:0!important}.wk-n{font-size:30px}.rc-y{font-size:90px}}
-@media (prefers-reduced-motion:reduce){.wk,.rc,.wk:before,.rc:before,.sk-ic{transition:none}.wk:hover,.rc:hover{transform:none}}
 
 /* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
 *,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
+
+/* ===== research page, editorial edition ===== */
+#work .wrap,#recognition .wrap,#expertise .wrap{grid-template-columns:minmax(0,1fr)!important;gap:clamp(30px,4vw,56px)!important}
+#work .label,#recognition .label,#expertise .label{display:block}
+/* selected work: a quiet sticky index on the left keeps count while the projects read like magazine spreads */
+.pj{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.pj-rail{position:sticky;top:120px}
+.pj-count{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);color:#10213f}
+.pj-cur{position:relative;display:inline-block;overflow:hidden;height:1.02em;font-size:clamp(64px,6vw,88px);line-height:1}
+.pj-cur b{display:block;font-weight:400;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .5s ease}
+.pj-cur b.out{transform:translateY(-100%);opacity:0}
+.pj-cur b.in{transform:translateY(100%);opacity:0;transition:none}
+.pj-count i{font-style:italic;font-size:22px;color:#a07c3c}
+.pj-bar{position:relative;height:1px;margin:22px 0 26px;background:#e1e7f0}
+.pj-bar i{position:absolute;left:0;top:0;height:1px;width:25%;background:linear-gradient(90deg,#bf9a55,#e2c480);transition:width .8s cubic-bezier(.16,1,.3,1)}
+.pj-idx{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pj-idx li{font:400 15px/1.3 var(--serif);color:#9aa3b3;transition:color .5s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+.pj-idx li.on{color:#10213f;transform:translateX(6px)}
+.pj-item{position:relative;padding:0 0 clamp(44px,5vw,64px);margin-bottom:clamp(44px,5vw,64px);border-bottom:1px solid #e6ebf2}
+.pj-item:last-child{margin-bottom:0;border-bottom:0;padding-bottom:0}
+.pj-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:18px;font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7c879a}
+.pj-meta span+span:before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:#bf9a55;margin-right:22px;vertical-align:middle;transform:translateY(-1px)}
+.pj-no{display:none;font:italic 400 18px/1 var(--serif);letter-spacing:0;color:#a07c3c;text-transform:none}
+.pj-item h3{margin:0 0 18px;max-width:18ch;font:400 clamp(30px,3.2vw,46px)/1.08 var(--serif);letter-spacing:-.005em;color:#10213f}
+.pj-item>p{margin:0;max-width:62ch;font-size:16px;line-height:1.75;color:#4a5974}
+.pj-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:30px 0 0;padding:0;border-top:1px solid #e6ebf2}
+.pj-facts div{padding:16px 18px 0 0}
+.pj-facts div+div{padding-left:18px;border-left:1px solid #e6ebf2}
+.pj-facts dt{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a07c3c;margin-bottom:8px}
+.pj-facts dd{margin:0;font:400 16px/1.4 var(--serif);color:#10213f}
+.pj-stat{display:flex;align-items:center;gap:22px;margin-top:30px;padding-top:24px;border-top:1px solid #e6ebf2}
+.pj-stat b{font:400 clamp(52px,5vw,68px)/.9 var(--serif);color:#10213f;letter-spacing:-.02em}
+.pj-stat b small{font-size:.45em;margin-left:2px;color:#a07c3c}
+.pj-stat span{font:400 15px/1.45 var(--serif);color:#10213f;padding-left:22px;border-left:1px solid #e1e7f0}
+.pj-stat em{display:block;font:400 12.5px/1.6 var(--sans);font-style:normal;color:#7c879a}
+.pj-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:26px 0 0!important;font:500 11px/1 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase;color:#56637a!important}
+.pj-tags i{width:14px;height:1px;background:#bf9a55}
+/* expertise: a deep navy panel, four disciplines in a fine gold grid */
+#expertise{background:radial-gradient(900px 500px at 85% 0%,rgba(191,154,85,.14),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(48,86,160,.25),transparent 60%),linear-gradient(160deg,#13234a,#0c1730)!important;color:#e8ecf4}
+#expertise .wrap{border-top:0!important}
+#expertise .label .lk{color:#e2c480}
+#expertise .label b,#expertise .label{color:#f4efe4!important}
+#expertise .skgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-top:1px solid rgba(226,196,128,.22)}
+#expertise .skg{position:relative;border:0!important;padding:clamp(30px,3.4vw,46px) clamp(20px,3vw,44px) clamp(30px,3.4vw,46px) 0!important;border-bottom:1px solid rgba(226,196,128,.22)!important}
+#expertise .skg:nth-child(2n){padding-left:clamp(20px,3vw,44px)!important;border-left:1px solid rgba(226,196,128,.22)!important}
+#expertise .skg:hover{transform:none}
+.sk-ic{display:block;width:26px;height:26px;margin-bottom:22px;border:0;background:none}
+.sk-ic svg{width:26px;height:26px;fill:none;stroke:#e2c480;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+#expertise .skg h3{margin:0 0 12px!important;font:400 clamp(26px,2.4vw,34px)/1.1 var(--serif)!important;color:#f4efe4!important}
+#expertise .skg p{margin:0!important;max-width:46ch;font-size:15px!important;line-height:1.75!important;color:rgba(222,229,240,.78)!important}
+#expertise .skg small{display:block;margin-top:18px!important;font:500 10.5px/1.7 var(--sans)!important;letter-spacing:.14em!important;text-transform:uppercase;color:rgba(226,206,160,.82)!important}
+/* recognition: three moments along a fine gold line */
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);position:relative}
+.tl:before{content:"";position:absolute;left:0;right:0;top:calc(clamp(56px,5.4vw,76px) + 18px);height:1px;background:linear-gradient(90deg,rgba(191,154,85,0),#bf9a55 12%,#bf9a55 88%,rgba(191,154,85,0))}
+.tl-i{position:relative}
+.tl-y{display:block;font:400 clamp(56px,5.4vw,76px)/1 var(--serif);letter-spacing:-.02em;color:#10213f}
+.tl-dot{position:relative;display:block;width:11px;height:11px;margin:12px 0 24px;border-radius:50%;background:#fff;border:1px solid #bf9a55;box-shadow:0 0 0 4px rgba(191,154,85,.12)}
+.tl-dot:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#bf9a55}
+.tl-m{display:block;margin-bottom:10px;font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7c879a}
+.tl-b h3{margin:0 0 10px;font:400 clamp(22px,1.9vw,27px)/1.2 var(--serif);color:#10213f}
+.tl-b p{margin:0;max-width:36ch;font-size:15px;line-height:1.7;color:#4a5974}
+@media (max-width:1024px){.pj{grid-template-columns:minmax(0,1fr)}.pj-rail{display:none}.pj-no{display:inline}.pj-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pj-facts div:nth-child(3){padding-left:0;border-left:0}.pj-facts div:nth-child(n+3){margin-top:6px}}
+@media (max-width:760px){#expertise .skgrid{grid-template-columns:minmax(0,1fr)!important}#expertise .skg,#expertise .skg:nth-child(2n){padding:28px 0!important;border-left:0!important}
+  .tl{grid-template-columns:minmax(0,1fr);gap:34px;padding-left:28px}.tl:before{left:5px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:linear-gradient(180deg,rgba(191,154,85,0),#bf9a55 8%,#bf9a55 92%,rgba(191,154,85,0))}
+  .tl-dot{position:absolute;left:-28px;top:16px;margin:0}.tl-y{font-size:46px;margin-bottom:10px}}
+@media (max-width:520px){.pj-facts{grid-template-columns:minmax(0,1fr)}.pj-facts div,.pj-facts div+div{padding:14px 0 0;border-left:0}.pj-stat{gap:16px}.pj-stat span{padding-left:16px}}
+@media (prefers-reduced-motion:reduce){.pj-cur b,.pj-bar i,.pj-idx li{transition:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1652,38 +1674,38 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 <section class="row" id="work">
   <div class="wrap">
     <div class="label"><span class="lk">Projects</span><b>Selected work</b></div>
-    <div class="wk-grid reveal">
-      <article class="wk wk-feat">
-        <div class="wk-main">
-          <div class="wk-top"><span class="wk-n">01</span><span class="wk-d">Dec 2025 – Jul 2026</span></div>
+    <div class="pj">
+      <aside class="pj-rail" aria-hidden="true">
+        <div class="pj-count"><span class="pj-cur"><b>01</b></span><i>/ 04</i></div>
+        <div class="pj-bar"><i></i></div>
+        <ol class="pj-idx"><li class="on">Sense Series</li><li>Van der Pauw &amp; Hall</li><li>Optical nucleation</li><li>Lane-following car</li></ol>
+      </aside>
+      <div class="pj-list">
+        <article class="pj-item" data-n="01">
+          <div class="pj-meta"><span class="pj-no">01</span><span>Dec 2025 – Jul 2026</span><span>IIT Bombay</span></div>
           <h3>Sense Series: Lab-Scale IoT Sensor Network</h3>
           <p>With Prof. Anupama Kowli, IIT Bombay. A family of MQTT sensing devices for temperature, humidity, air quality and energy on ESP32, ESP8266 and Raspberry Pi, with InfluxDB, Grafana, secure OTA updates and round-the-clock device health monitoring.</p>
-        </div>
-        <dl class="wk-facts">
-          <div><dt>Measures</dt><dd>Temperature, humidity, air quality, energy</dd></div>
-          <div><dt>Hardware</dt><dd>ESP32, ESP8266, Raspberry Pi</dd></div>
-          <div><dt>Data</dt><dd>MQTT, InfluxDB, Grafana</dd></div>
-          <div><dt>Operations</dt><dd>Secure OTA updates, round-the-clock health monitoring</dd></div>
-        </dl>
-      </article>
-      <article class="wk">
-        <div class="wk-top"><span class="wk-n">02</span><span class="wk-d">Oct 2023 – Jun 2025</span></div>
-        <h3>Standalone Van der Pauw &amp; Hall Measurement System</h3>
-        <p>Final-year major project (Integrated M.Sc.) with Prof. Vipul Kheraj, SVNIT Surat. Fully automated characterization with linear actuators, permanent magnets, a touchscreen interface and a Wi-Fi access point that lets users download results by QR code.</p>
-        <div class="wk-stat"><b>0.19%</b><span>coefficient of variation<br>Shapiro–Wilk p = 0.973</span></div>
-      </article>
-      <article class="wk">
-        <div class="wk-top"><span class="wk-n">03</span><span class="wk-d">Sep 2024</span></div>
-        <h3>In-Situ Optical Monitoring of Nucleation</h3>
-        <p>With Prof. Vipul Kheraj, SVNIT Surat. A dual-photodiode laser transmission setup with a custom LabVIEW instrument for real-time, non-invasive tracking of nucleation kinetics in saturated NaCl–ethanol systems.</p>
-        <ul class="wk-tags"><li>Laser transmission</li><li>Photodiodes</li><li>LabVIEW</li></ul>
-      </article>
-      <article class="wk">
-        <div class="wk-top"><span class="wk-n">04</span><span class="wk-d">Dec 2023</span></div>
-        <h3>Autonomous Lane-Following RC Car</h3>
-        <p>SVNIT Surat. A smartphone camera streams the road to OpenCV for real-time lane detection, and ESP32 firmware steers the car: a low-cost driver-assistance proof of concept.</p>
-        <ul class="wk-tags"><li>OpenCV</li><li>ESP32</li><li>Computer vision</li></ul>
-      </article>
+          <dl class="pj-facts"><div><dt>Measures</dt><dd>Temperature, humidity, air quality, energy</dd></div><div><dt>Hardware</dt><dd>ESP32, ESP8266, Raspberry Pi</dd></div><div><dt>Data</dt><dd>MQTT, InfluxDB, Grafana</dd></div><div><dt>Operations</dt><dd>Secure OTA, round-the-clock monitoring</dd></div></dl>
+        </article>
+        <article class="pj-item" data-n="02">
+          <div class="pj-meta"><span class="pj-no">02</span><span>Oct 2023 – Jun 2025</span><span>SVNIT Surat</span></div>
+          <h3>Standalone Van der Pauw &amp; Hall Measurement System</h3>
+          <p>Final-year major project (Integrated M.Sc.) with Prof. Vipul Kheraj, SVNIT Surat. Fully automated characterization with linear actuators, permanent magnets, a touchscreen interface and a Wi-Fi access point that lets users download results by QR code.</p>
+          <div class="pj-stat"><b>0.19<small>%</small></b><span>coefficient of variation<em>Shapiro–Wilk p = 0.973</em></span></div>
+        </article>
+        <article class="pj-item" data-n="03">
+          <div class="pj-meta"><span class="pj-no">03</span><span>Sep 2024</span><span>SVNIT Surat</span></div>
+          <h3>In-Situ Optical Monitoring of Nucleation</h3>
+          <p>With Prof. Vipul Kheraj, SVNIT Surat. A dual-photodiode laser transmission setup with a custom LabVIEW instrument for real-time, non-invasive tracking of nucleation kinetics in saturated NaCl–ethanol systems.</p>
+          <p class="pj-tags">Laser transmission<i></i>Photodiodes<i></i>LabVIEW</p>
+        </article>
+        <article class="pj-item" data-n="04">
+          <div class="pj-meta"><span class="pj-no">04</span><span>Dec 2023</span><span>SVNIT Surat</span></div>
+          <h3>Autonomous Lane-Following RC Car</h3>
+          <p>SVNIT Surat. A smartphone camera streams the road to OpenCV for real-time lane detection, and ESP32 firmware steers the car: a low-cost driver-assistance proof of concept.</p>
+          <p class="pj-tags">OpenCV<i></i>ESP32<i></i>Computer vision</p>
+        </article>
+      </div>
     </div>
     </div>
   </div>
@@ -1704,11 +1726,11 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 <section class="row" id="recognition">
   <div class="wrap">
     <div class="label"><span class="lk">Awards &amp; grants</span><b>Recognition</b></div>
-    <div class="rc-grid reveal">
-      <article class="rc"><span class="rc-y" aria-hidden="true">2026</span><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14.5L7.5 21l4.5-2.4 4.5 2.4L15 14.5"/></svg></span><div class="rc-d">Nov 2026</div><h3>Indian Patent Granted</h3><p>Patent No. 609298, for the standalone electrical characterization system.</p></article>
-      <article class="rc"><span class="rc-y" aria-hidden="true">2025</span><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg></span><div class="rc-d">Apr 2025</div><h3>Best Project Recognition</h3><p>Research &amp; Innovation Conclave 2025, organized by the Research &amp; Innovation Affairs Council, SVNIT Surat. Presented during a panel with industry leaders.</p></article>
-      <article class="rc"><span class="rc-y" aria-hidden="true">2023</span><span class="rc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.2 5.5.8-4 3.9 1 5.6L12 15.8 7 18.5l1-5.6-4-3.9 5.5-.8z"/></svg></span><div class="rc-d">Oct 2023</div><h3><span class="inr">₹</span>1.3 Lakh Research Grant</h3><p>ASHINE, SVNIT Surat, under the Government of Gujarat’s Student Startup and Innovation Policy (SSIP 2.0), IGNITION 3.0.</p></article>
-    </div>
+    <ol class="tl">
+      <li class="tl-i"><span class="tl-y">2026</span><span class="tl-dot" aria-hidden="true"></span><div class="tl-b"><span class="tl-m">November</span><h3>Indian Patent Granted</h3><p>Patent No. 609298, for the standalone electrical characterization system.</p></div></li>
+      <li class="tl-i"><span class="tl-y">2025</span><span class="tl-dot" aria-hidden="true"></span><div class="tl-b"><span class="tl-m">April</span><h3>Best Project Recognition</h3><p>Research &amp; Innovation Conclave 2025, organized by the Research &amp; Innovation Affairs Council, SVNIT Surat. Presented during a panel with industry leaders.</p></div></li>
+      <li class="tl-i"><span class="tl-y">2023</span><span class="tl-dot" aria-hidden="true"></span><div class="tl-b"><span class="tl-m">October</span><h3><span class="inr">₹</span>1.3 Lakh Research Grant</h3><p>ASHINE, SVNIT Surat, under the Government of Gujarat’s Student Startup and Innovation Policy (SSIP 2.0), IGNITION 3.0.</p></div></li>
+    </ol>
     </div>
   </div>
 </section>
@@ -2240,6 +2262,16 @@ const warm=()=>PAGES.forEach((k,i)=>setTimeout(()=>get(k),200*i));
 if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventListener('load',()=>setTimeout(warm,600),{once:true})}
 })();</script>
 
+
+<script>
+/* selected work: the sticky counter follows the project you are reading */
+{const items=[...document.querySelectorAll('.pj-item')],cur=document.querySelector('.pj-cur'),bar=document.querySelector('.pj-bar i'),idx=[...document.querySelectorAll('.pj-idx li')];
+ if(items.length&&cur){let at=0;const set=n=>{if(n===at)return;at=n;cur.querySelectorAll('b.out').forEach(x=>x.remove());const old=cur.querySelector('b:not(.out)'),nb=document.createElement('b');nb.textContent=String(n+1).padStart(2,'0');nb.className='in';
+   if(old)old.classList.add('out');cur.appendChild(nb);requestAnimationFrame(()=>requestAnimationFrame(()=>nb.classList.remove('in')));setTimeout(()=>old&&old.remove(),700);
+   bar.style.width=((n+1)/items.length*100)+'%';idx.forEach((l,i)=>l.classList.toggle('on',i===n))};
+   const onScroll=()=>{const mid=innerHeight*.42;let n=0;items.forEach((it,i)=>{if(it.getBoundingClientRect().top<mid)n=i});set(n)};
+   const Zt=window.__Z;addEventListener('scroll',onScroll,{passive:true});onScroll()}}
+</script>
 </body>
 
 </html>
