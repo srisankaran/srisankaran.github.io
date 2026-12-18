@@ -2704,16 +2704,14 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   const DASH=HOME+'dashboard.html';const toDash=()=>{try{sessionStorage.setItem('ss-from-vault','1')}catch(e){}location.href=DASH};
   const AUTH=()=>import(HOME+'js/auth.js');
   const go=f.querySelector('.vlt-go'),goTxt=go.textContent;let signedIn=false;
-  new MutationObserver(async()=>{if(!V.classList.contains('show'))return;try{const A=await AUTH();if(A.configured&&await A.currentUser()){signedIn=true;msg.textContent='You are already signed in.';go.textContent='Continue'}}catch(e){}}).observe(V,{attributes:true,attributeFilter:['class']});
   f.addEventListener('submit',async e=>{e.preventDefault();if(go.disabled)return;
     const u=f.username.value.trim(),p=f.password.value;
-    if(signedIn&&!u&&!p){go.disabled=true;let ok=null;try{ok=await (await AUTH()).currentUser()}catch(e){}go.disabled=false;if(ok){toDash();return}signedIn=false;go.textContent=goTxt;msg.textContent='Please sign in again.';return}
     if(!u||!p){msg.textContent='Enter your username and password.';return}
     go.disabled=true;go.textContent='Signing in…';msg.textContent='';
     let A=null;
     try{A=await AUTH();await A.signIn(u,p);f.password.value='';msg.textContent='Welcome back.';go.textContent='Opening…';await w(450);toDash();return}
     catch(err){msg.textContent=A?A.friendlyError(err):'Sign-in failed. Please try again.';f.password.value='';f.password.focus()}
-    go.disabled=false;go.textContent=signedIn?'Continue':goTxt});
+    go.disabled=false;go.textContent=goTxt});
 }}
 </script>
 </body>
