@@ -1961,6 +1961,24 @@ html.vault-on canvas.bgm{opacity:1!important}
 .vlt-dark{position:fixed;inset:0;pointer-events:none;background:#0e0d0b;opacity:0;transition:opacity .8s cubic-bezier(.45,0,.25,1)}
 .vlt-dark.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.vlt-card.quiet{transition:opacity .3s!important;filter:none!important;transform:none!important}.vlt-dark{transition:opacity .4s}}
+
+/* sign-in card details: soft text crossfades, a gold shimmer while verifying, a gentle tremor when the password is wrong */
+.vlt-lbl{display:inline-block}
+.vlt-lbl,#vault.show .vlt-card>.vlt-msg{transition-delay:0s!important;transition:opacity .26s cubic-bezier(.4,0,.2,1),transform .3s cubic-bezier(.22,.61,.36,1),filter .26s ease}
+.vlt-lbl.tx-out,#vault.show .vlt-card>.vlt-msg.tx-out{opacity:0;transform:translateY(-5px);filter:blur(3px)}
+.vlt-lbl.tx-in,#vault.show .vlt-card>.vlt-msg.tx-in{opacity:0;transform:translateY(5px);filter:blur(3px);transition:none}
+.vlt-go.busy{cursor:progress}
+.vlt-go.busy:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,250,232,.65) 50%,transparent 70%);background-size:250% 100%;animation:vltBusy 1.25s cubic-bezier(.45,0,.25,1) infinite;pointer-events:none}
+@keyframes vltBusy{from{background-position:120% 0}to{background-position:-20% 0}}
+.vlt-go:disabled{filter:none!important;cursor:default}
+#vault.show .vlt-card.busy>.vlt-f{opacity:.55;transition:opacity .4s ease}
+
+.vlt-card input.vlt-clear{color:transparent!important;text-shadow:none;transition:color .25s ease}
+.vlt-card input{transition:color .25s ease,border-color .3s ease}
+.vlt-card.nope{animation:vltNope .55s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes vltNope{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+#vault.show .vlt-card.ok>.vlt-f{opacity:.5;transition:opacity .6s ease}
+@media (prefers-reduced-motion:reduce){.vlt-lbl,.vlt-msg{transition:none}.vlt-go.busy:before{animation:none;opacity:.4}.vlt-card.nope{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2134,7 +2152,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
     <p class="vlt-sub">Sign in to continue</p>
     <label class="vlt-f"><span>Username</span><input name="username" autocomplete="username" required></label>
     <label class="vlt-f"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
-    <button class="vlt-go" type="submit">Sign in</button>
+    <button class="vlt-go" type="submit"><span class="vlt-lbl">Sign in</span></button>
     <p class="vlt-msg" role="status" aria-live="polite"></p>
     <button class="vlt-back" type="button">← Return to site</button>
   </form>
@@ -2711,21 +2729,30 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   /* real sign-in: Firebase Authentication through js/auth.js; on success the private space opens at /dashboard */
   const DASH=HOME+'dashboard.html';const toDash=()=>{try{sessionStorage.setItem('ss-from-vault','1')}catch(e){}location.href=DASH};
   const AUTH=()=>import(HOME+'js/auth.js');
-  const go=f.querySelector('.vlt-go'),goTxt=go.textContent;let signedIn=false;
+  const go=f.querySelector('.vlt-go'),lbl=go.querySelector('.vlt-lbl'),goTxt=lbl.textContent,RM=matchMedia('(prefers-reduced-motion: reduce)');
+  /* every text change crossfades: the old words drift up and soften away, the new ones settle in from below */
+  const swapTxt=async(el,t)=>{if(el.textContent===t&&!el.classList.contains('tx-out'))return;if(RM.matches){el.textContent=t;return}
+    if(el.textContent){el.classList.add('tx-out');await w(200)}
+    el.textContent=t;el.classList.remove('tx-out');el.classList.add('tx-in');void el.offsetWidth;el.classList.remove('tx-in')};
+  const fadeField=async inp=>{if(!inp.value)return;if(!RM.matches){inp.classList.add('vlt-clear');await w(260)}inp.value='';inp.classList.remove('vlt-clear')};
+  [f.username,f.password].forEach(i=>i.addEventListener('input',()=>{if(msg.textContent&&!go.disabled)swapTxt(msg,'')}));
   f.addEventListener('submit',async e=>{e.preventDefault();if(go.disabled)return;
     const u=f.username.value.trim(),p=f.password.value;
-    if(!u||!p){msg.textContent='Enter your username and password.';return}
-    go.disabled=true;go.textContent='Signing in…';msg.textContent='';
+    if(!u||!p){swapTxt(msg,'Enter your username and password.');(u?f.password:f.username).focus();return}
+    go.disabled=true;f.classList.add('busy');go.classList.add('busy');swapTxt(lbl,'Verifying');swapTxt(msg,'');
     let A=null;
-    try{A=await AUTH();await A.signIn(u,p);f.password.value='';
-      const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      msg.textContent='Welcome back, Sri.';go.textContent='Welcome';f.classList.add('ok');
-      await w(rm?150:380);
+    try{A=await AUTH();await A.signIn(u,p);
+      go.classList.remove('busy');f.classList.add('ok');
+      swapTxt(lbl,'Welcome');await swapTxt(msg,'Welcome back, Sri.');
+      await w(RM.matches?150:520);
       const dark=document.createElement('div');dark.className='vlt-dark';V.appendChild(dark);void dark.offsetWidth;
       f.classList.add('quiet');dark.classList.add('on');
-      await w(rm?380:820);toDash();return}
-    catch(err){msg.textContent=A?A.friendlyError(err):'Sign-in failed. Please try again.';f.password.value='';f.password.focus()}
-    go.disabled=false;go.textContent=goTxt});
+      await w(RM.matches?380:820);toDash();return}
+    catch(err){go.classList.remove('busy');f.classList.remove('busy');
+      if(!RM.matches){f.classList.remove('nope');void f.offsetWidth;f.classList.add('nope')}
+      swapTxt(lbl,goTxt);swapTxt(msg,A?A.friendlyError(err):'Sign-in failed. Please try again.');
+      await fadeField(f.password);f.password.focus()}
+    go.disabled=false;f.classList.remove('busy')});
 }}
 </script>
 </body>
