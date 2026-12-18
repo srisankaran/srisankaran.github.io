@@ -1718,30 +1718,34 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 /* no detached gold line above cards: a soft inner sheen instead */
 .xp-card:before,.tl:before,.ex-stage:before{content:none!important;display:none!important}
 /* education plaque: white diploma with gold foil */
-#education .eq-plq{color:#10213f;
+#experience .eq-plq{color:#10213f;
   background:radial-gradient(90% 120% at 100% 0%,rgba(226,196,128,.14),rgba(226,196,128,0) 55%),linear-gradient(180deg,#ffffff,#fdfbf6)!important;
   box-shadow:0 1px 2px rgba(16,33,63,.05),0 40px 80px -44px rgba(16,33,63,.32),inset 0 1px 0 #fff!important}
-#education .eq-plq:before{border-color:rgba(191,154,85,.55)!important}
-#education .eq-plq:after{border-color:rgba(191,154,85,.22)!important}
-#education .eq-when{color:#56688a}
-#education .eq-when i{background:#bf9a55}
-#education .eq-plq h3{color:#10213f!important}
-#education .eq-plq h3 em{color:transparent;-webkit-background-clip:text;background-clip:text;
+#experience .eq-plq:before{border-color:rgba(191,154,85,.55)!important}
+#experience .eq-plq:after{border-color:rgba(191,154,85,.22)!important}
+#experience .eq-when{color:#56688a}
+#experience .eq-when i{background:#bf9a55}
+#experience .eq-plq h3{color:#10213f!important}
+#experience .eq-plq h3 em{color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(100deg,#9a7330 0%,#c9a24f 22%,#f1dc9e 38%,#b8893a 52%,#a07c3c 70%,#e2c480 86%,#a07c3c 100%);background-size:220% 100%;
   animation:eqfoil 7s ease-in-out infinite}
 @keyframes eqfoil{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-#education .eq-inst{color:#24365a;font-weight:500}
-#education .eq-ck{color:#56688a}
-#education .eq-ck:after{background:linear-gradient(90deg,rgba(191,154,85,.5),rgba(191,154,85,0))}
-#education .eq-cw{color:#10213f}
-#education .eq-cw li:before{background:#bf9a55}
-#education .eq-seal .r1{stroke:url(#eqfoilg)}
-#education .eq-seal .r2{stroke:rgba(191,154,85,.55)}
-#education .eq-rot text{fill:url(#eqfoilg)}
-#education .eq-y{fill:#10213f}
-#education .eq-ys{fill:#a07c3c}
-#education .eq-seal{filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
-@media (prefers-reduced-motion:reduce){#education .eq-plq h3 em{animation:none}}
+#experience .eq-inst{color:#24365a;font-weight:500}
+#experience .eq-ck{color:#56688a}
+#experience .eq-ck:after{background:linear-gradient(90deg,rgba(191,154,85,.5),rgba(191,154,85,0))}
+#experience .eq-cw{color:#10213f}
+#experience .eq-cw li:before{background:#bf9a55}
+#experience .eq-seal .r1{stroke:url(#eqfoilg)}
+#experience .eq-seal .r2{stroke:rgba(191,154,85,.55)}
+#experience .eq-rot text{fill:url(#eqfoilg)}
+#experience .eq-y{fill:#10213f}
+#experience .eq-ys{fill:#a07c3c}
+#experience .eq-seal{filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+@media (prefers-reduced-motion:reduce){#experience .eq-plq h3 em{animation:none}}
+/* merged Education & Experience: quiet sub-headings */
+.xsub{display:flex;align-items:center;gap:16px;margin:0 0 clamp(22px,2.6vw,32px);scroll-margin-top:110px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#56688a}
+.xsub:after{content:"";flex:1;height:1px;background:rgba(16,33,63,.1)}
+.xsub2{margin-top:clamp(64px,7vw,96px)}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1777,10 +1781,10 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
       <a href="contact.html" class="keep">Contact</a>
     </div>
   </div>
-  <div class="hsub" id="hs-home" role="menu" aria-label="Home sections"><div class="hsub-in lg" data-blur="1" data-bevel="30" data-depth="96"><a href="/#patent" data-s="patent"><span>Patent</span></a><a href="/#about" data-s="about"><span>About</span></a><a href="/#news" data-s="news"><span>News</span></a></div></div><div class="hsub" id="hs-research" role="menu" aria-label="Research sections"><div class="hsub-in lg" data-blur="1" data-bevel="30" data-depth="96"><a href="interests.html"><span>Research Interests</span></a><a href="research.html#work" data-s="work"><span>Selected Work</span></a><a href="research.html#expertise" data-s="expertise"><span>Expertise</span></a><a href="research.html#recognition" data-s="recognition"><span>Recognition</span></a></div></div><div class="hsub" id="hs-experience" role="menu" aria-label="Experience sections"><div class="hsub-in lg" data-blur="1" data-bevel="30" data-depth="96"><a href="#experience" data-s="experience"><span>Experience</span></a><a href="#education" data-s="education"><span>Education</span></a><a href="#training" data-s="training"><span>Training</span></a></div></div>
+  <div class="hsub" id="hs-home" role="menu" aria-label="Home sections"><div class="hsub-in lg" data-blur="1" data-bevel="30" data-depth="96"><a href="/#patent" data-s="patent"><span>Patent</span></a><a href="/#about" data-s="about"><span>About</span></a><a href="/#news" data-s="news"><span>News</span></a></div></div><div class="hsub" id="hs-research" role="menu" aria-label="Research sections"><div class="hsub-in lg" data-blur="1" data-bevel="30" data-depth="96"><a href="interests.html"><span>Research Interests</span></a><a href="research.html#work" data-s="work"><span>Selected Work</span></a><a href="research.html#expertise" data-s="expertise"><span>Expertise</span></a><a href="research.html#recognition" data-s="recognition"><span>Recognition</span></a></div></div><div class="hsub" id="hs-experience" role="menu" aria-label="Experience sections"><div class="hsub-in lg" data-blur="1" data-bevel="30" data-depth="96"><a href="#experience" data-s="experience"><span>Education &amp; Experience</span></a><a href="#training" data-s="training"><span>Training</span></a></div></div>
 </nav>
 <div class="msheet" id="msheet" hidden>
-  <a href="/">Home</a><div class="msub"><a class="sub" href="/#patent">Patent</a><a class="sub" href="/#about">About</a><a class="sub" href="/#news">News</a></div><a href="research.html">Research</a><div class="msub"><a class="sub" href="interests.html">Research Interests</a><a class="sub" href="research.html#work">Selected Work</a><a class="sub" href="research.html#expertise">Expertise</a><a class="sub" href="research.html#recognition">Recognition</a></div><a href="#top" aria-current="page" class="here">Experience</a><div class="msub"><a class="sub" href="#experience">Experience</a><a class="sub" href="#education">Education</a><a class="sub" href="#training">Training</a></div><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+  <a href="/">Home</a><div class="msub"><a class="sub" href="/#patent">Patent</a><a class="sub" href="/#about">About</a><a class="sub" href="/#news">News</a></div><a href="research.html">Research</a><div class="msub"><a class="sub" href="interests.html">Research Interests</a><a class="sub" href="research.html#work">Selected Work</a><a class="sub" href="research.html#expertise">Expertise</a><a class="sub" href="research.html#recognition">Recognition</a></div><a href="#top" aria-current="page" class="here">Experience</a><div class="msub"><a class="sub" href="#experience">Education &amp; Experience</a><a class="sub" href="#training">Training</a></div><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
 </div>
 
 <header class="ghead gh2" id="top">
@@ -1796,7 +1800,30 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 <!-- EXPERIENCE -->
 <section class="row xs" id="experience">
   <div class="wrap">
-    <div class="label"><span class="lk">Research</span><b>Experience</b></div>
+    <div class="label"><span class="lk">Background</span><b>Education &amp; Experience</b></div>
+    <div class="xsub" id="education"><span>Education</span></div>
+    <div class="eq">
+      <article class="eq-plq">
+        <div class="eq-main">
+          <p class="eq-when"><i aria-hidden="true"></i>2026 – Present</p>
+          <h3>Doctor of Philosophy, <em>Electrical Engineering</em></h3>
+          <p class="eq-inst">Indian Institute of Technology Bombay, Mumbai</p>
+          <p class="eq-ck">Coursework</p>
+          <ul class="eq-cw"><li>Introduction to MEMS</li><li>Solid State Devices</li><li>VLSI Technologies</li><li>Sensors in Instruments</li><li>Reliability and Failure Analysis of Electronic Devices</li></ul>
+        </div>
+        <div class="eq-seal" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><linearGradient id="eqfoilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".35" stop-color="#f1dc9e"/><stop offset=".55" stop-color="#a97b2c"/><stop offset=".8" stop-color="#e2c480"/><stop offset="1" stop-color="#9a7330"/></linearGradient><path id="eqc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <circle cx="100" cy="100" r="96" class="r1"/><circle cx="100" cy="100" r="89" class="r2"/><circle cx="100" cy="100" r="58" class="r1"/>
+            <g class="eq-rot"><text><textPath href="#eqc" startOffset="0" textLength="458" lengthAdjust="spacing">PHD RESEARCH SCHOLAR ◆ ELECTRICAL ENGINEERING ◆</textPath></text></g>
+            <text x="100" y="98" class="eq-y">2026</text><text x="100" y="118" class="eq-ys">PH.D.</text></svg>
+        </div>
+      </article>
+      <div class="eq-row">
+        <article class="eq-e"><p class="eq-yr">2025</p><h3>Integrated M.Sc., Physics</h3><p class="eq-i">Sardar Vallabhbhai National Institute of Technology, Surat</p></article>
+        <article class="eq-e"><p class="eq-yr">2020</p><h3>Higher Secondary, Class&nbsp;XII</h3><p class="eq-i">Kuriakose Elias English Medium School, Mannanam</p><p class="eq-m">Computer Science · DHSE&nbsp;Kerala</p></article>
+        <article class="eq-e"><p class="eq-yr">2018</p><h3>Secondary School, Class&nbsp;X</h3><p class="eq-i">Rajagiri Higher Secondary School, Kalamassery</p><p class="eq-m">Kerala State Board</p></article>
+      </div>
+    <div class="xsub xsub2"><span>Research positions</span></div>
     <div class="xp">
       <span class="xp-rail" aria-hidden="true"><i></i></span>
       <article class="xp-i">
@@ -1837,34 +1864,6 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
           <p class="xp-d">Worked on the fabrication, characterization, and testing of lead-based and lead-free (Bi, Sb) perovskite solar cells. Developed and assisted in integrating ESP32-based automated measurement systems for laboratory experiments, with a focus on measurement automation, electronic instrumentation, and experimental data acquisition.</p>
         </div>
       </article>
-    </div>
-  </div>
-</section>
-<!-- EDUCATION -->
-<section class="row xs" id="education">
-  <div class="wrap">
-    <div class="label"><span class="lk">Degrees</span><b>Education</b></div>
-    <div class="eq">
-      <article class="eq-plq">
-        <div class="eq-main">
-          <p class="eq-when"><i aria-hidden="true"></i>2026 – Present</p>
-          <h3>Doctor of Philosophy, <em>Electrical Engineering</em></h3>
-          <p class="eq-inst">Indian Institute of Technology Bombay, Mumbai</p>
-          <p class="eq-ck">Coursework</p>
-          <ul class="eq-cw"><li>Introduction to MEMS</li><li>Solid State Devices</li><li>VLSI Technologies</li><li>Sensors in Instruments</li><li>Reliability and Failure Analysis of Electronic Devices</li></ul>
-        </div>
-        <div class="eq-seal" aria-hidden="true">
-          <svg viewBox="0 0 200 200"><defs><linearGradient id="eqfoilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".35" stop-color="#f1dc9e"/><stop offset=".55" stop-color="#a97b2c"/><stop offset=".8" stop-color="#e2c480"/><stop offset="1" stop-color="#9a7330"/></linearGradient><path id="eqc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
-            <circle cx="100" cy="100" r="96" class="r1"/><circle cx="100" cy="100" r="89" class="r2"/><circle cx="100" cy="100" r="58" class="r1"/>
-            <g class="eq-rot"><text><textPath href="#eqc" startOffset="0" textLength="458" lengthAdjust="spacing">PHD RESEARCH SCHOLAR ◆ ELECTRICAL ENGINEERING ◆</textPath></text></g>
-            <text x="100" y="98" class="eq-y">2026</text><text x="100" y="118" class="eq-ys">PH.D.</text></svg>
-        </div>
-      </article>
-      <div class="eq-row">
-        <article class="eq-e"><p class="eq-yr">2025</p><h3>Integrated M.Sc., Physics</h3><p class="eq-i">Sardar Vallabhbhai National Institute of Technology, Surat</p></article>
-        <article class="eq-e"><p class="eq-yr">2020</p><h3>Higher Secondary, Class&nbsp;XII</h3><p class="eq-i">Kuriakose Elias English Medium School, Mannanam</p><p class="eq-m">Computer Science · DHSE&nbsp;Kerala</p></article>
-        <article class="eq-e"><p class="eq-yr">2018</p><h3>Secondary School, Class&nbsp;X</h3><p class="eq-i">Rajagiri Higher Secondary School, Kalamassery</p><p class="eq-m">Kerala State Board</p></article>
-      </div>
     </div>
   </div>
 </section>
