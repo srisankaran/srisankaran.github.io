@@ -2047,6 +2047,33 @@ section.explore .xlinks .xl:hover svg.xart,section.explore .xlinks .xl:focus-vis
 .xlinks .xl:hover .xart path,.xlinks .xl:focus-visible .xart path{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.25,1) calc(.35s + var(--d,0s))}
 }
 @media (prefers-reduced-motion:reduce){.xlinks .xl .xart path{stroke-dashoffset:0!important;transition:none!important}.xlinks .xl .xspot{display:none!important}}
+/* ===== Explore, golden: gold hairlines, gilded numerals with a slow sheen, warm champagne light on the open panel ===== */
+@keyframes xlSheen{0%{background-position:160% 0}100%{background-position:-60% 0}}
+.xlinks .xl:before{background:linear-gradient(100deg,#9c7633 0%,#c9a45c 30%,#f3e2b3 46%,#c9a45c 60%,#9c7633 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.xlinks .xl .xl-t{color:#6b7790!important;font-style:italic}
+.xlinks .xl:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1l5 4-5 4' fill='none' stroke='%23a98443' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/8px 8px no-repeat,linear-gradient(90deg,#c9a45c,#a07c3c) left center/calc(100% - 3px) 1px no-repeat!important}
+@media (min-width:1024px){.xlinks .xl{border-bottom:0!important;border-top:0!important}}
+.xlinks .xl svg{color:#a07c3c!important}
+@media (min-width:1024px){
+.xlinks{position:relative;border-color:transparent!important}
+.xlinks:before,.xlinks:after{content:"";position:absolute;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,rgba(191,154,85,0),rgba(191,154,85,.75) 18%,#e2c480 50%,rgba(191,154,85,.75) 82%,rgba(191,154,85,0))}
+.xlinks:before{top:-1px}.xlinks:after{bottom:-1px}
+.xlinks .xl{border-left:0!important}
+.xlinks .xl+.xl{box-shadow:inset 1px 0 0 rgba(191,154,85,.28)}
+.xlinks .xl:before{-webkit-text-stroke:0!important;opacity:.5;transition:opacity .8s ease,transform 1s cubic-bezier(.65,0,.2,1)!important}
+.xlinks .xl:hover:before,.xlinks .xl:focus-visible:before{opacity:1;animation:xlSheen 2.6s cubic-bezier(.45,0,.25,1) .1s both}
+.xlinks .xl:hover,.xlinks .xl:focus-visible{background-color:transparent!important;
+  background-image:linear-gradient(90deg,#b8903f,#f0d898 50%,#b8903f),linear-gradient(180deg,rgba(236,212,152,.22),rgba(255,250,238,.55) 55%,rgba(236,212,152,.18))!important;
+  background-size:100% 2px,100% 100%!important;background-repeat:no-repeat!important}
+.xlinks .xl:hover .xl-k,.xlinks .xl:focus-visible .xl-k{color:#10213f!important}
+.xlinks .xl:hover .xl-t,.xlinks .xl:focus-visible .xl-t{color:#8a6a2e!important}
+.xlinks:hover .xl:not(:hover):before{opacity:.28}
+}
+@media (max-width:1023px){
+.xlinks,.xlinks .xl{border-color:rgba(191,154,85,.38)!important}
+.xlinks .xl .xl-k{color:#10213f!important}
+}
+@media (prefers-reduced-motion:reduce){.xlinks .xl:hover:before{animation:none!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
