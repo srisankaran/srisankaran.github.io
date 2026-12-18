@@ -1388,6 +1388,9 @@ sub{font:inherit;font-size:.66em;line-height:0;vertical-align:-.22em;letter-spac
 
 /* same quiet marble as the text pages */
 canvas.bgm{opacity:.3}
+
+/* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
+*,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');

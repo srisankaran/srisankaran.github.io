@@ -1594,6 +1594,9 @@ canvas.bgm{opacity:.3}
 @media (max-width:1024px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-feat{grid-template-columns:minmax(0,1fr)}.wk-facts{border-left:0;padding-left:0;border-top:1px solid #e4e8f0;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.wk-facts div:nth-last-child(2){border-bottom:0}.wk:last-child{grid-column:1/-1}.rc-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.wk-grid{grid-template-columns:minmax(0,1fr)}.wk:last-child{grid-column:auto}.wk-facts{grid-template-columns:minmax(0,1fr)}.wk-facts div:nth-last-child(2){border-bottom:1px solid #edf0f5}#expertise .skgrid{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}#expertise .skg{border-left:0;padding:0!important}.wk-n{font-size:30px}.rc-y{font-size:90px}}
 @media (prefers-reduced-motion:reduce){.wk,.rc,.wk:before,.rc:before,.sk-ic{transition:none}.wk:hover,.rc:hover{transform:none}}
+
+/* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
+*,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
