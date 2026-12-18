@@ -1644,7 +1644,7 @@ section.contact .cgo:hover{border-color:#d8b86e!important}
 
 /* ================= luxe: scroll reveal ================= */
 html.lxon body .lx:not(.in){opacity:0!important;transform:translate3d(0,22px,0)!important;filter:blur(3px)}
-html.lxon body .lx{transition:opacity 1.2s cubic-bezier(.22,.7,.2,1),transform 1.3s cubic-bezier(.22,.7,.2,1),filter 1.2s cubic-bezier(.22,.7,.2,1)!important;transition-delay:var(--lxd,0s)!important;will-change:opacity,transform}
+html.lxon body .lx{transition:opacity .8s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1),filter .8s cubic-bezier(.22,.7,.2,1)!important;transition-delay:var(--lxd,0s)!important;will-change:opacity,transform}
 html.lxon body .lx.in{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){html.lxon body .lx:not(.in){opacity:1!important;transform:none!important;filter:none}}
 @media print{html.lxon body .lx{opacity:1!important;transform:none!important;filter:none!important}}
@@ -1892,7 +1892,7 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 /* ===== seamless page change: new page quietly dissolves over the old, nothing moves ===== */
 @view-transition{navigation:auto}
 :root::view-transition-old(root){animation:none!important}
-:root::view-transition-new(root){animation:pgDis .28s cubic-bezier(.33,0,.2,1) both!important}
+:root::view-transition-new(root){animation:pgDis .2s cubic-bezier(.33,0,.2,1) both!important}
 @keyframes pgDis{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){:root::view-transition-new(root){animation:none!important}}
 .hero .hacts .hicon:after{top:auto!important;bottom:calc(100% + 8px)!important;transform:translate(-50%,4px)!important}
@@ -1903,7 +1903,7 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 
 .hero.hx .rint-l li.ri-x a{color:inherit;text-decoration:none}
 
-.bgm{transition:opacity .6s ease}
+.bgm{transition:opacity .45s ease}
 
 /* ===== private access (opens after ten taps on the portrait) ===== */
 html.vault-anim body>*:not(canvas.bgm):not(#vault):not(#ssl){transition:opacity 1s cubic-bezier(.4,0,.2,1),filter 1s cubic-bezier(.4,0,.2,1),transform 1.2s cubic-bezier(.16,1,.3,1)!important;will-change:opacity,filter,transform}
@@ -1959,17 +1959,17 @@ html.vault-on canvas.bgm{opacity:1!important}
 .vlt-card.granted .vlt-mono{animation:vltSeal 1s cubic-bezier(.22,.61,.36,1) both}
 @keyframes vltSeal{0%{transform:scale(1)}45%{transform:scale(1.16);filter:drop-shadow(0 0 22px rgba(255,222,150,.95))}100%{transform:scale(1.06);filter:drop-shadow(0 0 14px rgba(255,222,150,.7))}}
 .vlt-card.granted .vlt-msg{color:#f6deA4}
-.vlt-half{position:fixed!important;margin:0!important;transform:none!important;opacity:1!important;filter:none;pointer-events:none;will-change:transform,opacity;transition:transform 1.35s cubic-bezier(.65,0,.15,1),opacity 1.2s ease .15s,filter 1.2s ease!important}
+.vlt-half{position:fixed!important;margin:0!important;transform:none!important;opacity:1!important;filter:none;pointer-events:none;will-change:transform,opacity;transition:transform 1.1s cubic-bezier(.65,0,.15,1),opacity 1s ease .12s,filter 1s ease!important}
 .vlt-half.l{clip-path:inset(0 50% 0 0);transform-origin:left center}
 .vlt-half.r{clip-path:inset(0 0 0 50%);transform-origin:right center}
 .vlt-half.l.open{transform:perspective(1600px) translateX(-6vw) rotateY(78deg)!important;opacity:0!important;filter:blur(2px)}
 .vlt-half.r.open{transform:perspective(1600px) translateX(6vw) rotateY(-78deg)!important;opacity:0!important;filter:blur(2px)}
-.vlt-seam{position:fixed;width:2px;margin-left:-1px;pointer-events:none;background:linear-gradient(180deg,transparent,#fff6dc 18%,#ffe7a8 50%,#fff6dc 82%,transparent);box-shadow:0 0 18px 4px rgba(255,226,160,.8),0 0 60px 14px rgba(240,196,110,.45);transform:scaleY(0);opacity:0;transition:transform .45s cubic-bezier(.22,.61,.36,1),opacity .3s ease}
+.vlt-seam{position:fixed;width:2px;margin-left:-1px;pointer-events:none;background:linear-gradient(180deg,transparent,#fff6dc 18%,#ffe7a8 50%,#fff6dc 82%,transparent);box-shadow:0 0 18px 4px rgba(255,226,160,.8),0 0 60px 14px rgba(240,196,110,.45);transform:scaleY(0);opacity:0;transition:transform .36s cubic-bezier(.22,.61,.36,1),opacity .25s ease}
 .vlt-seam.on{transform:scaleY(1);opacity:1}
-.vlt-seam.wide{transform:scaleY(1.6) scaleX(40);opacity:0;transition:transform 1.1s cubic-bezier(.5,0,.2,1),opacity 1.1s ease .2s}
-.vlt-flood{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at var(--x) var(--y),rgba(255,246,222,.98) 0%,rgba(246,214,148,.92) 30%,rgba(214,170,92,.55) 55%,rgba(14,13,11,0) 80%);opacity:0;transform:scale(.25);transition:transform 1.3s cubic-bezier(.5,0,.15,1),opacity .9s ease}
+.vlt-seam.wide{transform:scaleY(1.6) scaleX(40);opacity:0;transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .9s ease .15s}
+.vlt-flood{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at var(--x) var(--y),rgba(255,246,222,.98) 0%,rgba(246,214,148,.92) 30%,rgba(214,170,92,.55) 55%,rgba(14,13,11,0) 80%);opacity:0;transform:scale(.25);transition:transform 1.05s cubic-bezier(.5,0,.15,1),opacity .75s ease}
 .vlt-flood.on{opacity:1;transform:scale(2.4)}
-.vlt-dark{position:fixed;inset:0;pointer-events:none;background:#0e0d0b;opacity:0;transition:opacity .85s cubic-bezier(.4,0,.2,1)}
+.vlt-dark{position:fixed;inset:0;pointer-events:none;background:#0e0d0b;opacity:0;transition:opacity .7s cubic-bezier(.4,0,.2,1)}
 .vlt-dark.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.vlt-card.granted .vlt-mono{animation:none}.vlt-half,.vlt-seam,.vlt-flood{display:none}.vlt-dark{transition:opacity .4s}}
 </style>
@@ -2446,7 +2446,7 @@ list.forEach(e=>e.classList.add('lx'));
 document.documentElement.classList.add('lxon');
 let q=[],tm=0;
 const flush=()=>{q.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
-  q.forEach((e,i)=>{e.style.setProperty('--lxd',Math.min(i*.09,.6)+'s');e.classList.add('in')});q=[];tm=0};
+  q.forEach((e,i)=>{e.style.setProperty('--lxd',Math.min(i*.06,.4)+'s');e.classList.add('in')});q=[];tm=0};
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);q.push(en.target)}});if(q.length&&!tm)tm=requestAnimationFrame(flush)},{rootMargin:'0px 0px -8% 0px',threshold:.01});
 list.forEach(e=>io.observe(e));
 // anything jumped to directly (anchors) or above the fold never stays hidden
@@ -2731,7 +2731,7 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
     try{A=await AUTH();await A.signIn(u,p);f.password.value='';
       const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
       msg.textContent='Welcome back, Sri.';go.textContent='Access granted';f.classList.add('granted');
-      await w(rm?250:850);
+      await w(rm?250:650);
       const r=f.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,mk=(c,st)=>{const e=document.createElement('div');e.className=c;Object.assign(e.style,st||{});V.appendChild(e);return e};
       const dark=mk('vlt-dark');
       if(!rm){
@@ -2739,10 +2739,10 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
         const flood=mk('vlt-flood');flood.style.setProperty('--x',cx+'px');flood.style.setProperty('--y',cy+'px');
         const L=half('l'),Rh=half('r'),seam=mk('vlt-seam',{left:cx+'px',top:r.top+'px',height:r.height+'px'});
         f.style.visibility='hidden';void seam.offsetWidth;
-        seam.classList.add('on');await w(420);
+        seam.classList.add('on');await w(340);
         L.classList.add('open');Rh.classList.add('open');seam.classList.add('wide');flood.classList.add('on');
-        await w(950)}
-      dark.classList.add('on');await w(rm?420:900);toDash();return}
+        await w(780)}
+      dark.classList.add('on');await w(rm?420:720);toDash();return}
     catch(err){msg.textContent=A?A.friendlyError(err):'Sign-in failed. Please try again.';f.password.value='';f.password.focus()}
     go.disabled=false;go.textContent=goTxt});
 }}
