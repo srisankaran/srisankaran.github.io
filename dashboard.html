@@ -63,22 +63,20 @@ footer{padding:46px 0 40px;font:italic 400 15px/1.4 var(--serif);color:rgba(236,
 @media (max-width:380px){.btn{padding:0 12px}.btn .t{display:none}}
 @media (prefers-reduced-motion:reduce){.gate img{animation:none}.card,.shell,.gate{transition:none}.card:hover{transform:none}}
 
-/* arriving from the sign-in card: letters of the greeting surface one by one, a gold light passes over the name, then the spaces rise in */
+/* arriving from the sign-in card: everything simply fades up out of the dark, calmly, one line after another */
 .from-vault .gate img{opacity:0;animation:none}
 .enter .shell{transition:none}
-.enter h1 .ch{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.28em);animation:chIn 0.65s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:calc(0.11s + var(--i)*32ms)}
-@keyframes chIn{to{opacity:1;filter:blur(0);transform:none}}
-.enter h1 em{display:inline-block;padding-right:.08em;opacity:0;filter:blur(8px);transform:translateY(.2em);background:linear-gradient(100deg,#c9a45d 0%,#e2c480 35%,#fff4d6 50%,#e2c480 65%,#c9a45d 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chIn 0.65s cubic-bezier(.22,.61,.36,1) forwards,sheen 1.58s cubic-bezier(.45,0,.2,1) forwards;animation-delay:calc(0.11s + var(--i)*32ms),1.01s}
-@keyframes sheen{to{background-position:0 0}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.enter header{animation:rise 0.72s cubic-bezier(.22,.61,.36,1) both 0.07s}
-.enter .k,.enter .date{animation:rise 0.72s cubic-bezier(.22,.61,.36,1) both 0.65s}
-.enter .card{animation:rise 0.72s cubic-bezier(.22,.61,.36,1) both}
-.enter .card:nth-child(1){animation-delay:0.76s}.enter .card:nth-child(2){animation-delay:0.83s}.enter .card:nth-child(3){animation-delay:0.90s}.enter .card:nth-child(4){animation-delay:0.97s}
-.enter .links{animation:rise 0.72s cubic-bezier(.22,.61,.36,1) both 1.08s}
-.enter footer{animation:rise 0.72s cubic-bezier(.22,.61,.36,1) both 1.15s}
-.leaving .shell{opacity:0;transition:opacity 0.36s ease}
-@media (prefers-reduced-motion:reduce){.enter h1 .ch,.enter h1 em,.enter header,.enter .k,.enter .date,.enter .card,.enter .links,.enter footer{animation:none;opacity:1;filter:none;transform:none}.enter h1 em{color:var(--gold);background:none}}
+@keyframes calmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.enter header{animation:calmIn 1.2s cubic-bezier(.22,.61,.36,1) both .1s}
+.enter .k{animation:calmIn 1.2s cubic-bezier(.22,.61,.36,1) both .2s}
+.enter h1{animation:calmIn 1.4s cubic-bezier(.22,.61,.36,1) both .3s}
+.enter .date{animation:calmIn 1.2s cubic-bezier(.22,.61,.36,1) both .5s}
+.enter .card{animation:calmIn 1.2s cubic-bezier(.22,.61,.36,1) both}
+.enter .card:nth-child(1){animation-delay:.65s}.enter .card:nth-child(2){animation-delay:.73s}.enter .card:nth-child(3){animation-delay:.81s}.enter .card:nth-child(4){animation-delay:.89s}
+.enter .links{animation:calmIn 1.2s cubic-bezier(.22,.61,.36,1) both 1s}
+.enter footer{animation:calmIn 1.2s cubic-bezier(.22,.61,.36,1) both 1.1s}
+.leaving .shell{opacity:0;transition:opacity .5s ease}
+@media (prefers-reduced-motion:reduce){.enter header,.enter .k,.enter h1,.enter .date,.enter .card,.enter .links,.enter footer{animation:none}}
 </style>
 </head>
 <body>
@@ -128,7 +126,7 @@ let A=null,user=null,err=null;
 try{A=await import('./js/auth.js');user=A.configured?await A.currentUser():null}catch(e){err=e}
 /* one quiet retry, in case the sign-in service was slow to answer */
 if(!user&&A&&A.configured&&!err){await new Promise(r=>setTimeout(r,1200));try{user=await A.currentUser()}catch(e){err=e}}
-if(user){if(fromVault){R.classList.add('enter');splitTitle()}R.classList.remove('locked');
+if(user){if(fromVault)R.classList.add('enter');R.classList.remove('locked');
   /* leaving the private space always signs out */
   document.getElementById('out').addEventListener('click',async e=>{e.currentTarget.disabled=true;R.classList.add('leaving');try{await A.signOut()}catch(x){}setTimeout(()=>location.replace('./'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)})}
 else if(!fromVault){location.replace('login.html')}
