@@ -1831,6 +1831,9 @@ canvas.bgm{opacity:.3}
 #recognition .tl-dot:after{content:none!important}
 #recognition.inview .tl-dot{transform:none!important}
 @media (prefers-reduced-motion:reduce){#recognition .tl-dot{transform:none!important;transition:none!important}}
+/* selected work: quiet frame (hairline, no gold) */
+.pj-frame:after,.pj-art-m:after{background:none!important;padding:0!important;-webkit-mask:none!important;mask:none!important;box-shadow:inset 0 0 0 1px rgba(16,33,63,.09)!important}
+.pj-frame,.pj-art-m{box-shadow:0 1px 2px rgba(16,33,63,.04),0 30px 60px -38px rgba(16,33,63,.26)!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
