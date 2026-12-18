@@ -2693,7 +2693,7 @@ function edge(x0,amp,k,ph,y){return x0+Math.sin(y*k+ph)*amp+Math.sin(y*k*2.1-ph*
 function wave(x0,amp,k,ph,fill){ctx.beginPath();ctx.moveTo(0,0);for(let y=0;y<=H+3;y+=3)ctx.lineTo(edge(x0,amp,k,ph,y),y);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
 function crest(x0,amp,k,ph){ctx.beginPath();for(let y=0;y<=H+3;y+=3){const x=edge(x0,amp,k,ph,y);y?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='rgba(255,246,220,.9)';ctx.lineWidth=1.2;ctx.stroke()}
 function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;
-  const tgt=b.matches(':hover')||b===document.activeElement?1:0;const rate=tgt>L?.5:.7;    /* slow: ~2s to fill */
+  const tgt=b.matches(':hover')||b===document.activeElement?1:0;const rate=tgt>L?.8:1.1;    /* ~1.25s to fill, ~0.9s to drain */
   const prev=L;L+=Math.sign(tgt-L)*Math.min(Math.abs(tgt-L),rate*dt);if(RM)L=tgt;
   if(dt>0)agit=Math.max(agit*.97,Math.min(1,Math.abs(L-prev)/dt*.9));
   ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
