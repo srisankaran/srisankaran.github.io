@@ -101,17 +101,22 @@ footer{padding:46px 0 40px;font:italic 400 15px/1.4 var(--serif);color:rgba(236,
   </div>
 </div>
 <script type="module">
-const local=/^(localhost|127\.)/.test(location.hostname);
-const LOGIN=local?'login.html':'login';
 const R=document.documentElement;
 const h=new Date().getHours();
 document.getElementById('hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-let A=null,user=null;
-try{A=await import('./js/auth.js');user=A.configured?await A.currentUser():null}catch(e){user=null}
-if(!user){location.replace(LOGIN)}
-else{R.classList.remove('locked');
-  document.getElementById('out').addEventListener('click',async e=>{e.currentTarget.disabled=true;try{await A.signOut()}catch(err){}location.replace('./')})}
+let fromVault=false;try{fromVault=sessionStorage.getItem('ss-from-vault')==='1';sessionStorage.removeItem('ss-from-vault')}catch(e){}
+let A=null,user=null,err=null;
+try{A=await import('./js/auth.js');user=A.configured?await A.currentUser():null}catch(e){err=e}
+/* one quiet retry, in case the sign-in service was slow to answer */
+if(!user&&A&&A.configured&&!err){await new Promise(r=>setTimeout(r,1200));try{user=await A.currentUser()}catch(e){err=e}}
+if(user){R.classList.remove('locked');
+  document.getElementById('out').addEventListener('click',async e=>{e.currentTarget.disabled=true;try{await A.signOut()}catch(x){}location.replace('./')})}
+else if(!fromVault){location.replace('login.html')}
+else{/* arrived straight from the sign-in card but the session could not be confirmed: explain instead of bouncing back */
+  const g=document.querySelector('.gate');g.removeAttribute('aria-hidden');
+  g.innerHTML='<div style="text-align:center;padding:24px;max-width:360px"><img src="images/brand-ss.png" alt="" style="width:46px;height:46px;animation:none"><p style="margin:18px 0 6px;font:500 26px/1.2 var(--serif);color:var(--ink)">We could not confirm your sign-in.</p><p style="margin:0 0 22px;font:400 14px/1.6 var(--sans);color:var(--mute)">'+(err?'The sign-in service did not load. Check your connection and try again.':'Please sign in once more.')+'</p><button class="btn gold" id="again" type="button">Sign in again</button></div>';
+  document.getElementById('again').addEventListener('click',async()=>{try{if(A&&A.configured)await A.signOut()}catch(x){}location.replace('login.html')})}
 </script>
 </body>
 </html>
