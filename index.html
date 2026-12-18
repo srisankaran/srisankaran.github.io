@@ -2003,17 +2003,35 @@ input:-webkit-autofill{animation-name:vltAutofill;animation-duration:1ms}
 /* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
 *,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
 
-/* ===== Explore: editorial index with focus ===== */
-.xlinks .xl .xl-k{font-size:clamp(34px,3.5vw,54px)!important;transition:color .6s ease,background-size .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)!important}
-.xlinks .xl .xl-t{transition:transform .8s cubic-bezier(.2,.8,.2,1) .04s,color .6s ease}
-.xlinks .xl:before{transition:color .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);display:inline-block}
-.xlinks .xl{transition:opacity .6s ease,filter .6s ease!important}
-@media (hover:hover) and (pointer:fine){
- .xlinks:hover .xl:not(:hover){opacity:.32;filter:saturate(.6)}
- .xlinks .xl:hover .xl-k,.xlinks .xl:hover .xl-t{transform:translateX(16px)}
- .xlinks .xl:hover:before{color:#c29a52;transform:translateX(6px)}
+/* ===== Explore: gallery strip of four tall panels; the hovered panel widens and opens ===== */
+@media (min-width:1024px){
+section.explore .wrap{grid-template-columns:minmax(0,1fr)!important;gap:clamp(36px,4vw,56px)!important}
+.xlinks{display:flex!important;gap:0!important;height:clamp(290px,25vw,350px);border-top:1px solid #d6dde8!important;border-bottom:1px solid #d6dde8}
+.xlinks .xl{flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;justify-content:flex-end;gap:0;overflow:hidden;
+  padding:34px clamp(22px,2.2vw,34px) 34px!important;border:0!important;border-left:1px solid #dde3ec!important;
+  transition:flex-grow 1s cubic-bezier(.65,0,.2,1),background-color .8s ease!important}
+.xlinks .xl:first-child{border-left:0!important}
+/* gold hairline drawn across the top of the open panel */
+.xlinks .xl>span:first-child{position:relative}
+.xlinks .xl{background:linear-gradient(90deg,#b8903f,#e2c480 60%,#b8903f) left top/0 2px no-repeat!important;transition:flex-grow 1s cubic-bezier(.65,0,.2,1),background-size 1.1s cubic-bezier(.65,0,.2,1) .1s,background-color .8s ease!important}
+.xlinks .xl:before{position:absolute;top:22px;left:clamp(18px,1.8vw,28px);font:italic 400 clamp(84px,7.4vw,116px)/1 var(--serif)!important;letter-spacing:.02em!important;
+  color:transparent!important;-webkit-text-stroke:1px rgba(169,132,67,.42);transition:-webkit-text-stroke-color .8s ease,transform 1s cubic-bezier(.65,0,.2,1)!important}
+.xlinks .xl:hover:before,.xlinks .xl:focus-visible:before{-webkit-text-stroke-color:rgba(169,132,67,.95);transform:translateY(-4px)}
+.xlinks .xl{position:relative}
+.xlinks .xl .xl-k{font-size:clamp(30px,2.5vw,40px)!important;white-space:nowrap;padding-bottom:0!important;background:none!important;transform:none!important;
+  transition:color .7s ease,transform 1s cubic-bezier(.65,0,.2,1)!important}
+.xlinks .xl .xl-t{display:block;max-width:22em;margin-top:0;max-height:0;opacity:0;overflow:hidden;transform:translateY(10px);white-space:normal;
+  transition:max-height .9s cubic-bezier(.65,0,.2,1),margin .9s cubic-bezier(.65,0,.2,1),opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)!important}
+.xlinks .xl:after{position:absolute!important;top:44px;bottom:auto;right:clamp(22px,2.2vw,34px);width:26px!important;opacity:.55;
+  transition:width 1s cubic-bezier(.65,0,.2,1),opacity .5s!important}
+/* open state */
+.xlinks .xl:hover,.xlinks .xl:focus-visible{flex-grow:1.75;background-size:100% 2px!important;background-color:rgba(255,255,255,.6)!important}
+.xlinks .xl:hover .xl-k,.xlinks .xl:focus-visible .xl-k{color:#10213f!important}
+.xlinks .xl:hover .xl-t,.xlinks .xl:focus-visible .xl-t{max-height:4em;margin-top:14px;opacity:1;transform:none;transition-delay:0s,0s,.25s,.2s!important}
+.xlinks .xl:hover:after,.xlinks .xl:focus-visible:after{width:72px!important;opacity:1}
+.xlinks:hover .xl:not(:hover) .xl-k{color:#8b97ad!important}
 }
-@media (prefers-reduced-motion:reduce){.xlinks .xl .xl-k,.xlinks .xl .xl-t,.xlinks .xl:before{transform:none!important;transition:none!important}}
+@media (min-width:1024px) and (prefers-reduced-motion:reduce){.xlinks .xl,.xlinks .xl .xl-k,.xlinks .xl .xl-t,.xlinks .xl:after{transition:none!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
