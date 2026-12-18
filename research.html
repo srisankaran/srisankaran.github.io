@@ -1814,6 +1814,11 @@ canvas.bgm{opacity:.3}
 .pj-art .xt path{fill:#c9a24f!important}
 .pj-art .bf{stroke:rgba(44,61,94,.35)!important}
 .pj-art.on .fillq,.pj-art.on .lane{fill:rgba(201,162,79,.08)!important}
+/* polished gold frame: one fine metallic line */
+.pj-frame:after,.pj-art-m:after{box-shadow:none!important;padding:1.5px;
+  background:linear-gradient(135deg,#f1dfa6 0%,#b8893a 22%,#f6e8bd 42%,#a97b2c 62%,#e7cd8a 80%,#b8893a 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.pj-frame,.pj-art-m{box-shadow:0 30px 60px -36px rgba(120,90,30,.30),0 6px 16px -10px rgba(16,33,63,.10)!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
