@@ -1952,6 +1952,7 @@ html.vault-on canvas.bgm{opacity:1!important}
 @keyframes phlSheen{0%{background-position:125% 0}42%,100%{background-position:-25% 0}}
 @media (max-width:720px){.phl-card .phl-mark{font-size:82px!important}}
 @media (prefers-reduced-motion:reduce){.phl-card .phl-mark{animation:none}}
+.vlt-go:disabled{cursor:default;filter:saturate(.8) brightness(.92)}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2699,7 +2700,20 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   if(fromL){try{history.replaceState({spa:1},'',HOME);history.pushState({vault:1,spa:1},'',LOGIN)}catch(e){}
     const go=async()=>{await w(300);while(R.classList.contains('ssl-on'))await w(100);await w(250);open()};
     if(D.readyState==='complete')go();else addEventListener('load',go,{once:true})}
-  f.addEventListener('submit',e=>{e.preventDefault();msg.textContent='Sign-in is not available yet.'});
+  /* real sign-in: Firebase Authentication through js/auth.js; on success the private space opens at /dashboard */
+  const DASH=HOME+(/^(localhost|127\.)/.test(location.hostname)?'dashboard.html':'dashboard');
+  const AUTH=()=>import(HOME+'js/auth.js');
+  const go=f.querySelector('.vlt-go'),goTxt=go.textContent;let signedIn=false;
+  new MutationObserver(async()=>{if(!V.classList.contains('show'))return;try{const A=await AUTH();if(A.configured&&await A.currentUser()){signedIn=true;msg.textContent='You are already signed in.';go.textContent='Continue'}}catch(e){}}).observe(V,{attributes:true,attributeFilter:['class']});
+  f.addEventListener('submit',async e=>{e.preventDefault();if(go.disabled)return;
+    const u=f.username.value.trim(),p=f.password.value;
+    if(signedIn&&!u&&!p){location.href=DASH;return}
+    if(!u||!p){msg.textContent='Enter your username and password.';return}
+    go.disabled=true;go.textContent='Signing in…';msg.textContent='';
+    let A=null;
+    try{A=await AUTH();await A.signIn(u,p);f.password.value='';msg.textContent='Welcome back.';go.textContent='Opening…';await w(450);location.href=DASH;return}
+    catch(err){msg.textContent=A?A.friendlyError(err):'Sign-in failed. Please try again.';f.password.value='';f.password.focus()}
+    go.disabled=false;go.textContent=signedIn?'Continue':goTxt});
 }}
 </script>
 </body>
