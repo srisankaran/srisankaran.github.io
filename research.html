@@ -1763,6 +1763,35 @@ canvas.bgm{opacity:.3}
 @media print{.ex-nav{display:none}.ex-stage{display:block;box-shadow:none}.ex-p{opacity:1!important;visibility:visible!important;break-inside:avoid}.ex-p h3{position:static;width:auto;height:auto;clip:auto}}
 /* no detached gold line above cards: a soft inner sheen instead */
 .xp-card:before,.tl:before,.ex-stage:before{content:none!important;display:none!important}
+
+/* ===== selected work: detailed engineering drawings on a blueprint grid ===== */
+.pj-frame:before,.pj-art-m:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background-image:linear-gradient(rgba(226,232,240,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(226,232,240,.07) 1px,transparent 1px),
+    linear-gradient(rgba(226,232,240,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(226,232,240,.032) 1px,transparent 1px);
+  background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 45%,#000 40%,transparent 92%);mask-image:radial-gradient(120% 100% at 50% 45%,#000 40%,transparent 92%)}
+.pj-frame .pj-reg{position:absolute;inset:14px;z-index:1;pointer-events:none;
+  background:linear-gradient(rgba(226,196,128,.55),rgba(226,196,128,.55)) left top/14px 1px no-repeat,linear-gradient(rgba(226,196,128,.55),rgba(226,196,128,.55)) left top/1px 14px no-repeat,
+    linear-gradient(rgba(226,196,128,.55),rgba(226,196,128,.55)) right top/14px 1px no-repeat,linear-gradient(rgba(226,196,128,.55),rgba(226,196,128,.55)) right top/1px 14px no-repeat,
+    linear-gradient(rgba(226,196,128,.55),rgba(226,196,128,.55)) left bottom/14px 1px no-repeat,linear-gradient(rgba(226,196,128,.55),rgba(226,196,128,.55)) left bottom/1px 14px no-repeat,
+    linear-gradient(rgba(226,196,128,.55),rgba(226,196,128,.55)) right bottom/14px 1px no-repeat,linear-gradient(rgba(226,196,128,.55),rgba(226,196,128,.55)) right bottom/1px 14px no-repeat}
+.pj-frame .pj-ruler{position:absolute;left:14px;right:14px;bottom:14px;height:6px;z-index:1;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,rgba(226,232,240,.5) 0 1px,transparent 1px 12px) left bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,rgba(226,196,128,.8) 0 1px,transparent 1px 60px) left bottom/100% 7px no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.pj-art{z-index:1}
+.pj-art .d.fine{stroke-width:.7;opacity:.62}
+.pj-art .d.fine.g{opacity:.85}
+.pj-art .d.grid{opacity:.22}
+.pj-art .d.dashq{stroke-dasharray:.012 .012;stroke-dashoffset:0;opacity:0;transition:opacity 1s ease 1s}
+.pj-art.on .d.dashq{opacity:.5}
+.pj-art .pjl text.nm{font:500 7px var(--sans);letter-spacing:.1em;text-transform:none;fill:rgba(226,232,240,.6)}
+.pj-art .pjl text.bl{fill:#e2c480}
+.pj-art .pjl text.lbg2{fill:rgba(226,196,128,.75);letter-spacing:.24em}
+.pj-art .pjl text.ls{text-anchor:start}
+.pj-art .pjl text.eq{font:italic 400 13px var(--serif);letter-spacing:.02em;text-transform:none;fill:rgba(244,239,228,.78)}
+.pj-art .pjl text.vm{font:500 12px var(--serif);letter-spacing:0;fill:#e2c480}
+.pj-art.on .d:nth-child(7n){transition-delay:.48s}.pj-art.on .d:nth-child(11n){transition-delay:.6s}
+@media (prefers-reduced-motion:reduce){.pj-art .d.dashq{transition:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1820,49 +1849,200 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
     <div class="label"><span class="lk">Projects</span><b>Selected work</b></div>
     <div class="pj">
       <aside class="pj-stage" aria-hidden="true">
-        <div class="pj-frame">
+        <div class="pj-frame"><span class="pj-reg"></span><span class="pj-ruler"></span>
           <div class="pj-top"><span class="pj-count"><span class="pj-cur"><b>01</b></span><i>/ 04</i></span><span class="pj-cap">Sense Series</span></div>
           <svg class="pj-art on" data-i="0" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path class="d" pathLength="1" d="M150 160q0-12 12-12h76q12 0 12 12v76q0 12-12 12h-76q-12 0-12-12z"/>
-            <path class="d" pathLength="1" d="M178 176h44v44h-44z"/>
-            <path class="d" pathLength="1" d="M186 168v8M200 168v8M214 168v8M186 220v8M200 220v8M214 220v8M170 184h8M170 198h8M170 212h8M222 184h8M222 198h8M222 212h8"/>
-            <path class="d g" pathLength="1" d="M232 148l14-44"/><circle class="d g" pathLength="1" cx="247" cy="100" r="4"/>
-            <path class="g pulse" d="M232 84a22 22 0 0 1 30 0M223 72a36 36 0 0 1 48 0M214 60a50 50 0 0 1 66 0"/>
-            <circle class="d" pathLength="1" cx="78" cy="92" r="24"/><path class="d" pathLength="1" d="M78 78v16M78 94a5 5 0 1 0 .1 0"/>
-            <circle class="d" pathLength="1" cx="330" cy="200" r="24"/><path class="d" pathLength="1" d="M330 186c-7 9-10 14-10 18a10 10 0 0 0 20 0c0-4-3-9-10-18z"/>
-            <circle class="d" pathLength="1" cx="88" cy="316" r="24"/><path class="d" pathLength="1" d="M92 300l-10 17h9l-5 15 12-19h-9z"/>
-            <path class="d flow" pathLength="1" d="M98 106C130 124 142 140 150 166"/>
-            <path class="d flow" pathLength="1" d="M306 200h-56"/>
-            <path class="d flow" pathLength="1" d="M108 302C134 288 146 270 152 240"/>
-            <path class="d g" pathLength="1" d="M180 330l18-14 16 8 18-22 18 12 22-26 20 10"/>
-            <path class="d" pathLength="1" d="M176 346h140" opacity=".35"/>
-          </g><g class="pjl"><text x="78" y="138">Temperature</text><text x="330" y="246">Humidity</text><text x="88" y="362">Energy</text><text x="246" y="364">Live telemetry</text></g></svg>
+<path class="d" pathLength="1" d="M136 135h128q6 0 6 6v108q0 6-6 6h-128q-6 0-6-6v-108q0-6 6-6z"/>
+<path class="d fine dashq" pathLength="1" d="M140 139h120v112h-120z"/>
+<circle class="d fine" pathLength="1" cx="140" cy="145" r="3.2"/>
+<circle class="d fine" pathLength="1" cx="260" cy="145" r="3.2"/>
+<circle class="d fine" pathLength="1" cx="140" cy="245" r="3.2"/>
+<circle class="d fine" pathLength="1" cx="260" cy="245" r="3.2"/>
+<path class="d g" pathLength="1" d="M236 139v-4M236 135v-14h7v9h7v-9h7v9h7v-9h7v13"/>
+<path class="d fine" pathLength="1" d="M148 146h6v6h-6zM157 146h6v6h-6zM166 146h6v6h-6zM175 146h6v6h-6zM184 146h6v6h-6zM193 146h6v6h-6zM202 146h6v6h-6zM211 146h6v6h-6zM220 146h6v6h-6z"/>
+<path class="d" pathLength="1" d="M176 170h48v48h-48z"/>
+<path class="d fine" pathLength="1" d="M182.0 170v-6M188.0 170v-6M194.0 170v-6M200.0 170v-6M206.0 170v-6M212.0 170v-6M218.0 170v-6M224 176.0h6M224 182.0h6M224 188.0h6M224 194.0h6M224 200.0h6M224 206.0h6M224 212.0h6M182.0 218v6M188.0 218v6M194.0 218v6M200.0 218v6M206.0 218v6M212.0 218v6M218.0 218v6M176 176.0h-6M176 182.0h-6M176 188.0h-6M176 194.0h-6M176 200.0h-6M176 206.0h-6M176 212.0h-6"/>
+<path class="d" pathLength="1" d="M181 175h0"/>
+<circle class="d g" pathLength="1" cx="182" cy="176" r="1.6"/>
+<path class="d fine dashq" pathLength="1" d="M188 182h24v24h-24z"/>
+<path class="d fine" pathLength="1" d="M150 222h14v8h-14zM157 218v4M157 230v4"/>
+<path class="d fine" pathLength="1" d="M236 226h3v8h-3zM244 226h3v8h-3zM236 240h3v8h-3z"/>
+<path class="d" pathLength="1" d="M186 255h28v9h-28z"/>
+<path class="d fine" pathLength="1" d="M190 259h20"/>
+<path class="d fine g" pathLength="1" d="M176 182H162L152 172V160M176 206H160L150 216M224 182H240L248 174V160M224 206H252L258 212V226M196 218V240L200 244V255M204 218V236L210 242H222"/>
+<circle class="d fine" pathLength="1" cx="152" cy="160" r="2"/>
+<circle class="d fine" pathLength="1" cx="248" cy="160" r="2"/>
+<circle class="d fine" pathLength="1" cx="258" cy="226" r="2"/>
+<circle class="d fine" pathLength="1" cx="222" cy="242" r="2"/>
+<circle class="d fine" pathLength="1" cx="150" cy="216" r="2"/>
+<circle class="d" pathLength="1" cx="70" cy="112" r="21"/>
+<circle class="d fine dashq" pathLength="1" cx="70" cy="112" r="26"/>
+<circle class="d" pathLength="1" cx="330" cy="112" r="21"/>
+<circle class="d fine dashq" pathLength="1" cx="330" cy="112" r="26"/>
+<circle class="d" pathLength="1" cx="330" cy="292" r="21"/>
+<circle class="d fine dashq" pathLength="1" cx="330" cy="292" r="26"/>
+<circle class="d" pathLength="1" cx="70" cy="292" r="21"/>
+<circle class="d fine dashq" pathLength="1" cx="70" cy="292" r="26"/>
+<path class="d" pathLength="1" d="M70 100v14M70 114a5 5 0 1 0 .1 0"/>
+<path class="d fine" pathLength="1" d="M66 102h-3M66 106h-3M66 110h-3"/>
+<path class="d" pathLength="1" d="M330 99c-7 9-10 14-10 18a10 10 0 0 0 20 0c0-4-3-9-10-18z"/>
+<path class="d fine g" pathLength="1" d="M324 118a6 6 0 0 0 5 5"/>
+<path class="d" pathLength="1" d="M320 288c3-3 6 3 9 0s6 3 9 0M320 296c3-3 6 3 9 0s6 3 9 0"/>
+<circle class="d g" pathLength="1" cx="325" cy="281" r="1.8"/>
+<circle class="d g" pathLength="1" cx="334" cy="279" r="1.2"/>
+<circle class="d g" pathLength="1" cx="338" cy="303" r="1.6"/>
+<path class="d" pathLength="1" d="M74 278l-10 17h9l-5 15 12-19h-9z"/>
+<path class="d flow" pathLength="1" d="M70 138V178L86 194H130"/>
+<path class="d flow" pathLength="1" d="M330 138V178L314 194H270"/>
+<path class="d flow" pathLength="1" d="M330 266V232L314 216H270"/>
+<path class="d flow" pathLength="1" d="M70 266V232L86 216H130"/>
+<circle class="d g" pathLength="1" cx="130" cy="194" r="2.2"/>
+<circle class="d g" pathLength="1" cx="130" cy="216" r="2.2"/>
+<circle class="d g" pathLength="1" cx="270" cy="194" r="2.2"/>
+<circle class="d g" pathLength="1" cx="270" cy="216" r="2.2"/>
+<path class="g pulse" pathLength="1" d="M266 104a18 18 0 0 1 26 0M259 95a30 30 0 0 1 40 0M252 86a42 42 0 0 1 54 0"/>
+<path class="d fine" pathLength="1" d="M130 278H179.2M220.8 278H270"/>
+<path class="d fine g" pathLength="1" d="M127 281l6-6M267 281l6-6"/>
+<path class="d fine" pathLength="1" d="M130 258V282M270 258V282"/>
+<path class="d fine" pathLength="1" d="M116 135V188.0M116 202.0V255"/>
+<path class="d fine g" pathLength="1" d="M113 138l6-6M113 258l6-6"/>
+<path class="d fine" pathLength="1" d="M126 135H120M126 255H120"/>
+<circle class="d g" pathLength="1" cx="296" cy="146" r="7"/>
+<path class="d fine g" pathLength="1" d="M289.6 143.2L254 128"/>
+<circle class="d g" pathLength="1" cx="254" cy="128" r="1.4"/>
+<circle class="d g" pathLength="1" cx="104" cy="248" r="7"/>
+<path class="d fine g" pathLength="1" d="M110.3 245.0L150 226"/>
+<circle class="d g" pathLength="1" cx="150" cy="226" r="1.4"/>
+<circle class="d g" pathLength="1" cx="296" cy="252" r="7"/>
+<path class="d fine g" pathLength="1" d="M289.0 252.7L214 260"/>
+<circle class="d g" pathLength="1" cx="214" cy="260" r="1.4"/>
+<path class="d" pathLength="1" d="M140 306V366H300"/>
+<path class="d fine grid" pathLength="1" d="M140 346.0H300M140 326.0H300M140 306.0H300"/>
+<path class="d fine" pathLength="1" d="M140.0 366v3M156.0 366v3M172.0 366v3M188.0 366v3M204.0 366v3M220.0 366v3M236.0 366v3M252.0 366v3M268.0 366v3M284.0 366v3M300.0 366v3M140 366.0h-3M140 346.0h-3M140 326.0h-3M140 306.0h-3"/>
+<path class="d g" pathLength="1" d="M140 350L156 344L172 347L188 334L204 338L220 324L236 330L252 318L268 322L284 312L300 316"/>
+<path class="d fine dashq" pathLength="1" d="M140 358L160 356L180 357L200 352L220 354L240 349L260 351L280 347L300 348"/>
+<circle class="d g" pathLength="1" cx="172" cy="347" r="1.8"/>
+<circle class="d g" pathLength="1" cx="220" cy="324" r="1.8"/>
+<circle class="d g" pathLength="1" cx="268" cy="322" r="1.8"/>
+</g><g class="pjl"><text x="200.0" y="280.5" class="nm">52.0 mm</text><text x="116" y="197.5" class="nm" transform="rotate(-90 116 195.0)">40.0</text><text x="296" y="148.6" class="nm bl">1</text><text x="104" y="250.6" class="nm bl">2</text><text x="296" y="254.6" class="nm bl">3</text><text x="70" y="74">Temperature</text><text x="330" y="74">Humidity</text><text x="70" y="336">Energy</text><text x="330" y="336">Air quality</text><text x="220" y="386">Live telemetry · MQTT</text><text x="200" y="196" class="nm lbg2">ESP32</text></g></svg>
           <svg class="pj-art" data-i="1" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path class="d fillq" pathLength="1" d="M140 140h120v120H140z"/>
-            <circle class="d g" pathLength="1" cx="140" cy="140" r="7"/><circle class="d g" pathLength="1" cx="260" cy="140" r="7"/><circle class="d g" pathLength="1" cx="260" cy="260" r="7"/><circle class="d g" pathLength="1" cx="140" cy="260" r="7"/>
-            <path class="d g" pathLength="1" d="M152 118h96"/><path class="d g" pathLength="1" d="M240 112l8 6-8 6"/>
-            <path class="d" pathLength="1" d="M282 152v96"/><path class="d" pathLength="1" d="M276 240l6 8 6-8"/>
-            <path class="d dash" pathLength="1" d="M146 254l108-108"/>
-            <g class="bf"><circle cx="70" cy="90" r="9"/><path d="M64 84l12 12M76 84l-12 12"/><circle cx="330" cy="90" r="9"/><path d="M324 84l12 12M336 84l-12 12"/><circle cx="70" cy="310" r="9"/><path d="M64 304l12 12M76 304l-12 12"/><circle cx="330" cy="310" r="9"/><path d="M324 304l12 12M336 304l-12 12"/><circle cx="200" cy="330" r="9"/><path d="M194 324l12 12M206 324l-12 12"/><circle cx="200" cy="70" r="9"/><path d="M194 64l12 12M206 64l-12 12"/></g>
-          </g><g class="pjl"><text x="200" y="106">Current I</text><text x="314" y="204">V</text><text x="200" y="288" class="lbg">Sample</text><text x="200" y="368">Magnetic field B</text></g></svg>
+<path class="d fillq" pathLength="1" d="M200 158a54 54 0 1 1 0 108a54 54 0 1 1 0 -108"/>
+<path class="d" pathLength="1" d="M214.1 226.1L238.2 250.2M185.9 226.1L161.8 250.2M185.9 197.9L161.8 173.8M214.1 197.9L238.2 173.8"/>
+<circle class="d fine dashq" pathLength="1" cx="200" cy="212" r="20"/>
+<circle class="d g" pathLength="1" cx="200" cy="158" r="4.5"/>
+<circle class="d g" pathLength="1" cx="254" cy="212" r="4.5"/>
+<circle class="d g" pathLength="1" cx="200" cy="266" r="4.5"/>
+<circle class="d g" pathLength="1" cx="146" cy="212" r="4.5"/>
+<path class="g pulse" pathLength="1" d="M182 196q18 10 36 0M182 228q18-10 36 0"/>
+<circle class="d" pathLength="1" cx="70" cy="150" r="16"/>
+<path class="d g" pathLength="1" d="M70 160v-20M65 145l5-5 5 5"/>
+<path class="d flow" pathLength="1" d="M70 134V100H200V153"/>
+<path class="d flow" pathLength="1" d="M70 166V212H141"/>
+<circle class="d" pathLength="1" cx="320" cy="290" r="16"/>
+<path class="d" pathLength="1" d="M320 274V212H259"/>
+<path class="d" pathLength="1" d="M320 306V330H200V271"/>
+<path class="d" pathLength="1" d="M296 64h76v60h-76z"/>
+<path class="d fine grid" pathLength="1" d="M304 76H364M304 88H364M304 100H364M304 112H364M310 70V118M326 70V118M342 70V118M358 70V118"/>
+<circle class="d g" pathLength="1" cx="310" cy="76" r="2.2"/>
+<circle class="d g" pathLength="1" cx="326" cy="88" r="2.2"/>
+<circle class="d g" pathLength="1" cx="342" cy="100" r="2.2"/>
+<circle class="d g" pathLength="1" cx="358" cy="112" r="2.2"/>
+<g class="bf"><circle cx="40" cy="262" r="7"/><path d="M35 257l10 10M45 257l-10 10"/><circle cx="40" cy="318" r="7"/><path d="M35 313l10 10M45 313l-10 10"/><circle cx="108" cy="318" r="7"/><path d="M103 313l10 10M113 313l-10 10"/><circle cx="276" cy="160" r="7"/><path d="M271 155l10 10M281 155l-10 10"/><circle cx="372" cy="170" r="7"/><path d="M367 165l10 10M377 165l-10 10"/><circle cx="140" cy="136" r="7"/><path d="M135 131l10 10M145 131l-10 10"/></g>
+<path class="d fine" pathLength="1" d="M146 286H174.4M225.6 286H254"/>
+<path class="d fine g" pathLength="1" d="M143 289l6-6M251 289l6-6"/>
+<path class="d fine" pathLength="1" d="M146 218V290M254 218V290"/>
+<circle class="d g" pathLength="1" cx="116" cy="252" r="7"/>
+<path class="d fine g" pathLength="1" d="M122.7 250.0L162 238"/>
+<circle class="d g" pathLength="1" cx="162" cy="238" r="1.4"/>
+<circle class="d g" pathLength="1" cx="276" cy="136" r="7"/>
+<path class="d fine g" pathLength="1" d="M271.1 140.9L236 176"/>
+<circle class="d g" pathLength="1" cx="236" cy="176" r="1.4"/>
+</g><g class="pjl"><text x="210" y="151" class="nm bl">A</text><text x="263" y="204" class="nm bl">B</text><text x="210" y="278" class="nm bl">C</text><text x="137" y="204" class="nm bl">D</text><text x="320" y="294" class="vm">V</text><text x="200.0" y="288.5" class="nm">Ø 10.0 mm</text><text x="116" y="254.6" class="nm bl">1</text><text x="276" y="138.6" class="nm bl">2</text><text x="200" y="368" class="eq">ρ = (πd / ln 2) · (R₁ + R₂) / 2 · f</text><text x="130" y="92">Current source</text><text x="334" y="140">Relay matrix</text><text x="296" y="348">Voltmeter</text><text x="200" y="386">Magnetic field B ⊗</text><text x="200" y="212" class="lbg">Sample</text></g></svg>
           <svg class="pj-art" data-i="2" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path class="d" pathLength="1" d="M34 186h58v28H34z"/><path class="d" pathLength="1" d="M92 194h8v12h-8"/>
-            <path class="d g beam" pathLength="1" d="M100 200h88"/>
-            <path class="d" pathLength="1" d="M188 120v150q0 10 10 10h24q10 0 10-10V120"/>
-            <path class="d" pathLength="1" d="M190 150h40" opacity=".5"/>
-            <g class="xt"><path d="M200 230l4-4 4 4-4 4z"/><path d="M214 248l3-3 3 3-3 3z"/><path d="M204 262l4-4 4 4-4 4z"/><path d="M218 214l3-3 3 3-3 3z"/><path d="M198 196l3-3 3 3-3 3z"/><path d="M212 178l3-3 3 3-3 3z"/></g>
-            <path class="d g beam2" pathLength="1" d="M232 200h86"/>
-            <path class="d" pathLength="1" d="M318 182h36v36h-36z"/><path class="d" pathLength="1" d="M354 200h18"/>
-            <path class="d" pathLength="1" d="M60 300v70h300" opacity=".45"/>
-            <path class="d g" pathLength="1" d="M60 312h90c40 0 50 50 110 54h100"/>
-          </g><g class="pjl"><text x="63" y="236">Laser</text><text x="210" y="106">NaCl–ethanol</text><text x="336" y="240">Photodiode</text><text x="210" y="392">Transmission over time</text></g></svg>
+<path class="d" pathLength="1" d="M20 240H380"/>
+<path class="d fine" pathLength="1" d="M28 240v3M40 240v3M52 240v3M64 240v3M76 240v3M88 240v3M100 240v3M112 240v3M124 240v3M136 240v3M148 240v3M160 240v3M172 240v3M184 240v3M196 240v3M208 240v3M220 240v3M232 240v3M244 240v3M256 240v3M268 240v3M280 240v3M292 240v3M304 240v3M316 240v3M328 240v3M340 240v3M352 240v3M364 240v3M376 240v3"/>
+<path class="d" pathLength="1" d="M26 186h56v28h-56z"/>
+<path class="d fine" pathLength="1" d="M32 186v-7M38 186v-7M44 186v-7M50 186v-7M56 186v-7M62 186v-7M68 186v-7M74 186v-7"/>
+<path class="d" pathLength="1" d="M82 193h8v14h-8z"/>
+<path class="d fine" pathLength="1" d="M40 214v26M68 214v26"/>
+<path class="d g beam" pathLength="1" d="M90 200h30"/>
+<path class="d" pathLength="1" d="M120 182q-6 18 0 36q6-18 0-36z"/>
+<path class="d fine" pathLength="1" d="M120 218v22"/>
+<path class="d g beam" pathLength="1" d="M120 200h68"/>
+<path class="d" pathLength="1" d="M188 120v150q0 10 10 10h24q10 0 10-10V120"/>
+<path class="d fine" pathLength="1" d="M190 152q20 6 40 0"/>
+<path class="d fine grid" pathLength="1" d="M190 160h40M190 172h40"/>
+<path class="d fine" pathLength="1" d="M180 120h60"/>
+<g class="xt"><path d="M200 230l4-4 4 4-4 4z"/><path d="M214 248l3-3 3 3-3 3z"/><path d="M204 262l4-4 4 4-4 4z"/><path d="M218 214l3-3 3 3-3 3z"/><path d="M198 196l3-3 3 3-3 3z"/><path d="M212 178l3-3 3 3-3 3z"/></g>
+<path class="d g beam2" pathLength="1" d="M232 200h36"/>
+<path class="d" pathLength="1" d="M268 182q-6 18 0 36q6-18 0-36z"/>
+<path class="d fine" pathLength="1" d="M268 218v22"/>
+<path class="d g beam2" pathLength="1" d="M268 200h22"/>
+<path class="d" pathLength="1" d="M290 184h30v32h-30z"/>
+<circle class="d g" pathLength="1" cx="305" cy="200" r="7"/>
+<path class="d fine" pathLength="1" d="M298 216v24M312 216v24"/>
+<path class="d" pathLength="1" d="M320 200h14M334 186v28l26-14z"/>
+<path class="d" pathLength="1" d="M360 200h18"/>
+<path class="d fine" pathLength="1" d="M90 160H115.8M162.2 160H188"/>
+<path class="d fine g" pathLength="1" d="M87 163l6-6M185 163l6-6"/>
+<path class="d fine" pathLength="1" d="M90 196V164M188 196V164"/>
+<path class="d fine" pathLength="1" d="M250 120V193.0M250 207.0V280"/>
+<path class="d fine g" pathLength="1" d="M247 123l6-6M247 283l6-6"/>
+<path class="d fine" pathLength="1" d="M236 120H254M236 280H254"/>
+<circle class="d g" pathLength="1" cx="88" cy="140" r="7"/>
+<path class="d fine g" pathLength="1" d="M91.8 145.9L118 186"/>
+<circle class="d g" pathLength="1" cx="118" cy="186" r="1.4"/>
+<circle class="d g" pathLength="1" cx="300" cy="150" r="7"/>
+<path class="d fine g" pathLength="1" d="M301.0 156.9L305 186"/>
+<circle class="d g" pathLength="1" cx="305" cy="186" r="1.4"/>
+<path class="d" pathLength="1" d="M60 296V366H360"/>
+<path class="d fine grid" pathLength="1" d="M60 342.7H360M60 319.3H360M60 296.0H360"/>
+<path class="d fine" pathLength="1" d="M60.0 366v3M85.0 366v3M110.0 366v3M135.0 366v3M160.0 366v3M185.0 366v3M210.0 366v3M235.0 366v3M260.0 366v3M285.0 366v3M310.0 366v3M335.0 366v3M360.0 366v3M60 366.0h-3M60 342.7h-3M60 319.3h-3M60 296.0h-3"/>
+<path class="d g" pathLength="1" d="M60 308h90c40 0 50 50 110 54h100"/>
+<path class="d fine dashq" pathLength="1" d="M60 312h96c40 0 56 44 112 48h92"/>
+<path class="d fine g dashq" pathLength="1" d="M178 296V366"/>
+<circle class="d g" pathLength="1" cx="178" cy="322" r="2"/>
+</g><g class="pjl"><text x="343" y="203" class="nm">A</text><text x="139.0" y="162.5" class="nm">L 120 mm</text><text x="250" y="202.5" class="nm" transform="rotate(-90 250 200.0)">45 mm</text><text x="88" y="142.6" class="nm bl">1</text><text x="300" y="152.6" class="nm bl">2</text><text x="186" y="304" class="nm ls bl">t₀</text><text x="54" y="262">Laser</text><text x="120" y="262" class="nm">Lens</text><text x="210" y="106">NaCl–ethanol</text><text x="305" y="262">Photodiode</text><text x="369" y="190" class="nm">TIA</text><text x="210" y="390">Transmission over time</text></g></svg>
           <svg class="pj-art" data-i="3" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path class="d" pathLength="1" d="M40 380L188 120"/><path class="d" pathLength="1" d="M360 380L212 120"/>
-            <path class="d dash" pathLength="1" d="M200 380V128"/>
-            <path class="d g lane" pathLength="1" d="M92 370L192 150h16l100 220z"/>
-            <path class="d" pathLength="1" d="M176 300h48v60h-48z"/><path class="d" pathLength="1" d="M170 308v12M230 308v12M170 340v12M230 340v12"/>
-            <path class="d g" pathLength="1" d="M200 300l-34-60M200 300l34-60"/><circle class="d g" pathLength="1" cx="200" cy="300" r="3"/>
-          </g><g class="pjl"><text x="200" y="104">Lane detection</text><text x="120" y="250" class="lbg">OpenCV</text><text x="200" y="392">ESP32 steering</text></g></svg>
+<path class="d fine" pathLength="1" d="M20 120H380"/>
+<path class="d g" pathLength="1" d="M200 112v16M192 120h16"/>
+<circle class="d fine g" pathLength="1" cx="200" cy="120" r="4"/>
+<path class="d" pathLength="1" d="M40 380L188 124"/>
+<path class="d" pathLength="1" d="M360 380L212 124"/>
+<path class="d dash" pathLength="1" d="M200 380V130"/>
+<path class="d fine dashq" pathLength="1" d="M70 372L170 200H230L330 372z"/>
+<path class="d g lane" pathLength="1" d="M92 370L192 150h16l100 220z"/>
+<path class="d g" pathLength="1" d="M100 354L120 310M132 286L150 248M160 226L174 196M300 354L280 310M268 286L250 248M240 226L226 196"/>
+<circle class="d g" pathLength="1" cx="100" cy="354" r="1.8"/>
+<circle class="d g" pathLength="1" cx="150" cy="248" r="1.8"/>
+<circle class="d g" pathLength="1" cx="300" cy="354" r="1.8"/>
+<circle class="d g" pathLength="1" cx="250" cy="248" r="1.8"/>
+<path class="d" pathLength="1" d="M180 304q0-8 8-8h24q8 0 8 8v52q0 8-8 8h-24q-8 0-8-8z"/>
+<path class="d" pathLength="1" d="M172 310h6v14h-6zM222 310h6v14h-6z" transform="rotate(-8 200 317)"/>
+<path class="d" pathLength="1" d="M172 340h6v14h-6zM222 340h6v14h-6z"/>
+<path class="d fine" pathLength="1" d="M190 330h20v16h-20z"/>
+<path class="d fine" pathLength="1" d="M193 330v-3M197 330v-3M201 330v-3M205 330v-3M193 346v3M197 346v3M201 346v3M205 346v3"/>
+<path class="d g" pathLength="1" d="M196 296h8v-6h-8z"/>
+<path class="d g" pathLength="1" d="M200 290L150 214M200 290L250 214"/>
+<path class="d fine g" pathLength="1" d="M168 240a40 40 0 0 1 64 0"/>
+<path class="d fine dashq" pathLength="1" d="M200 262V236"/>
+<path class="d fine g" pathLength="1" d="M200 262L212 238"/>
+<path class="d g" pathLength="1" d="M200 246a16 16 0 0 1 7 1.5"/>
+<path class="d" pathLength="1" d="M298 140h80v56h-80z"/>
+<path class="d fine g" pathLength="1" d="M306 192L332 152h14L372 192z"/>
+<path class="d fine dashq" pathLength="1" d="M339 152V192"/>
+<path class="d g" pathLength="1" d="M334 168h10M339 163v10"/>
+<path class="d fine grid" pathLength="1" d="M298 150h80"/>
+<circle class="d g" pathLength="1" cx="118" cy="214" r="7"/>
+<path class="d fine g" pathLength="1" d="M124.7 215.9L160 226"/>
+<circle class="d g" pathLength="1" cx="160" cy="226" r="1.4"/>
+<circle class="d g" pathLength="1" cx="262" cy="318" r="7"/>
+<path class="d fine g" pathLength="1" d="M255.0 318.0L222 318"/>
+<circle class="d g" pathLength="1" cx="222" cy="318" r="1.4"/>
+<path class="d fine" pathLength="1" d="M92 386H169.6M230.4 386H308"/>
+<path class="d fine g" pathLength="1" d="M89 389l6-6M305 389l6-6"/>
+<path class="d fine" pathLength="1" d="M92 372V390M308 372V390"/>
+</g><g class="pjl"><text x="214" y="252" class="eq ls">θ</text><text x="118" y="216.6" class="nm bl">1</text><text x="262" y="320.6" class="nm bl">2</text><text x="200.0" y="388.5" class="nm">Lane 300 mm</text><text x="200" y="104">Lane detection</text><text x="338" y="210" class="nm">Camera view</text><text x="72" y="218" class="lbg">OpenCV</text><text x="338" y="262">ESP32 steering</text></g></svg>
         </div>
       </aside>
       <div class="pj-list">
