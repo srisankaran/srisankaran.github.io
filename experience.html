@@ -1556,14 +1556,14 @@ section.row.xs .wrap{display:block!important}
 section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 .xs{--xn:#10213f;--xs:#4a5974;--xg:#a07c3c;--xgl:#bf9a55;--xgh:#e2c480;--xm:#56688a;--xe:cubic-bezier(.16,1,.3,1)}
 .xs h3{font-family:var(--serif);font-weight:500;color:var(--xn);letter-spacing:-.003em}
-.xs .xcard,.xp-card,.ed-hero,.ed-c,.tr-c{position:relative;border-radius:18px;
+.xp-card,.ed-hero,.ed-c{position:relative;border-radius:18px;
   background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.64));
   -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   border:1px solid rgba(16,33,63,.075);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(16,33,63,.04),0 26px 50px -30px rgba(16,33,63,.24);
   transition:transform .8s var(--xe),box-shadow .8s var(--xe),border-color .8s var(--xe)}
 @media (hover:hover){
-  .xp-card:hover,.ed-hero:hover,.ed-c:hover,.tr-c:hover{transform:translateY(-4px);border-color:rgba(191,154,85,.32);
+  .xp-card:hover,.ed-hero:hover,.ed-c:hover{transform:translateY(-4px);border-color:rgba(191,154,85,.32);
     box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(16,33,63,.05),0 36px 64px -30px rgba(16,33,63,.32)}}
 
 /* --- Experience: timeline --- */
@@ -1622,30 +1622,13 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 .ed-c .ed-inst{font-size:14px;font-weight:400;color:var(--xs);margin-top:8px}
 .ed-meta{font:500 10.5px/1.5 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#7d8aa3;margin-top:auto;padding-top:14px}
 
-/* --- Training: certificate cards --- */
-.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tr-c{padding:40px 30px 34px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.tr-c:after{content:"";position:absolute;inset:7px;border-radius:12px;border:1px solid rgba(191,154,85,.24);pointer-events:none;transition:border-color .8s var(--xe),inset .8s var(--xe)}
-@media (hover:hover){.tr-c:hover:after{border-color:rgba(191,154,85,.5);inset:9px}}
-.tr-orn{display:flex;align-items:center;gap:10px}
-.tr-orn:before,.tr-orn:after{content:"";width:28px;height:1px;background:linear-gradient(90deg,rgba(191,154,85,0),var(--xgl))}
-.tr-orn:after{transform:scaleX(-1)}
-.tr-orn i{width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,var(--xgh),var(--xg));animation:trw 5s ease-in-out infinite}
-.tr-c:nth-child(2) .tr-orn i{animation-delay:-1.6s}.tr-c:nth-child(3) .tr-orn i{animation-delay:-3.2s}
-@keyframes trw{0%,100%{box-shadow:0 0 0 rgba(226,196,128,0)}50%{box-shadow:0 0 10px 2px rgba(226,196,128,.65)}}
-.tr-date{font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--xm);margin-top:20px}
-.tr-c h3{font-size:21px;line-height:1.3;margin-top:14px;text-wrap:balance}
-.tr-by{font-size:14px;line-height:1.6;color:var(--xs);margin-top:auto;padding-top:18px;text-wrap:balance}
-.tr-c h3+.tr-by{margin-top:auto}
-
 /* responsive */
 @media (max-width:1024px){.xp{--wc:160px;--sc:48px}}
 @media (max-width:900px){
-  .ed-grid,.tr{grid-template-columns:minmax(0,1fr)}
+  .ed-grid{grid-template-columns:minmax(0,1fr)}
   .ed-c{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:22px;align-items:start}
   .ed-c .ed-num{grid-row:1/4;font-size:40px}.ed-c .ed-num:after{margin:14px 0 0}
   .ed-c .ed-meta{margin-top:0}
-  .tr-c{padding:34px 28px 30px}
 }
 @media (max-width:760px){
   .xp{--sc:30px}
@@ -1669,12 +1652,12 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
   .ed-chips li{font-size:13px;padding:7px 12px}
 }
 @media (prefers-reduced-motion:reduce){
-  .ed-now i,.tr-orn i{animation:none}
-  .xp-card,.ed-hero,.ed-c,.tr-c,.xp-card:before,.tr-c:after,.ed-chips li,.xp-node{transition:none!important}
+  .ed-now i{animation:none}
+  .xp-card,.ed-hero,.ed-c,.xp-card:before,.ed-chips li,.xp-node{transition:none!important}
   .xp-rail i{height:100%!important}
 }
 @media print{
-  .xp-card,.ed-hero,.ed-c,.tr-c{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;break-inside:avoid}
+  .xp-card,.ed-hero,.ed-c{box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;break-inside:avoid}
   .xp-rail i{height:100%!important}
 }
 </style>
@@ -1801,13 +1784,13 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   </div>
 </section>
 <!-- TRAINING -->
-<section class="row xs" id="training">
+<section class="row" id="training">
   <div class="wrap">
     <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
-    <div class="tr">
-      <article class="tr-c"><span class="tr-orn" aria-hidden="true"><i></i></span><p class="tr-date">Dec 2024</p><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="tr-by">Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></article>
-      <article class="tr-c"><span class="tr-orn" aria-hidden="true"><i></i></span><p class="tr-date">Jan 2024</p><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="tr-by">Ministry of Education GIAN scheme</p></article>
-      <article class="tr-c"><span class="tr-orn" aria-hidden="true"><i></i></span><p class="tr-date">Sep 2023</p><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tr-by">Short-term course sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></article>
+    <div class="list reveal">
+      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p>Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div></div>
+      <div class="item"><div class="k">Jan 2024</div><div><h3>GIAN Course: Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p>Ministry of Education GIAN scheme</p></div></div>
+      <div class="item"><div class="k">Sep 2023</div><div><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p>Short-term course sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></div></div>
     </div>
   </div>
 </section>
