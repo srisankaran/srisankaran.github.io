@@ -1373,7 +1373,7 @@ section.contact .cgo:hover{border-color:#d8b86e!important}
 
 /* ================= luxe: scroll reveal ================= */
 html.lxon body .lx:not(.in){opacity:0!important;transform:translate3d(0,22px,0)!important;filter:blur(3px)}
-html.lxon body .lx{transition:opacity 1.2s cubic-bezier(.22,.7,.2,1),transform 1.3s cubic-bezier(.22,.7,.2,1),filter 1.2s cubic-bezier(.22,.7,.2,1)!important;transition-delay:var(--lxd,0s)!important;will-change:opacity,transform}
+html.lxon body .lx{transition:opacity .8s cubic-bezier(.22,.7,.2,1),transform .85s cubic-bezier(.22,.7,.2,1),filter .8s cubic-bezier(.22,.7,.2,1)!important;transition-delay:var(--lxd,0s)!important;will-change:opacity,transform}
 html.lxon body .lx.in{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){html.lxon body .lx:not(.in){opacity:1!important;transform:none!important;filter:none}}
 @media print{html.lxon body .lx{opacity:1!important;transform:none!important;filter:none!important}}
@@ -1477,13 +1477,13 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 /* ===== seamless page change: new page quietly dissolves over the old, nothing moves ===== */
 @view-transition{navigation:auto}
 :root::view-transition-old(root){animation:none!important}
-:root::view-transition-new(root){animation:pgDis .28s cubic-bezier(.33,0,.2,1) both!important}
+:root::view-transition-new(root){animation:pgDis .2s cubic-bezier(.33,0,.2,1) both!important}
 @keyframes pgDis{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){:root::view-transition-new(root){animation:none!important}}
 
 /* text-heavy page: a quieter marble so reading comes first */
 canvas.bgm{opacity:.3}
-.bgm{transition:opacity .6s ease}
+.bgm{transition:opacity .45s ease}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1860,7 +1860,7 @@ list.forEach(e=>e.classList.add('lx'));
 document.documentElement.classList.add('lxon');
 let q=[],tm=0;
 const flush=()=>{q.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
-  q.forEach((e,i)=>{e.style.setProperty('--lxd',Math.min(i*.09,.6)+'s');e.classList.add('in')});q=[];tm=0};
+  q.forEach((e,i)=>{e.style.setProperty('--lxd',Math.min(i*.06,.4)+'s');e.classList.add('in')});q=[];tm=0};
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);q.push(en.target)}});if(q.length&&!tm)tm=requestAnimationFrame(flush)},{rootMargin:'0px 0px -8% 0px',threshold:.01});
 list.forEach(e=>io.observe(e));
 // anything jumped to directly (anchors) or above the fold never stays hidden

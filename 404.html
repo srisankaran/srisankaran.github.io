@@ -1446,7 +1446,7 @@ html.ssl-out #ssl .ssl-nw{transition:opacity .24s ease,transform .32s ease,filte
 /* ===== seamless page change: new page quietly dissolves over the old, nothing moves ===== */
 @view-transition{navigation:auto}
 :root::view-transition-old(root){animation:none!important}
-:root::view-transition-new(root){animation:pgDis .28s cubic-bezier(.33,0,.2,1) both!important}
+:root::view-transition-new(root){animation:pgDis .2s cubic-bezier(.33,0,.2,1) both!important}
 @keyframes pgDis{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){:root::view-transition-new(root){animation:none!important}}
 </style>
