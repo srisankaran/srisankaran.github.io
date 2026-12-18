@@ -1953,21 +1953,6 @@ html.vault-on canvas.bgm{opacity:1!important}
 @media (max-width:720px){.phl-card .phl-mark{font-size:82px!important}}
 @media (prefers-reduced-motion:reduce){.phl-card .phl-mark{animation:none}}
 .vlt-go:disabled{cursor:default;filter:saturate(.8) brightness(.92)}
-
-/* access granted: the card lights up, the seal turns, then a dark onyx circle opens from the card into the private space */
-.vlt-card{transition-property:transform,opacity,filter,border-color,box-shadow}
-.vlt-card.granted{border-color:rgba(244,214,150,.85)!important;box-shadow:inset 0 0 0 1px rgba(255,236,196,.12),inset 0 1px 0 rgba(255,236,196,.22),0 0 0 1px rgba(244,214,150,.35),0 0 60px -6px rgba(240,200,120,.55),0 50px 110px -30px rgba(20,12,0,.75)!important;transition:border-color .5s ease,box-shadow .7s ease,transform 1s cubic-bezier(.7,0,.2,1),opacity .9s ease,filter .9s ease}
-.vlt-card.granted .vlt-mono{animation:vltSeal 1.1s cubic-bezier(.22,.61,.36,1) both}
-@keyframes vltSeal{0%{transform:scale(1) rotate(0);filter:drop-shadow(0 4px 14px rgba(226,196,128,.35))}45%{transform:scale(1.18) rotate(-8deg);filter:drop-shadow(0 0 22px rgba(255,222,150,.9))}100%{transform:scale(1.08) rotate(0);filter:drop-shadow(0 0 16px rgba(255,222,150,.7))}}
-.vlt-card.granted .vlt-go{background:linear-gradient(135deg,#fff1c8 0%,#e8c27a 45%,#c49446 75%,#f0d08e 100%);filter:none!important}
-.vlt-card.granted .vlt-msg{color:#f4dba0}
-.vlt-card.leaving{transform:translateY(0) scale(1.06)!important;opacity:0!important;filter:blur(6px)!important}
-#vlt-enter{position:fixed;inset:0;z-index:2147482000;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#1b1814 0%,#0e0d0b 55%);clip-path:circle(0px at var(--x,50%) var(--y,50%));transition:clip-path 1.2s cubic-bezier(.76,0,.24,1)}
-#vlt-enter.on{clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}
-#vlt-enter:before{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:1px solid rgba(240,206,136,.7);box-shadow:0 0 24px rgba(240,206,136,.45);opacity:0}
-#vlt-enter.on:before{animation:vltRing 1.2s cubic-bezier(.22,.61,.36,1) forwards}
-@keyframes vltRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(60);opacity:0}}
-@media (prefers-reduced-motion:reduce){.vlt-card.granted .vlt-mono,#vlt-enter.on:before{animation:none}#vlt-enter{clip-path:none;opacity:0;transition:opacity .4s}#vlt-enter.on{opacity:1}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2724,14 +2709,7 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
     if(!u||!p){msg.textContent='Enter your username and password.';return}
     go.disabled=true;go.textContent='Signing in…';msg.textContent='';
     let A=null;
-    try{A=await AUTH();await A.signIn(u,p);f.password.value='';
-      const card=f,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      msg.textContent='Welcome back, Sri.';go.textContent='Access granted';card.classList.add('granted');
-      await w(rm?200:900);
-      const r=card.getBoundingClientRect(),ov=document.createElement('div');ov.id='vlt-enter';
-      ov.style.setProperty('--x',(r.left+r.width/2)+'px');ov.style.setProperty('--y',(r.top+r.height/2)+'px');V.appendChild(ov);
-      card.classList.add('leaving');void ov.offsetWidth;requestAnimationFrame(()=>ov.classList.add('on'));
-      await w(rm?420:1250);toDash();return}
+    try{A=await AUTH();await A.signIn(u,p);f.password.value='';msg.textContent='Welcome back.';go.textContent='Opening…';await w(450);toDash();return}
     catch(err){msg.textContent=A?A.friendlyError(err):'Sign-in failed. Please try again.';f.password.value='';f.password.focus()}
     go.disabled=false;go.textContent=goTxt});
 }}
