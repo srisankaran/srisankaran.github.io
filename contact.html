@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://srisankaran.com/contact.html#webpage","url":"https://srisankaran.com/contact.html","name":"Contact Sri Sankaran | IIT Bombay","description":"Get in touch with Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, for research collaborations, PhD/academic discussions and instrumentation work.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/contact.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-19T04:10:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://srisankaran.com/contact.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://srisankaran.com/contact.html#webpage","url":"https://srisankaran.com/contact.html","name":"Contact Sri Sankaran | IIT Bombay","description":"Get in touch with Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, for research collaborations, PhD/academic discussions and instrumentation work.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/contact.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-19T18:25:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://srisankaran.com/contact.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -1491,6 +1491,53 @@ canvas.bgm{opacity:.3}
 
 /* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
 *,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
+/* ===== Contact: calling card beside the heading (Dec 2026) ===== */
+.ccard:after{content:none!important;display:none!important}
+.chead{display:block}
+@media (min-width:1000px){
+  .chead>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(42%,440px));column-gap:clamp(32px,4vw,64px);align-items:center}
+  .chead>.wrap>*{grid-column:1}
+  .chead>.wrap>.cstat,.chead>.wrap>.back{justify-self:start}
+  .chead>.wrap>.vc-wrap{grid-column:2;grid-row:1 / span 6;align-self:center}
+}
+@media (max-width:999px){.vc-wrap{margin:34px auto 0;max-width:460px}}
+.vc{--e:cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;align-items:center;gap:18px;perspective:1400px}
+.vc-card{position:relative;width:100%;aspect-ratio:1.62/1;border-radius:18px;overflow:hidden;padding:clamp(22px,2.4vw,30px) clamp(24px,2.6vw,32px);
+  display:flex;flex-direction:column;color:#10213f;transform-style:preserve-3d;will-change:transform;
+  background:radial-gradient(90% 120% at 100% 0%,rgba(226,196,128,.14),rgba(226,196,128,0) 55%),linear-gradient(180deg,#fff,#fdfbf6);
+  box-shadow:0 1px 2px rgba(16,33,63,.06),0 40px 80px -40px rgba(16,33,63,.38),0 18px 30px -24px rgba(16,33,63,.25),inset 0 1px 0 #fff;
+  transition:transform .9s var(--e),box-shadow .9s var(--e)}
+.vc-card:before{content:"";position:absolute;inset:9px;border-radius:12px;border:1px solid rgba(191,154,85,.5);pointer-events:none}
+.vc-card:after{content:"";position:absolute;inset:13px;border-radius:9px;border:1px solid rgba(191,154,85,.2);pointer-events:none}
+.vc-sheen{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .8s ease;mix-blend-mode:soft-light;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.8),rgba(255,248,228,.25) 35%,rgba(255,255,255,0) 60%)}
+.vc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.vc-mono,.vc-crest{display:block;background:linear-gradient(135deg,#8f6824 0%,#c39a48 38%,#e4c77f 46%,#9c732b 56%,#b48a3e 85%,#7f5c1f 100%);background-size:200% 200%;animation:vcfoil 8s ease-in-out infinite}
+.vc-mono{width:36px;height:36px;-webkit-mask:url(images/brand-ss.png) center/contain no-repeat;mask:url(images/brand-ss.png) center/contain no-repeat}
+.vc-crest{width:42px;aspect-ratio:1728/1690;-webkit-mask:url(images/iitb-logo.svg) center/contain no-repeat;mask:url(images/iitb-logo.svg) center/contain no-repeat;filter:drop-shadow(0 .5px 0 #fff)}
+@keyframes vcfoil{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+.vc-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(26px,2.5vw,32px);line-height:1.05;letter-spacing:-.005em;margin:auto 0 0;color:#10213f}
+.vc-role{font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#a07c3c;margin:9px 0 0}
+.vc-org{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(14px,1.2vw,15.5px);line-height:1.35;color:#4a5974;margin:8px 0 0}
+.vc-rule{display:block;height:1px;margin:14px 0 12px;background:linear-gradient(90deg,rgba(191,154,85,.55),rgba(191,154,85,0) 80%)}
+.vc-lines{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.vc-lines a{font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:#24365a!important;text-decoration:none!important;border:0!important;transition:color .4s}
+.vc-lines a:hover{color:#1f5fae!important}
+.vc-save{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;
+  font:500 13px/1 Inter,system-ui,sans-serif;color:#10213f;background:rgba(255,255,255,.75);border:1px solid rgba(16,33,63,.16);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .5s var(--e),transform .5s var(--e),box-shadow .5s var(--e)}
+.vc-save svg{width:16px;height:16px}
+.vc-save:hover{border-color:rgba(191,154,85,.7);transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(16,33,63,.35)}
+.vc-save:focus-visible{outline:2px solid #1f5fae;outline-offset:3px}
+.vc-save.done span:after{content:" ✓"}
+@media (hover:hover){.vc-card:hover .vc-sheen{opacity:1}.vc-card:hover{box-shadow:0 2px 4px rgba(16,33,63,.06),0 50px 90px -44px rgba(16,33,63,.45),0 20px 34px -24px rgba(16,33,63,.3),inset 0 1px 0 #fff}}
+@media (max-width:420px){.vc-card{aspect-ratio:auto;min-height:230px}.vc-name{margin-top:22px}.vc-lines{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.vc-mono,.vc-crest{animation:none}.vc-card{transition:none;transform:none!important}}
+@media print{.vc-wrap{display:none}}
+.vc-lines{flex-wrap:nowrap!important;gap:0 14px!important;align-items:center}
+.vc-lines li+li{display:flex;align-items:center;gap:14px}
+.vc-lines li+li:before{content:"";width:4px;height:4px;transform:rotate(45deg);background:#bf9a55;flex:none}
+@media (max-width:520px){.vc-lines{flex-direction:column!important;align-items:flex-start!important;gap:2px!important}.vc-lines li+li:before{display:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1540,6 +1587,23 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
     <h1>Let’s <em>connect.</em></h1>
     <p class="intro">Open to research discussions, collaborations and opportunities in instrumentation, sensing and experimental systems, in India and internationally.</p>
     <div class="cstat"><span class="pulse" aria-hidden="true"></span>Open to collaborations<span class="sep" aria-hidden="true">·</span>Mumbai<span class="sep" aria-hidden="true">·</span><span class="ctime" id="ctime">IST</span></div>
+  <div class="vc-wrap">
+      <div class="vc" role="group" aria-label="Contact card">
+        <div class="vc-card">
+          <span class="vc-sheen" aria-hidden="true"></span>
+          <div class="vc-top"><span class="vc-mono" aria-hidden="true"></span><span class="vc-crest" role="img" aria-label="IIT Bombay emblem"></span></div>
+          <p class="vc-name">Sri Sankaran</p>
+          <p class="vc-role">PhD Research Scholar</p>
+          <p class="vc-org">Department of Electrical Engineering<br>Indian Institute of Technology Bombay</p>
+          <span class="vc-rule" aria-hidden="true"></span>
+          <ul class="vc-lines">
+            <li><a href="mailto:srisankaran@iitb.ac.in">srisankaran@iitb.ac.in</a></li>
+            <li><a href="mailto:srisankaran24@gmail.com">srisankaran24@gmail.com</a></li>
+          </ul>
+        </div>
+        <button type="button" class="vc-save" id="vcSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span>Save contact</span></button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -2122,6 +2186,20 @@ const warm=()=>PAGES.forEach((k,i)=>setTimeout(()=>get(k),200*i));
 if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventListener('load',()=>setTimeout(warm,600),{once:true})}
 })();</script>
 
+<script>
+/* contact card: gentle tilt with moving light; Save contact downloads a vCard */
+(()=>{const c=document.querySelector('.vc-card');if(c&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let r=0;
+  c.addEventListener('mousemove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+   c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');
+   cancelAnimationFrame(r);r=requestAnimationFrame(()=>{c.style.transform=`rotateX(${((.5-y)*5).toFixed(2)}deg) rotateY(${((x-.5)*7).toFixed(2)}deg) translateY(-3px)`})});
+  c.addEventListener('mouseleave',()=>{cancelAnimationFrame(r);c.style.transform=''})}
+ const b=document.getElementById('vcSave');if(!b)return;
+ b.addEventListener('click',()=>{const v=['BEGIN:VCARD','VERSION:3.0','N:;Sri Sankaran;;;','FN:Sri Sankaran','TITLE:PhD Research Scholar',
+  'ORG:Indian Institute of Technology Bombay;Department of Electrical Engineering','EMAIL;TYPE=INTERNET,WORK:srisankaran@iitb.ac.in','EMAIL;TYPE=INTERNET,HOME:srisankaran24@gmail.com',
+  'URL:https://srisankaran.com/','ADR;TYPE=WORK:;;Department of Electrical Engineering\\, IIT Bombay;Powai\\, Mumbai;;;India','END:VCARD'].join('\r\n');
+  const u=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));const a=document.createElement('a');a.href=u;a.download='Sri-Sankaran.vcf';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);b.classList.add('done')})})();
+</script>
 </body>
 
 </html>
