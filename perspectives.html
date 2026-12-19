@@ -1517,15 +1517,27 @@ canvas.bgm{opacity:.3}
 .pv-dek{margin:18px 0 0;font:italic 400 clamp(19px,1.8vw,23px)/1.45 var(--serif);color:#5a6680}
 .pv-fig{margin:clamp(30px,4vw,48px) 0;padding:clamp(16px,2.4vw,28px);border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px #e6eaf1,0 30px 60px -40px rgba(16,33,63,.3)}
 .pv-sk{display:block;width:100%;height:auto}
-.pv-sk .k{stroke:#2c3d5e;stroke-width:1.5}
-.pv-sk .g{stroke:#b88a32;stroke-width:1.6}
-.pv-sk .fine{stroke-width:1}
-.pv-sk .fade{opacity:.5}
-.pv-sk path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
-.pv-sk.on path[pathLength]{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.25,1) var(--d,0s)}
-.pv-sk .pulse{stroke:#b88a32;stroke-width:1.4;animation:pvP 2.4s ease-in-out infinite}
-@keyframes pvP{0%,100%{opacity:.25}50%{opacity:1}}
-.pv-sk .lb text{font:500 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;fill:#7c879a;text-anchor:middle}
+.pv-sk .k{stroke:#2c3d5e;stroke-width:1.4}
+.pv-sk .g{stroke:#b88a32;stroke-width:1.5}
+.pv-sk .fine{stroke-width:.9}
+.pv-sk .grid{opacity:.45}
+.pv-sk .fade{opacity:.55}
+.pv-sk .dash{stroke-dasharray:.012 .012!important;animation:none!important;stroke-dashoffset:0!important;opacity:.85}
+.pv-sk path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:pvDraw 1.5s cubic-bezier(.65,0,.25,1) forwards;animation-delay:var(--d,0s)}
+.pv-sk .fade[pathLength]{animation-name:pvDrawF}
+@keyframes pvDraw{to{stroke-dashoffset:0}}
+@keyframes pvDrawF{to{stroke-dashoffset:0}}
+.pv-sk .pulse{animation:pvDraw 1.5s cubic-bezier(.65,0,.25,1) forwards var(--d,0s),pvP 2.4s ease-in-out 3s infinite}
+@keyframes pvP{0%,100%{opacity:.3}50%{opacity:1}}
+.pv-sk .lb2 text{font-family:var(--sans)}
+.pv-sk .hd{font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;fill:#a07c3c}
+.pv-sk .cap{font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;fill:#7c879a}
+.pv-sk .tiny{font-size:7.5px;font-weight:500;letter-spacing:.06em;fill:#a07c3c}
+.pv-sk .g2{fill:#a07c3c}
+.pv-sk .name{font:italic 400 18px var(--serif);fill:#10213f;letter-spacing:.02em}
+.pv-sk .lb2{opacity:0;animation:pvFade 1s ease 1.2s forwards}
+@media (max-width:640px){.pv-sk .hd{font-size:17px;letter-spacing:.16em}.pv-sk .cap{font-size:15px;letter-spacing:.06em}.pv-sk .tiny{font-size:10px}.pv-sk .name{font-size:24px}}
+@keyframes pvFade{to{opacity:1}}
 .pv-prose p{margin:0 0 1.15em;font-size:17.5px;line-height:1.85;color:#3f4d68}
 .pv-prose .pv-lead:first-letter{float:left;font:400 74px/.82 var(--serif);color:#a07c3c;margin:8px 12px 0 0}
 .pv-prose h3{position:relative;margin:1.9em 0 .7em;padding-top:22px;font:400 clamp(24px,2.2vw,30px)/1.2 var(--serif);color:#10213f}
@@ -1541,8 +1553,8 @@ canvas.bgm{opacity:.3}
  .pv-meta dl{grid-auto-flow:column;gap:0 26px}.pv-meta dt{margin-top:0}}
 @media (max-width:560px){.pv-meta dl{grid-auto-flow:row;grid-template-columns:auto auto;column-gap:18px}
  .pv-stack div{grid-template-columns:minmax(0,1fr);gap:6px}.pv-prose p{font-size:16.5px}
- .pv-idx a{grid-template-columns:44px minmax(0,1fr) 22px;gap:12px}.pv-sk .lb text{font-size:13px}}
-@media (prefers-reduced-motion:reduce){.pv-sk path[pathLength]{stroke-dashoffset:0!important;transition:none!important}.pv-sk .pulse{animation:none}}
+ .pv-idx a{grid-template-columns:44px minmax(0,1fr) 22px;gap:12px}}
+@media (prefers-reduced-motion:reduce){.pv-sk path[pathLength]{stroke-dashoffset:0!important;animation:none!important}.pv-sk .lb2{opacity:1;animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1621,49 +1633,89 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
         <p class="pv-dek">Everyone builds an image-recognition demo with it. Mine quietly keeps my photos and files.</p>
 
         <figure class="pv-fig" aria-label="Sketch: a monthly cloud subscription on the left, and on the right a Raspberry Pi with an SSD serving photos to a phone and files to a laptop">
-          <svg class="pv-sk" viewBox="0 0 640 300" role="img" aria-hidden="true">
-            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <!-- rented cloud -->
-              <path class="k fade" pathLength="1" d="M58 128a26 26 0 0 1 24-30a34 34 0 0 1 64-6a24 24 0 0 1 30 28a20 20 0 0 1-6 38H72a22 22 0 0 1-14-30z"/>
-              <path class="k fade fine" pathLength="1" d="M92 186a30 30 0 1 0 0.1 0"/>
-              <path class="k fade fine" pathLength="1" d="M122 206l0-10-9 4"/>
-              <path class="k fade fine" pathLength="1" d="M86 204h12M86 210h12M91 204c6 0 6 7 0 7l8 8"/>
-              <path class="g" pathLength="1" d="M66 70L178 236"/>
-              <!-- arrow across -->
-              <path class="k fine" pathLength="1" d="M206 150h70M268 144l8 6-8 6"/>
-              <!-- Raspberry Pi board -->
-              <path class="k" pathLength="1" d="M300 104h132q8 0 8 8v76q0 8-8 8H300q-8 0-8-8v-76q0-8 8-8z"/>
-              <path class="k fine" pathLength="1" d="M304 112h4M304 188h4M424 112h4M424 188h4"/>
-              <path class="k fine" pathLength="1" d="M314 110h92M314 116h92"/>
-              <path class="k fine" pathLength="1" d="M318 110v6M326 110v6M334 110v6M342 110v6M350 110v6M358 110v6M366 110v6M374 110v6M382 110v6M390 110v6M398 110v6"/>
-              <path class="k" pathLength="1" d="M330 134h34v34h-34z"/>
-              <path class="k fine" pathLength="1" d="M338 142h18v18h-18z"/>
-              <path class="k fine" pathLength="1" d="M376 136h20v14h-20zM376 156h20v14h-20z"/>
-              <path class="k fine" pathLength="1" d="M440 126h14v18h-14zM440 152h14v18h-14z"/>
-              <!-- NVMe SSD -->
-              <path class="g" pathLength="1" d="M310 214h112v18H310z"/>
-              <path class="g fine" pathLength="1" d="M322 218h18v10h-18zM346 218h18v10h-18zM370 218h18v10h-18zM410 220v6"/>
-              <path class="k fine" pathLength="1" d="M366 196v18"/>
-              <!-- outputs -->
-              <path class="k fine" pathLength="1" d="M454 132C500 116 512 92 540 86"/>
-              <path class="k fine" pathLength="1" d="M454 162C500 172 512 200 540 210"/>
-              <!-- phone: photos -->
-              <path class="k" pathLength="1" d="M548 52h34q6 0 6 6v58q0 6-6 6h-34q-6 0-6-6V58q0-6 6-6z"/>
-              <path class="g fine" pathLength="1" d="M550 100l10-12 8 8 6-6 8 10"/>
-              <path class="g fine" pathLength="1" d="M576 74a4 4 0 1 0 0.1 0"/>
-              <!-- laptop: files -->
-              <path class="k" pathLength="1" d="M540 186h60v40h-60zM530 232h80l-6 8h-68z"/>
-              <path class="g fine" pathLength="1" d="M556 196h16l6 6v16h-22zM572 196v6h6"/>
-              <!-- private mesh -->
-              <path class="g pulse" d="M352 84a20 20 0 0 1 28 0M344 76a32 32 0 0 1 44 0"/>
-            </g>
-            <g class="lb">
-              <text x="117" y="262">Monthly subscription</text>
-              <text x="366" y="258">sricloud · Pi 5 + 1 TB NVMe</text>
-              <text x="565" y="140">Photos</text>
-              <text x="570" y="262">Files</text>
-            </g>
-          </svg>
+          <svg class="pv-sk" viewBox="0 0 760 400" role="img" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="g fine" pathLength="1" style="--d:0.05s" d="M40 36h160"/>
+<path class="g fine" pathLength="1" style="--d:0.10s" d="M300 36h160"/>
+<path class="g fine" pathLength="1" style="--d:0.15s" d="M560 36h160"/>
+<path class="k fade" pathLength="1" style="--d:0.20s" d="M52 62h136q6 0 6 6v80q0 6 -6 6h-136q-6 0 -6 -6v-80q0 -6 6 -6z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.25s" d="M54 70h132v70h-132z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.30s" d="M80 92q10-14 22-2q12-12 18 6q6 18-20 22q-26-4-20-26z"/>
+<path class="g dash" pathLength="1" style="--d:0.35s" d="M72 80h60v52h-60z"/>
+<path class="g fine" pathLength="1" style="--d:0.40s" d="M72 72h40v9h-40z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.45s" d="M120 154v10M100 164h40"/>
+<path class="k fade" pathLength="1" style="--d:0.50s" d="M60 262a24 24 0 0 1 22-28a32 32 0 0 1 60-6a22 22 0 0 1 28 26a18 18 0 0 1-6 35H74a20 20 0 0 1-14-27z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.55s" d="M108 312a16 16 0 1 0 -32 0a16 16 0 1 0 32 0"/>
+<path class="k fade fine" pathLength="1" style="--d:0.60s" d="M86 306h12M86 311h12M91 306c6 0 6 7 0 7l8 8"/>
+<path class="k fade fine" pathLength="1" style="--d:0.65s" d="M129 298h34q3 0 3 3v26q0 3 -3 3h-34q-3 0 -3 -3v-26q0 -3 3 -3z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.70s" d="M126 306h40M134 294v8M158 294v8"/>
+<path class="k fade fine" pathLength="1" style="--d:0.75s" d="M136 316h4M146 316h4M156 316h4M136 323h4M146 323h4"/>
+<path class="k fade fine" pathLength="1" style="--d:0.80s" d="M176 312a14 14 0 1 1-4-10M172 296v7h-7"/>
+<path class="g" pathLength="1" style="--d:0.85s" d="M48 222L198 340"/>
+<path class="k fine" pathLength="1" style="--d:0.90s" d="M210 110C240 110 248 160 268 178"/>
+<path class="k fine" pathLength="1" style="--d:0.95s" d="M262 172l7 7-9 3"/>
+<path class="k fine" pathLength="1" style="--d:1.00s" d="M210 290C240 290 248 250 268 232"/>
+<path class="k fine" pathLength="1" style="--d:1.05s" d="M260 238l9-6-1 9"/>
+<path class="k" pathLength="1" style="--d:1.10s" d="M286 120h192q10 0 10 10v120q0 10 -10 10h-192q-10 0 -10 -10v-120q0 -10 10 -10z"/>
+<path class="k fine" pathLength="1" style="--d:1.15s" d="M292 132a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/>
+<path class="k fine" pathLength="1" style="--d:1.20s" d="M480 132a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/>
+<path class="k fine" pathLength="1" style="--d:1.25s" d="M292 248a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/>
+<path class="k fine" pathLength="1" style="--d:1.30s" d="M480 248a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/>
+<path class="k fine" pathLength="1" style="--d:1.35s" d="M304 126h140v14h-140z"/>
+<path class="g fine" pathLength="1" style="--d:1.40s" d="M308 130h2M308 136h2M315 130h2M315 136h2M322 130h2M322 136h2M329 130h2M329 136h2M336 130h2M336 136h2M343 130h2M343 136h2M350 130h2M350 136h2M357 130h2M357 136h2M364 130h2M364 136h2M371 130h2M371 136h2M378 130h2M378 136h2M385 130h2M385 136h2M392 130h2M392 136h2M399 130h2M399 136h2M406 130h2M406 136h2M413 130h2M413 136h2M420 130h2M420 136h2M427 130h2M427 136h2M434 130h2M434 136h2M441 130h2M441 136h2"/>
+<path class="k" pathLength="1" style="--d:1.45s" d="M320 156h54q4 0 4 4v54q0 4 -4 4h-54q-4 0 -4 -4v-54q0 -4 4 -4z"/>
+<path class="k fine" pathLength="1" style="--d:1.50s" d="M369 187a22 22 0 1 0 -44 0a22 22 0 1 0 44 0"/>
+<path class="k fine" pathLength="1" style="--d:1.55s" d="M353 187a6 6 0 1 0 -12 0a6 6 0 1 0 12 0"/>
+<path class="k fine" pathLength="1" style="--d:1.60s" d="M354.0 187.0Q360.2 196.0 360.1 203.4M351.4 192.5Q348.2 203.0 342.3 207.5M345.4 193.8Q335.3 197.9 328.1 196.1M340.7 190.0Q331.2 184.6 328.1 177.8M340.7 184.0Q339.0 173.1 342.4 166.5M345.4 180.2Q352.9 172.1 360.1 170.6M351.4 181.5Q362.3 182.3 368.0 187.1"/>
+<path class="k fine" pathLength="1" style="--d:1.65s" d="M394 160h30q2 0 2 2v22q0 2 -2 2h-30q-2 0 -2 -2v-22q0 -2 2 -2z"/>
+<path class="k fine grid" pathLength="1" style="--d:1.70s" d="M398 166h22M398 172h22M398 178h22"/>
+<path class="k fine" pathLength="1" style="--d:1.75s" d="M394 196h20q2 0 2 2v20q0 2 -2 2h-20q-2 0 -2 -2v-20q0 -2 2 -2z"/>
+<path class="k" pathLength="1" style="--d:1.80s" d="M448 148h44v30h-44z"/>
+<path class="k fine" pathLength="1" style="--d:1.85s" d="M456 156h28v14h-28z"/>
+<path class="k" pathLength="1" style="--d:1.90s" d="M448 186h40v24h-40z"/>
+<path class="k" pathLength="1" style="--d:1.95s" d="M448 216h40v24h-40z"/>
+<path class="k fine grid" pathLength="1" style="--d:2.00s" d="M454 194h28M454 202h28M454 224h28M454 232h28"/>
+<path class="k fine" pathLength="1" style="--d:2.05s" d="M302 256h18q2 0 2 2v6q0 2 -2 2h-18q-2 0 -2 -2v-6q0 -2 2 -2z"/>
+<path class="k fine" pathLength="1" style="--d:2.10s" d="M342 256h16q2 0 2 2v5q0 2 -2 2h-16q-2 0 -2 -2v-5q0 -2 2 -2z"/>
+<path class="k fine" pathLength="1" style="--d:2.15s" d="M374 256h16q2 0 2 2v5q0 2 -2 2h-16q-2 0 -2 -2v-5q0 -2 2 -2z"/>
+<path class="g" pathLength="1" style="--d:2.20s" d="M280 170h10v40h-10z"/>
+<path class="g" pathLength="1" style="--d:2.25s" d="M285 210C285 250 262 270 262 300"/>
+<path class="g fine" pathLength="1" style="--d:2.30s" d="M290 210C290 252 270 272 270 300"/>
+<path class="k" pathLength="1" style="--d:2.35s" d="M258 300h236q8 0 8 8v46q0 8 -8 8h-236q-8 0 -8 -8v-46q0 -8 8 -8z"/>
+<path class="g" pathLength="1" style="--d:2.40s" d="M279 316h190q3 0 3 3v24q0 3 -3 3h-190q-3 0 -3 -3v-24q0 -3 3 -3z"/>
+<path class="g fine" pathLength="1" style="--d:2.45s" d="M286 322h30v18h-30zM324 322h30v18h-30zM362 322h30v18h-30z"/>
+<path class="g fine" pathLength="1" style="--d:2.50s" d="M462 324v14M468 326v10"/>
+<path class="k" pathLength="1" style="--d:2.55s" d="M594 52h42q10 0 10 10v96q0 10 -10 10h-42q-10 0 -10 -10v-96q0 -10 10 -10z"/>
+<path class="k fine" pathLength="1" style="--d:2.60s" d="M606 60h18"/>
+<path class="g fine" pathLength="1" style="--d:2.65s" d="M594 72h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.70s" d="M610 72h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.75s" d="M626 72h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.80s" d="M594 88h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.85s" d="M610 88h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.90s" d="M626 88h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.95s" d="M594 104h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:3.00s" d="M610 104h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:3.05s" d="M626 104h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:3.10s" d="M594 128l8-9 6 6 5-5 9 8"/>
+<path class="k" pathLength="1" style="--d:3.15s" d="M670 96h68q8 0 8 8v18q0 8 -8 8h-68q-8 0 -8 -8v-18q0 -8 8 -8z"/>
+<path class="g" pathLength="1" style="--d:3.20s" d="M674 106l14 6-14 6 3-6z"/>
+<path class="k fine grid" pathLength="1" style="--d:3.25s" d="M694 108h42M694 116h30"/>
+<path class="k" pathLength="1" style="--d:3.30s" d="M576 228h112q4 0 4 4v66q0 4 -4 4h-112q-4 0 -4 -4v-66q0 -4 4 -4z"/>
+<path class="k" pathLength="1" style="--d:3.35s" d="M556 310h152l-10 12H566z"/>
+<path class="k fine" pathLength="1" style="--d:3.40s" d="M584 242h10l3 3v7h-13zM602 248h60"/>
+<path class="k fine" pathLength="1" style="--d:3.45s" d="M584 256h10l3 3v7h-13zM602 262h52"/>
+<path class="k fine" pathLength="1" style="--d:3.50s" d="M584 270h10l3 3v7h-13zM602 276h44"/>
+<path class="k fine" pathLength="1" style="--d:3.55s" d="M584 284h10l3 3v7h-13zM602 290h36"/>
+<path class="g" pathLength="1" style="--d:3.60s" d="M586 242"/>
+<path class="g dash" pathLength="1" style="--d:3.65s" d="M502 190C540 170 560 140 584 120"/>
+<path class="g dash" pathLength="1" style="--d:3.70s" d="M502 210C540 230 556 250 572 262"/>
+<path class="g dash" pathLength="1" style="--d:3.75s" d="M615 168C615 196 620 210 626 228"/>
+<path class="g" pathLength="1" style="--d:3.80s" d="M504.6 190a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g" pathLength="1" style="--d:3.85s" d="M586.6 120a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g" pathLength="1" style="--d:3.90s" d="M504.6 210a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g" pathLength="1" style="--d:3.95s" d="M574.6 262a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g" pathLength="1" style="--d:4.00s" d="M617.6 168a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g" pathLength="1" style="--d:4.05s" d="M628.6 228a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+</g><g class="lb2"><text x="120" y="26" class="hd" text-anchor="middle">The hype</text><text x="380" y="26" class="hd" text-anchor="middle">What I built</text><text x="640" y="26" class="hd" text-anchor="middle">What it serves</text><text x="92" y="79" class="tiny" text-anchor="middle">cat 0.94</text><text x="120" y="182" class="cap" text-anchor="middle">A weekend demo</text><text x="120" y="360" class="cap" text-anchor="middle">Rented by the month</text><text x="376" y="384" class="cap" text-anchor="middle">Pi 5 · 1 TB NVMe</text><text x="382" y="106" class="name" text-anchor="middle">sricloud</text><text x="615" y="186" class="cap" text-anchor="middle">Immich · photos</text><text x="746" y="146" class="cap" text-anchor="end">Telegram alerts</text><text x="632" y="342" class="cap" text-anchor="middle">Nextcloud · files</text><text x="548" y="206" class="tiny g2" text-anchor="middle">Tailscale</text></g></svg>
         </figure>
 
         <div class="pv-prose">
@@ -2224,9 +2276,6 @@ const warm=()=>PAGES.forEach((k,i)=>setTimeout(()=>get(k),200*i));
 if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventListener('load',()=>setTimeout(warm,600),{once:true})}
 })();</script>
 
-<script>(()=>{const sk=document.querySelector('.pv-sk');if(!sk)return;[...sk.querySelectorAll('path[pathLength]')].forEach((p,i)=>p.style.setProperty('--d',(i*0.06).toFixed(2)+'s'));
-if(!('IntersectionObserver' in window)){sk.classList.add('on');return}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sk.classList.add('on');io.disconnect()}}),{threshold:.3});io.observe(sk)})();</script>
 </body>
 
 </html>
