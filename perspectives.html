@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T04:30:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T04:30:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T04:45:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T04:45:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -2320,6 +2320,36 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 /* strike that works across two lines */
 .hd-no .hd-plq b span:after{display:none!important}
 .hd-no .hd-plq b span{text-decoration:line-through;text-decoration-color:#6b5020;text-decoration-thickness:1px}
+
+/* Jellyfin: streaming home screen */
+.bv-tv{height:auto!important;aspect-ratio:16/10.5;background:#0b0f1a;padding:0;display:flex;flex-direction:column;font-family:var(--sans)}
+.tv-top{display:flex;align-items:center;gap:12px;padding:9px 12px;font-size:9.5px;color:rgba(255,255,255,.55);position:relative;z-index:2}
+.tv-top b{color:#fff;font-weight:600}.tv-top i{font-style:normal}
+.tv-logo{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,#aa5cc3,#00a4dc)}
+.tv-av{margin-left:auto;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#e2c480,#b88a32)}
+.tv-hero{position:relative;flex:1;margin-top:-34px;min-height:0;background:radial-gradient(60% 90% at 78% 40%,rgba(255,190,120,.55),transparent 60%),radial-gradient(40% 60% at 88% 30%,rgba(255,240,210,.7),transparent 55%),linear-gradient(120deg,#0d1730 0%,#1c2b55 45%,#7a4a3a 80%,#c98a55 100%);background-size:140% 140%;animation:tvPan 14s ease-in-out infinite alternate;display:flex;align-items:flex-end}
+.tv-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0f1a 4%,rgba(11,15,26,.2) 55%,rgba(11,15,26,.6) 100%),linear-gradient(90deg,rgba(11,15,26,.85),transparent 60%)}
+@keyframes tvPan{to{background-position:100% 60%}}
+.tv-ht{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px;padding:0 14px 10px}
+.tv-ht small{font-size:7.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e2c480}
+.tv-ht b{font:400 20px/1 var(--serif);color:#fff;letter-spacing:.01em}
+.tv-btns{display:flex;gap:6px;margin-top:3px}
+.tv-play{display:inline-flex;align-items:center;gap:4px;padding:5px 9px 5px 7px;border-radius:4px;background:#fff;color:#0b0f1a;font-size:9px;font-weight:600}
+.tv-play svg{width:10px;height:10px}
+.tv-more{padding:5px 9px;border-radius:4px;background:rgba(255,255,255,.18);color:#fff;font-size:9px;font-weight:500}
+.tv-row{margin:2px 14px 6px!important;font:600 9px/1 var(--sans)!important;color:#fff!important;letter-spacing:.02em}
+.tv-cw{display:flex;gap:6px;padding:0 14px 12px;overflow:hidden}
+.tv-cw i{position:relative;flex:0 0 27%;aspect-ratio:16/9;border-radius:4px;overflow:hidden;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tv-cw s{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+.tv-cw s:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:#00a4dc}
+.tv-cw .c1{background:linear-gradient(160deg,#3a6db0,#16264a)}
+.tv-cw .c2{background:linear-gradient(160deg,#c47a3c,#4a2516)}
+.tv-cw .c3{background:linear-gradient(160deg,#3e8f7d,#123832)}
+.tv-cw .c4{background:linear-gradient(160deg,#8a5ab8,#2a1a46)}
+.tv-cw .c5{background:linear-gradient(160deg,#b8454a,#3f1517)}
+.bxc:hover .tv-cw i{transform:translateX(-30%)}
+@media (prefers-reduced-motion:reduce){.tv-hero{animation:none}.tv-cw i{transition:none}}
+.bv-shelf{height:auto!important;aspect-ratio:16/10.5}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2612,7 +2642,12 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
                   <p>sricloud is dedicated to photos and files. But with a terabyte to spare, two small extras moved in, and I open them now and then.</p>
                   <div class="bx">
                   <article class="bxc">
-                    <div class="bx-v bv-cine"><div class="cn-wall"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="cn-play"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.5v9l7.5-4.5z"/></g></svg></span><span class="cn-bar"><i></i></span></div>
+                    <div class="bx-v bv-tv" aria-hidden="true">
+                      <div class="tv-top"><span class="tv-logo"></span><b>Home</b><i>Movies</i><i>Shows</i><span class="tv-av"></span></div>
+                      <div class="tv-hero"><div class="tv-ht"><small>Featured tonight</small><b>Midnight Orbit</b><span class="tv-btns"><span class="tv-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Play</span><span class="tv-more">+ My list</span></span></div></div>
+                      <p class="tv-row">Continue watching</p>
+                      <div class="tv-cw"><i class="c1"><s style="--p:62%"></s></i><i class="c2"><s style="--p:35%"></s></i><i class="c3"><s style="--p:80%"></s></i><i class="c4"><s style="--p:18%"></s></i><i class="c5"><s style="--p:50%"></s></i></div>
+                    </div>
                     <div class="bx-h"><img src="images/logos/jellyfin.svg" alt="" width="26" height="26" loading="lazy" decoding="async"><div><p class="op-k">Movie nights</p><h5>Jellyfin</h5></div></div>
                     <p>My own little Netflix for films and shows I own: posters, a &ldquo;continue watching&rdquo; row, and it streams to any screen in the room.</p>
                   </article>
