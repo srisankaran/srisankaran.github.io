@@ -1748,40 +1748,10 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 .xsub2{margin-top:clamp(64px,7vw,96px)}
 
 
-/* ===== Training, editorial ledger: no box, generous rows across the full width, gold kicker, large serif titles, a gold rule that draws in on hover ===== */
-#training .tl{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;position:relative}
+
+/* ===== Training, institution seals: three embossed gold monogram seals with the course details beneath ===== */
+#training .tl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 #training .tl:before,#training .tl:after{display:none!important}
-#training .tl{border-top:1px solid rgba(16,33,63,.14)!important}
-#training .tl-r{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"kind when" "body body"!important;row-gap:16px!important;column-gap:24px!important;
-  padding:clamp(30px,3.4vw,44px) 0!important;border-radius:0!important;border-bottom:1px solid rgba(16,33,63,.14);background:none!important}
-#training .tl-r+.tl-r:after{display:none!important}
-#training .tl-r:before{left:0!important;right:auto!important;top:-1px!important;bottom:auto!important;width:100%!important;height:1px!important;border-radius:0!important;
-  background:linear-gradient(90deg,#b08a43,#e2c480 60%,rgba(226,196,128,0))!important;transform:scaleX(0)!important;transform-origin:left;transition:transform 1.1s cubic-bezier(.65,0,.2,1)!important}
-#training .tl-r:hover:before{transform:scaleX(1)!important}
-#training .tl-r:hover{background:none!important}
-#training .tl-kind{grid-area:kind;justify-self:start!important;align-self:center;margin:0!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;
-  color:#a07c3c!important;font:500 11px/1 Inter,system-ui,sans-serif!important;letter-spacing:.24em!important;display:inline-flex;align-items:center;gap:14px}
-#training .tl-kind:before{content:"";width:26px;height:1px;background:#bf9a55}
-#training .tl-when{grid-area:when;flex-direction:row!important;align-items:baseline;gap:10px!important;justify-self:end}
-#training .tl-when .tl-yr{order:2;font:500 11px/1 Inter,system-ui,sans-serif!important;letter-spacing:.22em;color:#7c879a!important}
-#training .tl-when .tl-mo{order:1}
-#training .tl-when .tl-mo,#training .tl-when .tl-yr{text-transform:uppercase;font:500 11px/1 Inter,system-ui,sans-serif!important;letter-spacing:.22em!important;color:#7c879a!important}
-#training .tl-body{grid-area:body;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
-#training .tl-body .tl-by{padding-top:.35em}
-#training .tl-body h3{font-size:clamp(24px,2.3vw,33px)!important;line-height:1.12!important;letter-spacing:-.01em;color:#10213f;margin:0;text-wrap:balance;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-#training .tl-r:hover .tl-body h3{transform:translateX(6px)}
-#training .tl-body .tl-by{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.3vw,19px);line-height:1.45;color:#5b6780;justify-self:end;text-align:right;max-width:30ch}
-@media (max-width:760px){
-#training .tl-body{grid-template-columns:minmax(0,1fr);gap:10px}
-#training .tl-body .tl-by{justify-self:start;text-align:left;max-width:none}
-#training .tl-r{row-gap:14px!important;padding:28px 0!important}
-#training .tl-body h3{font-size:25px!important}
-}
-@media (max-width:420px){
-#training .tl-r{grid-template-areas:"kind" "when" "body"!important;grid-template-columns:minmax(0,1fr)!important;row-gap:10px!important}
-#training .tl-when{justify-self:start}
-}
-@media (prefers-reduced-motion:reduce){#training .tl-r:before,#training .tl-body h3{transition:none!important}}
 /* coursework: single elegant column */
 #experience .eq-cw{grid-template-columns:minmax(0,1fr)!important;row-gap:9px}
 #experience .eq-cw li:last-child{grid-column:auto}
@@ -1800,6 +1770,33 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
   #experience .eq-plq:hover{box-shadow:0 2px 4px rgba(16,33,63,.06),0 50px 90px -46px rgba(16,33,63,.38),inset 0 1px 0 #fff!important}}
 @media (max-width:900px){#experience .eq-plq{grid-template-columns:minmax(0,1fr)!important}.eq-div{display:none}}
 @media (prefers-reduced-motion:reduce){#experience .eq-plq{transition:none;transform:none!important}}
+#training .tl-r.tl-seal{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:0;padding:0!important;background:none!important;border-radius:0!important}
+#training .tl-r.tl-seal:before,#training .tl-r.tl-seal:after{display:none!important}
+#training .seal{position:relative;width:clamp(150px,13vw,188px);aspect-ratio:1;margin:0 auto 30px;border-radius:50%;
+  filter:drop-shadow(0 18px 22px rgba(90,64,20,.22)) drop-shadow(0 3px 4px rgba(90,64,20,.18));
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1);animation:sealSway 9s ease-in-out infinite}
+#training .tl-seal:nth-child(2) .seal{animation-delay:-3s}#training .tl-seal:nth-child(3) .seal{animation-delay:-6s}
+@keyframes sealSway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+#training .seal svg{display:block;width:100%;height:100%}
+#training .seal .sr{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:#6e5220}
+#training .seal .sy{font-family:Inter,system-ui,sans-serif;font-weight:600;fill:#6e5220}
+#training .seal .sm{font-family:var(--serif);font-weight:600;fill:#6a4e1c;letter-spacing:.5px}
+#training .seal .sm-l{fill:rgba(255,246,222,.85)}
+#training .seal-sh{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,250,232,.65) 50%,rgba(255,255,255,0) 65%) 160% 0/250% 100% no-repeat;mix-blend-mode:soft-light}
+#training .tl-seal:hover .seal{animation-play-state:paused;transform:translateY(-6px) rotate(-6deg) scale(1.03)}
+#training .tl-seal:hover .seal-sh{animation:sealSheen 1.6s cubic-bezier(.45,0,.25,1) both}
+@keyframes sealSheen{from{background-position:160% 0}to{background-position:-60% 0}}
+#training .tl-seal .tl-kind{order:1;justify-self:auto!important;margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important;
+  color:#a07c3c!important;font:500 10.5px/1 Inter,system-ui,sans-serif!important;letter-spacing:.24em!important}
+#training .tl-seal .tl-body{order:2;flex:1}
+#training .tl-seal .tl-body h3{font-size:clamp(20px,1.65vw,24px)!important;line-height:1.25!important;text-wrap:balance;margin:0 0 12px;color:#10213f}
+#training .tl-seal .tl-by{margin:0 auto;max-width:28ch;font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.45;color:#5b6780}
+#training .tl-seal .tl-when{order:3;flex-direction:row!important;justify-content:center;gap:8px!important;margin-top:18px}
+#training .tl-seal .tl-when .tl-yr,#training .tl-seal .tl-when .tl-mo{font:500 10.5px/1 Inter,system-ui,sans-serif!important;letter-spacing:.22em!important;color:#7c879a!important;text-transform:uppercase}
+#training .tl-seal .tl-when .tl-mo{order:1}#training .tl-seal .tl-when .tl-yr{order:2}
+@media (max-width:860px){#training .tl{grid-template-columns:minmax(0,1fr);gap:56px;max-width:460px;margin:0 auto}#training .seal{width:150px;margin-bottom:24px}}
+@media (prefers-reduced-motion:reduce){#training .seal{animation:none;transition:none}#training .tl-seal:hover .seal-sh{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1926,19 +1923,70 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <div class="wrap">
     <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
     <div class="tl">
-      <article class="tl-r">
+      <article class="tl-r tl-seal"><div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs>
+<linearGradient id="sg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6b4"/><stop offset=".28" stop-color="#d9b56a"/><stop offset=".5" stop-color="#f3e0a8"/><stop offset=".72" stop-color="#b8913f"/><stop offset="1" stop-color="#e6cb8a"/></linearGradient>
+<radialGradient id="sh0" cx=".35" cy=".28" r=".75"><stop offset="0" stop-color="#fff8e4" stop-opacity=".75"/><stop offset=".55" stop-color="#fff8e4" stop-opacity="0"/></radialGradient>
+<path id="tp0" d="M100,100 m-66,0 a66,66 0 1,1 132,0"/><path id="bp0" d="M100,100 m-74,0 a74,74 0 0,0 148,0"/></defs>
+<circle cx="100" cy="100" r="97" fill="#a98443"/>
+<circle cx="100" cy="100" r="95" fill="none" stroke="#8a6a2e" stroke-width="5" stroke-dasharray="1.6 1.9" opacity=".7"/>
+<circle cx="100" cy="100" r="89" fill="url(#sg0)"/>
+<circle cx="100" cy="100" r="89" fill="url(#sh0)"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#8a6a2e" stroke-width=".9" opacity=".75"/>
+<circle cx="100" cy="100" r="52" fill="none" stroke="#8a6a2e" stroke-width=".9" opacity=".75"/>
+<circle cx="100" cy="100" r="48" fill="none" stroke="#8a6a2e" stroke-width=".5" opacity=".55" stroke-dasharray="1 2"/>
+<text class="sr" font-size="8.6" letter-spacing="2.2" text-anchor="middle"><textPath href="#tp0" startOffset="50%">CENTRE FOR NANOSCIENCE</textPath></text>
+<text class="sr" font-size="8" letter-spacing="2.4" text-anchor="middle"><textPath href="#bp0" startOffset="50%">IISc BANGALORE</textPath></text>
+<path d="M30 100l3-3 3 3-3 3zM164 100l3-3 3 3-3 3z" fill="#7a5c24"/>
+<text class="sm sm-l" x="100" y="116.18" font-size="46" text-anchor="middle">IISc</text>
+<text class="sm" x="100" y="115.18" font-size="46" text-anchor="middle">IISc</text>
+<text class="sy" x="100" y="138" font-size="8" letter-spacing="2.5" text-anchor="middle">2024</text>
+</svg><i class="seal-sh"></i></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">December</span></div>
         <div class="tl-body"><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="tl-by">Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div>
         <span class="tl-kind">Winter School</span>
       </article>
-      <article class="tl-r">
+      <article class="tl-r tl-seal"><div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs>
+<linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6b4"/><stop offset=".28" stop-color="#d9b56a"/><stop offset=".5" stop-color="#f3e0a8"/><stop offset=".72" stop-color="#b8913f"/><stop offset="1" stop-color="#e6cb8a"/></linearGradient>
+<radialGradient id="sh1" cx=".35" cy=".28" r=".75"><stop offset="0" stop-color="#fff8e4" stop-opacity=".75"/><stop offset=".55" stop-color="#fff8e4" stop-opacity="0"/></radialGradient>
+<path id="tp1" d="M100,100 m-66,0 a66,66 0 1,1 132,0"/><path id="bp1" d="M100,100 m-74,0 a74,74 0 0,0 148,0"/></defs>
+<circle cx="100" cy="100" r="97" fill="#a98443"/>
+<circle cx="100" cy="100" r="95" fill="none" stroke="#8a6a2e" stroke-width="5" stroke-dasharray="1.6 1.9" opacity=".7"/>
+<circle cx="100" cy="100" r="89" fill="url(#sg1)"/>
+<circle cx="100" cy="100" r="89" fill="url(#sh1)"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#8a6a2e" stroke-width=".9" opacity=".75"/>
+<circle cx="100" cy="100" r="52" fill="none" stroke="#8a6a2e" stroke-width=".9" opacity=".75"/>
+<circle cx="100" cy="100" r="48" fill="none" stroke="#8a6a2e" stroke-width=".5" opacity=".55" stroke-dasharray="1 2"/>
+<text class="sr" font-size="8.6" letter-spacing="2.2" text-anchor="middle"><textPath href="#tp1" startOffset="50%">GLOBAL INITIATIVE</textPath></text>
+<text class="sr" font-size="8" letter-spacing="2.4" text-anchor="middle"><textPath href="#bp1" startOffset="50%">OF ACADEMIC NETWORKS</textPath></text>
+<path d="M30 100l3-3 3 3-3 3zM164 100l3-3 3 3-3 3z" fill="#7a5c24"/>
+<text class="sm sm-l" x="100" y="113.5" font-size="38" text-anchor="middle">GIAN</text>
+<text class="sm" x="100" y="112.5" font-size="38" text-anchor="middle">GIAN</text>
+<text class="sy" x="100" y="138" font-size="8" letter-spacing="2.5" text-anchor="middle">2024</text>
+</svg><i class="seal-sh"></i></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">January</span></div>
         <div class="tl-body"><h3>Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="tl-by">Ministry of Education GIAN scheme</p></div>
         <span class="tl-kind">GIAN Course</span>
       </article>
-      <article class="tl-r">
+      <article class="tl-r tl-seal"><div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs>
+<linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6b4"/><stop offset=".28" stop-color="#d9b56a"/><stop offset=".5" stop-color="#f3e0a8"/><stop offset=".72" stop-color="#b8913f"/><stop offset="1" stop-color="#e6cb8a"/></linearGradient>
+<radialGradient id="sh2" cx=".35" cy=".28" r=".75"><stop offset="0" stop-color="#fff8e4" stop-opacity=".75"/><stop offset=".55" stop-color="#fff8e4" stop-opacity="0"/></radialGradient>
+<path id="tp2" d="M100,100 m-66,0 a66,66 0 1,1 132,0"/><path id="bp2" d="M100,100 m-74,0 a74,74 0 0,0 148,0"/></defs>
+<circle cx="100" cy="100" r="97" fill="#a98443"/>
+<circle cx="100" cy="100" r="95" fill="none" stroke="#8a6a2e" stroke-width="5" stroke-dasharray="1.6 1.9" opacity=".7"/>
+<circle cx="100" cy="100" r="89" fill="url(#sg2)"/>
+<circle cx="100" cy="100" r="89" fill="url(#sh2)"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#8a6a2e" stroke-width=".9" opacity=".75"/>
+<circle cx="100" cy="100" r="52" fill="none" stroke="#8a6a2e" stroke-width=".9" opacity=".75"/>
+<circle cx="100" cy="100" r="48" fill="none" stroke="#8a6a2e" stroke-width=".5" opacity=".55" stroke-dasharray="1 2"/>
+<text class="sr" font-size="8.6" letter-spacing="2.2" text-anchor="middle"><textPath href="#tp2" startOffset="50%">NaMPET PHASE-III</textPath></text>
+<text class="sr" font-size="8" letter-spacing="2.4" text-anchor="middle"><textPath href="#bp2" startOffset="50%">ELECTRICAL ENGINEERING · SURAT</textPath></text>
+<path d="M30 100l3-3 3 3-3 3zM164 100l3-3 3 3-3 3z" fill="#7a5c24"/>
+<text class="sm sm-l" x="100" y="111.9" font-size="33" text-anchor="middle">SVNIT</text>
+<text class="sm" x="100" y="110.9" font-size="33" text-anchor="middle">SVNIT</text>
+<text class="sy" x="100" y="138" font-size="8" letter-spacing="2.5" text-anchor="middle">2023</text>
+</svg><i class="seal-sh"></i></div>
         <div class="tl-when"><span class="tl-yr">2023</span><span class="tl-mo">September</span></div>
-        <div class="tl-body"><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tl-by">Sponsored by NaMPET Phase-III, Electrical Engineering, SVNIT Surat</p></div>
+        <div class="tl-body"><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tl-by">Sponsored by NaMPET&nbsp;Phase&#8209;III, Electrical Engineering, SVNIT Surat</p></div>
         <span class="tl-kind">Short-term Course</span>
       </article>
     </div>
