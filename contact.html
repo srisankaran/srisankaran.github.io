@@ -1538,6 +1538,10 @@ canvas.bgm{opacity:.3}
 .vc-lines li+li{display:flex;align-items:center;gap:14px}
 .vc-lines li+li:before{content:"";width:4px;height:4px;transform:rotate(45deg);background:#bf9a55;flex:none}
 @media (max-width:520px){.vc-lines{flex-direction:column!important;align-items:flex-start!important;gap:2px!important}.vc-lines li+li:before{display:none}}
+
+/* email addresses: turn gold on hover (not blue) */
+a[href^="mailto:"],a[href^="mailto:"] span{transition:color .45s ease!important}
+a[href^="mailto:"]:hover,a[href^="mailto:"]:focus-visible,a.mlink:hover span,a.mlink:focus-visible span{color:#a07c3c!important;text-decoration-color:rgba(160,124,60,.5)!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
