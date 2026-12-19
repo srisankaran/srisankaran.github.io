@@ -1782,6 +1782,9 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 #training .tl-when{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){#training .tl-r:before,#training .tl-body h3{transition:none!important}}
+/* coursework: single elegant column */
+#experience .eq-cw{grid-template-columns:minmax(0,1fr)!important;row-gap:9px}
+#experience .eq-cw li:last-child{grid-column:auto}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1845,7 +1848,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
           <h3>Doctor of Philosophy, <em>Electrical Engineering</em></h3>
           <p class="eq-inst">Indian Institute of Technology Bombay, Mumbai</p>
           <p class="eq-ck">Coursework</p>
-          <ul class="eq-cw"><li>Introduction to MEMS</li><li>Solid State Devices</li><li>VLSI Technologies</li><li>Sensors in Instruments</li><li>Reliability and Failure Analysis of Electronic Devices</li></ul>
+          <ul class="eq-cw"><li>Introduction to MEMS</li><li>VLSI Technologies</li><li>Sensors in Instrumentation</li><li>Reliability and Failure Analysis of Electronic Devices</li></ul>
         </div>
         <div class="eq-seal" aria-hidden="true">
           <svg viewBox="0 0 200 200"><defs><linearGradient id="eqfoilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893a"/><stop offset=".35" stop-color="#f1dc9e"/><stop offset=".55" stop-color="#a97b2c"/><stop offset=".8" stop-color="#e2c480"/><stop offset="1" stop-color="#9a7330"/></linearGradient><path id="eqc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
