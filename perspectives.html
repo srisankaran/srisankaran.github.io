@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-19T23:30:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-19T23:30:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-19T23:35:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-19T23:35:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -1701,6 +1701,28 @@ canvas.bgm{opacity:.3}
 @media (max-width:900px){.pv-feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.pv-feat{grid-template-columns:minmax(0,1fr);gap:10px}.ft{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;padding:16px}.ft-i{grid-row:span 2;margin:0}.ft b{font-size:19px;margin:2px 0 4px}}
 @media (prefers-reduced-motion:reduce){.ft{transition:none}}
+
+/* Perspectives: article info row, tidy at every width */
+.pv-meta dl>div{display:block}
+@media (max-width:900px){
+ .pv-meta{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:30px!important}
+ .pv-meta dl{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(3,auto)!important;gap:0!important;column-gap:0!important}
+ .pv-meta dl>div{padding:2px 26px;border-left:1px solid #e3e8f0}
+ .pv-meta dt{margin:0!important}
+ .pv-meta dd{margin:8px 0 0!important;white-space:nowrap}}
+@media (max-width:560px){
+ .pv-meta{flex-direction:column!important;align-items:stretch!important;gap:16px!important}
+ .pv-big{font-size:58px!important}
+ .pv-meta dl{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:14px 0;border-top:1px solid #e3e8f0;border-bottom:1px solid #e3e8f0}
+ .pv-meta dl>div{padding:0 12px}
+ .pv-meta dl>div:first-child{padding-left:0;border-left:0}
+ .pv-meta dt{font-size:9.5px!important;letter-spacing:.16em!important;white-space:nowrap}
+ .pv-meta dd{font-size:14px!important;white-space:normal}}
+@media (max-width:380px){
+ .pv-meta dl{grid-template-columns:minmax(0,1fr)!important;padding:0}
+ .pv-meta dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0!important;border-left:0!important;border-top:1px solid #e3e8f0}
+ .pv-meta dl>div:first-child{border-top:0}
+ .pv-meta dd{margin:0!important;white-space:nowrap}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1768,9 +1790,9 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
       <aside class="pv-meta">
         <span class="pv-big">01</span>
         <dl>
-          <dt>Published</dt><dd>December 2026</dd>
-          <dt>Reading time</dt><dd>3 minutes</dd>
-          <dt>Topic</dt><dd>Self-hosting</dd>
+          <div><dt>Published</dt><dd>December 2026</dd></div>
+          <div><dt>Reading time</dt><dd>3 minutes</dd></div>
+          <div><dt>Topic</dt><dd>Self-hosting</dd></div>
         </dl>
       </aside>
       <div class="pv-body">
