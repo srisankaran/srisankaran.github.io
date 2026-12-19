@@ -1929,6 +1929,16 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 #training .tl-cert:not(.on) .tl-kind[data-y]:after{content:attr(data-y);order:3;width:auto;height:auto;background:none;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#8a94a8}
 }
 @media (prefers-reduced-motion:reduce){#training .tc-cue:before{animation:none}}
+
+/* Training panel: quicker open and close */
+@media (min-width:861px){
+#training .tl-r.tl-cert{transition:flex-grow .7s cubic-bezier(.65,0,.2,1),background-color .6s ease!important}
+#training .tl-cert .tl-logo{transition:transform .7s cubic-bezier(.65,0,.2,1),opacity .5s ease!important}
+#training .tl-cert .tl-body,#training .tl-cert .tl-when{transition:opacity .4s ease,transform .6s cubic-bezier(.2,.8,.2,1),max-height .7s cubic-bezier(.65,0,.2,1)!important}
+#training .tl-cert.on .tl-body{transition-delay:.18s,.18s,0s!important}
+#training .tl-cert.on .tl-when{transition-delay:.26s,.26s,0s!important}
+#training .tc-cue{transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),background .4s ease!important}
+}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2631,7 +2641,7 @@ const open=el=>items.forEach(i=>i.classList.toggle('on',i===el));
 const stop=()=>{touched=true;clearInterval(auto)};
 items.forEach(el=>{el.tabIndex=0;el.addEventListener('mouseenter',()=>{if(wide()){stop();open(el)}});el.addEventListener('focus',()=>{stop();open(el)});el.addEventListener('click',()=>{stop();open(el)})});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!touched&&!auto&&wide()){auto=setInterval(()=>{if(touched)return;const i=items.findIndex(x=>x.classList.contains('on'));open(items[(i+1)%items.length])},4200)}else if(!e.isIntersecting&&auto){clearInterval(auto);auto=null}})},{threshold:.5});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!touched&&!auto&&wide()){auto=setInterval(()=>{if(touched)return;const i=items.findIndex(x=>x.classList.contains('on'));open(items[(i+1)%items.length])},3400)}else if(!e.isIntersecting&&auto){clearInterval(auto);auto=null}})},{threshold:.5});
 io.observe(document.querySelector('#training .tl'));})();
 </script>
 </body>
