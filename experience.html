@@ -1825,9 +1825,6 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 #training .tl-logo-cense .foil{width:clamp(104px,8.6vw,122px);aspect-ratio:600/428}
 #training .tl-logo-gian .foil{width:clamp(128px,10.6vw,150px);aspect-ratio:600/232;margin-top:12px;margin-bottom:12px}
 #training .tl-logo-svnit .foil{width:clamp(78px,6.6vw,92px);aspect-ratio:524/502}
-#training .tc-c{position:absolute;width:14px;height:14px;pointer-events:none;z-index:1}
-#training .tc-c:before{content:"";position:absolute;inset:0;border:1px solid rgba(176,138,67,.7);border-radius:0}
-#training .tc-c:after{content:"";position:absolute;width:4px;height:4px;background:#b8913f;transform:rotate(45deg)}
 #training .tc-tl{top:14px;left:14px}#training .tc-tl:before{border-right:0;border-bottom:0}#training .tc-tl:after{top:3px;left:3px}
 #training .tc-tr{top:14px;right:14px}#training .tc-tr:before{border-left:0;border-bottom:0}#training .tc-tr:after{top:3px;right:3px}
 #training .tc-bl{bottom:14px;left:14px}#training .tc-bl:before{border-right:0;border-top:0}#training .tc-bl:after{bottom:3px;left:3px}
@@ -1837,6 +1834,12 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 @media (hover:hover){#training .tl-cert:hover .tc-sheen{opacity:1}#training .tl-cert:hover .tl-logo .foil{animation-duration:3s}}
 #training .tl-cert .tl-body h3{font-size:clamp(19px,1.5vw,22px)!important}
 @media (prefers-reduced-motion:reduce){#training .tl-logo .foil{animation:none}}
+
+/* Training certificates: quieter, no inner frame or corner ornaments; one fine gold edge */
+#training .tl-r.tl-cert:before{display:none!important}
+#training .tl-r.tl-cert{border:1px solid rgba(191,154,85,.26)!important;border-radius:16px!important}
+#training .tl-logo{height:clamp(78px,6.6vw,92px)!important;display:flex!important;align-items:center;justify-content:center}
+#training .tl-logo-gian .foil{margin-top:0!important;margin-bottom:0!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1963,17 +1966,17 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <div class="wrap">
     <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
     <div class="tl">
-      <article class="tl-r tl-cert"><i class="tc-c tc-tl"></i><i class="tc-c tc-tr"></i><i class="tc-c tc-bl"></i><i class="tc-c tc-br"></i><i class="tc-sheen"></i><div class="tl-logo tl-logo-cense" role="img" aria-label="CeNSE, IISc Bangalore logo"><span class="foil" style="--m:url(images/training/cense-gold.webp)"></span></div>
+      <article class="tl-r tl-cert"><i class="tc-sheen"></i><div class="tl-logo tl-logo-cense" role="img" aria-label="CeNSE, IISc Bangalore logo"><span class="foil" style="--m:url(images/training/cense-gold.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">December</span></div>
         <div class="tl-body"><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="tl-by">Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div>
         <span class="tl-kind">Winter School</span>
       </article>
-      <article class="tl-r tl-cert"><i class="tc-c tc-tl"></i><i class="tc-c tc-tr"></i><i class="tc-c tc-bl"></i><i class="tc-c tc-br"></i><i class="tc-sheen"></i><div class="tl-logo tl-logo-gian" role="img" aria-label="GIAN, Ministry of Education logo"><span class="foil" style="--m:url(images/training/gian-gold.webp)"></span></div>
+      <article class="tl-r tl-cert"><i class="tc-sheen"></i><div class="tl-logo tl-logo-gian" role="img" aria-label="GIAN, Ministry of Education logo"><span class="foil" style="--m:url(images/training/gian-gold.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">January</span></div>
         <div class="tl-body"><h3>Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="tl-by">Ministry of Education GIAN scheme</p></div>
         <span class="tl-kind">GIAN Course</span>
       </article>
-      <article class="tl-r tl-cert"><i class="tc-c tc-tl"></i><i class="tc-c tc-tr"></i><i class="tc-c tc-bl"></i><i class="tc-c tc-br"></i><i class="tc-sheen"></i><div class="tl-logo tl-logo-svnit" role="img" aria-label="SVNIT Surat logo"><span class="foil" style="--m:url(images/training/svnit-mask.webp)"></span></div>
+      <article class="tl-r tl-cert"><i class="tc-sheen"></i><div class="tl-logo tl-logo-svnit" role="img" aria-label="SVNIT Surat logo"><span class="foil" style="--m:url(images/training/svnit-mask.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2023</span><span class="tl-mo">September</span></div>
         <div class="tl-body"><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tl-by">Sponsored by NaMPET&nbsp;Phase&#8209;III, Electrical Engineering, SVNIT Surat</p></div>
         <span class="tl-kind">Short-term Course</span>
