@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-19T18:30:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-19T18:30:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-19T19:15:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-19T19:15:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -1555,6 +1555,55 @@ canvas.bgm{opacity:.3}
  .pv-stack div{grid-template-columns:minmax(0,1fr);gap:6px}.pv-prose p{font-size:16.5px}
  .pv-idx a{grid-template-columns:44px minmax(0,1fr) 22px;gap:12px}}
 @media (prefers-reduced-motion:reduce){.pv-sk path[pathLength]{stroke-dashoffset:0!important;animation:none!important}.pv-sk .lb2{opacity:1;animation:none}}
+
+/* Perspectives: Learn more panel and architecture */
+.pv-sk .gb{font:italic 500 17px var(--serif);fill:#7c879a;opacity:.85}
+.pv-sk .ct{font-size:8.5px;font-weight:500;letter-spacing:.06em;fill:#13234a}
+@media (max-width:640px){.pv-sk .gb{font-size:24px}.pv-sk .ct{font-size:12.5px;letter-spacing:0}}
+.pv-more{margin-top:2.4em;border-top:1px solid #e6eaf1;interpolate-size:allow-keywords}
+.pv-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:16px;margin-top:30px;padding:14px 18px 14px 26px;border-radius:999px;background:#10213f;color:#fff;box-shadow:inset 0 0 0 1px rgba(226,196,128,.55),0 16px 34px -20px rgba(16,33,63,.6);transition:box-shadow .5s,transform .5s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.pv-more>summary::-webkit-details-marker{display:none}
+.pv-more>summary:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px #e2c480,0 20px 40px -20px rgba(16,33,63,.7)}
+.pv-more>summary:focus-visible{outline:2px solid #bf9a55;outline-offset:4px}
+.pm-t{font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.pm-b,.pv-more[open] .pm-a{display:none}.pv-more[open] .pm-b{display:inline}
+.pm-s{font:italic 400 17px/1 var(--serif);color:#e2c480;padding-left:16px;border-left:1px solid rgba(226,196,128,.35)}
+.pm-i{position:relative;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(226,196,128,.6)}
+.pm-i:before,.pm-i:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.2px;margin:-.6px 0 0 -5px;background:#e2c480;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pm-i:after{transform:rotate(90deg)}.pv-more[open] .pm-i:after{transform:rotate(0)}
+.pv-more::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .7s cubic-bezier(.2,.8,.2,1),opacity .6s,content-visibility .7s allow-discrete}
+.pv-more[open]::details-content{block-size:auto;opacity:1}
+.pm-in{padding-top:38px}
+.pm-k{display:flex;align-items:center;gap:12px;margin:0 0 14px!important;font:500 10.5px/1 var(--sans)!important;letter-spacing:.26em;text-transform:uppercase;color:#a07c3c!important}
+.pm-k:before{content:"";width:26px;height:1px;background:#bf9a55}
+.pv-prose h4{display:flex;align-items:baseline;gap:14px;margin:2em 0 .55em;font:400 clamp(21px,1.9vw,25px)/1.25 var(--serif);color:#10213f}
+.pv-prose h4 em{font:italic 400 .8em/1 var(--serif);color:#a07c3c;min-width:26px}
+.pv-map dt{letter-spacing:.14em!important}.pv-map dt span{color:#a07c3c;padding:0 2px}
+.pv-map div{grid-template-columns:210px minmax(0,1fr)!important}
+.pv-arch{margin:28px 0 8px;padding:clamp(18px,2.6vw,30px);border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px #e6eaf1,0 30px 60px -42px rgba(16,33,63,.35);font-family:var(--sans)}
+.ar-l{font:500 10.5px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#13234a}
+.ar-sub{font:italic 400 15px/1.3 var(--serif);color:#6a7690}
+.ar-tier{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:14px 18px;border-radius:12px;box-shadow:inset 0 0 0 1px #e3e8f0}
+.ar-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ar-chips i{font:500 12px/1 var(--sans);font-style:normal;color:#3f4d68;padding:8px 12px;border-radius:999px;background:#f6f8fb;box-shadow:inset 0 0 0 1px #e6eaf1}
+.ar-disk{box-shadow:inset 0 0 0 1px rgba(191,154,85,.55);background:linear-gradient(180deg,rgba(226,196,128,.08),rgba(226,196,128,0))}
+.ar-link{position:relative;display:flex;justify-content:center;padding:22px 0}
+.ar-link:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #bf9a55}
+.ar-link span{position:relative;background:#fff;padding:4px 12px;font:500 10px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#a07c3c;text-align:center}
+.ar-host{padding:16px;border-radius:16px;box-shadow:inset 0 0 0 1px #cfd6e2;background:#fbfcfe}
+.ar-hh,.ar-dh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;padding:2px 4px 14px}
+.ar-dock{padding:14px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(191,154,85,.45);background:#fff}
+.ar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ar-c{display:flex;flex-direction:column;gap:5px;padding:12px 13px;border-radius:10px;box-shadow:inset 0 0 0 1px #e6eaf1;background:#fff;transition:box-shadow .4s,transform .4s}
+.ar-c:hover{box-shadow:inset 0 0 0 1px #bf9a55;transform:translateY(-2px)}
+.ar-c small{font:500 9.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#a07c3c}
+.ar-c b{font:400 20px/1.15 var(--serif);color:#10213f}
+.ar-c span{font:400 11.5px/1.45 var(--sans);color:#6a7690}
+.ar-x{grid-column:span 2}
+@media (max-width:720px){.ar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-map div{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:560px){.pv-more>summary{gap:12px;padding:12px 12px 12px 20px}.pm-s{font-size:15px;padding-left:12px}.ar-host{padding:10px}.ar-dock{padding:10px}.ar-grid{gap:8px}.ar-c{padding:10px}.ar-c b{font-size:18px}}
+@media (max-width:380px){.ar-grid{grid-template-columns:minmax(0,1fr)}.ar-x{grid-column:auto}.pm-s{display:none}}
+@media (prefers-reduced-motion:reduce){.pv-more::details-content{transition:none}.pm-i:before,.pm-i:after,.pv-more>summary,.ar-c{transition:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1630,115 +1679,194 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
       <div class="pv-body">
         <p class="pv-k">Perspective</p>
         <h2>The Raspberry Pi I actually use</h2>
-        <p class="pv-dek">Everyone builds an image-recognition demo with it. Mine quietly keeps my photos and files.</p>
+        <p class="pv-dek">Everyone builds an image-recognition demo with it. Mine quietly does the job of Google Photos, Google Drive and Netflix.</p>
 
-        <figure class="pv-fig" aria-label="Sketch: a monthly cloud subscription on the left, and on the right a Raspberry Pi with an SSD serving photos to a phone and files to a laptop">
-          <svg class="pv-sk" viewBox="0 0 760 400" role="img" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="g fine" pathLength="1" style="--d:0.05s" d="M40 36h160"/>
-<path class="g fine" pathLength="1" style="--d:0.10s" d="M300 36h160"/>
-<path class="g fine" pathLength="1" style="--d:0.15s" d="M560 36h160"/>
-<path class="k fade" pathLength="1" style="--d:0.20s" d="M52 62h136q6 0 6 6v80q0 6 -6 6h-136q-6 0 -6 -6v-80q0 -6 6 -6z"/>
-<path class="k fade fine" pathLength="1" style="--d:0.25s" d="M54 70h132v70h-132z"/>
-<path class="k fade fine" pathLength="1" style="--d:0.30s" d="M80 92q10-14 22-2q12-12 18 6q6 18-20 22q-26-4-20-26z"/>
-<path class="g dash" pathLength="1" style="--d:0.35s" d="M72 80h60v52h-60z"/>
-<path class="g fine" pathLength="1" style="--d:0.40s" d="M72 72h40v9h-40z"/>
-<path class="k fade fine" pathLength="1" style="--d:0.45s" d="M120 154v10M100 164h40"/>
-<path class="k fade" pathLength="1" style="--d:0.50s" d="M60 262a24 24 0 0 1 22-28a32 32 0 0 1 60-6a22 22 0 0 1 28 26a18 18 0 0 1-6 35H74a20 20 0 0 1-14-27z"/>
-<path class="k fade fine" pathLength="1" style="--d:0.55s" d="M108 312a16 16 0 1 0 -32 0a16 16 0 1 0 32 0"/>
-<path class="k fade fine" pathLength="1" style="--d:0.60s" d="M86 306h12M86 311h12M91 306c6 0 6 7 0 7l8 8"/>
-<path class="k fade fine" pathLength="1" style="--d:0.65s" d="M129 298h34q3 0 3 3v26q0 3 -3 3h-34q-3 0 -3 -3v-26q0 -3 3 -3z"/>
-<path class="k fade fine" pathLength="1" style="--d:0.70s" d="M126 306h40M134 294v8M158 294v8"/>
-<path class="k fade fine" pathLength="1" style="--d:0.75s" d="M136 316h4M146 316h4M156 316h4M136 323h4M146 323h4"/>
-<path class="k fade fine" pathLength="1" style="--d:0.80s" d="M176 312a14 14 0 1 1-4-10M172 296v7h-7"/>
-<path class="g" pathLength="1" style="--d:0.85s" d="M48 222L198 340"/>
-<path class="k fine" pathLength="1" style="--d:0.90s" d="M210 110C240 110 248 160 268 178"/>
-<path class="k fine" pathLength="1" style="--d:0.95s" d="M262 172l7 7-9 3"/>
-<path class="k fine" pathLength="1" style="--d:1.00s" d="M210 290C240 290 248 250 268 232"/>
-<path class="k fine" pathLength="1" style="--d:1.05s" d="M260 238l9-6-1 9"/>
-<path class="k" pathLength="1" style="--d:1.10s" d="M286 120h192q10 0 10 10v120q0 10 -10 10h-192q-10 0 -10 -10v-120q0 -10 10 -10z"/>
-<path class="k fine" pathLength="1" style="--d:1.15s" d="M292 132a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/>
-<path class="k fine" pathLength="1" style="--d:1.20s" d="M480 132a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/>
-<path class="k fine" pathLength="1" style="--d:1.25s" d="M292 248a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/>
-<path class="k fine" pathLength="1" style="--d:1.30s" d="M480 248a4 4 0 1 0 -8 0a4 4 0 1 0 8 0"/>
-<path class="k fine" pathLength="1" style="--d:1.35s" d="M304 126h140v14h-140z"/>
-<path class="g fine" pathLength="1" style="--d:1.40s" d="M308 130h2M308 136h2M315 130h2M315 136h2M322 130h2M322 136h2M329 130h2M329 136h2M336 130h2M336 136h2M343 130h2M343 136h2M350 130h2M350 136h2M357 130h2M357 136h2M364 130h2M364 136h2M371 130h2M371 136h2M378 130h2M378 136h2M385 130h2M385 136h2M392 130h2M392 136h2M399 130h2M399 136h2M406 130h2M406 136h2M413 130h2M413 136h2M420 130h2M420 136h2M427 130h2M427 136h2M434 130h2M434 136h2M441 130h2M441 136h2"/>
-<path class="k" pathLength="1" style="--d:1.45s" d="M320 156h54q4 0 4 4v54q0 4 -4 4h-54q-4 0 -4 -4v-54q0 -4 4 -4z"/>
-<path class="k fine" pathLength="1" style="--d:1.50s" d="M369 187a22 22 0 1 0 -44 0a22 22 0 1 0 44 0"/>
-<path class="k fine" pathLength="1" style="--d:1.55s" d="M353 187a6 6 0 1 0 -12 0a6 6 0 1 0 12 0"/>
-<path class="k fine" pathLength="1" style="--d:1.60s" d="M354.0 187.0Q360.2 196.0 360.1 203.4M351.4 192.5Q348.2 203.0 342.3 207.5M345.4 193.8Q335.3 197.9 328.1 196.1M340.7 190.0Q331.2 184.6 328.1 177.8M340.7 184.0Q339.0 173.1 342.4 166.5M345.4 180.2Q352.9 172.1 360.1 170.6M351.4 181.5Q362.3 182.3 368.0 187.1"/>
-<path class="k fine" pathLength="1" style="--d:1.65s" d="M394 160h30q2 0 2 2v22q0 2 -2 2h-30q-2 0 -2 -2v-22q0 -2 2 -2z"/>
-<path class="k fine grid" pathLength="1" style="--d:1.70s" d="M398 166h22M398 172h22M398 178h22"/>
-<path class="k fine" pathLength="1" style="--d:1.75s" d="M394 196h20q2 0 2 2v20q0 2 -2 2h-20q-2 0 -2 -2v-20q0 -2 2 -2z"/>
-<path class="k" pathLength="1" style="--d:1.80s" d="M448 148h44v30h-44z"/>
-<path class="k fine" pathLength="1" style="--d:1.85s" d="M456 156h28v14h-28z"/>
-<path class="k" pathLength="1" style="--d:1.90s" d="M448 186h40v24h-40z"/>
-<path class="k" pathLength="1" style="--d:1.95s" d="M448 216h40v24h-40z"/>
-<path class="k fine grid" pathLength="1" style="--d:2.00s" d="M454 194h28M454 202h28M454 224h28M454 232h28"/>
-<path class="k fine" pathLength="1" style="--d:2.05s" d="M302 256h18q2 0 2 2v6q0 2 -2 2h-18q-2 0 -2 -2v-6q0 -2 2 -2z"/>
-<path class="k fine" pathLength="1" style="--d:2.10s" d="M342 256h16q2 0 2 2v5q0 2 -2 2h-16q-2 0 -2 -2v-5q0 -2 2 -2z"/>
-<path class="k fine" pathLength="1" style="--d:2.15s" d="M374 256h16q2 0 2 2v5q0 2 -2 2h-16q-2 0 -2 -2v-5q0 -2 2 -2z"/>
-<path class="g" pathLength="1" style="--d:2.20s" d="M280 170h10v40h-10z"/>
-<path class="g" pathLength="1" style="--d:2.25s" d="M285 210C285 250 262 270 262 300"/>
-<path class="g fine" pathLength="1" style="--d:2.30s" d="M290 210C290 252 270 272 270 300"/>
-<path class="k" pathLength="1" style="--d:2.35s" d="M258 300h236q8 0 8 8v46q0 8 -8 8h-236q-8 0 -8 -8v-46q0 -8 8 -8z"/>
-<path class="g" pathLength="1" style="--d:2.40s" d="M279 316h190q3 0 3 3v24q0 3 -3 3h-190q-3 0 -3 -3v-24q0 -3 3 -3z"/>
-<path class="g fine" pathLength="1" style="--d:2.45s" d="M286 322h30v18h-30zM324 322h30v18h-30zM362 322h30v18h-30z"/>
-<path class="g fine" pathLength="1" style="--d:2.50s" d="M462 324v14M468 326v10"/>
-<path class="k" pathLength="1" style="--d:2.55s" d="M594 52h42q10 0 10 10v96q0 10 -10 10h-42q-10 0 -10 -10v-96q0 -10 10 -10z"/>
-<path class="k fine" pathLength="1" style="--d:2.60s" d="M606 60h18"/>
-<path class="g fine" pathLength="1" style="--d:2.65s" d="M594 72h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:2.70s" d="M610 72h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:2.75s" d="M626 72h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:2.80s" d="M594 88h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:2.85s" d="M610 88h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:2.90s" d="M626 88h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:2.95s" d="M594 104h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:3.00s" d="M610 104h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:3.05s" d="M626 104h9q2 0 2 2v9q0 2 -2 2h-9q-2 0 -2 -2v-9q0 -2 2 -2z"/>
-<path class="g fine" pathLength="1" style="--d:3.10s" d="M594 128l8-9 6 6 5-5 9 8"/>
-<path class="k" pathLength="1" style="--d:3.15s" d="M670 96h68q8 0 8 8v18q0 8 -8 8h-68q-8 0 -8 -8v-18q0 -8 8 -8z"/>
-<path class="g" pathLength="1" style="--d:3.20s" d="M674 106l14 6-14 6 3-6z"/>
-<path class="k fine grid" pathLength="1" style="--d:3.25s" d="M694 108h42M694 116h30"/>
-<path class="k" pathLength="1" style="--d:3.30s" d="M576 228h112q4 0 4 4v66q0 4 -4 4h-112q-4 0 -4 -4v-66q0 -4 4 -4z"/>
-<path class="k" pathLength="1" style="--d:3.35s" d="M556 310h152l-10 12H566z"/>
-<path class="k fine" pathLength="1" style="--d:3.40s" d="M584 242h10l3 3v7h-13zM602 248h60"/>
-<path class="k fine" pathLength="1" style="--d:3.45s" d="M584 256h10l3 3v7h-13zM602 262h52"/>
-<path class="k fine" pathLength="1" style="--d:3.50s" d="M584 270h10l3 3v7h-13zM602 276h44"/>
-<path class="k fine" pathLength="1" style="--d:3.55s" d="M584 284h10l3 3v7h-13zM602 290h36"/>
-<path class="g" pathLength="1" style="--d:3.60s" d="M586 242"/>
-<path class="g dash" pathLength="1" style="--d:3.65s" d="M502 190C540 170 560 140 584 120"/>
-<path class="g dash" pathLength="1" style="--d:3.70s" d="M502 210C540 230 556 250 572 262"/>
-<path class="g dash" pathLength="1" style="--d:3.75s" d="M615 168C615 196 620 210 626 228"/>
-<path class="g" pathLength="1" style="--d:3.80s" d="M504.6 190a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
-<path class="g" pathLength="1" style="--d:3.85s" d="M586.6 120a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
-<path class="g" pathLength="1" style="--d:3.90s" d="M504.6 210a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
-<path class="g" pathLength="1" style="--d:3.95s" d="M574.6 262a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
-<path class="g" pathLength="1" style="--d:4.00s" d="M617.6 168a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
-<path class="g" pathLength="1" style="--d:4.05s" d="M628.6 228a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
-</g><g class="lb2"><text x="120" y="26" class="hd" text-anchor="middle">The hype</text><text x="380" y="26" class="hd" text-anchor="middle">What I built</text><text x="640" y="26" class="hd" text-anchor="middle">What it serves</text><text x="92" y="79" class="tiny" text-anchor="middle">cat 0.94</text><text x="120" y="182" class="cap" text-anchor="middle">A weekend demo</text><text x="120" y="360" class="cap" text-anchor="middle">Rented by the month</text><text x="376" y="384" class="cap" text-anchor="middle">Pi 5 · 1 TB NVMe</text><text x="382" y="106" class="name" text-anchor="middle">sricloud</text><text x="615" y="186" class="cap" text-anchor="middle">Immich · photos</text><text x="746" y="146" class="cap" text-anchor="end">Telegram alerts</text><text x="632" y="342" class="cap" text-anchor="middle">Nextcloud · files</text><text x="548" y="206" class="tiny g2" text-anchor="middle">Tailscale</text></g></svg>
+        <figure class="pv-fig" aria-label="Sketch: on the left, a weekend AI demo and a 15 GB cloud plan that turns into a monthly bill; in the middle, a Raspberry Pi with a 1 TB drive running six apps in containers; on the right, a phone with photos, a laptop with files and a tablet with movies and books, all linked over a private network">
+          <svg class="pv-sk" viewBox="0 0 760 420" role="img" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="g fine" pathLength="1" style="--d:0.04s" d="M40 36h160"/>
+<path class="g fine" pathLength="1" style="--d:0.07s" d="M300 36h160"/>
+<path class="g fine" pathLength="1" style="--d:0.11s" d="M570 36h160"/>
+<path class="k fade" pathLength="1" style="--d:0.14s" d="M52 64h136q6 0 6 6v78q0 6 -6 6h-136q-6 0 -6 -6v-78q0 -6 6 -6z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.18s" d="M54 72h132v68h-132z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.21s" d="M80 94q10-14 22-2q12-12 18 6q6 18-20 22q-26-4-20-26z"/>
+<path class="g dash" pathLength="1" style="--d:0.25s" d="M72 82h60v50h-60z"/>
+<path class="g fine" pathLength="1" style="--d:0.28s" d="M72 73h40v9h-40z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.32s" d="M120 154v10M100 164h40"/>
+<path class="k fade" pathLength="1" style="--d:0.35s" d="M60 262a24 24 0 0 1 22-28a32 32 0 0 1 60-6a22 22 0 0 1 28 26a18 18 0 0 1-6 35H74a20 20 0 0 1-14-27z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.39s" d="M107 322a15 15 0 1 0 -30 0a15 15 0 1 0 30 0"/>
+<path class="k fade fine" pathLength="1" style="--d:0.42s" d="M86 316h12M86 321h12M91 316c6 0 6 7 0 7l8 8"/>
+<path class="k fade fine" pathLength="1" style="--d:0.46s" d="M127 308h34q3 0 3 3v24q0 3 -3 3h-34q-3 0 -3 -3v-24q0 -3 3 -3z"/>
+<path class="k fade fine" pathLength="1" style="--d:0.49s" d="M124 316h40M132 304v8M156 304v8M134 324h4M144 324h4M154 324h4M134 331h4M144 331h4"/>
+<path class="g" pathLength="1" style="--d:0.53s" d="M48 224L196 350"/>
+<path class="k fine" pathLength="1" style="--d:0.56s" d="M206 112C238 114 252 190 274 234"/>
+<path class="k fine" pathLength="1" style="--d:0.60s" d="M266 230l9 6 1-10"/>
+<path class="k fine" pathLength="1" style="--d:0.63s" d="M206 300C238 300 252 286 274 276"/>
+<path class="k fine" pathLength="1" style="--d:0.67s" d="M265 272l10 4-8 7"/>
+<path class="k" pathLength="1" style="--d:0.70s" d="M284 56h192q10 0 10 10v110q0 10 -10 10h-192q-10 0 -10 -10v-110q0 -10 10 -10z"/>
+<path class="g" pathLength="1" style="--d:0.74s" d="M287 88h54q3 0 3 3v34q0 3 -3 3h-54q-3 0 -3 -3v-34q0 -3 3 -3z"/>
+<path class="g fine grid" pathLength="1" style="--d:0.77s" d="M290 94v28M294 94v28M334 94v28M338 94v28"/>
+<path class="g" pathLength="1" style="--d:0.81s" d="M353 88h54q3 0 3 3v34q0 3 -3 3h-54q-3 0 -3 -3v-34q0 -3 3 -3z"/>
+<path class="g fine grid" pathLength="1" style="--d:0.84s" d="M356 94v28M360 94v28M400 94v28M404 94v28"/>
+<path class="g" pathLength="1" style="--d:0.88s" d="M419 88h54q3 0 3 3v34q0 3 -3 3h-54q-3 0 -3 -3v-34q0 -3 3 -3z"/>
+<path class="g fine grid" pathLength="1" style="--d:0.91s" d="M422 94v28M426 94v28M466 94v28M470 94v28"/>
+<path class="g" pathLength="1" style="--d:0.95s" d="M287 134h54q3 0 3 3v34q0 3 -3 3h-54q-3 0 -3 -3v-34q0 -3 3 -3z"/>
+<path class="g fine grid" pathLength="1" style="--d:0.98s" d="M290 140v28M294 140v28M334 140v28M338 140v28"/>
+<path class="g" pathLength="1" style="--d:1.02s" d="M353 134h54q3 0 3 3v34q0 3 -3 3h-54q-3 0 -3 -3v-34q0 -3 3 -3z"/>
+<path class="g fine grid" pathLength="1" style="--d:1.05s" d="M356 140v28M360 140v28M400 140v28M404 140v28"/>
+<path class="g" pathLength="1" style="--d:1.09s" d="M419 134h54q3 0 3 3v34q0 3 -3 3h-54q-3 0 -3 -3v-34q0 -3 3 -3z"/>
+<path class="g fine grid" pathLength="1" style="--d:1.12s" d="M422 140v28M426 140v28M466 140v28M470 140v28"/>
+<path class="g fine" pathLength="1" style="--d:1.16s" d="M330 186v14M380 186v14M430 186v14"/>
+<path class="k" pathLength="1" style="--d:1.19s" d="M291 200h178q9 0 9 9v98q0 9 -9 9h-178q-9 0 -9 -9v-98q0 -9 9 -9z"/>
+<path class="k fine" pathLength="1" style="--d:1.23s" d="M295.5 210a3.5 3.5 0 1 0 -7.0 0a3.5 3.5 0 1 0 7.0 0"/>
+<path class="k fine" pathLength="1" style="--d:1.26s" d="M471.5 210a3.5 3.5 0 1 0 -7.0 0a3.5 3.5 0 1 0 7.0 0"/>
+<path class="k fine" pathLength="1" style="--d:1.30s" d="M295.5 306a3.5 3.5 0 1 0 -7.0 0a3.5 3.5 0 1 0 7.0 0"/>
+<path class="k fine" pathLength="1" style="--d:1.33s" d="M471.5 306a3.5 3.5 0 1 0 -7.0 0a3.5 3.5 0 1 0 7.0 0"/>
+<path class="k fine" pathLength="1" style="--d:1.37s" d="M302 205h124v11h-124z"/>
+<path class="g fine" pathLength="1" style="--d:1.40s" d="M306 208h2M306 213h2M312 208h2M312 213h2M318 208h2M318 213h2M324 208h2M324 213h2M330 208h2M330 213h2M336 208h2M336 213h2M342 208h2M342 213h2M348 208h2M348 213h2M354 208h2M354 213h2M360 208h2M360 213h2M366 208h2M366 213h2M372 208h2M372 213h2M378 208h2M378 213h2M384 208h2M384 213h2M390 208h2M390 213h2M396 208h2M396 213h2M402 208h2M402 213h2M408 208h2M408 213h2M414 208h2M414 213h2M420 208h2M420 213h2"/>
+<path class="k" pathLength="1" style="--d:1.44s" d="M308 228h44q4 0 4 4v44q0 4 -4 4h-44q-4 0 -4 -4v-44q0 -4 4 -4z"/>
+<path class="k fine" pathLength="1" style="--d:1.47s" d="M348 254a18 18 0 1 0 -36 0a18 18 0 1 0 36 0"/>
+<path class="k fine" pathLength="1" style="--d:1.51s" d="M335 254a5 5 0 1 0 -10 0a5 5 0 1 0 10 0"/>
+<path class="k fine" pathLength="1" style="--d:1.54s" d="M336.0 254.0Q340.7 261.3 340.6 267.3M333.7 258.7Q331.0 267.0 326.2 270.6M328.7 259.8Q320.5 262.8 314.7 261.3M324.6 256.6Q317.1 252.0 314.7 246.6M324.6 251.4Q323.5 242.7 326.3 237.4M328.7 248.2Q334.8 241.9 340.6 240.7M333.7 249.3Q342.4 250.2 347.0 254.0"/>
+<path class="k fine" pathLength="1" style="--d:1.58s" d="M370 230h26q2 0 2 2v18q0 2 -2 2h-26q-2 0 -2 -2v-18q0 -2 2 -2z"/>
+<path class="k fine grid" pathLength="1" style="--d:1.61s" d="M373 236h20M373 241h20M373 246h20"/>
+<path class="k fine" pathLength="1" style="--d:1.65s" d="M370 262h18q2 0 2 2v18q0 2 -2 2h-18q-2 0 -2 -2v-18q0 -2 2 -2z"/>
+<path class="k" pathLength="1" style="--d:1.68s" d="M440 222h44v26h-44z"/>
+<path class="k fine" pathLength="1" style="--d:1.72s" d="M448 229h28v12h-28z"/>
+<path class="k" pathLength="1" style="--d:1.75s" d="M440 254h40v22h-40z"/>
+<path class="k" pathLength="1" style="--d:1.79s" d="M440 282h40v22h-40z"/>
+<path class="k fine grid" pathLength="1" style="--d:1.82s" d="M446 262h28M446 268h28M446 290h28M446 296h28"/>
+<path class="k fine" pathLength="1" style="--d:1.86s" d="M306 312h16q2 0 2 2v5q0 2 -2 2h-16q-2 0 -2 -2v-5q0 -2 2 -2z"/>
+<path class="k fine" pathLength="1" style="--d:1.89s" d="M342 312h14q2 0 2 2v4q0 2 -2 2h-14q-2 0 -2 -2v-4q0 -2 2 -2z"/>
+<path class="k fine" pathLength="1" style="--d:1.93s" d="M370 312h14q2 0 2 2v4q0 2 -2 2h-14q-2 0 -2 -2v-4q0 -2 2 -2z"/>
+<path class="g" pathLength="1" style="--d:1.96s" d="M286 240h9v34h-9z"/>
+<path class="g" pathLength="1" style="--d:2.00s" d="M290 274C290 300 276 318 276 340"/>
+<path class="g fine" pathLength="1" style="--d:2.03s" d="M294 274C294 302 282 320 282 340"/>
+<path class="k" pathLength="1" style="--d:2.07s" d="M270 340h220q8 0 8 8v32q0 8 -8 8h-220q-8 0 -8 -8v-32q0 -8 8 -8z"/>
+<path class="g" pathLength="1" style="--d:2.10s" d="M287 352h186q3 0 3 3v18q0 3 -3 3h-186q-3 0 -3 -3v-18q0 -3 3 -3z"/>
+<path class="g fine" pathLength="1" style="--d:2.14s" d="M294 357h28v14h-28zM330 357h28v14h-28zM366 357h28v14h-28z"/>
+<path class="g fine" pathLength="1" style="--d:2.17s" d="M464 358v12M469 360v8"/>
+<path class="k" pathLength="1" style="--d:2.21s" d="M594 50h38q10 0 10 10v86q0 10 -10 10h-38q-10 0 -10 -10v-86q0 -10 10 -10z"/>
+<path class="k fine" pathLength="1" style="--d:2.24s" d="M604 58h18"/>
+<path class="g fine" pathLength="1" style="--d:2.28s" d="M594 70h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.31s" d="M609 70h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.35s" d="M624 70h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.38s" d="M594 85h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.42s" d="M609 85h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.45s" d="M624 85h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.49s" d="M594 100h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.52s" d="M609 100h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.56s" d="M624 100h8q2 0 2 2v8q0 2 -2 2h-8q-2 0 -2 -2v-8q0 -2 2 -2z"/>
+<path class="g fine" pathLength="1" style="--d:2.59s" d="M594 124l8-9 6 6 5-5 9 8"/>
+<path class="k" pathLength="1" style="--d:2.63s" d="M672 74h60q8 0 8 8v14q0 8 -8 8h-60q-8 0 -8 -8v-14q0 -8 8 -8z"/>
+<path class="g" pathLength="1" style="--d:2.66s" d="M675 83l13 6-13 6 3-6z"/>
+<path class="k fine grid" pathLength="1" style="--d:2.70s" d="M694 85h38M694 93h26"/>
+<path class="k" pathLength="1" style="--d:2.73s" d="M582 202h100q4 0 4 4v56q0 4 -4 4h-100q-4 0 -4 -4v-56q0 -4 4 -4z"/>
+<path class="k" pathLength="1" style="--d:2.77s" d="M562 274h140l-10 11H572z"/>
+<path class="k fine" pathLength="1" style="--d:2.80s" d="M590 214h9l3 3v6h-12zM606 219h56"/>
+<path class="k fine" pathLength="1" style="--d:2.84s" d="M590 226h9l3 3v6h-12zM606 231h48"/>
+<path class="k fine" pathLength="1" style="--d:2.87s" d="M590 238h9l3 3v6h-12zM606 243h40"/>
+<path class="k fine" pathLength="1" style="--d:2.91s" d="M590 250h9l3 3v6h-12zM606 255h32"/>
+<path class="k" pathLength="1" style="--d:2.94s" d="M580 322h60q6 0 6 6v38q0 6 -6 6h-60q-6 0 -6 -6v-38q0 -6 6 -6z"/>
+<path class="g" pathLength="1" style="--d:2.98s" d="M603 337v20l17-10z"/>
+<path class="k fine grid" pathLength="1" style="--d:3.01s" d="M584 362h52"/>
+<path class="g fine" pathLength="1" style="--d:3.05s" d="M584 362h30"/>
+<path class="k" pathLength="1" style="--d:3.08s" d="M662 322h40q6 0 6 6v38q0 6 -6 6h-40q-6 0 -6 -6v-38q0 -6 6 -6z"/>
+<path class="g fine" pathLength="1" style="--d:3.12s" d="M682 330v34M682 330c-6-4-14-4-20 0v34c6-4 14-4 20 0M682 330c6-4 14-4 20 0v34c-6-4-14-4-20 0"/>
+<path class="g dash" pathLength="1" style="--d:3.15s" d="M486 234C530 234 540 104 584 104"/>
+<path class="g" pathLength="1" style="--d:3.19s" d="M488.6 234a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g" pathLength="1" style="--d:3.22s" d="M586.6 104a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g dash" pathLength="1" style="--d:3.26s" d="M486 262C530 262 534 234 578 234"/>
+<path class="g" pathLength="1" style="--d:3.29s" d="M488.6 262a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g" pathLength="1" style="--d:3.33s" d="M580.6 234a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g dash" pathLength="1" style="--d:3.36s" d="M486 292C530 292 530 346 574 346"/>
+<path class="g" pathLength="1" style="--d:3.40s" d="M488.6 292a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+<path class="g" pathLength="1" style="--d:3.43s" d="M576.6 346a2.6 2.6 0 1 0 -5.2 0a2.6 2.6 0 1 0 5.2 0"/>
+</g><g class="lb2"><text x="120" y="26" class="hd" text-anchor="middle">The usual</text><text x="380" y="26" class="hd" text-anchor="middle">What I built</text><text x="650" y="26" class="hd" text-anchor="middle">What it gives me</text><text x="92" y="80" class="tiny" text-anchor="middle">cat 0.94</text><text x="120" y="184" class="cap" text-anchor="middle">A weekend demo</text><text x="120" y="276" class="gb" text-anchor="middle">15 GB</text><text x="120" y="372" class="cap" text-anchor="middle">Then a monthly bill</text><text x="286" y="73" class="tiny" text-anchor="start">Docker · one container per app</text><text x="314" y="112" class="ct" text-anchor="middle">Photos</text><text x="380" y="112" class="ct" text-anchor="middle">Files</text><text x="446" y="112" class="ct" text-anchor="middle">Movies</text><text x="314" y="158" class="ct" text-anchor="middle">Books</text><text x="380" y="158" class="ct" text-anchor="middle">Alerts</text><text x="446" y="158" class="ct" text-anchor="middle">Updates</text><text x="380" y="408" class="cap" text-anchor="middle">sricloud · Pi 5 · 1 TB drive</text><text x="613" y="174" class="cap" text-anchor="middle">Photos</text><text x="702" y="120" class="cap" text-anchor="middle">Alerts</text><text x="632" y="304" class="cap" text-anchor="middle">Files</text><text x="641" y="394" class="cap" text-anchor="middle">Movies and books</text><text x="492" y="214" class="tiny" text-anchor="start">Private network</text></g></svg>
         </figure>
 
         <div class="pv-prose">
-          <p class="pv-lead">Search for Raspberry Pi projects and the same idea comes up again and again: object detection, face recognition, a camera that can tell a cat from a dog. They make great demos. But ask how many of those boards are still running a month later, doing something their owner actually depends on, and the honest answer is: very few.</p>
-          <p>Mine has been running every day, and what it does is far less glamorous. It is my own cloud.</p>
+          <p class="pv-lead">Search for Raspberry Pi projects and the same ideas come up again and again: a camera that spots faces, a robot that recognises objects, a box that can tell a cat from a dog. They make great demos. But ask how many of those boards are still switched on a month later, doing something their owner relies on, and the honest answer is very few.</p>
+          <p>Mine has been running every day. It does something far less exciting and far more useful: it is my own private cloud.</p>
 
-          <h3>Why I stopped renting storage</h3>
-          <p>Photos and files are the one kind of data we almost never delete. The library only grows, and so does the monthly bill from Google or Microsoft to keep it. You keep paying, indefinitely, for space on someone else&rsquo;s computer, under their terms, with your own memories inside it.</p>
-          <p>A small computer at home changes that. The hardware is a one-time cost; after that, the storage is simply yours.</p>
+          <h3>The 15&nbsp;GB problem</h3>
+          <p>Every Google account comes with 15&nbsp;GB of free storage, and that 15&nbsp;GB is shared between Gmail, Google Drive and Google Photos. A few years of phone photos and videos fill it quickly. After that the choice is simple: delete your memories, or pay Google, Microsoft or Apple a monthly fee, and keep paying it for as long as you want to see them.</p>
+          <p>Photos are the one thing most of us never delete, so that bill only grows. You are renting space on someone else&rsquo;s computer, under their rules, with your own life inside it.</p>
+
+          <h3>What my Raspberry Pi does instead</h3>
+          <p>A Raspberry Pi is a computer about the size of a credit card. Mine has a 1&nbsp;TB drive attached, more than sixty times the free Google allowance, and it sits quietly in my hostel room at IIT Bombay. On it I run free, open-source apps that do the same jobs as the services we usually pay for.</p>
+          <dl class="pv-stack">
+            <div><dt>My own Google Photos</dt><dd>My phone backs up every photo and video by itself. I get a timeline, albums and a search that finds people and things in my pictures.</dd></div>
+            <div><dt>My own Google Drive</dt><dd>Documents, papers and project folders stay in sync between my laptop and phone, and I can open any file from a browser.</dd></div>
+            <div><dt>My own Netflix</dt><dd>Movies and shows I own play on my laptop or phone, with the same poster wall and &ldquo;continue watching&rdquo; row you are used to.</dd></div>
+            <div><dt>My own library</dt><dd>Books and comics, neatly organised and readable on any device, opening right where I left off.</dd></div>
+            <div><dt>Reachable anywhere</dt><dd>Wherever I am, my devices connect to the Pi over a private, encrypted link. It feels as if everything is on my phone.</dd></div>
+            <div><dt>It looks after itself</dt><dd>If the internet drops or an app stops, a message lands on my phone, so I rarely need to check on it.</dd></div>
+          </dl>
+          <p>Here is the funny part. My Pi does run image recognition after all. It just does it for a reason: to find the faces and objects in my own photo library, on my own hardware, without sending a single picture to anyone.</p>
 
           <blockquote class="pv-q"><p>The best use of a small computer is often the boring one: the one that earns its place by working every day.</p></blockquote>
 
-          <h3>What runs on sricloud</h3>
-          <p>My NAS is a Raspberry Pi 5 running from a 1&nbsp;TB NVMe SSD, sitting on my hostel network at IIT Bombay.</p>
-          <dl class="pv-stack">
-            <div><dt>Immich</dt><dd>Photos and videos. My phone backs up on its own, with a timeline, albums and search, much like Google Photos.</dd></div>
-            <div><dt>Nextcloud</dt><dd>Files. Documents, papers and project folders stay in sync across my laptop and phone.</dd></div>
-            <div><dt>Tailscale</dt><dd>Secure access from anywhere, without opening the Pi to the open internet.</dd></div>
-            <div><dt>Telegram alerts</dt><dd>A small bot tells me if the internet drops or a service stops, so I rarely have to check on it.</dd></div>
-          </dl>
-
           <h3>The point</h3>
-          <p>A Raspberry Pi does not have to be an AI showcase to be worth owning. Image recognition on a Pi is a fine way to learn, but for most of us, keeping our own photos and files safe, private and paid for once is the use that lasts.</p>
+          <p>A Raspberry Pi does not have to be an AI showcase to be worth owning. Image recognition on a Pi is a fine way to learn, but for most of us, keeping our own photos, files and films safe, private and paid for once is the use that lasts.</p>
+
+          <details class="pv-more">
+            <summary><span class="pm-t"><span class="pm-a">Learn more</span><span class="pm-b">Show less</span></span><span class="pm-s">How I built it</span><i class="pm-i" aria-hidden="true"></i></summary>
+            <div class="pm-in">
+              <p class="pm-k">Under the hood</p>
+              <p>For anyone curious about the details, this is how my Pi, which I call sricloud, is put together, layer by layer.</p>
+
+              <div class="pv-arch" role="img" aria-label="Architecture: phone, laptop and browser connect over the home network or Tailscale to a Raspberry Pi 5 running Raspberry Pi OS and Docker, with one container stack per app, all storing data on a 1 TB NVMe SSD">
+                <div class="ar-tier"><span class="ar-l">Devices</span><div class="ar-chips"><i>Phone</i><i>Laptop</i><i>Any browser</i></div></div>
+                <div class="ar-link"><span>Home network &nbsp;&middot;&nbsp; Tailscale private network</span></div>
+                <div class="ar-host">
+                  <div class="ar-hh"><span class="ar-l">Raspberry Pi 5</span><span class="ar-sub">8&nbsp;GB RAM &middot; Raspberry Pi OS 64-bit</span></div>
+                  <div class="ar-dock">
+                    <div class="ar-dh"><span class="ar-l">Docker</span><span class="ar-sub">one Compose project per app</span></div>
+                    <div class="ar-grid">
+                      <div class="ar-c ar-x"><small>Photos</small><b>Immich</b><span>Server &middot; Machine learning &middot; PostgreSQL &middot; Valkey</span></div>
+                      <div class="ar-c ar-x"><small>Files</small><b>Nextcloud</b><span>App &middot; Database &middot; Redis</span></div>
+                      <div class="ar-c"><small>Quick files</small><b>File Browser</b></div>
+                      <div class="ar-c"><small>Movies &amp; shows</small><b>Jellyfin</b></div>
+                      <div class="ar-c"><small>Books &amp; comics</small><b>Kavita</b></div>
+                      <div class="ar-c"><small>Dashboard</small><b>Homepage</b></div>
+                      <div class="ar-c"><small>Uptime &amp; alerts</small><b>Uptime Kuma</b></div>
+                      <div class="ar-c"><small>System health</small><b>Glances</b></div>
+                      <div class="ar-c"><small>Stack manager</small><b>Dockge</b></div>
+                      <div class="ar-c"><small>Update watch</small><b>Watchtower</b></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ar-link"><span>Reads and writes</span></div>
+                <div class="ar-tier ar-disk"><span class="ar-l">NVMe SSD &middot; 1&nbsp;TB</span><div class="ar-chips"><i>Photos</i><i>Files</i><i>Media</i><i>Databases</i></div></div>
+              </div>
+
+              <h4><em>01</em>The hardware</h4>
+              <p>A Raspberry Pi 5 with 8&nbsp;GB of RAM, running Raspberry Pi OS (64-bit). Storage is a 1&nbsp;TB NVMe SSD, about 917&nbsp;GB usable, mounted as one data volume that every app writes to. The Pi is wired by Ethernet to my hostel router, which connects to the IIT Bombay campus network. A cable is steadier than Wi-Fi for big photo uploads and video streaming.</p>
+
+              <h4><em>02</em>Every app lives in its own container</h4>
+              <p>Nothing is installed directly on the Pi. Each app runs in Docker, inside its own container: a sealed box holding exactly the software that app needs. Every app is described by a Docker Compose file in its own folder, so it can be started, stopped, updated or rebuilt without touching the others. If one breaks, the rest keep running. I manage these stacks from a browser with Dockge.</p>
+
+              <h4><em>03</em>The real names behind the plain ones</h4>
+              <dl class="pv-stack pv-map">
+                <div><dt>Google Photos <span>&rarr;</span> Immich</dt><dd>Four containers work together: the main server; a machine-learning service that finds faces and objects and powers smart search, entirely on the Pi; a PostgreSQL database with vector search; and Valkey for caching and background jobs. The photos themselves are ordinary files on the SSD.</dd></div>
+                <div><dt>Google Drive <span>&rarr;</span> Nextcloud</dt><dd>File sync across laptop and phone, with its own database and Redis cache. File Browser sits alongside it for quick drag-and-drop file management in any browser.</dd></div>
+                <div><dt>Netflix <span>&rarr;</span> Jellyfin</dt><dd>A media server that organises films and series with artwork and details, and streams them to any device.</dd></div>
+                <div><dt>A library <span>&rarr;</span> Kavita</dt><dd>A reading server for books and comics that remembers where I stopped.</dd></div>
+              </dl>
+
+              <h4><em>04</em>Getting in from anywhere</h4>
+              <p>At home, my devices reach the Pi over the local network. Everywhere else I use Tailscale, which builds a private, encrypted network (based on WireGuard) between my own devices. My phone and laptop can reach sricloud by name over any Wi-Fi or mobile data, and Tailscale needs no ports opened on the router.</p>
+
+              <h4><em>05</em>Keeping watch</h4>
+              <p>A Homepage dashboard puts every service one click away. Uptime Kuma checks each app around the clock and sends alerts to my phone through Telegram. Glances shows CPU, memory and disk use at a glance, and Watchtower keeps track of new versions of each container image.</p>
+
+              <h4><em>06</em>Upgrading without fear</h4>
+              <p>Because each app is a container, an upgrade means pulling a newer image while the data stays put on the SSD. For big jumps I play it safe: before moving the photo app to version&nbsp;4, I saved a full copy of its database and its configuration, so I could roll back if anything went wrong. The upgrade ran its migrations and came back healthy.</p>
+
+              <h4><em>07</em>What comes next</h4>
+              <p>A database on the same Pi for the environmental sensor logger I am building, so its readings live alongside everything else.</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
