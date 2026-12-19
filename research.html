@@ -1964,6 +1964,10 @@ section.contact a.cgo:hover .lq-top svg{transform:translateX(4px)}
 .pj-cap{transition:opacity .3s ease}
 .pj-item{transition:opacity .4s ease}
 @media (prefers-reduced-motion:reduce){.pj-art .d,.pj-art .pjl text,.pj-art .bf,.pj-art .dash,.pj-art .d.dashq{transition:none}}
+
+/* "Get in touch": label turns bold on hover (stroke weight, so the pill never changes width) */
+section.contact a.cgo>span,section.contact a.cgo .lq-top span{-webkit-text-stroke:0 currentColor;transition:-webkit-text-stroke-width .35s ease,letter-spacing .35s ease}
+section.contact a.cgo:hover>span,section.contact a.cgo:focus-visible>span,section.contact a.cgo:hover .lq-top span,section.contact a.cgo:focus-visible .lq-top span{-webkit-text-stroke:.55px currentColor}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
