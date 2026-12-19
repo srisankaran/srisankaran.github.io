@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T04:45:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T04:45:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T04:55:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T04:55:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -2350,6 +2350,25 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 .bxc:hover .tv-cw i{transform:translateX(-30%)}
 @media (prefers-reduced-motion:reduce){.tv-hero{animation:none}.tv-cw i{transition:none}}
 .bv-shelf{height:auto!important;aspect-ratio:16/10.5}
+
+/* Kavita: e-reader */
+.bv-reader{display:grid;place-items:center;background:radial-gradient(70% 80% at 50% 40%,#fffaf0,#efe4cc)!important}
+.er{width:46%;max-width:200px;aspect-ratio:3/4;padding:7% 7% 11%;border-radius:12px;background:linear-gradient(160deg,#3a3f4a,#1d2129);box-shadow:0 22px 34px -18px rgba(16,33,63,.6),inset 0 0 0 1px rgba(255,255,255,.08);transform:rotate(-3deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bxc:hover .er{transform:rotate(0) translateY(-3px)}
+.er-scr{position:relative;height:100%;border-radius:3px;background:#f3f0e6;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);padding:8% 9%;display:flex;flex-direction:column;overflow:hidden}
+.er-top{display:flex;justify-content:space-between;font:500 6px/1 var(--sans);color:#8b8880;letter-spacing:.04em}
+.er-ch{margin:12% 0 8%!important;font:400 12px/1 var(--serif)!important;color:#2b2a27!important;text-align:center}
+.er-txt{display:flex;flex-direction:column;gap:5px;flex:1}
+.er-txt i{display:block;height:2.5px;border-radius:2px;background:#6f6c65;opacity:.55}
+.er-txt i.dc{width:100%;box-shadow:none}
+.er-txt i.s{width:72%}.er-txt i.s2{width:55%}
+.er-foot{display:flex;align-items:center;gap:6px;font:500 5.5px/1 var(--sans);color:#8b8880;white-space:nowrap}
+.er-bar{flex:1;height:2px;border-radius:2px;background:#d9d4c6;overflow:hidden}
+.er-bar i{display:block;width:42%;height:100%;background:#2b2a27}
+.er-flip{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,rgba(0,0,0,.06) 56%,transparent 64%);transform:translateX(110%);animation:erFlip 6s ease-in-out infinite}
+@keyframes erFlip{0%,70%{transform:translateX(110%)}88%,100%{transform:translateX(-110%)}}
+@media (prefers-reduced-motion:reduce){.er-flip{animation:none;display:none}.er{transition:none}}
+.er{padding:5% 5% 9%!important;width:44%!important}.er-txt{gap:6px}.er-txt i{height:3px}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2652,9 +2671,19 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
                     <p>My own little Netflix for films and shows I own: posters, a &ldquo;continue watching&rdquo; row, and it streams to any screen in the room.</p>
                   </article>
                   <article class="bxc">
-                    <div class="bx-v bv-shelf"><div class="sh-books"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="sh-board"></span></div>
+                    <div class="bx-v bv-shelf bv-reader" aria-hidden="true">
+                      <div class="er">
+                        <div class="er-scr">
+                          <div class="er-top"><span>The Quiet Machine</span><span>12:24</span></div>
+                          <p class="er-ch">Chapter 3</p>
+                          <div class="er-txt"><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s2"></i></div>
+                          <div class="er-foot"><span class="er-bar"><i></i></span><span>Page 84 &middot; 42%</span></div>
+                          <span class="er-flip"></span>
+                        </div>
+                      </div>
+                    </div>
                     <div class="bx-h"><img src="images/logos/kavita.svg" alt="" width="26" height="26" loading="lazy" decoding="async"><div><p class="op-k">Quiet reading</p><h5>Kavita</h5></div></div>
-                    <p>A tidy shelf for books and comics that remembers the exact page I stopped on, on whichever device I pick up next.</p>
+                    <p>My own little Kindle for books and comics: it remembers the exact page I stopped on, on whichever device I pick up next.</p>
                   </article>
                 </div>
                 </section>
