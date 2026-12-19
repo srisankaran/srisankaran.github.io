@@ -1841,30 +1841,7 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 #training .tl-logo{height:clamp(78px,6.6vw,92px)!important;display:flex!important;align-items:center;justify-content:center}
 #training .tl-logo-gian .foil{margin-top:0!important;margin-bottom:0!important}
 
-/* ===== Training, interactive panel: one ivory panel, three columns with gold-foil logos; the one you point at opens to reveal the course ===== */
-@media (min-width:861px){
-#training .tl{display:flex!important;gap:0!important;height:clamp(380px,30vw,420px);border-radius:20px!important;overflow:hidden;position:relative;
-  background:linear-gradient(165deg,#fffefa 0%,#fffcf3 55%,#fbf6ea 100%)!important;border:1px solid rgba(191,154,85,.28)!important;
-  box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(16,33,63,.04),0 40px 80px -44px rgba(16,33,63,.32)!important}
-#training .tl-r.tl-cert{flex:1 1 0;min-width:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;
-  padding:clamp(34px,3vw,44px) clamp(22px,2.4vw,40px)!important;justify-content:center;cursor:pointer;
-  transition:flex-grow 1.1s cubic-bezier(.65,0,.2,1),background-color .9s ease!important}
-#training .tl-r.tl-cert+.tl-r.tl-cert{box-shadow:inset 1px 0 0 rgba(191,154,85,.24)!important}
-#training .tl-r.tl-cert.on{flex-grow:2.5;cursor:default;background:radial-gradient(120% 90% at 50% 0%,rgba(236,212,152,.16),rgba(255,255,255,0) 60%)!important}
-#training .tl-cert .tl-logo{transition:transform 1.1s cubic-bezier(.65,0,.2,1),opacity .8s ease;margin-bottom:18px!important}
-#training .tl-cert:not(.on) .tl-logo{transform:scale(.86);opacity:.72}
-#training .tl-cert .tl-body,#training .tl-cert .tl-when{max-width:460px;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1),max-height 1s cubic-bezier(.65,0,.2,1);overflow:hidden}
-#training .tl-cert:not(.on) .tl-body,#training .tl-cert:not(.on) .tl-when{opacity:0;transform:translateY(14px);max-height:0;margin:0!important;padding:0!important;border:0!important;flex:0 0 auto}
-#training .tl-cert.on .tl-body{opacity:1;max-height:260px;transition-delay:.35s,.35s,0s}
-#training .tl-cert.on .tl-when{opacity:1;max-height:80px;transition-delay:.5s,.5s,0s}
-#training .tl-cert .tl-body{flex:0 0 auto!important}
-#training .tl-cert .tl-kind{white-space:nowrap;transition:color .6s ease}
-#training .tl-cert:not(.on) .tl-kind{color:#8b7a5a!important}
-#training .tl-cert .tl-body h3{font-size:clamp(21px,1.75vw,26px)!important}
-#training .tc-sheen{display:none}
-#training .tl:after{content:""!important;display:block!important;position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,rgba(191,154,85,0),#c9a45c 50%,rgba(191,154,85,0));opacity:.5}
-}
-@media (prefers-reduced-motion:reduce){#training .tl-r.tl-cert,#training .tl-cert *{transition:none!important}}
+
 /* research positions: gold medallions with institute logos on the timeline */
 .xp{--sc:84px!important}
 .xp-node.xp-med{width:60px!important;height:60px!important;margin-top:18px!important;transform:none!important;border:0!important;border-radius:50%;position:relative;display:grid;place-items:center;
@@ -1910,41 +1887,53 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 .xp-node.xp-med:before{-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 4px),#000 calc(100% - 4px) 100%,transparent 100%)!important;mask:radial-gradient(circle closest-side,transparent calc(100% - 4px),#000 calc(100% - 4px) 100%,transparent 100%)!important}
 .xp-tifr .xp-logo{width:62%}
 
-/* Training panel: make it obvious the closed columns open: a gold plus with a soft pulse, the year, and a gentle auto-advance */
-#training .tc-cue{display:none}
-@media (min-width:861px){
-#training .tc-cue{display:flex;position:absolute;left:50%;bottom:clamp(30px,3vw,40px);transform:translateX(-50%);width:34px;height:34px;border-radius:50%;
-  border:1px solid rgba(176,138,67,.55);background:rgba(255,252,242,.9);align-items:center;justify-content:center;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1),background .6s ease}
-#training .tc-cue i,#training .tc-cue i:after{position:absolute;width:12px;height:1.2px;background:#a07c3c;border-radius:1px}
-#training .tc-cue i:after{content:"";left:0;top:0;transform:rotate(90deg)}
-#training .tc-cue:before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(191,154,85,.55);animation:tcPulse 2.6s cubic-bezier(.2,.8,.2,1) infinite}
-@keyframes tcPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.65);opacity:0}}
-#training .tl-cert.on .tc-cue{opacity:0;transform:translateX(-50%) scale(.6);pointer-events:none}
-#training .tl-cert:not(.on):hover .tc-cue{background:linear-gradient(135deg,#f3e2b3,#d8b86f)}
-#training .tl-cert:not(.on) .tl-kind:after{content:none}
-#training .tl-cert:not(.on) .tl-kind{flex-direction:column;gap:10px}
-#training .tl-cert:not(.on) .tl-kind:before{order:2;width:22px}
-#training .tl-cert{position:relative}
-#training .tl-cert:not(.on)>.tl-when{display:none}
-#training .tl-cert:not(.on) .tl-kind[data-y]:after{content:attr(data-y);order:3;width:auto;height:auto;background:none;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#8a94a8}
-}
-@media (prefers-reduced-motion:reduce){#training .tc-cue:before{animation:none}}
 
-/* Training panel: quicker open and close */
-@media (min-width:861px){
-#training .tl-r.tl-cert{transition:flex-grow .7s cubic-bezier(.65,0,.2,1),background-color .6s ease!important}
-#training .tl-cert .tl-logo{transition:transform .7s cubic-bezier(.65,0,.2,1),opacity .5s ease!important}
-#training .tl-cert .tl-body,#training .tl-cert .tl-when{transition:opacity .4s ease,transform .6s cubic-bezier(.2,.8,.2,1),max-height .7s cubic-bezier(.65,0,.2,1)!important}
-#training .tl-cert.on .tl-body{transition-delay:.18s,.18s,0s!important}
-#training .tl-cert.on .tl-when{transition-delay:.26s,.26s,0s!important}
-#training .tc-cue{transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),background .4s ease!important}
-}
-.xp-svnit .xp-logo{--lg:url(images/positions/svnit.webp);width:60%}
+
 /* logos larger, matched visual size */
 .xp-iitb .xp-logo{width:67%!important}
 .xp-kgp .xp-logo{width:60%!important;aspect-ratio:267.5/299.7}
 .xp-tifr .xp-logo{width:68%!important;aspect-ratio:932/440}
 .xp-svnit .xp-logo{width:65%!important}
+
+/* ===== Training, scalable: a list of courses on the left (logo, type, year), the chosen course shown large on the right. Any number of courses fits; the list scrolls if it grows long ===== */
+#training .tr-nav{display:none}
+@media (min-width:861px){
+#training .tl{display:grid!important;grid-template-columns:minmax(260px,36%) minmax(0,1fr);gap:0!important;border-radius:20px!important;overflow:hidden;position:relative;
+  background:linear-gradient(165deg,#fffefa 0%,#fffcf3 55%,#fbf6ea 100%)!important;border:1px solid rgba(191,154,85,.28)!important;
+  box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(16,33,63,.04),0 40px 80px -44px rgba(16,33,63,.32)!important;min-height:380px}
+#training .tl:before,#training .tl:after{display:none!important}
+#training .tr-nav{display:flex;flex-direction:column;grid-column:1;grid-row:1/span 50;border-right:1px solid rgba(191,154,85,.22);padding:14px;gap:4px;
+  max-height:560px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(191,154,85,.45) transparent}
+#training .tr-b{all:unset;box-sizing:border-box;display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:14px;padding:14px 16px;border-radius:12px;cursor:pointer;position:relative;
+  transition:background .45s ease}
+#training .tr-b:before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;border-radius:2px;background:linear-gradient(180deg,#e2c480,#a07c3c);transform:scaleY(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#training .tr-b:hover{background:rgba(236,212,152,.12)}
+#training .tr-b.on{background:linear-gradient(90deg,rgba(236,212,152,.24),rgba(255,250,238,.4))}
+#training .tr-b.on:before{transform:scaleY(1)}
+#training .tr-b:focus-visible{outline:1px solid rgba(160,124,60,.6);outline-offset:2px}
+#training .tr-lg{height:40px;display:flex;align-items:center;justify-content:center}
+#training .tr-lg .foil{width:100%!important;max-height:40px;margin:0!important;animation:none}
+#training .tr-lg.tl-logo-gian .foil{width:100%!important}
+#training .tr-lg.tl-logo-svnit .foil,#training .tr-lg.tl-logo-cense .foil{width:auto!important;height:40px}
+#training .tr-t{display:flex;flex-direction:column;gap:6px;min-width:0}
+#training .tr-k{font:500 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a07c3c}
+#training .tr-n{font-family:var(--serif);font-size:16.5px;line-height:1.25;color:#10213f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#training .tr-y{font:500 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.2em;color:#8a94a8;text-transform:uppercase}
+#training .tl-r.tl-cert{grid-column:2;grid-row:1;align-self:center;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;
+  padding:clamp(36px,3.4vw,52px) clamp(28px,3.4vw,56px)!important;justify-content:center;visibility:hidden;opacity:0;translate:0 12px;
+  transition:opacity .45s ease,translate .6s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s!important}
+#training .tl-r.tl-cert.on{visibility:visible;opacity:1;translate:0 0;transition:opacity .5s ease .08s,translate .6s cubic-bezier(.2,.8,.2,1) .08s,visibility 0s!important}
+#training .tl-cert .tl-body,#training .tl-cert .tl-when{opacity:1!important;max-height:none!important;transform:none!important}
+#training .tl-cert .tl-body h3{font-size:clamp(22px,1.9vw,28px)!important}
+#training .tl-cert .tl-logo{margin-bottom:22px!important}
+#training .tc-sheen{display:none}
+}
+@media (prefers-reduced-motion:reduce){#training .tl-r.tl-cert,#training .tr-b,#training .tr-b:before{transition:none!important}}
+#training .tr-lg .foil{display:block;background:linear-gradient(135deg,#7f5c1f 0%,#a98036 30%,#d8b568 46%,#9a7230 62%,#b88d40 82%,#7a581d 100%);
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 .5px 0 rgba(255,255,255,.9))}
+#training .tr-b:not(.on) .tr-lg{opacity:.75;transition:opacity .4s ease}
+#training .tr-nav.more{-webkit-mask:linear-gradient(180deg,#000 0,#000 86%,transparent);mask:linear-gradient(180deg,#000 0,#000 86%,transparent)}
+#training .tr-nav.more.end{-webkit-mask:none;mask:none}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2071,17 +2060,17 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <div class="wrap">
     <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
     <div class="tl">
-      <article class="tl-r tl-cert on"><span class="tc-cue" aria-hidden="true"><i></i></span><i class="tc-sheen"></i><div class="tl-logo tl-logo-cense" role="img" aria-label="CeNSE, IISc Bangalore logo"><span class="foil" style="--m:url(images/training/cense-gold.webp)"></span></div>
+      <article class="tl-r tl-cert on"><i class="tc-sheen"></i><div class="tl-logo tl-logo-cense" role="img" aria-label="CeNSE, IISc Bangalore logo"><span class="foil" style="--m:url(images/training/cense-gold.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">December</span></div>
         <div class="tl-body"><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="tl-by">Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div>
         <span class="tl-kind" data-y="2024">Winter School</span>
       </article>
-      <article class="tl-r tl-cert"><span class="tc-cue" aria-hidden="true"><i></i></span><i class="tc-sheen"></i><div class="tl-logo tl-logo-gian" role="img" aria-label="GIAN, Ministry of Education logo"><span class="foil" style="--m:url(images/training/gian-gold.webp)"></span></div>
+      <article class="tl-r tl-cert"><i class="tc-sheen"></i><div class="tl-logo tl-logo-gian" role="img" aria-label="GIAN, Ministry of Education logo"><span class="foil" style="--m:url(images/training/gian-gold.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">January</span></div>
         <div class="tl-body"><h3>Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="tl-by">Ministry of Education GIAN scheme</p></div>
         <span class="tl-kind" data-y="2024">GIAN Course</span>
       </article>
-      <article class="tl-r tl-cert"><span class="tc-cue" aria-hidden="true"><i></i></span><i class="tc-sheen"></i><div class="tl-logo tl-logo-svnit" role="img" aria-label="SVNIT Surat logo"><span class="foil" style="--m:url(images/training/svnit-mask.webp)"></span></div>
+      <article class="tl-r tl-cert"><i class="tc-sheen"></i><div class="tl-logo tl-logo-svnit" role="img" aria-label="SVNIT Surat logo"><span class="foil" style="--m:url(images/training/svnit-mask.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2023</span><span class="tl-mo">September</span></div>
         <div class="tl-body"><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tl-by">Sponsored by NaMPET&nbsp;Phase&#8209;III, Electrical Engineering, SVNIT Surat</p></div>
         <span class="tl-kind" data-y="2023">Short-term Course</span>
@@ -2640,15 +2629,24 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
 (()=>{if(!matchMedia('(hover:hover)').matches)return;document.querySelectorAll('#training .tl-cert').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})})();
 </script>
 <script>
-/* Training panel: point at (or tab to, or tap) a course to open it; until someone interacts, it gently advances on its own so visitors see that the columns open */
-(()=>{const items=[...document.querySelectorAll('#training .tl-cert')];if(!items.length)return;
-const wide=()=>matchMedia('(min-width:861px)').matches;let auto=null,touched=false;
-const open=el=>items.forEach(i=>i.classList.toggle('on',i===el));
-const stop=()=>{touched=true;clearInterval(auto)};
-items.forEach(el=>{el.tabIndex=0;el.addEventListener('mouseenter',()=>{if(wide()){stop();open(el)}});el.addEventListener('focus',()=>{stop();open(el)});el.addEventListener('click',()=>{stop();open(el)})});
+/* Training (scalable): build the course list from the course entries, show one at a time; until someone interacts it gently advances so visitors see it change */
+(()=>{const box=document.querySelector('#training .tl');if(!box)return;const items=[...box.querySelectorAll('.tl-cert')];if(!items.length)return;
+const nav=document.createElement('div');nav.className='tr-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Training courses');
+const btns=items.map((it,i)=>{const b=document.createElement('button');b.type='button';b.className='tr-b';b.setAttribute('role','tab');
+ const lg=it.querySelector('.tl-logo');const k=it.querySelector('.tl-kind');const h=it.querySelector('h3');const y=it.querySelector('.tl-yr');
+ b.innerHTML='<span class="tr-lg '+[...lg.classList].filter(c=>c.startsWith('tl-logo-')).join(' ')+'">'+lg.innerHTML+'</span><span class="tr-t"><span class="tr-k"></span><span class="tr-n"></span><span class="tr-y"></span></span>';
+ b.querySelector('.tr-k').textContent=k?k.textContent:'';b.querySelector('.tr-n').textContent=h?h.textContent:'';b.querySelector('.tr-y').textContent=y?y.textContent:'';
+ nav.appendChild(b);return b});
+box.prepend(nav);
+const open=i=>{items.forEach((x,j)=>x.classList.toggle('on',j===i));btns.forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-selected',j===i)});const b=btns[i];if(b&&nav.scrollHeight>nav.clientHeight){const t=b.offsetTop-nav.offsetTop;if(t<nav.scrollTop||t+b.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTo({top:t-14,behavior:'smooth'})}};
+open(Math.max(0,items.findIndex(x=>x.classList.contains('on'))));
+const fade=()=>{nav.classList.toggle('more',nav.scrollHeight>nav.clientHeight+4);nav.classList.toggle('end',nav.scrollTop+nav.clientHeight>=nav.scrollHeight-4)};nav.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);setTimeout(fade,300);
+let auto=null,touched=false;const stop=()=>{touched=true;clearInterval(auto);auto=null};
+btns.forEach((b,i)=>{b.addEventListener('click',()=>{stop();open(i)});b.addEventListener('mouseenter',()=>{stop();open(i)});b.addEventListener('focus',()=>{stop();open(i)})});
+nav.addEventListener('keydown',e=>{const i=btns.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();btns[(i+1)%btns.length].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();btns[(i-1+btns.length)%btns.length].focus()}});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!touched&&!auto&&wide()){auto=setInterval(()=>{if(touched)return;const i=items.findIndex(x=>x.classList.contains('on'));open(items[(i+1)%items.length])},3400)}else if(!e.isIntersecting&&auto){clearInterval(auto);auto=null}})},{threshold:.5});
-io.observe(document.querySelector('#training .tl'));})();
+const wide=()=>matchMedia('(min-width:861px)').matches;
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!touched&&!auto&&wide()){auto=setInterval(()=>{if(touched)return;const i=items.findIndex(x=>x.classList.contains('on'));open((i+1)%items.length)},3400)}else if(!e.isIntersecting&&auto){clearInterval(auto);auto=null}}),{threshold:.5}).observe(box);})();
 </script>
 </body>
 
