@@ -1814,6 +1814,29 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 @media (hover:hover){#training .tl-r.tl-cert:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(16,33,63,.06),0 40px 70px -34px rgba(16,33,63,.36)}}
 @media (max-width:860px){#training .tl{grid-template-columns:minmax(0,1fr);gap:24px;max-width:480px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){#training .tl-r.tl-cert{transition:none!important}}
+
+/* ===== Training certificates, refinement: gold-foil logos with a slow shimmer (as on the diploma emblem), engraved corner ornaments, light that follows the cursor ===== */
+#training .tl-logo{height:auto;margin:4px 0 24px}
+#training .tl-logo .foil{display:block;margin:0 auto;
+  background:linear-gradient(135deg,#7f5c1f 0%,#a98036 28%,#e0bf74 44%,#9a7230 58%,#c39a4c 78%,#7a581d 100%);background-size:220% 220%;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;
+  filter:drop-shadow(0 .6px 0 rgba(255,255,255,.95)) drop-shadow(0 1px 1.2px rgba(90,64,20,.28));animation:tcFoil 9s ease-in-out infinite}
+@keyframes tcFoil{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+#training .tl-logo-cense .foil{width:clamp(104px,8.6vw,122px);aspect-ratio:600/428}
+#training .tl-logo-gian .foil{width:clamp(128px,10.6vw,150px);aspect-ratio:600/232;margin-top:12px;margin-bottom:12px}
+#training .tl-logo-svnit .foil{width:clamp(78px,6.6vw,92px);aspect-ratio:524/502}
+#training .tc-c{position:absolute;width:14px;height:14px;pointer-events:none;z-index:1}
+#training .tc-c:before{content:"";position:absolute;inset:0;border:1px solid rgba(176,138,67,.7);border-radius:0}
+#training .tc-c:after{content:"";position:absolute;width:4px;height:4px;background:#b8913f;transform:rotate(45deg)}
+#training .tc-tl{top:14px;left:14px}#training .tc-tl:before{border-right:0;border-bottom:0}#training .tc-tl:after{top:3px;left:3px}
+#training .tc-tr{top:14px;right:14px}#training .tc-tr:before{border-left:0;border-bottom:0}#training .tc-tr:after{top:3px;right:3px}
+#training .tc-bl{bottom:14px;left:14px}#training .tc-bl:before{border-right:0;border-top:0}#training .tc-bl:after{bottom:3px;left:3px}
+#training .tc-br{bottom:14px;right:14px}#training .tc-br:before{border-left:0;border-top:0}#training .tc-br:after{bottom:3px;right:3px}
+#training .tc-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s ease;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,25%),rgba(255,255,255,.8),rgba(255,248,228,.25) 38%,rgba(255,255,255,0) 62%);mix-blend-mode:soft-light}
+@media (hover:hover){#training .tl-cert:hover .tc-sheen{opacity:1}#training .tl-cert:hover .tl-logo .foil{animation-duration:3s}}
+#training .tl-cert .tl-body h3{font-size:clamp(19px,1.5vw,22px)!important}
+@media (prefers-reduced-motion:reduce){#training .tl-logo .foil{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1940,17 +1963,17 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <div class="wrap">
     <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
     <div class="tl">
-      <article class="tl-r tl-cert"><div class="tl-logo"><img src="images/training/cense-gold.webp" alt="CeNSE, IISc Bangalore logo" loading="lazy" decoding="async"></div>
+      <article class="tl-r tl-cert"><i class="tc-c tc-tl"></i><i class="tc-c tc-tr"></i><i class="tc-c tc-bl"></i><i class="tc-c tc-br"></i><i class="tc-sheen"></i><div class="tl-logo tl-logo-cense" role="img" aria-label="CeNSE, IISc Bangalore logo"><span class="foil" style="--m:url(images/training/cense-gold.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">December</span></div>
         <div class="tl-body"><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="tl-by">Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div>
         <span class="tl-kind">Winter School</span>
       </article>
-      <article class="tl-r tl-cert"><div class="tl-logo"><img src="images/training/gian-gold.webp" alt="GIAN, Ministry of Education logo" loading="lazy" decoding="async"></div>
+      <article class="tl-r tl-cert"><i class="tc-c tc-tl"></i><i class="tc-c tc-tr"></i><i class="tc-c tc-bl"></i><i class="tc-c tc-br"></i><i class="tc-sheen"></i><div class="tl-logo tl-logo-gian" role="img" aria-label="GIAN, Ministry of Education logo"><span class="foil" style="--m:url(images/training/gian-gold.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">January</span></div>
         <div class="tl-body"><h3>Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="tl-by">Ministry of Education GIAN scheme</p></div>
         <span class="tl-kind">GIAN Course</span>
       </article>
-      <article class="tl-r tl-cert"><div class="tl-logo"><img src="images/training/svnit-gold.svg" alt="SVNIT Surat logo" loading="lazy" decoding="async"></div>
+      <article class="tl-r tl-cert"><i class="tc-c tc-tl"></i><i class="tc-c tc-tr"></i><i class="tc-c tc-bl"></i><i class="tc-c tc-br"></i><i class="tc-sheen"></i><div class="tl-logo tl-logo-svnit" role="img" aria-label="SVNIT Surat logo"><span class="foil" style="--m:url(images/training/svnit-mask.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2023</span><span class="tl-mo">September</span></div>
         <div class="tl-body"><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tl-by">Sponsored by NaMPET&nbsp;Phase&#8209;III, Electrical Engineering, SVNIT Surat</p></div>
         <span class="tl-kind">Short-term Course</span>
@@ -2503,6 +2526,10 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
   c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');
   cancelAnimationFrame(r);r=requestAnimationFrame(()=>{c.style.transform=`perspective(1400px) rotateX(${((.5-y)*3).toFixed(2)}deg) rotateY(${((x-.5)*4).toFixed(2)}deg) translateY(-2px)`})};
  c.addEventListener('mousemove',mv);c.addEventListener('mouseleave',()=>{cancelAnimationFrame(r);c.style.transform=''})})();
+</script>
+<script>
+/* Training certificates: the soft light follows the cursor */
+(()=>{if(!matchMedia('(hover:hover)').matches)return;document.querySelectorAll('#training .tl-cert').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})})();
 </script>
 </body>
 
