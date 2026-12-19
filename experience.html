@@ -1865,6 +1865,50 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 #training .tl:after{content:""!important;display:block!important;position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,rgba(191,154,85,0),#c9a45c 50%,rgba(191,154,85,0));opacity:.5}
 }
 @media (prefers-reduced-motion:reduce){#training .tl-r.tl-cert,#training .tl-cert *{transition:none!important}}
+/* research positions: gold medallions with institute logos on the timeline */
+.xp{--sc:84px!important}
+.xp-node.xp-med{width:60px!important;height:60px!important;margin-top:18px!important;transform:none!important;border:0!important;border-radius:50%;position:relative;display:grid;place-items:center;
+  background:radial-gradient(circle at 36% 30%,#ffffff 0%,#fcf8ee 60%,#f0e3c4 100%)!important;
+  box-shadow:0 0 0 1px rgba(191,154,85,.75),0 0 0 4px #fff,0 0 0 5px rgba(191,154,85,.28),0 8px 18px -6px rgba(160,124,60,.35),0 1px 0 #fff inset!important;
+  transition:box-shadow .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.xp-node.xp-med:before{content:"";position:absolute;inset:2px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(160,124,60,.75) 0 1.2deg,transparent 1.2deg 6deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 calc(50% - 4px),#000 calc(50% - 4px) 50%,transparent 50%);mask:radial-gradient(circle,transparent 0 calc(50% - 4px),#000 calc(50% - 4px) 50%,transparent 50%)}
+.xp-node.xp-med:after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(191,154,85,.45);pointer-events:none}
+.xp-logo{display:block;width:58%;aspect-ratio:1;position:relative;z-index:1;
+  background:linear-gradient(135deg,#7f5c1f 0%,#a98036 30%,#d8b568 46%,#9a7230 62%,#b88d40 82%,#7a581d 100%);
+  -webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat;
+  filter:drop-shadow(0 .5px 0 rgba(255,255,255,.9))}
+.xp-iitb .xp-logo{--lg:url(images/iitb-logo.svg)}
+.xp-kgp .xp-logo{--lg:url(images/positions/iitkgp.svg);width:52%}
+.xp-tifr .xp-logo{--lg:url(images/positions/tifr.png);width:66%}
+.xp-logo-img{width:60%;height:auto;position:relative;z-index:1;display:block}
+.xp-i.lit .xp-node.xp-med{box-shadow:0 0 0 1px rgba(191,154,85,.95),0 0 0 4px #fff,0 0 0 5px rgba(191,154,85,.5),0 0 22px 2px rgba(226,196,128,.55),0 8px 18px -6px rgba(160,124,60,.4)!important}
+@media (hover:hover){.xp-i:hover .xp-node.xp-med{transform:scale(1.06)!important}}
+@media (max-width:1024px){.xp{--sc:76px!important}}
+@media (max-width:760px){
+  .xp{--sc:48px!important}
+  .xp-rail{left:24px!important}
+  .xp-i{grid-template-columns:48px minmax(0,1fr)!important}
+  .xp-node.xp-med{width:42px!important;height:42px!important;margin-top:-6px!important;box-shadow:0 0 0 1px rgba(191,154,85,.75),0 0 0 3px #fff,0 0 0 4px rgba(191,154,85,.28),0 6px 12px -5px rgba(160,124,60,.35)!important}
+  .xp-node.xp-med:before{inset:1.5px}.xp-node.xp-med:after{inset:4.5px}
+  .xp-when{padding-left:10px!important}
+}
+@media (prefers-reduced-motion:reduce){.xp-node.xp-med{transition:none}}
+/* medallions: larger, logo fills more, crisper gold */
+.xp{--sc:92px!important}
+.xp-node.xp-med{width:70px!important;height:70px!important;margin-top:12px!important}
+.xp-node.xp-med:after{inset:7px;border-color:rgba(191,154,85,.3)}
+.xp-logo{width:66%;filter:drop-shadow(0 .6px 0 rgba(255,255,255,.95)) drop-shadow(0 .8px .8px rgba(90,64,20,.28))}
+.xp-iitb .xp-logo{width:64%}
+.xp-kgp .xp-logo{width:56%}
+.xp-tifr .xp-logo{width:72%}
+.xp-logo-img{width:68%}
+@media (max-width:1024px){.xp{--sc:84px!important}.xp-node.xp-med{width:62px!important;height:62px!important}}
+@media (max-width:760px){.xp{--sc:56px!important}.xp-rail{left:28px!important}.xp-i{grid-template-columns:56px minmax(0,1fr)!important}
+  .xp-node.xp-med{width:50px!important;height:50px!important;margin-top:-10px!important}.xp-node.xp-med:after{inset:5px}}
+.xp-node.xp-med:before{-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 4px),#000 calc(100% - 4px) 100%,transparent 100%)!important;mask:radial-gradient(circle closest-side,transparent calc(100% - 4px),#000 calc(100% - 4px) 100%,transparent 100%)!important}
+.xp-tifr .xp-logo{width:62%}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1947,7 +1991,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
       <span class="xp-rail" aria-hidden="true"><i></i></span>
       <article class="xp-i">
         <div class="xp-when"><span class="xp-date">Dec 2025 – Jul 2026</span><span class="xp-tag">Internship</span></div>
-        <span class="xp-node" aria-hidden="true"></span>
+        <span class="xp-node xp-med xp-iitb" role="img" aria-label="IIT Bombay"><i class="xp-logo"></i></span>
         <div class="xp-card">
           <h3>Project Staff <span class="xp-sep">·</span> BayLab</h3>
           <p class="xp-org">Department of Electrical Engineering, IIT Bombay</p>
@@ -1957,7 +2001,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
       </article>
       <article class="xp-i">
         <div class="xp-when"><span class="xp-date">Sep – Nov 2025</span><span class="xp-tag">Internship</span></div>
-        <span class="xp-node" aria-hidden="true"></span>
+        <span class="xp-node xp-med xp-kgp" role="img" aria-label="IIT Kharagpur"><i class="xp-logo"></i></span>
         <div class="xp-card">
           <h3>Research Associate</h3>
           <p class="xp-org">Indian Institute of Technology Kharagpur</p>
@@ -1966,7 +2010,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
       </article>
       <article class="xp-i">
         <div class="xp-when"><span class="xp-date">Jun – Aug 2025</span><span class="xp-tag">Internship</span></div>
-        <span class="xp-node" aria-hidden="true"></span>
+        <span class="xp-node xp-med xp-tifr" role="img" aria-label="HBCSE, TIFR"><i class="xp-logo"></i></span>
         <div class="xp-card">
           <h3>Research Assistant</h3>
           <p class="xp-org">Ultracold Atoms and Molecules Laboratory, HBCSE, TIFR</p>
@@ -1975,7 +2019,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
       </article>
       <article class="xp-i">
         <div class="xp-when"><span class="xp-date">2022 – 2025</span></div>
-        <span class="xp-node" aria-hidden="true"></span>
+        <span class="xp-node xp-med xp-svnit" role="img" aria-label="SVNIT Surat"><img class="xp-logo-img" src="images/training/svnit-gold.svg" alt=""></span>
         <div class="xp-card">
           <h3>Undergraduate Research Assistant</h3>
           <p class="xp-org">Optoelectronic Materials and Devices Laboratory, SVNIT Surat</p>
