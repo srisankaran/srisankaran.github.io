@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-19T19:50:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-19T19:50:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-19T20:05:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-19T20:05:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -1623,16 +1623,23 @@ canvas.bgm{opacity:.3}
 .mp img{width:28px;height:28px;object-fit:contain;padding:7px;box-sizing:content-box;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px #e6eaf1}
 .mp i{position:relative;width:22px;height:1px;background:#bf9a55}
 .mp i:after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid #bf9a55;border-right:1px solid #bf9a55;transform:rotate(45deg)}
-.ar-c b:has(.ar-lg){display:flex;align-items:center}.ar-lg{display:inline-block!important;flex:none;width:18px;height:18px;object-fit:contain;vertical-align:-2px;margin-right:8px}
+.ar-c b:has(.ar-lg){display:flex;align-items:flex-start}.ar-lg{display:inline-block!important;flex:none;width:18px;height:18px;object-fit:contain;vertical-align:-2px;margin:.2em 8px 0 0}
 .pv-cred{margin-top:2.4em!important;font-size:12px!important;line-height:1.6!important;color:#8a94a8!important}
 @media (max-width:560px){.sw-row{grid-template-columns:minmax(0,1fr);gap:10px}.sw{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}.sw-lg{width:44px;height:44px;margin:0}.sw-lg img{width:26px;height:26px}.sw b{flex:1;font-size:20px}}
 @media (prefers-reduced-motion:reduce){.sw,.sw:after{transition:none}}
 
 .ar-li{display:inline-flex;align-items:center}
-.ar-c b:has(.ar-lg){white-space:nowrap}
 .ar-net{flex-wrap:wrap;justify-content:center;gap:4px 10px}.ar-net em{font-style:normal;display:inline-flex;align-items:center}
 @media (max-width:560px){.ar-net .ar-dot{display:none}.ar-net{flex-direction:column}}
 .ar-link .ar-lg{width:14px;height:14px;margin:0 6px 0 2px}
+
+/* architecture grid sizes itself from the space it actually has */
+.ar-dock{container-type:inline-size}
+.ar-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ar-x{grid-column:span 2!important}
+
+@container (max-width:280px){.ar-grid{grid-template-columns:minmax(0,1fr)!important}.ar-x{grid-column:auto!important}}
+.ar-c{min-width:0}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
