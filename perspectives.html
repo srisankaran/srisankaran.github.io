@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T05:30:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T05:30:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T05:40:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T05:40:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -2400,6 +2400,22 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 .hx-n{font-size:clamp(8.5px,.9vw,11.5px)!important}
 .hall2 .hx-in{justify-content:flex-start!important;padding:24% 10% 18% 22%!important}
 @media (max-width:600px){.hall2 .hx-in{padding:18% 8% 16% 22%!important}}
+
+/* door 03: number on the door, words inside */
+.hall2 .hd-yes .hd-leaf{transform:rotateY(-62deg)}
+@supports (animation-timeline: view()){@keyframes hdOpen3{from{transform:rotateY(0)}to{transform:rotateY(-62deg)}}.hall2 .hd-yes .hd-leaf{animation-name:hdOpen3!important}}
+.hall2 .hd-yes:hover .hd-leaf{transform:rotateY(-66deg)}
+.hx-leafn{justify-content:flex-start!important;padding-top:24%!important}
+.hall2 .hx-in{justify-content:center!important;padding:10% 8% 14% 34%!important;gap:8px}
+.hall2 .hx-in .hx-t{font-size:clamp(15px,2.2vw,27px)!important}
+@media (max-width:600px){.hall2 .hx-in{padding:8% 6% 12% 36%!important}.hall2 .hx-leafn{padding-top:18%!important}}
+.hall2 .hd-yes .hd-leaf{transform:rotateY(-72deg)}
+@supports (animation-timeline: view()){@keyframes hdOpen4{from{transform:rotateY(0)}to{transform:rotateY(-72deg)}}.hall2 .hd-yes .hd-leaf{animation-name:hdOpen4!important}}
+.hall2 .hd-yes:hover .hd-leaf{transform:rotateY(-75deg)}
+.hall2 .hx-in{padding:10% 6% 14% 44%!important}
+.hall2 .hx-in .hx-t{font-size:clamp(14px,1.9vw,23px)!important}
+.hall2 .hx-in .hx-l{font-size:clamp(11px,1.25vw,15px)!important}
+@media (max-width:600px){.hall2 .hx-in{padding:8% 5% 12% 44%!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2523,7 +2539,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
             <div class="hall-wall">
               <div class="hd hx hd-no"><div class="hd-frame"><div class="hd-in"></div><div class="hd-leaf"><div class="hx-face"><span class="hx-n">01</span><b class="hx-t"><span>Delete memories</span></b><em class="hx-l">Lose what you love.</em></div><i class="hd-lever"></i></div></div></div>
               <div class="hd hx hd-no"><div class="hd-frame"><div class="hd-in"></div><div class="hd-leaf"><div class="hx-face"><span class="hx-n">02</span><b class="hx-t"><span>Pay monthly</span></b><em class="hx-l">Rent your own photos.</em></div><i class="hd-lever"></i></div></div></div>
-              <div class="hd hx hd-yes"><div class="hd-frame"><div class="hd-in"><span class="hd-glow"></span><div class="hx-face hx-in"><span class="hx-n">03</span><b class="hx-t"><span>Build my own</span></b><em class="hx-l">Keep it all. Pay once.</em></div></div><div class="hd-leaf"><i class="hd-lever"></i></div></div></div>
+              <div class="hd hx hd-yes"><div class="hd-frame"><div class="hd-in"><span class="hd-glow"></span><div class="hx-face hx-in"><b class="hx-t"><span>Build my own</span></b><em class="hx-l">Keep it all. Pay once.</em></div></div><div class="hd-leaf"><div class="hx-face hx-leafn"><span class="hx-n">03</span></div><i class="hd-lever"></i></div></div></div>
             </div>
             <div class="hall-floor"><span class="hall-spill"></span></div>
           </div>
