@@ -1909,6 +1909,26 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
   .xp-node.xp-med{width:50px!important;height:50px!important;margin-top:-10px!important}.xp-node.xp-med:after{inset:5px}}
 .xp-node.xp-med:before{-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 4px),#000 calc(100% - 4px) 100%,transparent 100%)!important;mask:radial-gradient(circle closest-side,transparent calc(100% - 4px),#000 calc(100% - 4px) 100%,transparent 100%)!important}
 .xp-tifr .xp-logo{width:62%}
+
+/* Training panel: make it obvious the closed columns open: a gold plus with a soft pulse, the year, and a gentle auto-advance */
+#training .tc-cue{display:none}
+@media (min-width:861px){
+#training .tc-cue{display:flex;position:absolute;left:50%;bottom:clamp(30px,3vw,40px);transform:translateX(-50%);width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(176,138,67,.55);background:rgba(255,252,242,.9);align-items:center;justify-content:center;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1),background .6s ease}
+#training .tc-cue i,#training .tc-cue i:after{position:absolute;width:12px;height:1.2px;background:#a07c3c;border-radius:1px}
+#training .tc-cue i:after{content:"";left:0;top:0;transform:rotate(90deg)}
+#training .tc-cue:before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(191,154,85,.55);animation:tcPulse 2.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes tcPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.65);opacity:0}}
+#training .tl-cert.on .tc-cue{opacity:0;transform:translateX(-50%) scale(.6);pointer-events:none}
+#training .tl-cert:not(.on):hover .tc-cue{background:linear-gradient(135deg,#f3e2b3,#d8b86f)}
+#training .tl-cert:not(.on) .tl-kind:after{content:none}
+#training .tl-cert:not(.on) .tl-kind{flex-direction:column;gap:10px}
+#training .tl-cert:not(.on) .tl-kind:before{order:2;width:22px}
+#training .tl-cert{position:relative}
+#training .tl-cert:not(.on)>.tl-when{display:none}
+#training .tl-cert:not(.on) .tl-kind[data-y]:after{content:attr(data-y);order:3;width:auto;height:auto;background:none;font:500 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#8a94a8}
+}
+@media (prefers-reduced-motion:reduce){#training .tc-cue:before{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2035,20 +2055,20 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <div class="wrap">
     <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
     <div class="tl">
-      <article class="tl-r tl-cert on"><i class="tc-sheen"></i><div class="tl-logo tl-logo-cense" role="img" aria-label="CeNSE, IISc Bangalore logo"><span class="foil" style="--m:url(images/training/cense-gold.webp)"></span></div>
+      <article class="tl-r tl-cert on"><span class="tc-cue" aria-hidden="true"><i></i></span><i class="tc-sheen"></i><div class="tl-logo tl-logo-cense" role="img" aria-label="CeNSE, IISc Bangalore logo"><span class="foil" style="--m:url(images/training/cense-gold.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">December</span></div>
         <div class="tl-body"><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="tl-by">Centre for Nanoscience &amp; Engineering (CeNSE), IISc&nbsp;Bangalore</p></div>
-        <span class="tl-kind">Winter School</span>
+        <span class="tl-kind" data-y="2024">Winter School</span>
       </article>
-      <article class="tl-r tl-cert"><i class="tc-sheen"></i><div class="tl-logo tl-logo-gian" role="img" aria-label="GIAN, Ministry of Education logo"><span class="foil" style="--m:url(images/training/gian-gold.webp)"></span></div>
+      <article class="tl-r tl-cert"><span class="tc-cue" aria-hidden="true"><i></i></span><i class="tc-sheen"></i><div class="tl-logo tl-logo-gian" role="img" aria-label="GIAN, Ministry of Education logo"><span class="foil" style="--m:url(images/training/gian-gold.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2024</span><span class="tl-mo">January</span></div>
         <div class="tl-body"><h3>Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="tl-by">Ministry of Education GIAN scheme</p></div>
-        <span class="tl-kind">GIAN Course</span>
+        <span class="tl-kind" data-y="2024">GIAN Course</span>
       </article>
-      <article class="tl-r tl-cert"><i class="tc-sheen"></i><div class="tl-logo tl-logo-svnit" role="img" aria-label="SVNIT Surat logo"><span class="foil" style="--m:url(images/training/svnit-mask.webp)"></span></div>
+      <article class="tl-r tl-cert"><span class="tc-cue" aria-hidden="true"><i></i></span><i class="tc-sheen"></i><div class="tl-logo tl-logo-svnit" role="img" aria-label="SVNIT Surat logo"><span class="foil" style="--m:url(images/training/svnit-mask.webp)"></span></div>
         <div class="tl-when"><span class="tl-yr">2023</span><span class="tl-mo">September</span></div>
         <div class="tl-body"><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="tl-by">Sponsored by NaMPET&nbsp;Phase&#8209;III, Electrical Engineering, SVNIT Surat</p></div>
-        <span class="tl-kind">Short-term Course</span>
+        <span class="tl-kind" data-y="2023">Short-term Course</span>
       </article>
     </div>
   </div>
@@ -2604,10 +2624,15 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
 (()=>{if(!matchMedia('(hover:hover)').matches)return;document.querySelectorAll('#training .tl-cert').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})})})();
 </script>
 <script>
-/* Training panel: point at (or tab to, or tap) a course to open it */
+/* Training panel: point at (or tab to, or tap) a course to open it; until someone interacts, it gently advances on its own so visitors see that the columns open */
 (()=>{const items=[...document.querySelectorAll('#training .tl-cert')];if(!items.length)return;
+const wide=()=>matchMedia('(min-width:861px)').matches;let auto=null,touched=false;
 const open=el=>items.forEach(i=>i.classList.toggle('on',i===el));
-items.forEach(el=>{el.tabIndex=0;el.addEventListener('mouseenter',()=>{if(matchMedia('(min-width:861px)').matches)open(el)});el.addEventListener('focus',()=>open(el));el.addEventListener('click',()=>open(el))});})();
+const stop=()=>{touched=true;clearInterval(auto)};
+items.forEach(el=>{el.tabIndex=0;el.addEventListener('mouseenter',()=>{if(wide()){stop();open(el)}});el.addEventListener('focus',()=>{stop();open(el)});el.addEventListener('click',()=>{stop();open(el)})});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!touched&&!auto&&wide()){auto=setInterval(()=>{if(touched)return;const i=items.findIndex(x=>x.classList.contains('on'));open(items[(i+1)%items.length])},4200)}else if(!e.isIntersecting&&auto){clearInterval(auto);auto=null}})},{threshold:.5});
+io.observe(document.querySelector('#training .tl'));})();
 </script>
 </body>
 
