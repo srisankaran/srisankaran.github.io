@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T02:10:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T02:10:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T03:00:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T03:00:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -2129,6 +2129,91 @@ i.sb-g{background:#8a96ad}.sb-fill .sb-g{flex:1.4}
 .dc .dc-h{margin:6px 8px 6px!important}
 .dc .dc-l{margin:0 8px!important;font:400 14.5px/1.6 var(--sans)!important;color:#5a6680!important}
 @media (max-width:720px){.dw{width:min(230px,100%)!important}.dw-frame{height:270px!important}.dw-num{width:46px;height:46px;font-size:17px}.doors3{gap:16px!important}}
+
+/* v5: index cards */
+.pv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pvc{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;box-shadow:inset 0 0 0 1px #e6eaf1,0 30px 60px -44px rgba(16,33,63,.45);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+a.pvc:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(191,154,85,.6),0 40px 70px -40px rgba(16,33,63,.5)}
+.pvc-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
+.pvc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+a.pvc:hover .pvc-img img{transform:scale(1.05)}
+.pvc-no{position:absolute;left:16px;top:14px;font:300 40px/1 var(--serif);color:#fff;text-shadow:0 2px 14px rgba(16,33,63,.45)}
+.pvc-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.pvc-meta{display:flex;align-items:center;gap:10px;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#a07c3c}
+.pvc-meta i{width:3px;height:3px;border-radius:50%;background:#bf9a55}
+.pvc-t{margin:12px 0 8px;font:400 24px/1.2 var(--serif);color:#10213f}
+.pvc-d{font:400 14px/1.6 var(--sans);color:#5a6680}
+.pvc-go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#13234a}
+.pvc-go svg{width:16px;height:16px;color:#a07c3c;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+a.pvc:hover .pvc-go svg{transform:translateX(5px)}
+.pvc-soon{background:transparent;box-shadow:inset 0 0 0 1px rgba(191,154,85,.45);border:0;min-height:100%;outline:1px dashed rgba(191,154,85,.0)}
+.pvc-soon{background-image:linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.2))}
+.pvc-soon-in{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:40px 20px;text-align:center;min-height:300px}
+.pvc-no2{font:300 44px/1 var(--serif);color:transparent;-webkit-text-stroke:1px #bf9a55}
+.pvc-soon b{font:400 21px/1.2 var(--serif);color:#6a7690}
+.pvc-soon-in>span:last-child{font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#a07c3c}
+@media (max-width:900px){.pv-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.pv-cards{grid-template-columns:minmax(0,1fr)}.pvc-soon-in{min-height:150px;padding:26px 20px}}
+
+/* v5: professional doors */
+.d2{gap:26px!important;align-items:end}
+.dw2{min-width:0}
+.d2-frame{position:relative;height:330px;padding:12px 12px 0;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#ffffff,#f7f8fb);box-shadow:inset 0 0 0 1px #dfe4ec,inset 0 0 0 5px #fff,inset 0 0 0 6px rgba(191,154,85,.45),0 30px 50px -36px rgba(16,33,63,.45);perspective:1100px}
+.d2-frame:after{content:"";position:absolute;left:-8px;right:-8px;bottom:-4px;height:4px;border-radius:2px;background:linear-gradient(90deg,#d9c39a,#c9a45f,#d9c39a)}
+.d2-in,.d2-leaf{position:absolute;inset:12px 12px 0;border-radius:3px 3px 0 0}
+.d2-in{overflow:hidden;background:linear-gradient(180deg,#eeebe4,#e3ded3)}
+.d2-leaf{background:linear-gradient(170deg,#fdfdfe,#eef1f6);box-shadow:inset 0 0 0 1px #d9dfe8,8px 0 22px -14px rgba(16,33,63,.3);transform-origin:left center;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.d2-p{position:absolute;left:13%;right:13%;border-radius:2px;box-shadow:inset 0 0 0 1px #dfe4ec,inset 0 0 0 5px #f6f7fa,inset 0 0 0 6px #e3e7ee}
+.d2-p1{top:7%;height:46%}.d2-p2{top:58%;height:35%}
+.d2-plq{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);width:74%;padding:11px 10px 12px;border-radius:2px;text-align:center;background:linear-gradient(135deg,#f7ebcb,#e2c480 48%,#c9a45f 70%,#efdcae);box-shadow:inset 0 0 0 1px rgba(122,92,38,.45),inset 0 1px 0 rgba(255,255,255,.7),0 6px 12px -8px rgba(122,92,38,.8)}
+.d2-plq small{display:block;margin-bottom:5px;font:600 8.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#6b5020}
+.d2-plq b{display:block;font:500 15px/1.2 var(--serif);color:#2a2414}
+.d2-plq b span{position:relative}
+.d2-lever{position:absolute;right:10%;top:60%;width:26px;height:5px;border-radius:3px;background:linear-gradient(180deg,#f4e2b2,#b88a32);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.d2-lever:before{content:"";position:absolute;right:-4px;top:-5px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6e3b0,#b88a32);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.d2-no .d2-plq b span:after{content:"";position:absolute;left:-3px;right:-3px;top:55%;height:1.2px;background:#6b5020;transform-origin:left}
+.d2-cap{margin:18px 2px 0!important;font:italic 400 17px/1.45 var(--serif)!important;color:#5a6680!important;text-align:center}
+.d2-yes .d2-cap{color:#13234a!important}
+.d2-photo{position:absolute;left:0;right:0;top:0;width:100%;height:64%;object-fit:cover;object-position:50% 40%}
+.d2-light{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,242,205,0) 30%,rgba(242,217,152,.6) 58%,#f1dcaa 66%,#ecd39a 100%)}
+.d2-room{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:0 12px}
+.d2-room small{font:600 8.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#6b5020}
+.d2-room b{font:400 23px/1.15 var(--serif);color:#10213f}
+.d2-room em{font:italic 400 15px/1.3 var(--serif);color:#3f4d68}
+.d2-yes .d2-frame{box-shadow:inset 0 0 0 1px #d6bf8f,inset 0 0 0 5px #fff,inset 0 0 0 6px #bf9a55,0 0 0 6px rgba(226,196,128,.14),0 34px 60px -32px rgba(160,124,60,.6)}
+.d2-yes .d2-leaf{transform:rotateY(-86deg)}
+.d2-no:hover .d2-leaf{transform:rotateY(-5deg)}
+@supports (animation-timeline: view()){
+ .d2{view-timeline:--d2 block}
+ .d2-yes .d2-leaf{animation:d2Open linear both;animation-timeline:--d2;animation-range:entry 40% cover 45%}
+ @keyframes d2Open{from{transform:rotateY(0)}to{transform:rotateY(-86deg)}}
+ .d2-no .d2-plq b span:after{animation:dwStrike linear both;animation-timeline:--d2;animation-range:entry 45% cover 42%}
+}
+@media (max-width:720px){.d2{grid-template-columns:minmax(0,1fr)!important;justify-items:center}.dw2{width:min(250px,100%)}.d2-frame{height:300px}}
+@media (prefers-reduced-motion:reduce){.d2-leaf,.pvc,.pvc-img img{transition:none}}
+
+/* v5: Learn more as a card */
+.st .pv-more{border-top:0!important;margin-top:28px!important}
+.st .pv-more>summary{display:flex!important;align-items:center;justify-content:space-between;gap:20px;width:100%;margin:0!important;padding:26px 28px!important;border-radius:20px!important;background:#fff!important;color:#10213f!important;box-shadow:inset 0 0 0 1px rgba(191,154,85,.55),0 30px 56px -40px rgba(16,33,63,.45)!important;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s,background .6s!important}
+.st .pv-more>summary:hover{transform:translateY(-3px)!important;background:linear-gradient(120deg,#fff,#fbf4e3)!important}
+.lm-txt{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lm-k{display:flex;align-items:center;gap:12px;font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#a07c3c}
+.lm-k:before{content:"";width:26px;height:1px;background:#bf9a55}
+.lm-t{font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif);color:#10213f}
+.lm-b,.pv-more[open] .lm-a{display:none}.pv-more[open] .lm-b{display:inline}
+.lm-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:400 13px/1.4 var(--sans);color:#6a7690}
+.lm-s i{width:3px;height:3px;border-radius:50%;background:#bf9a55}
+.lm-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:#a07c3c;background:#fff;box-shadow:inset 0 0 0 1px #bf9a55;transition:transform .6s cubic-bezier(.2,.8,.2,1),background .5s,color .5s}
+.lm-ic svg{width:22px;height:22px}
+.st .pv-more>summary:hover .lm-ic{background:#10213f;color:#e2c480}
+.pv-more[open] .lm-ic{transform:rotate(180deg)}
+@media (max-width:560px){.st .pv-more>summary{padding:20px!important}.lm-ic{width:44px;height:44px}}
+
+.pv-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px}
+.pvc-meta{white-space:nowrap;flex-wrap:wrap}
+.pvc-meta em{font:italic 400 16px/1 var(--serif);letter-spacing:0;color:#a07c3c;padding-right:10px;margin-right:2px;border-right:1px solid rgba(191,154,85,.5)}
+.pvc-soon-in{min-height:100%}
+@media (max-width:600px){.pv-cards{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2185,9 +2270,18 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <section class="row pv-list" aria-label="All perspectives">
     <div class="wrap">
       <div class="label"><span class="lk">In this collection</span><b>Notes</b></div>
-      <ol class="pv-idx">
-        <li><a href="#raspberry-pi-nas"><span class="pv-no">01</span><span class="pv-it"><b>The Raspberry Pi I actually use</b><small>Self-hosting · December 2026</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></li>
-      </ol>
+      <div class="pv-cards">
+        <a class="pvc" href="#raspberry-pi-nas">
+          <span class="pvc-img"><img src="images/sricloud-shelf.webp?v=3" alt="" width="1600" height="1012" loading="lazy" decoding="async"></span>
+          <span class="pvc-body">
+            <span class="pvc-meta"><em>01</em>Self-hosting<i></i>5&nbsp;min read</span>
+            <b class="pvc-t">The Raspberry Pi I actually use</b>
+            <span class="pvc-d">How a computer the size of a credit card replaced my Google Photos and Google Drive.</span>
+            <span class="pvc-go">Read the story<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </a>
+        <div class="pvc pvc-soon" aria-hidden="true"><span class="pvc-soon-in"><span class="pvc-no2">02</span><b>Next perspective</b><span>In the works</span></span></div>
+      </div>
     </div>
   </section>
 
@@ -2239,19 +2333,25 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
         <section class="st-sec">
           <header class="st-ch"><p class="st-k"><span>02</span>The choice</p><h3>Two doors, and neither felt right</h3></header>
           <div class="pv-prose"><p>Eventually you are left with two options. One takes away the things you care about. The other means renting space on someone else&rsquo;s computer, under their rules, for as long as you want to see your own photos. So I went looking for a third.</p></div>
-          <div class="doors3">
-            <div class="dw dw-no"><div class="dw-frame">
-              <div class="dw-in"></div>
-              <div class="dw-leaf"><span class="dw-arch"></span><span class="dw-num">01</span><div class="dw-plate"><b><span>Delete the memories</span></b><em>Let go of photos you wanted to keep.</em></div><i class="dw-knob"></i></div>
-            </div></div>
-            <div class="dw dw-no"><div class="dw-frame">
-              <div class="dw-in"></div>
-              <div class="dw-leaf"><span class="dw-arch"></span><span class="dw-num">02</span><div class="dw-plate"><b><span>Pay every month</span></b><em>Rent space for as long as you want your pictures.</em></div><i class="dw-knob"></i></div>
-            </div></div>
-            <div class="dw dw-yes"><div class="dw-frame">
-              <div class="dw-in"><span class="dw-glow"></span><div class="dw-room"><span class="dw-box"><i class="dbx-fan"></i><i class="dbx-case"><b></b><b></b><b></b></i></span><p class="dw-rk">Door 03</p><p class="dw-rt">Build my own</p><p class="dw-rs">Keep everything. Pay once. Own it all.</p></div></div>
-              <div class="dw-leaf"><span class="dw-arch"></span><span class="dw-num">03</span><div class="dw-plate"><b><span>Build my own</span></b><em>Keep everything. Pay once.</em></div><i class="dw-knob"></i></div>
-            </div></div>
+          <div class="doors3 d2">
+            <div class="dw2 d2-no">
+              <div class="d2-frame"><div class="d2-in"></div>
+                <div class="d2-leaf"><span class="d2-p d2-p1"></span><span class="d2-p d2-p2"></span><span class="d2-plq"><small>No. 01</small><b><span>Delete the memories</span></b></span><span class="d2-lever"></span></div>
+              </div>
+              <p class="d2-cap">Let go of photos you wanted to keep.</p>
+            </div>
+            <div class="dw2 d2-no">
+              <div class="d2-frame"><div class="d2-in"></div>
+                <div class="d2-leaf"><span class="d2-p d2-p1"></span><span class="d2-p d2-p2"></span><span class="d2-plq"><small>No. 02</small><b><span>Pay every month</span></b></span><span class="d2-lever"></span></div>
+              </div>
+              <p class="d2-cap">Rent space for as long as you want your pictures.</p>
+            </div>
+            <div class="dw2 d2-yes">
+              <div class="d2-frame"><div class="d2-in"><img class="d2-photo" src="images/sricloud-closeup.webp?v=3" alt="" width="1600" height="1237" loading="lazy" decoding="async"><span class="d2-light"></span><span class="d2-room"><small>No. 03</small><b>Build my own</b><em>A Raspberry Pi of my own</em></span></div>
+                <div class="d2-leaf"><span class="d2-p d2-p1"></span><span class="d2-p d2-p2"></span><span class="d2-plq"><small>No. 03</small><b><span>Build my own</span></b></span><span class="d2-lever"></span></div>
+              </div>
+              <p class="d2-cap">Keep everything. Pay once. Own it all.</p>
+            </div>
           </div>
         </section>
 
@@ -2310,9 +2410,8 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
         <section class="st-sec st-close">
           <blockquote class="st-pq"><p>Technology should earn its place in everyday life, not a corner of the room.</p></blockquote>
           <div class="pv-prose">
-            <p class="st-cta">Curious how it is put together?</p>
             <details class="pv-more">
-              <summary><span class="pm-t"><span class="pm-a">Learn more</span><span class="pm-b">Show less</span></span><span class="pm-s">How it is built</span><i class="pm-i" aria-hidden="true"></i></summary>
+              <summary><span class="lm-txt"><span class="lm-k">Under the hood</span><span class="lm-t"><span class="lm-a">How sricloud is built</span><span class="lm-b">Hide the details</span></span><span class="lm-s">Hardware<i></i>Software<i></i>Keeping it running<i></i>Extras</span></span><span class="lm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9.5l6 6 6-6"/></svg></span></summary>
               <div class="pm-in">
                 <p class="pm-k">Under the hood</p>
                 <p>Three layers make sricloud work: the hardware in the box, the software running on it, and the small habits that keep it running without me.</p>
