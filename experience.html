@@ -1746,6 +1746,27 @@ section.row.xs .label{margin-bottom:clamp(36px,4.4vw,56px)}
 .xsub{display:flex;align-items:center;gap:16px;margin:0 0 clamp(22px,2.6vw,32px);scroll-margin-top:110px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#56688a}
 .xsub:after{content:"";flex:1;height:1px;background:rgba(16,33,63,.1)}
 .xsub2{margin-top:clamp(64px,7vw,96px)}
+
+/* ===== Training, premium: ivory certificate card with an inner gold frame, a fine gold spine with diamond markers, champagne light on hover ===== */
+#training .tl{position:relative;border-radius:18px!important;border:1px solid rgba(191,154,85,.32)!important;
+  background:linear-gradient(160deg,#fffdf7 0%,#ffffff 42%,#fbf7ee 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 34px 70px -34px rgba(16,33,63,.26),0 3px 8px rgba(16,33,63,.04)!important}
+#training .tl:before{content:""!important;display:block!important;position:absolute;inset:8px!important;width:auto!important;height:auto!important;background:none!important;border:1px solid rgba(191,154,85,.22);border-radius:12px;pointer-events:none}
+#training .tl:after{content:""!important;display:block!important;position:absolute;left:50%;top:-5px;width:9px;height:9px;margin-left:-4.5px;transform:rotate(45deg);
+  background:linear-gradient(135deg,#e9cf8f,#b08a43);box-shadow:0 0 0 3px #fbf9f4}
+#training .tl-r+.tl-r:after{background:linear-gradient(90deg,rgba(191,154,85,0),rgba(191,154,85,.34) 18%,rgba(191,154,85,.34) 82%,rgba(191,154,85,0))!important}
+#training .tl-r:hover{background:linear-gradient(90deg,rgba(236,212,152,.18),rgba(255,250,238,.35) 55%,rgba(255,255,255,0))!important}
+#training .tl-kind{color:#9a7637!important;border-color:rgba(191,154,85,.42)!important;background:rgba(255,250,238,.75)!important;transition:background .7s ease,color .7s ease,border-color .7s ease!important}
+#training .tl-r:hover .tl-kind{background:linear-gradient(135deg,#f3e2b3,#dcbd78)!important;color:#10213f!important;border-color:rgba(176,138,67,.7)!important}
+#training .tl-body h3{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#training .tl-r:hover .tl-body h3{transform:translateX(4px)}
+@media (min-width:700px){
+#training .tl-body{position:relative;padding-left:clamp(22px,2.4vw,34px)}
+#training .tl-body:before{content:"";position:absolute;left:0;top:-30px;bottom:-30px;width:1px;background:linear-gradient(180deg,rgba(191,154,85,0),rgba(191,154,85,.38) 25%,rgba(191,154,85,.38) 75%,rgba(191,154,85,0))}
+#training .tl-body:after{content:"";position:absolute;left:-4px;top:.62em;width:7px;height:7px;transform:rotate(45deg);border:1px solid #b08a43;background:#fffdf7;transition:background .7s ease,box-shadow .7s ease}
+#training .tl-r:hover .tl-body:after{background:linear-gradient(135deg,#f3e2b3,#b08a43);box-shadow:0 0 0 4px rgba(226,196,128,.22)}
+}
+@media (prefers-reduced-motion:reduce){#training .tl-body h3,#training .tl-kind{transition:none!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
