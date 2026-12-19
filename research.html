@@ -1967,6 +1967,11 @@ section.contact a.cgo:hover .lq-top svg{transform:translateX(4px)}
 
 /* "Get in touch": label set exactly like "Let's connect" (Inter 500, open spacing), so it stays strong and readable on the gold */
 section.contact a.cgo,section.contact a.cgo>span,section.contact a.cgo .lq-top span{font-weight:500!important;letter-spacing:.6px!important;-webkit-text-stroke:0!important}
+/* expertise pinned on scroll */
+.ex-pin{position:relative}
+
+.ex-t[aria-selected="true"] .ex-bar{transform:scaleX(var(--exp,0))!important;transition:transform .15s linear}
+.ex-t:not([aria-selected="true"]) .ex-bar{transform:scaleX(0)!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2296,10 +2301,13 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 <!-- SKILLS -->
 <section class="row xex" id="expertise">
   <div class="wrap">
+    <div class="ex-pin"><div class="ex-stick">
     <div class="label"><span class="lk">Core areas</span><b>Expertise</b></div>
     <div class="ex">
       <div class="ex-nav" role="tablist" aria-label="Areas of expertise"><button class="ex-t" role="tab" id="ex-t1" aria-controls="ex-p1" aria-selected="true" tabindex="0"><span class="ex-n">01</span><span class="ex-w">Instrumentation</span><span class="ex-bar" aria-hidden="true"></span></button><button class="ex-t" role="tab" id="ex-t2" aria-controls="ex-p2" aria-selected="false" tabindex="-1"><span class="ex-n">02</span><span class="ex-w">Embedded sensing</span><span class="ex-bar" aria-hidden="true"></span></button><button class="ex-t" role="tab" id="ex-t3" aria-controls="ex-p3" aria-selected="false" tabindex="-1"><span class="ex-n">03</span><span class="ex-w">Data systems</span><span class="ex-bar" aria-hidden="true"></span></button><button class="ex-t" role="tab" id="ex-t4" aria-controls="ex-p4" aria-selected="false" tabindex="-1"><span class="ex-n">04</span><span class="ex-w">Thin-film devices</span><span class="ex-bar" aria-hidden="true"></span></button></div>
       <div class="ex-stage"><div class="ex-p on" role="tabpanel" id="ex-p1" aria-labelledby="ex-t1"><div class="ex-top"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.2"/><path d="M4 20h16"/></svg></span><span class="ex-ct">01<i>/</i>04</span></div><h3>Instrumentation</h3><p class="ex-d">Automated systems for electrical characterization of materials, from Van der Pauw resistivity and Hall effect to <span style="white-space:nowrap">lock-in</span> and source-measure techniques, built for high repeatability.</p><p class="ex-k">Tools &amp; methods</p><ul class="ex-tools"><li>Van der Pauw &amp; Hall</li><li>SR830 lock-in</li><li>Keithley SourceMeter</li><li>NI&nbsp;VirtualBench</li><li>LabVIEW</li></ul></div><div class="ex-p" role="tabpanel" id="ex-p2" aria-labelledby="ex-t2"><div class="ex-top"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span><span class="ex-ct">02<i>/</i>04</span></div><h3>Embedded sensing</h3><p class="ex-d">Firmware and hardware for multi-node sensor networks: high-resolution ADC front-ends, sensor interfacing, wireless telemetry and secure over-the-air updates.</p><p class="ex-k">Tools &amp; methods</p><ul class="ex-tools"><li>ESP32</li><li>FreeRTOS</li><li>ESP-NOW</li><li>MQTT</li><li>Raspberry Pi</li><li>C/C++</li></ul></div><div class="ex-p" role="tabpanel" id="ex-p3" aria-labelledby="ex-t3"><div class="ex-top"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg></span><span class="ex-ct">03<i>/</i>04</span></div><h3>Data systems</h3><p class="ex-d">End-to-end pipelines from sensor to dashboard: time-series storage, live visualization and device-health monitoring on self-hosted Linux servers.</p><p class="ex-k">Tools &amp; methods</p><ul class="ex-tools"><li>Python</li><li>InfluxDB</li><li>Grafana</li><li>YOLO vision</li><li>Linux servers</li></ul></div><div class="ex-p" role="tabpanel" id="ex-p4" aria-labelledby="ex-t4"><div class="ex-top"><span class="ex-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4l9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 16l9 4 9-4"/></svg></span><span class="ex-ct">04<i>/</i>04</span></div><h3>Thin-film devices</h3><p class="ex-d">Fabrication and testing of perovskite solar cells, from spin and slot-die coating in inert atmosphere to optical, structural and device-level characterization.</p><p class="ex-k">Tools &amp; methods</p><ul class="ex-tools"><li>Spin &amp; slot-die coating</li><li>UV–Vis</li><li>XRD</li><li>Photoluminescence</li><li>J–V (AM1.5G)</li><li>SCAPS-1D</li></ul></div></div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -2862,19 +2870,25 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
  watch(document.getElementById('expertise'));watch(document.getElementById('recognition'))}
 </script>
 <script>
-/* expertise showcase: tabs that cycle slowly while on screen; pause on hover, focus or after a click */
-(()=>{const root=document.querySelector('.ex');if(!root)return;
- const tabs=[...root.querySelectorAll('.ex-t')],pans=[...root.querySelectorAll('.ex-p')];let cur=0,t0=0,raf=0,paused=false,stopped=false,vis=false;
- const D=6500,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const show=(i,focus)=>{cur=(i+tabs.length)%tabs.length;tabs.forEach((t,k)=>{const on=k===cur;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.style.setProperty('--exp',on&&!stopped&&!rm?0:1)});
-   pans.forEach((p,k)=>p.classList.toggle('on',k===cur));if(focus)tabs[cur].focus();t0=performance.now()};
- const tick=now=>{raf=requestAnimationFrame(tick);if(paused||stopped||!vis||rm)return;const k=Math.min(1,(now-t0)/D);tabs[cur].style.setProperty('--exp',k.toFixed(4));if(k>=1)show(cur+1)};
- tabs.forEach((t,i)=>{t.addEventListener('click',()=>{stopped=true;show(i)});t.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){stopped=true;show(i)}})});
- root.querySelector('.ex-nav').addEventListener('keydown',e=>{const m={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(m){e.preventDefault();stopped=true;show(cur+m,true)}else if(e.key==='Home'){e.preventDefault();stopped=true;show(0,true)}else if(e.key==='End'){e.preventDefault();stopped=true;show(tabs.length-1,true)}});
- root.addEventListener('mouseenter',()=>paused=true);root.addEventListener('mouseleave',()=>paused=false);
- root.addEventListener('focusin',()=>paused=true);root.addEventListener('focusout',()=>paused=false);
- if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)t0=performance.now()-(parseFloat(tabs[cur].style.getPropertyValue('--exp'))||0)*D},{threshold:.35}).observe(root);else vis=true;
- show(0);if(!rm)raf=requestAnimationFrame(tick)})();
+/* expertise: pinned while scrolling; each stretch of scroll steps to the next area (like Selected work) */
+(()=>{const root=document.querySelector('.ex'),pin=document.querySelector('.ex-pin'),st=document.querySelector('.ex-stick');if(!root||!pin||!st)return;
+ const tabs=[...root.querySelectorAll('.ex-t')],pans=[...root.querySelectorAll('.ex-p')],n=tabs.length;let cur=-1,step=400,top=110,on=false;
+ const mq=matchMedia('(min-width:901px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');
+ const show=i=>{i=Math.max(0,Math.min(n-1,i));if(i===cur)return;cur=i;tabs.forEach((t,k)=>{const a=k===i;t.setAttribute('aria-selected',a);t.tabIndex=a?0:-1});pans.forEach((p,k)=>p.classList.toggle('on',k===i))};
+ const fill=i=>tabs.forEach((t,k)=>t.style.setProperty('--exp',k===i?1:0));
+ const layout=()=>{const h=st.offsetHeight;on=mq.matches&&innerHeight>=h+130;
+   if(!on){pin.style.height='';st.style.position='static';st.style.top='';show(cur<0?0:cur);fill(cur);return}
+   st.style.position='sticky';step=Math.max(280,Math.round(innerHeight*.6));top=Math.max(92,Math.round((innerHeight-h)/2)+30);
+   pin.style.height=(h+n*step)+'px';st.style.top=top+'px';upd()};
+ const upd=()=>{if(!on)return;const r=pin.getBoundingClientRect(),p=Math.max(0,(top-r.top)/step),i=Math.min(n-1,Math.floor(p));show(i);
+   tabs.forEach((t,k)=>t.style.setProperty('--exp',(k<i?1:k>i?0:Math.min(1,p-i)).toFixed(3)))};
+ const go=i=>{i=Math.max(0,Math.min(n-1,i));if(!on){show(i);fill(i);return}window.scrollTo({top:pin.getBoundingClientRect().top+scrollY-top+i*step+2,behavior:rm.matches?'auto':'smooth'})};
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+ root.querySelector('.ex-nav').addEventListener('keydown',e=>{const m={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];let j=null;if(m)j=cur+m;else if(e.key==='Home')j=0;else if(e.key==='End')j=n-1;
+   if(j!==null){e.preventDefault();j=Math.max(0,Math.min(n-1,j));go(j);tabs[j].focus({preventScroll:true})}});
+ let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;upd()})},{passive:true});
+ addEventListener('resize',layout);(mq.addEventListener?mq.addEventListener('change',layout):mq.addListener(layout));
+ show(0);layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);setTimeout(layout,600)})();
 </script>
 <script>
 /* Selected work (phones/tablets): trim each drawing's empty margins so it fills its frame */
