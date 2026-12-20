@@ -3718,7 +3718,7 @@ el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[
  const b=el.querySelector('.sd-st[data-i="'+k+'"]');b&&b.click()},{passive:true});})();
 </script>
 <script>
-/* storage bar story: fills as you scroll, turns red at 100%, shakes and cracks apart; scrolling back reverses it */
+/* storage bar story: fills as you scroll and turns red at 100%; scrolling back reverses it */
 (()=>{const fig=document.querySelector('.st-bar');if(!fig)return;
 const tr=fig.querySelector('.sb-track'),fill=fig.querySelector('.sb-fill'),em=fig.querySelector('.sb-leg em');
 if(!tr||!fill||!em||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
@@ -3737,9 +3737,7 @@ const crack=()=>{const L='polygon(0 0,58% 0,55% 32%,61% 58%,56% 100%,0 100%)',R=
   for(let i=0;i<7;i++){const d=document.createElement('i');d.className='sb-shard';d.style.left=x+'px';stage.appendChild(d);extra.push(d);
     const a=(i/7)*Math.PI*2+.3,r=18+Math.random()*26;
     d.animate([{transform:'none',opacity:1},{transform:'translate('+(Math.cos(a)*r)+'px,'+(Math.sin(a)*r+22)+'px) rotate('+(120+i*40)+'deg)',opacity:0}],{duration:900+i*60,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})}};
-const breakIt=()=>{broken=true;fig.classList.add('is-full');say('Storage full');
-  stage.animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(-2px)'},{transform:'none'}],{duration:520,easing:'ease-out'});
-  tm=setTimeout(crack,560)};
+const breakIt=()=>{broken=true;fig.classList.add('is-full');say('Storage full')};
 const update=()=>{const r=fig.getBoundingClientRect(),vh=innerHeight;
   const p=Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.5)));
   fill.style.width=(18+82*p).toFixed(2)+'%';
