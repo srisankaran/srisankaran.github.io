@@ -100,11 +100,6 @@ h1{view-transition-name:greet}
 /* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
 *,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
 
-/* ===== site scale: laptops and desktops render at 90% so 100% browser zoom feels right (phones and tablets unchanged) ===== */
-@media (min-width:1100px) and (hover:hover) and (pointer:fine){
-html{zoom:.9}
-.bgm{width:calc(100vw / .9)!important;height:calc(100vh / .9)!important}
-}
 </style>
 </head>
 <body>

@@ -1706,11 +1706,6 @@ section.contact a.cgo:hover .lq-top svg{transform:translateX(4px)}
 /* "Get in touch": label set exactly like "Let's connect" (Inter 500, open spacing), so it stays strong and readable on the gold */
 section.contact a.cgo,section.contact a.cgo>span,section.contact a.cgo .lq-top span{font-weight:500!important;letter-spacing:.6px!important;-webkit-text-stroke:0!important}
 
-/* ===== site scale: laptops and desktops render at 90% so 100% browser zoom feels right (phones and tablets unchanged) ===== */
-@media (min-width:1100px) and (hover:hover) and (pointer:fine){
-html{zoom:.9}
-.bgm{width:calc(100vw / .9)!important;height:calc(100vh / .9)!important}
-}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
