@@ -1607,11 +1607,8 @@ a[href^="mailto:"]:hover,a[href^="mailto:"]:focus-visible,a.mlink:hover span,a.m
 .bc-back p{color:#fffaf0!important;font-weight:600!important;text-shadow:0 calc(.7*var(--u)) calc(.8*var(--u)) rgba(46,30,6,.6),0 0 calc(5*var(--u)) rgba(40,26,6,.4)!important}
 .bk-rule i{background:linear-gradient(90deg,rgba(255,250,240,0),#fffaf0)!important;height:calc(.8*var(--u))!important}
 .bk-rule b{background:#fffaf0!important;box-shadow:0 calc(.6*var(--u)) calc(.8*var(--u)) rgba(46,30,6,.5)!important}
-/* card invites a turn: a one-time partial flip when it comes into view */
+/* card turns over on hover (mouse) or tap (touch) */
 .vc-card{cursor:pointer}
-.vc-card.peek .vc-flip{animation:vcpeek 2.2s cubic-bezier(.45,0,.2,1) 1}
-@keyframes vcpeek{0%{transform:rotateY(0)}38%{transform:rotateY(-58deg)}52%{transform:rotateY(-58deg)}80%{transform:rotateY(7deg)}100%{transform:rotateY(0)}}
-@media (prefers-reduced-motion:reduce){.vc-card.peek .vc-flip{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2274,11 +2271,12 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
 /* contact card: click, tap, Enter or the button turns it over; links on the card still work */
 (()=>{const c=document.querySelector('.vc-card'),t=document.getElementById('vcTurn');if(!c)return;
 const turn=()=>c.classList.toggle('back');
-c.addEventListener('click',e=>{if(e.target.closest('a'))return;turn()});
+const hov=matchMedia('(hover:hover) and (pointer:fine)').matches;
+c.addEventListener('click',e=>{if(e.target.closest('a')||hov)return;turn()});
 c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}});
 t&&t.addEventListener('click',turn);
-/* one gentle peek the first time the card is seen, so visitors discover it turns */
-if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&es[0].intersectionRatio>.6){io.disconnect();setTimeout(()=>{if(!c.classList.contains('back')){c.classList.add('peek');setTimeout(()=>c.classList.remove('peek'),2300)}},900)}},{threshold:[.6]});io.observe(c)}
+/* mouse: resting on the card turns it over, leaving turns it back */
+if(hov){let tm;c.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>c.classList.add('back'),120)});c.addEventListener('mouseleave',()=>{clearTimeout(tm);c.classList.remove('back')})}
 })();
 </script>
 </body>
