@@ -1466,6 +1466,12 @@ canvas.bgm{opacity:.3}
 /* floating download steps aside when the footer is reached */
 .cvfab.off{transform:translate(-50%,120%)!important;opacity:0!important;pointer-events:none}
 
+
+/* ===== site scale: laptops and desktops render at 95% (phones and tablets unchanged) ===== */
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+html{zoom:.95}
+.bgm{width:calc(100vw / .95)!important;height:calc(100vh / .95)!important}
+}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
