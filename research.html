@@ -1947,11 +1947,6 @@ section.contact a.cgo,section.contact a.cgo>span,section.contact a.cgo .lq-top s
 .ex-t[aria-selected="true"] .ex-bar{transform:scaleX(var(--exp,0))!important;transition:transform .15s linear}
 .ex-t:not([aria-selected="true"]) .ex-bar{transform:scaleX(0)!important}
 
-/* ===== site scale: laptops and desktops render at 90% so 100% browser zoom feels right (phones and tablets unchanged) ===== */
-@media (min-width:1100px) and (hover:hover) and (pointer:fine){
-html{zoom:.9}
-.bgm{width:calc(100vw / .9)!important;height:calc(100vh / .9)!important}
-}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
