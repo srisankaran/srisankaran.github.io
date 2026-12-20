@@ -2813,6 +2813,21 @@ html{zoom:.95}
 }
 
 .st-close .st-pq-lead+.st-pq-lead{margin-top:-10px!important}
+
+/* storage bar: fills up, turns red, shakes and breaks (script-driven, replays while on screen) */
+.sb-stage{position:relative;transition:opacity .5s ease}
+.st-bar.is-reset .sb-stage{opacity:0}
+.sb-fill i{transition:background .45s ease,filter .45s ease}
+.sb-fill{transition:background .45s ease}
+.st-bar.is-full .sb-fill{background:linear-gradient(90deg,#9e2b23,#d24a3c)}
+.st-bar.is-full .sb-fill i{background:transparent!important}
+.st-bar.is-full .sb-track{box-shadow:inset 0 1px 2px rgba(16,33,63,.08),0 0 0 4px rgba(200,64,52,.14),0 6px 18px -6px rgba(200,64,52,.55)}
+.sb-v b,.sb-leg em{transition:color .4s ease}
+.st-bar.is-full .sb-v b,.st-bar.is-full .sb-leg em{color:#b8322a}
+.sb-leg em .sb-warn{display:none;width:12px;height:12px;margin-right:6px;vertical-align:-2px}
+.st-bar.is-full .sb-leg em .sb-warn{display:inline-block}
+.sb-piece{position:absolute;inset:0;pointer-events:none}
+.sb-shard{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:1px;background:#c8463a;pointer-events:none}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -3679,6 +3694,42 @@ el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clie
 el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
  if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;const n=el.querySelectorAll('.sd-st').length,c=+el.getAttribute('data-s')||0,k=(c+(dx<0?1:-1)+n)%n;
  const b=el.querySelector('.sd-st[data-i="'+k+'"]');b&&b.click()},{passive:true});})();
+</script>
+<script>
+/* storage bar story: fills up, hits 100%, turns red, shakes, cracks apart; replays while it is on screen */
+(()=>{const fig=document.querySelector('.st-bar');if(!fig)return;
+const tr=fig.querySelector('.sb-track'),fill=fig.querySelector('.sb-fill'),em=fig.querySelector('.sb-leg em');
+if(!tr||!fill||!em||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+const stage=document.createElement('div');stage.className='sb-stage';tr.before(stage);stage.appendChild(tr);
+const WARN='<svg class="sb-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>';
+const say=t=>{em.innerHTML=WARN+t};
+let run=0,vis=false,tm=[],extra=[];
+const wait=ms=>new Promise(r=>tm.push(setTimeout(r,ms)));
+const reset=()=>{tm.forEach(clearTimeout);tm=[];extra.forEach(n=>n.remove());extra=[];tr.style.visibility='';
+  fig.classList.remove('is-full','is-reset');fill.getAnimations().forEach(a=>a.cancel());fill.style.width='18%';say('Filling up')};
+const crack=()=>{const L='polygon(0 0,58% 0,55% 32%,61% 58%,56% 100%,0 100%)',R='polygon(58% 0,100% 0,100% 100%,56% 100%,61% 58%,55% 32%)';
+  const mk=(clip,o,kf)=>{const p=tr.cloneNode(true);p.classList.add('sb-piece');p.style.clipPath=p.style.webkitClipPath=clip;p.style.transformOrigin=o;stage.appendChild(p);extra.push(p);
+    p.animate(kf,{duration:900,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})};
+  mk(L,'0% 50%',[{transform:'none'},{transform:'translateY(2px) rotate(1.1deg)'}]);
+  mk(R,'100% 50%',[{transform:'none'},{transform:'translate(6px,7px) rotate(-1.6deg)',opacity:.94}]);
+  tr.style.visibility='hidden';
+  const x=stage.offsetWidth*.58;
+  for(let i=0;i<7;i++){const d=document.createElement('i');d.className='sb-shard';d.style.left=x+'px';stage.appendChild(d);extra.push(d);
+    const a=(i/7)*Math.PI*2+.3,r=18+Math.random()*26;
+    d.animate([{transform:'none',opacity:1},{transform:'translate('+(Math.cos(a)*r)+'px,'+(Math.sin(a)*r+22)+'px) rotate('+(120+i*40)+'deg)',opacity:0}],{duration:900+i*60,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})}};
+async function cycle(id){
+  reset();await wait(600);if(id!==run)return;
+  const a=fill.animate([{width:'18%'},{width:'100%'}],{duration:2800,easing:'cubic-bezier(.45,.05,.4,1)',fill:'forwards'});
+  await wait(1900);if(id!==run)return;say('Almost full');
+  await wait(900);if(id!==run)return;fill.style.width='100%';a.cancel();
+  fig.classList.add('is-full');say('Storage full');
+  stage.animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(-2px)'},{transform:'none'}],{duration:520,easing:'ease-out'});
+  await wait(1200);if(id!==run)return;crack();
+  await wait(2600);if(id!==run)return;fig.classList.add('is-reset');
+  await wait(650);if(id!==run)return;if(vis)cycle(id)}
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v===vis)return;vis=v;run++;if(v)cycle(run);else reset()},{threshold:.6}).observe(fig)}
+reset();
+})();
 </script>
 </body>
 
