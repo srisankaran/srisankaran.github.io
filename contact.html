@@ -1583,6 +1583,13 @@ a[href^="mailto:"]:hover,a[href^="mailto:"]:focus-visible,a.mlink:hover span,a.m
 @media (prefers-reduced-motion:reduce){.vc-flip{transition:none}}
 .bc-back p{position:relative}
 .bc-back.vc-face{border:1px solid rgba(160,124,60,.14)}
+
+/* card front: soft marble wash, blind-embossed monogram, gilded bottom edge */
+.bc-front{background:linear-gradient(100deg,#fff 0%,#fff 52%,rgba(255,255,255,.55) 100%),#fff url(images/card-marble.webp) 85% 50%/cover!important}
+.bc-front>*{position:relative;z-index:1}
+.bc-front:before{content:"";position:absolute;right:calc(14*var(--u));top:50%;width:calc(120*var(--u));aspect-ratio:468/490;transform:translateY(-46%);background:#a07c3c;-webkit-mask:url(images/ss-mask.png) center/contain no-repeat;mask:url(images/ss-mask.png) center/contain no-repeat;opacity:.07;z-index:0}
+.bc-front:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(3*var(--u));background:linear-gradient(90deg,#9c7633,#d8b56a 45%,#f0dca6 52%,#b38a42 64%,#9a7432);z-index:1;border-radius:0 0 6px 6px}
+.bc-name{font-size:calc(23*var(--u))!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
