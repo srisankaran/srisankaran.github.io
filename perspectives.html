@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T08:45:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T08:45:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T09:40:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T09:40:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -2502,9 +2502,9 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 
 /* build panel opens and closes with the same smooth motion (driven by script) */
 .pv-more::details-content{transition:none!important}
-/* ===== A day with sricloud: one animated scene ===== */
+/* ===== A day with sricloud: scroll-driven day ===== */
 .sd{--ink:#10213f;--sub:#4a5974;--gold:#a07c3c;--line:rgba(16,33,63,.14);--R:540px;--py:600px;position:relative;margin:8px 0 0;border-radius:26px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#fdf6e6,#f6e5c2);box-shadow:inset 0 0 0 1px rgba(191,154,85,.28),0 40px 70px -44px rgba(16,33,63,.45)}
-.sd[data-s="3"],.sd[data-s="4"]{--ink:#fff;--sub:rgba(255,255,255,.74);--gold:#e2c480;--line:rgba(255,255,255,.2)}
+.sd[data-s="3"],.sd[data-s="4"],.sd[data-s="5"],.sd[data-s="6"],.sd[data-s="7"]{--ink:#fff;--sub:rgba(255,255,255,.74);--gold:#e2c480;--line:rgba(255,255,255,.2)}
 .sd-sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .sd-sky>i{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .sd-sky .k0{background:radial-gradient(90% 70% at 18% 75%,rgba(244,206,128,.45),transparent 60%),linear-gradient(180deg,#fdf7ea,#f5e3bd)}
@@ -2512,9 +2512,12 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 .sd-sky .k2{background:radial-gradient(90% 70% at 85% 80%,rgba(238,170,96,.5),transparent 60%),linear-gradient(180deg,#fbeedd,#f2cf9d)}
 .sd-sky .k3{background:radial-gradient(90% 70% at 20% 90%,rgba(80,110,170,.45),transparent 60%),linear-gradient(180deg,#1e3260,#10213f)}
 .sd-sky .k4{background:radial-gradient(80% 60% at 60% 0%,rgba(42,65,112,.8),transparent 65%),linear-gradient(180deg,#0f1d3a,#081127)}
-.sd[data-s="0"] .k0,.sd[data-s="1"] .k1,.sd[data-s="2"] .k2,.sd[data-s="3"] .k3,.sd[data-s="4"] .k4{opacity:1}
+.sd-sky .k5{background:radial-gradient(70% 50% at 30% 10%,rgba(120,100,160,.35),transparent 60%),linear-gradient(180deg,#152548,#0b1630)}
+.sd-sky .k6{background:radial-gradient(80% 60% at 60% 0%,rgba(42,65,112,.7),transparent 65%),linear-gradient(180deg,#0c1834,#060d20)}
+.sd-sky .k7{background:radial-gradient(110% 55% at 50% 125%,rgba(232,170,110,.55),transparent 62%),linear-gradient(180deg,#0e1b38,#26315a 70%,#3a3a62)}
+.sd[data-s="0"] .k0,.sd[data-s="1"] .k1,.sd[data-s="2"] .k2,.sd[data-s="3"] .k3,.sd[data-s="4"] .k4,.sd[data-s="5"] .k5,.sd[data-s="6"] .k6,.sd[data-s="7"] .k7{opacity:1}
 .sd-stars{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;background-image:radial-gradient(1.4px 1.4px at 8% 14%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 22% 30%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 37% 9%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 48% 24%,#fff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 61% 12%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 74% 28%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 86% 8%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 93% 34%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 55% 42%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 14% 48%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 80% 52%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 31% 60%,#fff 50%,transparent 52%)}
-.sd[data-s="3"] .sd-stars{opacity:.55}.sd[data-s="4"] .sd-stars{opacity:1;animation:sdTw 4s ease-in-out infinite}
+.sd[data-s="3"] .sd-stars,.sd[data-s="7"] .sd-stars{opacity:.5}.sd[data-s="4"] .sd-stars,.sd[data-s="5"] .sd-stars,.sd[data-s="6"] .sd-stars{opacity:1;animation:sdTw 4s ease-in-out infinite}
 @keyframes sdTw{50%{opacity:.6}}
 .sd-arm{position:absolute;left:var(--px,62%);top:var(--py);width:0;height:0;transform:rotate(-13deg);transition:transform 1.6s cubic-bezier(.45,.05,.25,1)}
 .sd-sun,.sd-moon{position:absolute;left:-26px;top:calc(-1 * var(--R) - 26px);width:52px;height:52px;border-radius:50%}
@@ -2527,13 +2530,13 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 .sd-scr{position:relative;height:100%;border-radius:31px;overflow:hidden;background:#fbfaf7}
 .sd-scr svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sd-sb{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:44px;padding:4px 22px 0 24px;font:600 11.5px/1 var(--sans);color:#10213f;transition:color .6s}
-.sd[data-s="4"] .sd-sb{color:#fff}
-.sd-clk{display:grid}.sd-clk b{grid-area:1/1;opacity:0;transition:opacity .4s;font-weight:600}
-.sd[data-s="0"] .sd-clk b:nth-child(1),.sd[data-s="1"] .sd-clk b:nth-child(2),.sd[data-s="2"] .sd-clk b:nth-child(3),.sd[data-s="3"] .sd-clk b:nth-child(4){opacity:1}
+.sd[data-s="4"] .sd-sb,.sd[data-s="6"] .sd-sb,.sd[data-s="7"] .sd-sb{color:#fff}
+.sd[data-s="6"] .sd-clk{opacity:0}
+.sd-clk{font-variant-numeric:tabular-nums;transition:opacity .4s}
 .sd-ic{display:flex;gap:5px;align-items:center}.sd-ic svg{height:9px;width:auto;fill:currentColor;stroke:none}.sd-ic svg+svg{height:10px}
 .sd-ic svg rect[fill="none"]{stroke:currentColor}
 .sd-v{position:absolute;inset:44px 0 0;display:flex;flex-direction:column;padding:8px 16px 16px;opacity:0;transform:translateY(8px) scale(.985);transition:opacity .55s ease,transform .55s ease;color:#10213f}
-.sd[data-s="0"] .v0,.sd[data-s="1"] .v1,.sd[data-s="2"] .v2,.sd[data-s="3"] .v3,.sd[data-s="4"] .v4{opacity:1;transform:none}
+.sd[data-s="0"] .v0,.sd[data-s="1"] .v1,.sd[data-s="2"] .v2,.sd[data-s="3"] .v3,.sd[data-s="4"] .v4,.sd[data-s="5"] .v5,.sd[data-s="6"] .v6,.sd[data-s="7"] .v7{opacity:1;transform:none}
 .sv-h{font:400 26px/1 var(--serif);color:#10213f;margin:6px 0 4px}
 .sv-s{font:500 8.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8a94a8;margin:0 0 14px}
 /* v0 photos */
@@ -2615,7 +2618,7 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 .se-n{margin-top:12px;font:500 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#a07c3c;opacity:0}
 .sd[data-s="3"] .se-n{animation:sdUp .4s 2.1s forwards}
 /* v4 lock screen */
-.sd-v.v4{inset:0;align-items:center;padding:64px 12px 16px;background:radial-gradient(120% 70% at 70% 0%,#2c4475,#0b1630 70%);color:#fff}
+.sd-v.v6{inset:0;align-items:center;padding:64px 12px 16px;background:radial-gradient(120% 70% at 70% 0%,#2c4475,#0b1630 70%);color:#fff}
 .lk-moon{display:flex;align-items:center;gap:5px;font:500 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e2c480}.lk-moon svg{width:12px;height:12px}
 .lk-t{margin-top:8px;font:300 62px/1 var(--serif);letter-spacing:.01em;color:#fff}
 .lk-n{align-self:stretch;margin-top:22px;display:flex;flex-direction:column;gap:4px;padding:11px 12px 12px;border-radius:16px;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0}
@@ -2624,30 +2627,30 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 .lk-top b{flex:1;font:600 8.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .lk-top small{font:400 9px/1 var(--sans);color:rgba(255,255,255,.55)}
 .lk-h{font:600 12px/1.25 var(--sans);color:#fff}.lk-s{font:400 10px/1.35 var(--sans);color:rgba(255,255,255,.72)}
-.sd[data-s="4"] .lk-n{animation:sdDown .6s .7s cubic-bezier(.2,.8,.3,1) forwards}
+.sd[data-s="6"] .lk-n{animation:sdDown .6s .7s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes sdDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 /* captions */
 .sd-cap{display:grid}
 .sd-c{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
-.sd[data-s="0"] .sd-c:nth-child(1),.sd[data-s="1"] .sd-c:nth-child(2),.sd[data-s="2"] .sd-c:nth-child(3),.sd[data-s="3"] .sd-c:nth-child(4),.sd[data-s="4"] .sd-c:nth-child(5){opacity:1;transform:none;transition-delay:.25s}
+.sd[data-s="0"] .sd-c:nth-child(1),.sd[data-s="1"] .sd-c:nth-child(2),.sd[data-s="2"] .sd-c:nth-child(3),.sd[data-s="3"] .sd-c:nth-child(4),.sd[data-s="4"] .sd-c:nth-child(5),.sd[data-s="5"] .sd-c:nth-child(6),.sd[data-s="6"] .sd-c:nth-child(7),.sd[data-s="7"] .sd-c:nth-child(8){opacity:1;transform:none;transition-delay:.25s}
 .sd .sd-t{display:flex;align-items:baseline;gap:10px;margin:0!important;font:300 clamp(48px,6vw,72px)/1 var(--serif)!important;color:var(--ink)!important;transition:color .8s}
 .sd .sd-t em{font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.24em;color:var(--gold)}
 .sd .sd-c h4{margin:18px 0 12px!important;font:400 clamp(26px,2.6vw,34px)/1.15 var(--serif)!important;color:var(--ink)!important;transition:color .8s}
 .sd .sd-c h4:before{content:"";display:block;width:26px;height:1px;margin-bottom:18px;background:var(--gold)}
 .sd .sd-l{margin:0!important;max-width:30em;font:400 17px/1.65 var(--sans)!important;color:var(--sub)!important;transition:color .8s}
 /* timeline */
-.sd-tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:0 clamp(12px,4vw,44px);padding:6px 0 26px}
-.sd-tl:before,.sd-tl:after{content:"";position:absolute;top:13px;left:10%;height:1px;background:var(--line);transition:background .8s}
-.sd-tl:before{right:10%}
-.sd-tl:after{width:0;background:var(--gold);transition:width 1.2s cubic-bezier(.45,.05,.25,1),background .8s}
-.sd[data-s="1"] .sd-tl:after{width:20%}.sd[data-s="2"] .sd-tl:after{width:40%}.sd[data-s="3"] .sd-tl:after{width:60%}.sd[data-s="4"] .sd-tl:after{width:80%}
+.sd-tl{position:relative;display:grid;grid-template-columns:repeat(8,1fr);margin:0 clamp(12px,4vw,44px);padding:6px 0 26px}
+.sd-tl:before,.sd-tl:after{content:"";position:absolute;top:13px;left:6.25%;height:1px;background:var(--line);transition:background .8s}
+.sd-tl:before{right:6.25%}
+.sd-tl:after{width:calc(87.5% * var(--tl,0));background:var(--gold);transition:background .8s}
+.sd:not(.scroll) .sd-tl:after{transition:width 1.2s cubic-bezier(.45,.05,.25,1),background .8s}
 .sd-st{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 2px;border:0;background:none;cursor:pointer;color:var(--sub);font:inherit;-webkit-tap-highlight-color:transparent}
 .sd-st i{position:relative;width:15px;height:15px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .4s,box-shadow .4s}
 .sd-st i:before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--line);transition:background .4s}
 .sd-st.past i:before{background:var(--gold)}
 .sd-st[aria-pressed="true"] i{background:var(--gold);box-shadow:0 0 0 6px rgba(191,154,85,.22)}
 .sd-st[aria-pressed="true"] i:before{background:#fff;inset:5px}
-.sd.play.tick .sd-st[aria-pressed="true"] i:after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--gold) var(--sdp,0turn),transparent 0);-webkit-mask:radial-gradient(circle,transparent 9.5px,#000 10px);mask:radial-gradient(circle,transparent 9.5px,#000 10px);animation:sdProg 5.2s linear forwards}
+.sd.play.tick .sd-st[aria-pressed="true"] i:after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--gold) var(--sdp,0turn),transparent 0);-webkit-mask:radial-gradient(circle,transparent 9.5px,#000 10px);mask:radial-gradient(circle,transparent 9.5px,#000 10px);animation:sdProg 5.4s linear forwards}
 @property --sdp{syntax:"<angle>";inherits:false;initial-value:0turn}
 @keyframes sdProg{to{--sdp:1turn}}
 .sd-st b{font:600 11px/1 var(--sans);letter-spacing:.06em;color:var(--sub);transition:color .4s;white-space:nowrap}
@@ -2670,9 +2673,105 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 }
 @media (max-width:480px){.sd-st span{display:none}.sd-st b{font-size:10px;letter-spacing:.02em}.sd .sd-l{font-size:15.5px!important}}
 @media (max-width:340px){.sd-phone{width:190px;height:390px}.sd-st b{font-size:9px}}
+/* scroll track */
+.sd-track{position:relative}
+.sd.scroll{position:sticky;top:var(--sdtop,90px)}
+.sd.scroll .sd-arm{transition:transform .25s linear}
+.sd-hint{position:absolute;left:50%;bottom:14px;display:none;align-items:center;gap:8px;margin:0!important;padding:7px 14px 7px 10px;border-radius:99px;transform:translateX(-50%);background:rgba(255,255,255,.82);box-shadow:0 8px 20px -12px rgba(16,33,63,.45),inset 0 0 0 1px rgba(191,154,85,.35);font:500 10px/1 var(--sans)!important;letter-spacing:.18em;text-transform:uppercase;color:#10213f!important;white-space:nowrap;transition:opacity .5s,transform .5s;z-index:3}
+.sd-hint i{position:relative;width:12px;height:18px;border-radius:7px;box-shadow:inset 0 0 0 1.4px #a07c3c}
+.sd-hint i:after{content:"";position:absolute;left:50%;top:4px;width:2px;height:4px;margin-left:-1px;border-radius:2px;background:#a07c3c;animation:sdWheel 1.6s ease-in-out infinite}
+@keyframes sdWheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+.sd.scroll .sd-hint{display:flex}
+.sd.scroll.moved .sd-hint{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+/* app chip */
+.sd-app{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 12px 6px 7px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(191,154,85,.32);transition:background .8s,box-shadow .8s}
+.sd-app img{width:18px;height:18px;object-fit:contain}
+.sd-app b{font:600 11.5px/1 var(--sans);color:#10213f;letter-spacing:.02em}
+.sd-app small{font:400 11px/1 var(--sans);color:#6a758c}
+.sd[data-s="3"] .sd-app,.sd[data-s="4"] .sd-app,.sd[data-s="5"] .sd-app,.sd[data-s="6"] .sd-app,.sd[data-s="7"] .sd-app{background:rgba(255,255,255,.94)}
+/* v4 jellyfin player */
+.sd-v.v4{inset:0;padding:52px 14px 16px;background:linear-gradient(180deg,#0b1220,#101a33);color:#fff}
+.jf-hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:196px;padding:14px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 70% 30%,#f2cd7c 0 9%,rgba(242,205,124,.25) 10%,transparent 26%),radial-gradient(120% 80% at 30% 100%,#5a3f8e,transparent 60%),linear-gradient(160deg,#1d2f5c,#0a1226)}
+.jf-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 15% 20%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 40% 12%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 85% 60%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 25% 50%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 60% 45%,#fff 50%,transparent 52%);opacity:.8}
+.jf-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(0deg,rgba(6,10,22,.85),transparent)}
+.jf-hero>*{position:relative;z-index:1}
+.jf-pl{position:absolute!important;left:50%;top:38%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0}
+.jf-pl:after{content:"";position:absolute;left:18px;top:14px;border-left:13px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.sd[data-s="4"] .jf-pl{animation:sdPlay 1.1s .2s ease forwards}
+@keyframes sdPlay{0%{opacity:0;transform:scale(.7)}35%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+.jf-tag{font:600 8px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#e2c480;margin-bottom:6px}
+.jf-ti{font:400 21px/1.05 var(--serif);color:#fff}
+.jf-me{margin-top:5px;font:400 9px/1 var(--sans);color:rgba(255,255,255,.65)}
+.jf-bar{display:block;height:3px;margin:18px 2px 6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.jf-bar i{display:block;height:100%;width:43%;border-radius:3px;background:linear-gradient(90deg,#a07c3c,#e2c480)}
+.sd[data-s="4"] .jf-bar i{animation:sdGrow 6s linear forwards}
+@keyframes sdGrow{from{width:43%}to{width:47%}}
+.jf-tm{display:flex;justify-content:space-between;padding:0 2px;font:400 8.5px/1 var(--sans);color:rgba(255,255,255,.55)}
+.jf-ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:14px;color:rgba(255,255,255,.85)}
+.jf-ctl svg{width:20px;height:20px}
+.jf-pp{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#0b1220}
+.jf-pp svg{width:18px;height:18px;stroke-width:2.4!important}
+.jf-src{display:flex;align-items:center;gap:7px;margin-top:auto;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.08);font:500 9.5px/1.2 var(--sans);color:rgba(255,255,255,.8)}
+.jf-src i{width:7px;height:7px;border-radius:50%;background:#7fd19a;box-shadow:0 0 0 3px rgba(127,209,154,.2);animation:sdTw 1.8s ease-in-out infinite}
+/* v5 kavita reader */
+.sd-v.v5{inset:0;padding:52px 18px 18px;background:#f5ecda;color:#5a4a33}
+.kv-hd,.kv-ft{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 8.5px/1 var(--sans);letter-spacing:.08em;color:#9a8662}
+.kv-hd small:first-child{font:italic 400 11px/1 var(--serif);letter-spacing:0}
+.kv-pg{position:relative;flex:1;display:flex;flex-direction:column;gap:7px;margin:16px 0 14px;padding-top:4px;overflow:hidden}
+.kv-pg b{font:400 30px/1 var(--serif);color:#7a6440;text-align:center;margin-bottom:8px}
+.kv-pg i{display:block;height:3px;border-radius:2px;background:rgba(90,74,51,.28)}
+.kv-pg i.s{width:62%}
+.kv-pg i.h{background:linear-gradient(90deg,rgba(226,196,128,.9),rgba(226,196,128,.9));height:8px;margin:-2.5px 0;border-radius:2px}
+.kv-pg i.flip{position:absolute;inset:0;height:auto;border-radius:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.75) 50%,rgba(90,74,51,.08) 56%,transparent 66%);background-size:300% 100%;background-position:120% 0;opacity:0}
+.sd[data-s="5"] .kv-pg i.flip{animation:sdFlip 1.4s 1.2s ease-in-out forwards}
+@keyframes sdFlip{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+.kv-pr{flex:1;height:2px;border-radius:2px;background:rgba(90,74,51,.18)}
+.kv-pr i{display:block;width:42%;height:100%;border-radius:2px;background:#a07c3c}
+/* v7 updates */
+.sd-v.v7{inset:0;padding:56px 14px 16px;background:radial-gradient(120% 70% at 30% 0%,#1d2f58,#0a1430 70%);color:#fff}
+.up-h{font:400 26px/1 var(--serif);color:#fff;margin:4px 2px 4px}
+.up-s{font:500 8.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#e2c480;margin:0 2px 14px}
+.up-r{display:flex;align-items:center;gap:9px;padding:9px 10px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.up-r img{width:20px;height:20px;object-fit:contain;flex:none}
+.up-r b{flex:1;font:600 10.5px/1.3 var(--sans);color:#fff}
+.up-r em{font:400 8.5px/1.3 var(--sans);font-style:normal;color:rgba(255,255,255,.55)}
+.up-r i{position:relative;flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.25)}
+.up-r i:after{content:"";position:absolute;left:5px;top:3px;width:4px;height:7px;border:solid #0a1430;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) scale(0)}
+.sd[data-s="7"] .up-r i{animation:sdTick .35s ease forwards}
+.sd[data-s="7"] .up-r i:after{animation:sdCk .3s ease forwards}
+.sd[data-s="7"] .up-r em{animation:sdDone .3s forwards}
+.sd[data-s="7"] .up-r:nth-of-type(1) i,.sd[data-s="7"] .up-r:nth-of-type(1) i:after,.sd[data-s="7"] .up-r:nth-of-type(1) em{animation-delay:.6s}
+.sd[data-s="7"] .up-r:nth-of-type(2) i,.sd[data-s="7"] .up-r:nth-of-type(2) i:after,.sd[data-s="7"] .up-r:nth-of-type(2) em{animation-delay:1.1s}
+.sd[data-s="7"] .up-r:nth-of-type(3) i,.sd[data-s="7"] .up-r:nth-of-type(3) i:after,.sd[data-s="7"] .up-r:nth-of-type(3) em{animation-delay:1.5s}
+.sd[data-s="7"] .up-r:nth-of-type(4) i,.sd[data-s="7"] .up-r:nth-of-type(4) i:after,.sd[data-s="7"] .up-r:nth-of-type(4) em{animation-delay:1.9s}
+@keyframes sdTick{to{background:#e2c480;box-shadow:none}}
+@keyframes sdCk{to{transform:rotate(45deg) scale(1)}}
+@keyframes sdDone{to{color:#e2c480}}
+.up-done{display:flex;align-items:center;gap:8px;margin-top:auto;padding:10px 12px;border-radius:13px;background:#fff;color:#10213f;font:600 10px/1.2 var(--sans);opacity:0}
+.up-done img{width:18px;height:18px}
+.sd[data-s="7"] .up-done{animation:sdUp .5s 2.4s cubic-bezier(.2,.8,.3,1) forwards}
+/* compact phone layout so the whole scene fits on screen while it scrolls */
+@media (max-width:760px){
+.sd-stage{gap:14px;padding:22px 16px 10px}
+.sd-phone{width:176px;height:358px;padding:7px;border-radius:32px}
+.sd-scr{border-radius:26px}.sd-notch{top:13px;width:52px;margin-left:-26px;height:15px}
+.sd-sb{height:38px;padding:3px 17px 0 19px;font-size:10px}
+.sd-v{inset:38px 0 0;padding:6px 12px 12px}.sd-v.v4,.sd-v.v5,.sd-v.v6,.sd-v.v7{padding-top:46px}
+.sv-h,.up-h{font-size:21px}.sv-s,.up-s{margin-bottom:10px}
+.jf-hero{height:150px}.lk-t{font-size:50px}
+.up-r{padding:7px 8px;margin-bottom:5px}
+.sd .sd-t{font-size:42px!important}
+.sd .sd-c h4{margin:10px 0 8px!important;font-size:23px!important}.sd .sd-c h4:before{display:none}
+.sd .sd-l{font-size:14.5px!important;line-height:1.55!important}
+.sd-app{margin-top:12px}
+.sd-tl{padding:4px 0 18px}
+.sd-st span{display:none}
+}
+@media (max-width:560px){.sd-st b{display:none}.sd-tl{padding-bottom:14px}.up-r em{display:none}}
 @media (prefers-reduced-motion:reduce){
 .sd *,.sd *:before,.sd *:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2821,12 +2920,13 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 
         <section class="st-sec">
           <header class="st-ch"><p class="st-k"><span>04</span>Living with it</p><h3>A day with sricloud</h3></header>
-          <p class="st-intro">Here is what that looks like on an ordinary day. Watch it play, or tap a moment.</p>
+          <p class="st-intro">Here is what that looks like on an ordinary day. Keep scrolling, and watch the hours go by.</p>
+          <div class="sd-track">
           <div class="sd" data-s="0">
-            <div class="sd-sky" aria-hidden="true"><i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><span class="sd-stars"></span><span class="sd-arm"><b class="sd-sun"></b><b class="sd-moon"></b></span></div>
+            <div class="sd-sky" aria-hidden="true"><i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i><i class="k6"></i><i class="k7"></i><span class="sd-stars"></span><span class="sd-arm"><b class="sd-sun"></b><b class="sd-moon"></b></span></div>
             <div class="sd-stage">
               <div class="sd-phone" aria-hidden="true"><div class="sd-scr">
-                <div class="sd-sb"><span class="sd-clk"><b>9:40</b><b>4:15</b><b>7:30</b><b>9:05</b><b></b></span><span class="sd-ic"><svg viewBox="0 0 18 10"><rect x="0" y="6" width="3" height="4" rx=".8"/><rect x="5" y="4" width="3" height="6" rx=".8"/><rect x="10" y="2" width="3" height="8" rx=".8"/><rect x="15" y="0" width="3" height="10" rx=".8"/></svg><svg viewBox="0 0 24 11"><rect x=".6" y=".6" width="20" height="9.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".5"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.4"/><rect x="21.8" y="3.6" width="1.6" height="3.8" rx=".8" opacity=".5"/></svg></span></div>
+                <div class="sd-sb"><span class="sd-clk">9:40</span><span class="sd-ic"><svg viewBox="0 0 18 10"><rect x="0" y="6" width="3" height="4" rx=".8"/><rect x="5" y="4" width="3" height="6" rx=".8"/><rect x="10" y="2" width="3" height="8" rx=".8"/><rect x="15" y="0" width="3" height="10" rx=".8"/></svg><svg viewBox="0 0 24 11"><rect x=".6" y=".6" width="20" height="9.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".5"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.4"/><rect x="21.8" y="3.6" width="1.6" height="3.8" rx=".8" opacity=".5"/></svg></span></div>
 
                 <div class="sd-v v0">
                   <span class="sv-h">Photos</span><span class="sv-s">Today &middot; At the lab</span>
@@ -2855,18 +2955,43 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
                 </div>
 
                 <div class="sd-v v4">
+                  <span class="jf-hero"><i class="jf-pl"></i><span class="jf-tag">Now playing</span><b class="jf-ti">Midnight Orbit</b><small class="jf-me">2024 &middot; Sci-fi &middot; 1h 52m</small></span>
+                  <span class="jf-bar"><i></i></span><span class="jf-tm"><small>48:12</small><small>1:52:00</small></span>
+                  <span class="jf-ctl"><svg viewBox="0 0 24 24"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg><i class="jf-pp"><svg viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></svg></i><svg viewBox="0 0 24 24"><path d="M13 7l5 5-5 5M6 7l5 5-5 5"/></svg></span>
+                  <span class="jf-src"><i></i>Streaming from sricloud &middot; 1080p</span>
+                </div>
+
+                <div class="sd-v v5">
+                  <span class="kv-hd"><small>The Quiet Machine</small><small>Ch. 3</small></span>
+                  <span class="kv-pg"><b>III</b><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="h"></i><i></i><i class="s"></i><i class="flip"></i></span>
+                  <span class="kv-ft"><small>Page 84</small><span class="kv-pr"><i></i></span><small>42%</small></span>
+                </div>
+
+                <div class="sd-v v6">
                   <span class="lk-moon"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>Sleep</span>
                   <span class="lk-t">2:00</span>
                   <span class="lk-n"><span class="lk-top"><i></i><b>sricloud</b><small>now</small></span><b class="lk-h">All services running</b><small class="lk-s">Nightly check passed. Nothing needs you.</small></span>
                 </div>
+
+                <div class="sd-v v7">
+                  <span class="up-h">Updates</span><span class="up-s">Checked at 4:00 AM</span>
+                  <span class="up-r"><img src="images/logos/immich.svg" alt=""><b>Immich</b><em>new version</em><i></i></span>
+                  <span class="up-r"><img src="images/logos/nextcloud.svg" alt=""><b>Nextcloud</b><em>new version</em><i></i></span>
+                  <span class="up-r"><img src="images/logos/jellyfin.svg" alt=""><b>Jellyfin</b><em>up to date</em><i></i></span>
+                  <span class="up-r"><img src="images/logos/kavita.svg" alt=""><b>Kavita</b><em>up to date</em><i></i></span>
+                  <span class="up-done"><img src="images/logos/watchtower.svg" alt="">Everything fresh by morning</span>
+                </div>
               </div><i class="sd-notch"></i></div>
 
               <div class="sd-cap">
-                <div class="sd-c"><p class="sd-t">9:40<em>AM</em></p><h4>Backed up before I am back</h4><p class="sd-l">Every photo I take at the lab is safe at home before I even reach my room.</p></div>
-                <div class="sd-c"><p class="sd-t">4:15<em>PM</em></p><h4>Picks up where I left off</h4><p class="sd-l">A file I edited on the laptop is already waiting on my phone.</p></div>
-                <div class="sd-c"><p class="sd-t">7:30<em>PM</em></p><h4>One tap from anywhere</h4><p class="sd-l">Out of the hostel, my whole library is still one tap away, over a private link only my devices can use.</p></div>
-                <div class="sd-c"><p class="sd-t">9:05<em>PM</em></p><h4>Finds any memory</h4><p class="sd-l">I type &ldquo;beach&rdquo; or a friend&rsquo;s name, and the Pi does the searching.</p></div>
-                <div class="sd-c"><p class="sd-t">2:00<em>AM</em></p><h4>Watches over itself</h4><p class="sd-l">While I sleep, it checks on itself. If anything goes wrong, my phone hears about it first.</p></div>
+                <div class="sd-c"><p class="sd-t">9:40<em>AM</em></p><h4>Backed up before I am back</h4><p class="sd-l">Every photo I take at the lab is safe at home before I even reach my room. My phone can let go of the originals.</p><span class="sd-app"><img src="images/logos/immich.svg" alt="" width="18" height="18"><b>Immich</b><small>photo backup</small></span></div>
+                <div class="sd-c"><p class="sd-t">4:15<em>PM</em></p><h4>Picks up where I left off</h4><p class="sd-l">A file I edited on the laptop is already waiting on my phone. Same folder, same version, everywhere.</p><span class="sd-app"><img src="images/logos/nextcloud.svg" alt="" width="18" height="18"><b>Nextcloud</b><small>files and sync</small></span></div>
+                <div class="sd-c"><p class="sd-t">7:30<em>PM</em></p><h4>One tap from anywhere</h4><p class="sd-l">Out of the hostel, my whole library is still one tap away, over a private link only my own devices can use.</p><span class="sd-app"><img src="images/logos/tailscale.svg" alt="" width="18" height="18"><b>Tailscale</b><small>private access</small></span></div>
+                <div class="sd-c"><p class="sd-t">9:05<em>PM</em></p><h4>Finds any memory</h4><p class="sd-l">I type &ldquo;beach&rdquo; or a friend&rsquo;s name, and the Pi searches years of photos in a second.</p><span class="sd-app"><img src="images/logos/immich.svg" alt="" width="18" height="18"><b>Immich</b><small>smart search</small></span></div>
+                <div class="sd-c"><p class="sd-t">10:30<em>PM</em></p><h4>Movie night, from my own shelf</h4><p class="sd-l">Films and shows stream straight from the box to my laptop or phone. No subscription, no ads.</p><span class="sd-app"><img src="images/logos/jellyfin.svg" alt="" width="18" height="18"><b>Jellyfin</b><small>streaming</small></span></div>
+                <div class="sd-c"><p class="sd-t">11:50<em>PM</em></p><h4>A few pages before sleep</h4><p class="sd-l">My books and comics live here too, and it remembers the exact page I stopped on.</p><span class="sd-app"><img src="images/logos/kavita.svg" alt="" width="18" height="18"><b>Kavita</b><small>reading</small></span></div>
+                <div class="sd-c"><p class="sd-t">2:00<em>AM</em></p><h4>Watches over itself</h4><p class="sd-l">While I sleep, it checks every app. If anything goes wrong, my phone hears about it first.</p><span class="sd-app"><img src="images/logos/uptime-kuma.svg" alt="" width="18" height="18"><b>Uptime Kuma</b><small>health checks</small></span></div>
+                <div class="sd-c"><p class="sd-t">4:00<em>AM</em></p><h4>Keeps itself up to date</h4><p class="sd-l">New versions are pulled in and restarted quietly. By the time I wake up, everything is fresh.</p><span class="sd-app"><img src="images/logos/watchtower.svg" alt="" width="18" height="18"><b>Watchtower</b><small>auto updates</small></span></div>
               </div>
             </div>
             <div class="sd-tl" aria-label="Moments of the day">
@@ -2874,8 +2999,13 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
               <button type="button" class="sd-st" data-i="1" aria-pressed="false"><i></i><b>4:15 PM</b><span>Sync</span></button>
               <button type="button" class="sd-st" data-i="2" aria-pressed="false"><i></i><b>7:30 PM</b><span>Away</span></button>
               <button type="button" class="sd-st" data-i="3" aria-pressed="false"><i></i><b>9:05 PM</b><span>Search</span></button>
-              <button type="button" class="sd-st" data-i="4" aria-pressed="false"><i></i><b>2:00 AM</b><span>Night watch</span></button>
+              <button type="button" class="sd-st" data-i="4" aria-pressed="false"><i></i><b>10:30 PM</b><span>Movie</span></button>
+              <button type="button" class="sd-st" data-i="5" aria-pressed="false"><i></i><b>11:50 PM</b><span>Reading</span></button>
+              <button type="button" class="sd-st" data-i="6" aria-pressed="false"><i></i><b>2:00 AM</b><span>Night watch</span></button>
+              <button type="button" class="sd-st" data-i="7" aria-pressed="false"><i></i><b>4:00 AM</b><span>Updates</span></button>
             </div>
+            <p class="sd-hint" aria-hidden="true"><i></i>Scroll through the day</p>
+          </div>
           </div>
           <p class="sd-rib"><span class="sd-rib-k">1st of every month</span><span class="sd-rib-a">&#8377;0</span><span class="sd-rib-t">No subscription to pay. Just a little electricity.</span></p>
         </section>
@@ -3554,23 +3684,42 @@ d.querySelectorAll('.hb-tg a[href^="#"]').forEach(l=>l.addEventListener('click',
 })();
 </script>
 <script>
-(function(){var el=document.querySelector('.sd');if(!el)return;
-var ang=[-13,13,30,166,192],cum=ang[0],cur=0,timer=null,vis=false,hold=false,DUR=5200,
-arm=el.querySelector('.sd-arm'),bt=el.querySelectorAll('.sd-st'),cp=el.querySelectorAll('.sd-c'),
+(function(){var el=document.querySelector('.sd');if(!el)return;var tr=el.parentNode;
+var N=8,ang=[-13,13,30,166,172,180,192,205],mins=[580,975,1170,1265,1350,1430,1560,1680],
+cur=-1,cum=ang[0],timer=null,vis=false,hold=false,DUR=5400,mode='',raf=0,
+arm=el.querySelector('.sd-arm'),clk=el.querySelector('.sd-clk'),bt=el.querySelectorAll('.sd-st'),cp=el.querySelectorAll('.sd-c'),
 rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function go(k){var t=ang[k];while(t<cum)t+=360;cum=t;cur=k;el.setAttribute('data-s',k);
-if(arm)arm.style.transform='rotate('+cum+'deg)';
+function fmt(m){m=Math.round(m)%1440;var h=Math.floor(m/60),mm=m%60;h=h%12||12;return h+':'+(mm<10?'0':'')+mm}
+function ease(x){return x<.3?0:x>.7?1:(function(t){return t*t*(3-2*t)})((x-.3)/.4)}
+function show(k){if(k===cur)return;cur=k;el.setAttribute('data-s',k);
 for(var j=0;j<bt.length;j++){bt[j].setAttribute('aria-pressed',j===k?'true':'false');bt[j].classList.toggle('past',j<k)}
-for(j=0;j<cp.length;j++){cp[j].setAttribute('aria-hidden',j===k?'false':'true')}
-sched()}
-function sched(){clearTimeout(timer);var run=vis&&!hold&&!rm;el.classList.toggle('play',run);
-if(run){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');timer=setTimeout(function(){go((cur+1)%5)},DUR)}}
-for(var j=0;j<bt.length;j++)bt[j].addEventListener('click',function(){go(+this.getAttribute('data-i'))});
+for(j=0;j<cp.length;j++)cp[j].setAttribute('aria-hidden',j===k?'false':'true')}
+function navH(){var n=document.querySelector('nav');return n?Math.max(0,n.getBoundingClientRect().bottom):0}
+function layout(){var h=el.offsetHeight,vh=window.innerHeight,nh=navH(),fits=vh>=h+nh+16;
+if(fits){mode='scroll';el.classList.add('scroll');clearTimeout(timer);el.classList.remove('play','tick');
+var top=Math.max(nh+10,Math.round((vh-h)/2+nh/2));el.style.setProperty('--sdtop',top+'px');tr.style.height=(h+Math.round(vh*0.62)*N)+'px';onScroll()}
+else{mode='auto';el.classList.remove('scroll');tr.style.height='';el.style.removeProperty('--sdtop');if(cur<0)show(0);sched()}}
+function onScroll(){if(mode!=='scroll')return;var r=tr.getBoundingClientRect(),top=parseFloat(el.style.getPropertyValue('--sdtop'))||0,
+tot=tr.offsetHeight-el.offsetHeight,p=Math.min(1,Math.max(0,(top-r.top)/tot));
+var k=Math.min(N-1,Math.floor(p*N));show(k);
+var f=Math.min(N-1,Math.max(0,p*N-.5)),i=Math.floor(f),fr=ease(f-i),j=Math.min(N-1,i+1);
+var a=ang[i]+(ang[j]-ang[i])*fr;if(arm)arm.style.transform='rotate('+a+'deg)';
+if(clk)clk.textContent=fmt(mins[i]+(mins[j]-mins[i])*fr);
+el.style.setProperty('--tl',(f/(N-1)).toFixed(4));el.classList.toggle('moved',p>0.015)}
+function go(k){var t=ang[k];while(t<cum)t+=360;cum=t;if(arm)arm.style.transform='rotate('+cum+'deg)';
+if(clk)clk.textContent=fmt(mins[k]);el.style.setProperty('--tl',(k/(N-1)).toFixed(4));cur=-1;show(k);sched()}
+function sched(){clearTimeout(timer);if(mode!=='auto')return;var run=vis&&!hold&&!rm;el.classList.toggle('play',run);
+if(run){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');timer=setTimeout(function(){go((cur+1)%N)},DUR)}}
+for(var j=0;j<bt.length;j++)bt[j].addEventListener('click',function(){var k=+this.getAttribute('data-i');
+if(mode==='scroll'){var top=parseFloat(el.style.getPropertyValue('--sdtop'))||0,tot=tr.offsetHeight-el.offsetHeight,
+y=window.scrollY+tr.getBoundingClientRect().top-top+tot*(k+.5)/N;window.scrollTo({top:y,behavior:rm?'auto':'smooth'})}else go(k)});
 var st=el.querySelector('.sd-stage');
 st.addEventListener('mouseenter',function(){hold=true;sched()});st.addEventListener('mouseleave',function(){hold=false;sched()});
 el.addEventListener('focusin',function(){hold=true;sched()});el.addEventListener('focusout',function(){hold=false;sched()});
-if('IntersectionObserver'in window){new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vis){vis=true;go(cur)}else if(!v){vis=false;sched()}},{threshold:.4}).observe(el)}
-go(0)})();
+if('IntersectionObserver'in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(mode==='auto'){if(vis)go(cur<0?0:cur);else sched()}},{threshold:.4}).observe(el)}
+window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;onScroll()})},{passive:true});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(layout,120)});
+show(0);layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout)})();
 </script>
 </body>
 
