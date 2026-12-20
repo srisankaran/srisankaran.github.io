@@ -1496,21 +1496,6 @@ canvas.bgm{opacity:.3}
 html{zoom:.9}
 .bgm{width:calc(100vw / .9)!important;height:calc(100vh / .9)!important}
 }
-
-/* ===== phone menu v2: compact rows, sub-sections fold behind a gold arrow ===== */
-.msheet{padding:8px!important;row-gap:2px}
-.msheet a:not(.sub){min-height:44px!important;font-size:19px!important;padding:0 14px!important}
-.mnrow{display:flex;align-items:center;gap:4px}
-.mnrow>a{flex:1;min-width:0}
-.mtog{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#a07c3c;cursor:pointer;transition:background .3s}
-.mtog:active{background:rgba(255,255,255,.75)}
-.mtog:focus-visible{outline:2px solid #bf9a55;outline-offset:1px}
-.mtog svg{width:15px;height:15px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.mtog[aria-expanded="true"] svg{transform:rotate(180deg)}
-.msheet .msub{max-height:0;overflow:hidden;opacity:0;margin-top:0!important;margin-bottom:0!important;transition:max-height .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease,margin .45s ease}
-.msheet .msub.open{max-height:240px;opacity:1;margin-bottom:6px!important}
-.msheet a.sub{min-height:38px!important;font-size:14.5px!important}
-@media (prefers-reduced-motion:reduce){.msheet .msub,.mtog svg{transition:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2106,20 +2091,6 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
 })();</script>
 
 <script>{const f=document.getElementById('cvfab'),ft=document.querySelector('footer');if(f&&ft)new IntersectionObserver(([e])=>f.classList.toggle('off',e.isIntersecting)).observe(ft)}</script>
-<script>
-/* phone menu: fold each page's sub-sections behind an arrow next to its name */
-(()=>{const s=document.getElementById('msheet');if(!s)return;
-const CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-s.querySelectorAll(':scope>.msub').forEach((sub,i)=>{const a=sub.previousElementSibling;if(!a||a.tagName!=='A')return;
- const row=document.createElement('div');row.className='mnrow';a.before(row);row.appendChild(a);
- const b=document.createElement('button');b.type='button';b.className='mtog';b.innerHTML=CH;
- const id='msub'+i;sub.id=id;b.setAttribute('aria-controls',id);b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Show sections of '+a.textContent.trim());
- row.appendChild(b);
- b.addEventListener('click',e=>{e.stopPropagation();const o=b.getAttribute('aria-expanded')!=='true';
-  s.querySelectorAll('.mtog[aria-expanded="true"]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=document.getElementById(x.getAttribute('aria-controls'));t&&t.classList.remove('open')}});
-  b.setAttribute('aria-expanded',o);sub.classList.toggle('open',o)});});
-})();
-</script>
 </body>
 
 </html>
