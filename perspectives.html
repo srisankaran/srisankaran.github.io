@@ -2829,6 +2829,12 @@ html.pv-js .pv-art:not(.is-open){display:none}
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 body>main.pvpage{flex:1 0 auto}
 body>footer{flex:none}
+
+/* ===== site scale: laptops and desktops render at 84% so 100% browser zoom feels right (phones and tablets unchanged) ===== */
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+html{zoom:.84}
+.bgm{width:calc(100vw / .84)!important;height:calc(100vh / .84)!important}
+}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
