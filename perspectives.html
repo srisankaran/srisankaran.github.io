@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T09:40:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T09:40:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T10:20:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T10:20:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -2676,7 +2676,10 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 /* scroll track */
 .sd-track{position:relative}
 .sd.scroll{position:sticky;top:var(--sdtop,90px)}
-.sd.scroll .sd-arm{transition:transform .25s linear}
+.sd.scroll .sd-arm{transition:none;will-change:transform}
+.sd-track,.st-sec:has(.sd-track){overflow-anchor:none}
+.sd.scroll{contain:paint}
+.sd.scroll .sd-tl:after{will-change:width}
 .sd-hint{position:absolute;left:50%;bottom:14px;display:none;align-items:center;gap:8px;margin:0!important;padding:7px 14px 7px 10px;border-radius:99px;transform:translateX(-50%);background:rgba(255,255,255,.82);box-shadow:0 8px 20px -12px rgba(16,33,63,.45),inset 0 0 0 1px rgba(191,154,85,.35);font:500 10px/1 var(--sans)!important;letter-spacing:.18em;text-transform:uppercase;color:#10213f!important;white-space:nowrap;transition:opacity .5s,transform .5s;z-index:3}
 .sd-hint i{position:relative;width:12px;height:18px;border-radius:7px;box-shadow:inset 0 0 0 1.4px #a07c3c}
 .sd-hint i:after{content:"";position:absolute;left:50%;top:4px;width:2px;height:4px;margin-left:-1px;border-radius:2px;background:#a07c3c;animation:sdWheel 1.6s ease-in-out infinite}
@@ -2768,6 +2771,18 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 .sd-st span{display:none}
 }
 @media (max-width:560px){.sd-st b{display:none}.sd-tl{padding-bottom:14px}.up-r em{display:none}}
+@media (max-width:760px){
+.sd-stage{gap:12px;padding:16px 16px 8px}
+.sd-phone{width:164px;height:334px;padding:6px;border-radius:30px}.sd-scr{border-radius:25px}
+.sd .sd-t{font-size:38px!important}.sd .sd-c h4{margin:8px 0 6px!important;font-size:21px!important}
+.sd .sd-l{font-size:14px!important;line-height:1.5!important}.sd-app{margin-top:10px}
+.jf-hero{height:136px}.lk-t{font-size:46px}.lk-n,.jf-pl{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lk-n{background:rgba(255,255,255,.16)}
+.sd-tl{padding:2px 0 14px}
+.fl{gap:7px;padding:8px;margin-bottom:6px}.fl-ic{width:20px;height:26px}.fl-ic:after{left:5px;right:5px;top:7px;height:10px}
+.fl-sy,.fl-sy svg{width:18px!important;height:18px!important}.fl-t b{font-size:10px}.fl-t small{font-size:8.5px}
+.sv-s,.up-s{font-size:7.5px;letter-spacing:.12em;white-space:nowrap}
+}
 @media (prefers-reduced-motion:reduce){
 .sd *,.sd *:before,.sd *:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
@@ -3724,8 +3739,11 @@ function ease(x){return x<.3?0:x>.7?1:(function(t){return t*t*(3-2*t)})((x-.3)/.
 function show(k){if(k===cur)return;cur=k;el.setAttribute('data-s',k);
 for(var j=0;j<bt.length;j++){bt[j].setAttribute('aria-pressed',j===k?'true':'false');bt[j].classList.toggle('past',j<k)}
 for(j=0;j<cp.length;j++)cp[j].setAttribute('aria-hidden',j===k?'false':'true')}
-function navH(){var n=document.querySelector('nav');return n?Math.max(0,n.getBoundingClientRect().bottom):0}
-function layout(){var h=el.offsetHeight,vh=window.innerHeight,nh=navH(),fits=vh>=h+nh+16;
+var VH=0,NH=0,LW=0;
+function measure(){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:1px;height:100vh;visibility:hidden;pointer-events:none';
+if(window.CSS&&CSS.supports&&CSS.supports('height','100svh'))d.style.height='100svh';document.body.appendChild(d);VH=d.offsetHeight||window.innerHeight;document.body.removeChild(d);
+var n=document.querySelector('nav');NH=0;if(n){var cs=getComputedStyle(n),t=parseFloat(cs.top)||0;NH=(cs.position==='sticky'||cs.position==='fixed')?t+n.offsetHeight:0}LW=window.innerWidth}
+function layout(){measure();var h=el.offsetHeight,vh=VH,nh=NH,fits=vh>=h+nh+16;
 if(fits){mode='scroll';el.classList.add('scroll');clearTimeout(timer);el.classList.remove('play','tick');
 var top=Math.max(nh+10,Math.round((vh-h)/2+nh/2));el.style.setProperty('--sdtop',top+'px');tr.style.height=(h+Math.round(vh*0.62)*N)+'px';onScroll()}
 else{mode='auto';el.classList.remove('scroll');tr.style.height='';el.style.removeProperty('--sdtop');if(cur<0)show(0);sched()}}
@@ -3744,11 +3762,11 @@ for(var j=0;j<bt.length;j++)bt[j].addEventListener('click',function(){var k=+thi
 if(mode==='scroll'){var top=parseFloat(el.style.getPropertyValue('--sdtop'))||0,tot=tr.offsetHeight-el.offsetHeight,
 y=window.scrollY+tr.getBoundingClientRect().top-top+tot*(k+.5)/N;window.scrollTo({top:y,behavior:rm?'auto':'smooth'})}else go(k)});
 var st=el.querySelector('.sd-stage');
-st.addEventListener('mouseenter',function(){hold=true;sched()});st.addEventListener('mouseleave',function(){hold=false;sched()});
+if(window.matchMedia&&matchMedia('(hover:hover)').matches){st.addEventListener('mouseenter',function(){hold=true;sched()});st.addEventListener('mouseleave',function(){hold=false;sched()})}
 el.addEventListener('focusin',function(){hold=true;sched()});el.addEventListener('focusout',function(){hold=false;sched()});
 if('IntersectionObserver'in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(mode==='auto'){if(vis)go(cur<0?0:cur);else sched()}},{threshold:.4}).observe(el)}
 window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;onScroll()})},{passive:true});
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(layout,120)});
+var rt;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-LW)<2)return;clearTimeout(rt);rt=setTimeout(layout,150)});window.addEventListener('orientationchange',function(){clearTimeout(rt);rt=setTimeout(layout,300)});
 show(0);layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout)})();
 </script>
 </body>
