@@ -2823,7 +2823,7 @@ html.pv-js .pv-art:not(.is-open){display:none}
 @keyframes pvOpen{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .pvc.is-current{box-shadow:inset 0 0 0 1px #bf9a55,0 26px 50px -34px rgba(16,33,63,.45)}
 @media (prefers-reduced-motion:reduce){.pv-art.is-opening{animation:none}}
-.pv-art.is-closing{animation:pvClose .65s cubic-bezier(.45,0,.2,1) both}@keyframes pvClose{to{opacity:0;transform:translateY(20px)}}
+.pv-art.is-closing{animation:pvOpen 1s cubic-bezier(.22,.8,.24,1) reverse both}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -3787,7 +3787,7 @@ const open=(anim,target)=>{if(!art.classList.contains('is-open')){art.classList.
   const t=target||art;requestAnimationFrame(()=>requestAnimationFrame(()=>t.scrollIntoView({behavior:anim&&!RM?'smooth':'auto',block:'start'})))};
 const close=()=>{if(art.classList.contains('is-closing'))return;card&&card.classList.remove('is-current');history.replaceState(null,'',location.pathname+location.search);
   const done=()=>{art.classList.remove('is-open','is-closing');dispatchEvent(new Event('resize'))};
-  if(RM){done();return}art.classList.add('is-closing');setTimeout(done,650)};
+  if(RM){done();return}art.classList.add('is-closing');const l=document.querySelector('.pv-list');l&&l.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(done,1000)};
 card&&card.addEventListener('click',e=>{e.preventDefault();if(art.classList.contains('is-open'))close();else{open(true);history.replaceState(null,'','#raspberry-pi-nas')}});
 const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const t=document.getElementById(h);if(t&&(t===art||art.contains(t)))open(false,t)};
 fromHash();addEventListener('hashchange',fromHash);
