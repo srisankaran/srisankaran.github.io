@@ -1478,6 +1478,9 @@ a.nf-home:focus-visible{box-shadow:inset 0 0 0 1px rgba(236,213,154,.95),0 0 0 3
 html{zoom:.9}
 .bgm{width:calc(100vw / .9)!important;height:calc(100vh / .9)!important}
 }
+
+/* performance: looping animations rest while they are off screen (never visible as paused) */
+.anim-off,.anim-off::before,.anim-off::after{animation-play-state:paused!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1781,7 +1784,7 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
    const worker=async()=>{while(i<queue.length){const j=queue[i++];await loadImg(j);await new Promise(r=>setTimeout(r,60))}};
    await Promise.all([worker(),worker()]);
  };
- const start=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(go,{timeout:3000}):go()),1200);
+ const start=()=>{try{if(sessionStorage.getItem('ss-warm'))return;sessionStorage.setItem('ss-warm','1')}catch(e){}setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(go,{timeout:3000}):go()),1200)};
  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 })();
 </script>
@@ -1885,6 +1888,18 @@ const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};
 ['pointerenter','pointerleave','focus','blur'].forEach(ev=>b.addEventListener(ev,kick));
 addEventListener('resize',size);size();
 })();</script>
+<script>
+/* performance: pause looping animations while they are out of view */
+(()=>{if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('anim-off',!e.isIntersecting)},{rootMargin:'250px 0px'});
+const loops=cs=>cs.animationName&&cs.animationName!=='none'&&/infinite/.test(cs.animationIterationCount);
+const scan=()=>{for(const el of document.body.getElementsByTagName('*')){if(el.__ao||el.tagName==='SCRIPT')continue;
+  if(loops(getComputedStyle(el))||loops(getComputedStyle(el,'::before'))||loops(getComputedStyle(el,'::after'))){el.__ao=1;io.observe(el)}}};
+const later=f=>('requestIdleCallback' in window)?requestIdleCallback(f,{timeout:2500}):setTimeout(f,600);
+if(document.readyState==='complete')later(scan);else addEventListener('load',()=>later(scan),{once:true});
+setTimeout(()=>later(scan),4000);
+})();
+</script>
 </body>
 
 </html>

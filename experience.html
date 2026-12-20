@@ -1999,6 +1999,9 @@ section.contact a.cgo,section.contact a.cgo>span,section.contact a.cgo .lq-top s
 html{zoom:.9}
 .bgm{width:calc(100vw / .9)!important;height:calc(100vh / .9)!important}
 }
+
+/* performance: looping animations rest while they are off screen (never visible as paused) */
+.anim-off,.anim-off::before,.anim-off::after{animation-play-state:paused!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2556,11 +2559,14 @@ function frame(now){raf=0;const t=(now-t0)/1000;
   P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
   gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);if(INK.on&&t>INK.end){INK.on=0;GL=INK.to}gl.uniform4fv(U.K,INK.d);gl.uniform3f(U.KS,INK.on,1-INK.to,INK.to);gl.uniform1f(U.G,GL);
   gl.drawArrays(gl.TRIANGLES,0,3);
-  if(on&&!RM)raf=requestAnimationFrame(frame)}
-const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;P.tx=e.clientX;P.ty=e.clientY;if(P.a<.02){P.x=P.tx;P.y=P.ty}P.ta=1;kick()},{passive:true});
+  if(on&&!RM){const act=(now-LM)<1500||Math.abs(P.a-P.ta)>.01||INK.on||t<LR;if(act&&!SCR)raf=requestAnimationFrame(frame);else{raf=-1;TM=setTimeout(()=>{raf=requestAnimationFrame(frame)},SCR?200:17)}}}
+/* performance: full frame rate only while something moves (pointer swirl, ripple, gold ink); otherwise ~30 fps, and almost none while the page is being scrolled */
+let LM=-1e9,LR=0,SCR=0,TM=0,SC=0;
+const kick=()=>{if(!on)return;if(raf===-1){clearTimeout(TM);raf=0}if(!raf)raf=requestAnimationFrame(frame)};
+addEventListener('scroll',()=>{SCR=1;clearTimeout(SC);SC=setTimeout(()=>{SCR=0;kick()},180)},{passive:true});
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;LM=performance.now();P.tx=e.clientX;P.ty=e.clientY;if(P.a<.02){P.x=P.tx;P.y=P.ty}P.ta=1;kick()},{passive:true});
 document.addEventListener('pointerleave',()=>{P.ta=0;kick()});document.documentElement.addEventListener('mouseleave',()=>{P.ta=0;kick()});
-function ripple(x,y,d){rip[ri*3]=x*S;rip[ri*3+1]=(H-y)*S;rip[ri*3+2]=(performance.now()-t0)/1000+(d||0);ri=(ri+1)%5;kick()}
+function ripple(x,y,d){LR=(performance.now()-t0)/1000+(d||0)+3.6;rip[ri*3]=x*S;rip[ri*3+1]=(H-y)*S;rip[ri*3+2]=(performance.now()-t0)/1000+(d||0);ri=(ri+1)%5;kick()}
 hero.addEventListener('pointerdown',e=>{if(RM)return;ripple(e.clientX,e.clientY)},{passive:true});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth-lw)>1||Math.abs(innerHeight-lh)>120){size();kick()}},180)});
 
@@ -2599,7 +2605,7 @@ size();kick();
    const worker=async()=>{while(i<queue.length){const j=queue[i++];await loadImg(j);await new Promise(r=>setTimeout(r,60))}};
    await Promise.all([worker(),worker()]);
  };
- const start=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(go,{timeout:3000}):go()),1200);
+ const start=()=>{try{if(sessionStorage.getItem('ss-warm'))return;sessionStorage.setItem('ss-warm','1')}catch(e){}setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(go,{timeout:3000}):go()),1200)};
  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
 })();
 </script>
@@ -2744,6 +2750,18 @@ const kick=()=>{if(!raf){last=0;size();raf=requestAnimationFrame(f)}};
 ['pointerenter','pointerleave','focus','blur'].forEach(ev=>b.addEventListener(ev,kick));
 addEventListener('resize',size);size();
 })();</script>
+<script>
+/* performance: pause looping animations while they are out of view */
+(()=>{if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('anim-off',!e.isIntersecting)},{rootMargin:'250px 0px'});
+const loops=cs=>cs.animationName&&cs.animationName!=='none'&&/infinite/.test(cs.animationIterationCount);
+const scan=()=>{for(const el of document.body.getElementsByTagName('*')){if(el.__ao||el.tagName==='SCRIPT')continue;
+  if(loops(getComputedStyle(el))||loops(getComputedStyle(el,'::before'))||loops(getComputedStyle(el,'::after'))){el.__ao=1;io.observe(el)}}};
+const later=f=>('requestIdleCallback' in window)?requestIdleCallback(f,{timeout:2500}):setTimeout(f,600);
+if(document.readyState==='complete')later(scan);else addEventListener('load',()=>later(scan),{once:true});
+setTimeout(()=>later(scan),4000);
+})();
+</script>
 </body>
 
 </html>
