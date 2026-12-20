@@ -2864,6 +2864,10 @@ html{zoom:.95}
 .st .pv-more .lm-btn svg{color:#e2c480!important;transition:color .5s .12s}
 .st .pv-more>summary:hover .lm-btn,.st .pv-more>summary:focus-visible .lm-btn{color:#10213f!important}
 .st .pv-more>summary:hover .lm-btn svg,.st .pv-more>summary:focus-visible .lm-btn svg{color:#10213f!important}
+
+.st-bar .sb-fill{transition:width .6s cubic-bezier(.25,.8,.3,1),background .45s ease}
+
+.st-bar .sb-fill{animation:none!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -3751,7 +3755,7 @@ const crack=()=>{const L='polygon(0 0,58% 0,55% 32%,61% 58%,56% 100%,0 100%)',R=
   for(let i=0;i<7;i++){const d=document.createElement('i');d.className='sb-shard';d.style.left=x+'px';stage.appendChild(d);extra.push(d);
     const a=(i/7)*Math.PI*2+.3,r=18+Math.random()*26;
     d.animate([{transform:'none',opacity:1},{transform:'translate('+(Math.cos(a)*r)+'px,'+(Math.sin(a)*r+22)+'px) rotate('+(120+i*40)+'deg)',opacity:0}],{duration:900+i*60,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})}};
-const breakIt=()=>{broken=true;fig.classList.add('is-full');say('Storage full')};
+const breakIt=()=>{broken=true;clearTimeout(tm);say('Almost full');tm=setTimeout(()=>{fig.classList.add('is-full');say('Storage full')},700)};
 const update=()=>{const r=fig.getBoundingClientRect(),vh=innerHeight;
   const p=Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.5)));
   fill.style.width=(18+82*p).toFixed(2)+'%';
