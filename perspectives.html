@@ -1420,7 +1420,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T08:30:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T08:30:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/perspectives.html#webpage","url":"https://srisankaran.com/perspectives.html","name":"Personal Perspectives | Sri Sankaran, IIT Bombay","description":"Personal perspectives by Sri Sankaran on technology as he actually uses it, starting with why a Raspberry Pi makes a better home NAS than an image-recognition demo.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-20T08:45:00+05:30","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","headline":"The Raspberry Pi I actually use","description":"Why a Raspberry Pi 5 running Immich and Nextcloud as a home NAS is more useful than another image-recognition demo, and a way out of paying cloud storage subscriptions.","url":"https://srisankaran.com/perspectives.html#raspberry-pi-nas","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-20T08:45:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"isPartOf":{"@id":"https://srisankaran.com/perspectives.html#webpage"},"image":"https://srisankaran.com/images/share-card-3.jpg","keywords":["Raspberry Pi","NAS","self-hosting","Immich","Nextcloud","Tailscale"]}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -2502,6 +2502,177 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 
 /* build panel opens and closes with the same smooth motion (driven by script) */
 .pv-more::details-content{transition:none!important}
+/* ===== A day with sricloud: one animated scene ===== */
+.sd{--ink:#10213f;--sub:#4a5974;--gold:#a07c3c;--line:rgba(16,33,63,.14);--R:540px;--py:600px;position:relative;margin:8px 0 0;border-radius:26px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#fdf6e6,#f6e5c2);box-shadow:inset 0 0 0 1px rgba(191,154,85,.28),0 40px 70px -44px rgba(16,33,63,.45)}
+.sd[data-s="3"],.sd[data-s="4"]{--ink:#fff;--sub:rgba(255,255,255,.74);--gold:#e2c480;--line:rgba(255,255,255,.2)}
+.sd-sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sd-sky>i{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.sd-sky .k0{background:radial-gradient(90% 70% at 18% 75%,rgba(244,206,128,.45),transparent 60%),linear-gradient(180deg,#fdf7ea,#f5e3bd)}
+.sd-sky .k1{background:radial-gradient(80% 60% at 70% 10%,rgba(255,255,255,.9),transparent 60%),linear-gradient(180deg,#f3f7fc,#e4ecf6)}
+.sd-sky .k2{background:radial-gradient(90% 70% at 85% 80%,rgba(238,170,96,.5),transparent 60%),linear-gradient(180deg,#fbeedd,#f2cf9d)}
+.sd-sky .k3{background:radial-gradient(90% 70% at 20% 90%,rgba(80,110,170,.45),transparent 60%),linear-gradient(180deg,#1e3260,#10213f)}
+.sd-sky .k4{background:radial-gradient(80% 60% at 60% 0%,rgba(42,65,112,.8),transparent 65%),linear-gradient(180deg,#0f1d3a,#081127)}
+.sd[data-s="0"] .k0,.sd[data-s="1"] .k1,.sd[data-s="2"] .k2,.sd[data-s="3"] .k3,.sd[data-s="4"] .k4{opacity:1}
+.sd-stars{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;background-image:radial-gradient(1.4px 1.4px at 8% 14%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 22% 30%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 37% 9%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 48% 24%,#fff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 61% 12%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 74% 28%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 86% 8%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 93% 34%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 55% 42%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 14% 48%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 80% 52%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 31% 60%,#fff 50%,transparent 52%)}
+.sd[data-s="3"] .sd-stars{opacity:.55}.sd[data-s="4"] .sd-stars{opacity:1;animation:sdTw 4s ease-in-out infinite}
+@keyframes sdTw{50%{opacity:.6}}
+.sd-arm{position:absolute;left:var(--px,62%);top:var(--py);width:0;height:0;transform:rotate(-13deg);transition:transform 1.6s cubic-bezier(.45,.05,.25,1)}
+.sd-sun,.sd-moon{position:absolute;left:-26px;top:calc(-1 * var(--R) - 26px);width:52px;height:52px;border-radius:50%}
+.sd-sun{background:radial-gradient(circle at 40% 38%,#fff4d2,#f2cd7c 55%,#dfa94e);box-shadow:0 0 0 10px rgba(242,205,124,.18),0 0 60px 20px rgba(242,205,124,.35)}
+.sd-moon{top:calc(var(--R) - 22px);left:-22px;width:44px;height:44px;box-shadow:inset 12px -7px 0 0 #f3e9cc,0 0 40px 6px rgba(243,233,204,.18)}
+.sd-stage{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,60px);padding:clamp(30px,4vw,46px) clamp(24px,5vw,56px) 26px}
+/* phone */
+.sd-phone{position:relative;width:224px;height:458px;padding:9px;border-radius:40px;background:linear-gradient(150deg,#26396a,#0d1a34);box-shadow:inset 0 0 0 1px rgba(226,196,128,.4),inset 0 0 0 3px rgba(255,255,255,.04),0 46px 70px -30px rgba(8,17,39,.6)}
+.sd-notch{position:absolute;top:17px;left:50%;width:62px;height:18px;margin-left:-31px;border-radius:99px;background:#0a1530;z-index:6}
+.sd-scr{position:relative;height:100%;border-radius:31px;overflow:hidden;background:#fbfaf7}
+.sd-scr svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sd-sb{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:44px;padding:4px 22px 0 24px;font:600 11.5px/1 var(--sans);color:#10213f;transition:color .6s}
+.sd[data-s="4"] .sd-sb{color:#fff}
+.sd-clk{display:grid}.sd-clk b{grid-area:1/1;opacity:0;transition:opacity .4s;font-weight:600}
+.sd[data-s="0"] .sd-clk b:nth-child(1),.sd[data-s="1"] .sd-clk b:nth-child(2),.sd[data-s="2"] .sd-clk b:nth-child(3),.sd[data-s="3"] .sd-clk b:nth-child(4){opacity:1}
+.sd-ic{display:flex;gap:5px;align-items:center}.sd-ic svg{height:9px;width:auto;fill:currentColor;stroke:none}.sd-ic svg+svg{height:10px}
+.sd-ic svg rect[fill="none"]{stroke:currentColor}
+.sd-v{position:absolute;inset:44px 0 0;display:flex;flex-direction:column;padding:8px 16px 16px;opacity:0;transform:translateY(8px) scale(.985);transition:opacity .55s ease,transform .55s ease;color:#10213f}
+.sd[data-s="0"] .v0,.sd[data-s="1"] .v1,.sd[data-s="2"] .v2,.sd[data-s="3"] .v3,.sd[data-s="4"] .v4{opacity:1;transform:none}
+.sv-h{font:400 26px/1 var(--serif);color:#10213f;margin:6px 0 4px}
+.sv-s{font:500 8.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8a94a8;margin:0 0 14px}
+/* v0 photos */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pg i{aspect-ratio:1;border-radius:6px;background:linear-gradient(160deg,#e9c88a,#b98b4c)}
+.pg i:nth-child(2){background:linear-gradient(170deg,#9fbfe0,#3f5f93)}.pg i:nth-child(3){background:linear-gradient(160deg,#f3dcc0,#d39a74)}
+.pg i:nth-child(4){background:linear-gradient(160deg,#2a4170,#10213f)}.pg i:nth-child(5){background:linear-gradient(170deg,#cfe0c8,#6f9a7a)}.pg i:nth-child(6){background:linear-gradient(160deg,#f6e7c8,#e2c480)}
+.pg i:nth-child(7){background:linear-gradient(170deg,#d6dbe6,#8a94a8)}.pg i:nth-child(8){background:linear-gradient(160deg,#f1c9a0,#a8664a)}
+.pg i.pg-up{position:relative;background:linear-gradient(160deg,#bcd3ea,#5f7fb0)}
+.pg-up svg{position:absolute;inset:0;margin:auto;width:30px;height:30px;stroke-width:2.2!important}
+.pg-up:before{content:"";position:absolute;inset:0;border-radius:6px;background:rgba(255,255,255,.45)}
+.pg-up .r0{stroke:rgba(255,255,255,.7)}.pg-up .r1{stroke:#a07c3c;stroke-dasharray:63;stroke-dashoffset:63;transform:rotate(-90deg);transform-origin:center}
+.pg-up .ck{stroke:#10213f;stroke-dasharray:14;stroke-dashoffset:14}
+.sd[data-s="0"] .pg-up .r1{animation:sdRing 1.5s .4s ease-in-out forwards}
+.sd[data-s="0"] .pg-up .ck{animation:sdDraw .35s 1.9s ease forwards}
+.sd[data-s="0"] .pg-up:before{animation:sdClear .4s 1.9s forwards}
+@keyframes sdRing{to{stroke-dashoffset:0}}@keyframes sdDraw{to{stroke-dashoffset:0}}@keyframes sdClear{to{background:rgba(255,255,255,.75)}}
+.sv-toast{position:absolute;left:12px;right:12px;bottom:16px;display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:14px;background:#10213f;color:#fff;font:500 11px/1.2 var(--sans);opacity:0;box-shadow:0 14px 24px -12px rgba(16,33,63,.6)}
+.sv-toast svg{width:16px;height:16px;flex:none;color:#e2c480;stroke-width:2!important}
+.sd[data-s="0"] .sv-toast{animation:sdUp .5s 2.2s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes sdUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* v1 files */
+.fl{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px #e8ecf2}
+.fl-ic{flex:none;width:26px;height:32px;border-radius:5px;background:linear-gradient(160deg,#3f5f93,#13234a);position:relative}
+.fl-ic:after{content:"";position:absolute;left:6px;right:6px;top:9px;height:12px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.7) 0 1.5px,transparent 1.5px 4px)}
+.fl-ic.b{background:linear-gradient(160deg,#d98d6e,#a8553a)}.fl-ic.c{background:linear-gradient(160deg,#7fae8b,#3e7350)}
+.fl-t{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.fl-t b{font:600 11px/1.4 var(--sans);color:#10213f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-t small{font:400 9.5px/1.4 var(--sans);color:#8a94a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl:not(.fl-hot){opacity:.55}
+.fl-hot{box-shadow:inset 0 0 0 1.5px #e2c480,0 12px 22px -16px rgba(160,124,60,.6);background:#fffaf0}
+.fl-sy{flex:none;width:24px;height:24px;color:#a07c3c;position:relative}.fl-sy svg{position:absolute;inset:0;width:24px;height:24px;stroke-width:2!important}
+.fl-sy .ck{stroke-dasharray:20;stroke-dashoffset:20}
+.sd[data-s="1"] .fl-hot{animation:sdDrop .6s .2s cubic-bezier(.2,.8,.3,1) both}
+.sd[data-s="1"] .fl-sy .sp{animation:sdSpin .8s linear 2,sdOut .2s 1.6s forwards;transform-origin:center}
+.sd[data-s="1"] .fl-sy .ck{animation:sdDraw .35s 1.75s ease forwards}
+@keyframes sdDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes sdSpin{to{transform:rotate(360deg)}}@keyframes sdOut{to{opacity:0}}
+.fl-strip{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;background:#f3f5f9;color:#4a5974}
+.fl-strip svg{width:20px;height:20px;flex:none}
+.fl-strip i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#bf9a55 0 4px,transparent 4px 8px);background-size:16px 2px}
+.sd[data-s="1"] .fl-strip i{animation:sdMarch .6s linear infinite}
+@keyframes sdMarch{to{background-position:16px 0}}
+/* v2 away */
+.sd-v.v2{inset:0;padding:0}
+.aw-map{position:absolute;inset:0;background-color:#edf1f7;background-image:linear-gradient(115deg,transparent 46%,rgba(255,255,255,.95) 46% 50%,transparent 50%),linear-gradient(20deg,transparent 62%,rgba(255,255,255,.9) 62% 65%,transparent 65%),repeating-linear-gradient(0deg,rgba(16,33,63,.05) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(16,33,63,.05) 0 1px,transparent 1px 22px)}
+.aw-map svg{position:absolute;inset:0;width:100%;height:100%}
+.aw-map path{stroke:#bf9a55;stroke-width:2.2;stroke-dasharray:5 6;vector-effect:non-scaling-stroke}
+.sd[data-s="2"] .aw-map path{animation:sdDash 1s linear infinite}
+@keyframes sdDash{to{stroke-dashoffset:-22}}
+.aw-me,.aw-home{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-50%)}
+.aw-me{left:26%;top:22%}.aw-home{left:72%;top:60%}
+.aw-me i{width:16px;height:16px;border-radius:50%;background:#10213f;box-shadow:0 0 0 4px #fff,0 0 0 4px #fff,0 6px 14px rgba(16,33,63,.3)}
+.sd[data-s="2"] .aw-me i{animation:sdPing 2s ease-out infinite}
+@keyframes sdPing{0%{box-shadow:0 0 0 4px #fff,0 0 0 4px rgba(16,33,63,.35)}100%{box-shadow:0 0 0 4px #fff,0 0 0 22px rgba(16,33,63,0)}}
+.aw-home i{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(150deg,#e2c480,#a07c3c);color:#fff;box-shadow:0 10px 20px -8px rgba(160,124,60,.7)}
+.aw-home i svg{width:20px;height:20px;stroke-width:1.8!important}
+.aw-me small,.aw-home small{padding:3px 8px;border-radius:99px;background:#fff;font:600 8.5px/1.2 var(--sans);letter-spacing:.06em;color:#10213f;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(16,33,63,.25)}
+.aw-card{position:absolute;left:12px;right:12px;bottom:16px;display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 16px 28px -16px rgba(16,33,63,.5),inset 0 0 0 1px #e8ecf2;opacity:0}
+.aw-card>i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#10213f;color:#e2c480}.aw-card>i svg{width:17px;height:17px}
+.aw-card>span{display:flex;flex-direction:column;gap:3px}.aw-card b{font:600 11.5px/1.2 var(--sans);color:#10213f}.aw-card small{font:400 9.5px/1.25 var(--sans);color:#6a758c}
+.sd[data-s="2"] .aw-card{animation:sdUp .5s 1s cubic-bezier(.2,.8,.3,1) forwards}
+/* v3 search */
+.se-box{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px #e1e6ee,0 8px 16px -12px rgba(16,33,63,.35);font:500 12px/1 var(--sans);color:#10213f}
+.se-box svg{width:15px;height:15px;color:#8a94a8;flex:none}
+.se-q{display:inline-block;overflow:hidden;white-space:nowrap;width:0}
+.se-car{width:1.5px;height:14px;background:#a07c3c;animation:sdBlink 1s steps(1) infinite}
+@keyframes sdBlink{50%{opacity:0}}
+.sd[data-s="3"] .se-q{animation:sdType .9s .3s steps(5) forwards}
+@keyframes sdType{to{width:34px}}
+.se-res{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+.se-res i{aspect-ratio:1;border-radius:10px;background:linear-gradient(180deg,#c9def0 0 40%,#7fb0d6 40% 58%,#f0d9a8 58%);opacity:0}
+.se-res i:nth-child(2){background:linear-gradient(180deg,#f6d9b5 0 34%,#e9a77a 34% 52%,#5b86b3 52% 70%,#efd5a0 70%)}
+.se-res i:nth-child(3){background:linear-gradient(180deg,#9cc1e4 0 50%,#4a79ad 50% 64%,#ead3a0 64%)}
+.se-res i:nth-child(4){background:linear-gradient(180deg,#e3ecf5 0 45%,#a8c8e2 45% 60%,#f3e1b8 60%)}
+.sd[data-s="3"] .se-res i{animation:sdPop .45s cubic-bezier(.2,.8,.3,1.2) forwards}
+.sd[data-s="3"] .se-res i:nth-child(1){animation-delay:1.35s}.sd[data-s="3"] .se-res i:nth-child(2){animation-delay:1.5s}.sd[data-s="3"] .se-res i:nth-child(3){animation-delay:1.65s}.sd[data-s="3"] .se-res i:nth-child(4){animation-delay:1.8s}
+@keyframes sdPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.se-n{margin-top:12px;font:500 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#a07c3c;opacity:0}
+.sd[data-s="3"] .se-n{animation:sdUp .4s 2.1s forwards}
+/* v4 lock screen */
+.sd-v.v4{inset:0;align-items:center;padding:64px 12px 16px;background:radial-gradient(120% 70% at 70% 0%,#2c4475,#0b1630 70%);color:#fff}
+.lk-moon{display:flex;align-items:center;gap:5px;font:500 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e2c480}.lk-moon svg{width:12px;height:12px}
+.lk-t{margin-top:8px;font:300 62px/1 var(--serif);letter-spacing:.01em;color:#fff}
+.lk-n{align-self:stretch;margin-top:22px;display:flex;flex-direction:column;gap:4px;padding:11px 12px 12px;border-radius:16px;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0}
+.lk-top{display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.lk-top i{width:16px;height:16px;border-radius:5px;background:linear-gradient(150deg,#e2c480,#a07c3c)}
+.lk-top b{flex:1;font:600 8.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.lk-top small{font:400 9px/1 var(--sans);color:rgba(255,255,255,.55)}
+.lk-h{font:600 12px/1.25 var(--sans);color:#fff}.lk-s{font:400 10px/1.35 var(--sans);color:rgba(255,255,255,.72)}
+.sd[data-s="4"] .lk-n{animation:sdDown .6s .7s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes sdDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+/* captions */
+.sd-cap{display:grid}
+.sd-c{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.sd[data-s="0"] .sd-c:nth-child(1),.sd[data-s="1"] .sd-c:nth-child(2),.sd[data-s="2"] .sd-c:nth-child(3),.sd[data-s="3"] .sd-c:nth-child(4),.sd[data-s="4"] .sd-c:nth-child(5){opacity:1;transform:none;transition-delay:.25s}
+.sd .sd-t{display:flex;align-items:baseline;gap:10px;margin:0!important;font:300 clamp(48px,6vw,72px)/1 var(--serif)!important;color:var(--ink)!important;transition:color .8s}
+.sd .sd-t em{font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.24em;color:var(--gold)}
+.sd .sd-c h4{margin:18px 0 12px!important;font:400 clamp(26px,2.6vw,34px)/1.15 var(--serif)!important;color:var(--ink)!important;transition:color .8s}
+.sd .sd-c h4:before{content:"";display:block;width:26px;height:1px;margin-bottom:18px;background:var(--gold)}
+.sd .sd-l{margin:0!important;max-width:30em;font:400 17px/1.65 var(--sans)!important;color:var(--sub)!important;transition:color .8s}
+/* timeline */
+.sd-tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:0 clamp(12px,4vw,44px);padding:6px 0 26px}
+.sd-tl:before,.sd-tl:after{content:"";position:absolute;top:13px;left:10%;height:1px;background:var(--line);transition:background .8s}
+.sd-tl:before{right:10%}
+.sd-tl:after{width:0;background:var(--gold);transition:width 1.2s cubic-bezier(.45,.05,.25,1),background .8s}
+.sd[data-s="1"] .sd-tl:after{width:20%}.sd[data-s="2"] .sd-tl:after{width:40%}.sd[data-s="3"] .sd-tl:after{width:60%}.sd[data-s="4"] .sd-tl:after{width:80%}
+.sd-st{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 2px;border:0;background:none;cursor:pointer;color:var(--sub);font:inherit;-webkit-tap-highlight-color:transparent}
+.sd-st i{position:relative;width:15px;height:15px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .4s,box-shadow .4s}
+.sd-st i:before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--line);transition:background .4s}
+.sd-st.past i:before{background:var(--gold)}
+.sd-st[aria-pressed="true"] i{background:var(--gold);box-shadow:0 0 0 6px rgba(191,154,85,.22)}
+.sd-st[aria-pressed="true"] i:before{background:#fff;inset:5px}
+.sd.play.tick .sd-st[aria-pressed="true"] i:after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--gold) var(--sdp,0turn),transparent 0);-webkit-mask:radial-gradient(circle,transparent 9.5px,#000 10px);mask:radial-gradient(circle,transparent 9.5px,#000 10px);animation:sdProg 5.2s linear forwards}
+@property --sdp{syntax:"<angle>";inherits:false;initial-value:0turn}
+@keyframes sdProg{to{--sdp:1turn}}
+.sd-st b{font:600 11px/1 var(--sans);letter-spacing:.06em;color:var(--sub);transition:color .4s;white-space:nowrap}
+.sd-st span{font:400 12px/1 var(--sans);color:var(--sub);opacity:.8;white-space:nowrap}
+.sd-st[aria-pressed="true"] b,.sd-st:hover b{color:var(--ink)}
+.sd-st:focus-visible{outline:none}.sd-st:focus-visible i{box-shadow:0 0 0 3px var(--gold)}
+/* ribbon */
+.pv-body .sd-rib{display:flex;align-items:center;gap:18px;margin:16px 0 0!important;padding:16px 22px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #ebe3d2;font:400 15px/1.5 var(--sans)!important;color:#4a5974!important}
+.sd-rib-k{font:500 10px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a07c3c;max-width:9em}
+.sd-rib-a{font:300 40px/1 var(--serif);color:#10213f;padding:0 18px;border-left:1px solid #e6d8b8;border-right:1px solid #e6d8b8}
+/* responsive */
+@media (max-width:760px){
+.sd{--R:380px;--py:440px;--px:50%}
+.sd-stage{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px;padding:30px 20px 18px}
+.sd-phone{width:206px;height:420px;border-radius:37px;text-align:left}
+.sd .sd-t{justify-content:center}.sd .sd-c h4:before{margin:0 auto 16px}.sd .sd-l{margin:0 auto!important;font-size:16px!important}
+.sd-tl{margin:0 6px}
+.pv-body .sd-rib{flex-wrap:wrap;justify-content:center;text-align:center;gap:8px 16px}
+.sd-rib-k{max-width:none;width:100%}.sd-rib-a{border:0;padding:0}
+}
+@media (max-width:480px){.sd-st span{display:none}.sd-st b{font-size:10px;letter-spacing:.02em}.sd .sd-l{font-size:15.5px!important}}
+@media (max-width:340px){.sd-phone{width:190px;height:390px}.sd-st b{font-size:9px}}
+@media (prefers-reduced-motion:reduce){
+.sd *,.sd *:before,.sd *:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2650,40 +2821,63 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 
         <section class="st-sec">
           <header class="st-ch"><p class="st-k"><span>04</span>Living with it</p><h3>A day with sricloud</h3></header>
-          <p class="st-intro">Here is what that looks like on an ordinary day.</p>
-          <div class="dy">
-            <article class="dc">
-              <div class="dc-v v-up"><span class="dc-tm">9:40 AM</span><div class="up-tile"></div><div class="up-col"><span class="up-lab">IMG_0412.HEIC</span><span class="up-bar"><i></i></span><span class="up-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></g></svg> Safe at home</span></div></div>
-              <h5 class="dc-h">Backed up before I am back</h5>
-              <p class="dc-l">Every photo from the lab is safe at home before I reach my room.</p>
-            </article>
-            <article class="dc">
-              <div class="dc-v v-sync"><span class="dc-tm">4:15 PM</span><span class="sy-a"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5.5" width="14" height="9.5" rx="1.5"/><path d="M3 18.5h18"/></g></svg></span><span class="sy-mid"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8.5A7.5 7.5 0 0 0 5.6 7.4M5 15.5a7.5 7.5 0 0 0 13.4 1.1"/><path d="M19.2 4.5v4.3h-4.3M4.8 19.5v-4.3h4.3"/></g></svg><i class="sy-doc"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5V8h4M9.5 12h6M9.5 15h6"/></g></svg></i></span><span class="sy-b"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M10.5 18h3"/></g></svg></span></div>
-              <h5 class="dc-h">Picks up where I left off</h5>
-              <p class="dc-l">A file I edited on the laptop is already waiting on my phone.</p>
-            </article>
-            <article class="dc">
-              <div class="dc-v v-far"><span class="dc-tm">7:30 PM</span><span class="fr-a"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></svg></span><span class="fr-path"><i class="fr-dot"></i><i class="fr-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g></svg></i></span><span class="fr-b"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5"/><path d="M10 19v-5h4v5"/></g></svg></span></div>
-              <h5 class="dc-h">One tap from anywhere</h5>
-              <p class="dc-l">My whole library, over a private link only my devices can use.</p>
-            </article>
-            <article class="dc">
-              <div class="dc-v v-find"><span class="dc-tm">9:05 PM</span><div class="fd-box"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></svg><span class="fd-type">beach</span></div><div class="fd-res"><i></i><i></i><i></i><i></i></div></div>
-              <h5 class="dc-h">Finds any memory</h5>
-              <p class="dc-l">Type &ldquo;beach&rdquo; or a friend&rsquo;s name. The Pi does the searching.</p>
-            </article>
-            <article class="dc">
-              <div class="dc-v v-bill"><span class="dc-tm">1st of the month</span><div class="bl-card"><span class="bl-k">This month</span><span class="bl-amt">&#8377;0</span><span class="bl-s">No subscription</span></div></div>
-              <h5 class="dc-h">Nothing to pay</h5>
-              <p class="dc-l">No monthly bill, ever. Just a little electricity.</p>
-            </article>
-            <article class="dc">
-              <div class="dc-v v-night"><span class="dc-tm">2:00 AM</span><span class="nt-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></g></svg></span><div class="nt-msg"><b>sricloud</b><span>All services running</span></div><i class="st1"></i><i class="st2"></i><i class="st3"></i></div>
-              <h5 class="dc-h">Watches over itself</h5>
-              <p class="dc-l">If anything goes wrong, my phone hears about it first.</p>
-            </article>
+          <p class="st-intro">Here is what that looks like on an ordinary day. Watch it play, or tap a moment.</p>
+          <div class="sd" data-s="0">
+            <div class="sd-sky" aria-hidden="true"><i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><span class="sd-stars"></span><span class="sd-arm"><b class="sd-sun"></b><b class="sd-moon"></b></span></div>
+            <div class="sd-stage">
+              <div class="sd-phone" aria-hidden="true"><div class="sd-scr">
+                <div class="sd-sb"><span class="sd-clk"><b>9:40</b><b>4:15</b><b>7:30</b><b>9:05</b><b></b></span><span class="sd-ic"><svg viewBox="0 0 18 10"><rect x="0" y="6" width="3" height="4" rx=".8"/><rect x="5" y="4" width="3" height="6" rx=".8"/><rect x="10" y="2" width="3" height="8" rx=".8"/><rect x="15" y="0" width="3" height="10" rx=".8"/></svg><svg viewBox="0 0 24 11"><rect x=".6" y=".6" width="20" height="9.8" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".5"/><rect x="2.4" y="2.4" width="14" height="6.2" rx="1.4"/><rect x="21.8" y="3.6" width="1.6" height="3.8" rx=".8" opacity=".5"/></svg></span></div>
+
+                <div class="sd-v v0">
+                  <span class="sv-h">Photos</span><span class="sv-s">Today &middot; At the lab</span>
+                  <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pg-up"><svg viewBox="0 0 28 28"><circle class="r0" cx="14" cy="14" r="10"/><circle class="r1" cx="14" cy="14" r="10"/><path class="ck" d="M9.5 14.5l3 3 6-6.5"/></svg></i></div>
+                  <span class="sv-toast"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Safe at home on sricloud</span>
+                </div>
+
+                <div class="sd-v v1">
+                  <span class="sv-h">Files</span><span class="sv-s">sricloud &middot; Documents</span>
+                  <span class="fl fl-hot"><i class="fl-ic"></i><span class="fl-t"><b>Report.docx</b><small>From laptop</small></span><i class="fl-sy"><svg viewBox="0 0 24 24"><path class="sp" d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/><path class="ck" d="M6 12.5l4 4L18 8"/></svg></i></span>
+                  <span class="fl"><i class="fl-ic b"></i><span class="fl-t"><b>Notes.pdf</b><small>Yesterday</small></span></span>
+                  <span class="fl"><i class="fl-ic c"></i><span class="fl-t"><b>Readings.xlsx</b><small>Monday</small></span></span>
+                  <span class="fl-strip"><svg viewBox="0 0 24 24"><rect x="5" y="5.5" width="14" height="9.5" rx="1.5"/><path d="M3 18.5h18"/></svg><i></i><svg viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2"/></svg></span>
+                </div>
+
+                <div class="sd-v v2">
+                  <span class="aw-map"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M26 22 C 40 26, 58 52, 72 60"/></svg><span class="aw-me"><i></i><small>Me &middot; out</small></span><span class="aw-home"><i><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5"/></svg></i><small>sricloud</small></span></span>
+                  <span class="aw-card"><i><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></i><span><b>Connected privately</b><small>Only my devices can reach it</small></span></span>
+                </div>
+
+                <div class="sd-v v3">
+                  <span class="sv-h">Search</span><span class="sv-s">Across every photo</span>
+                  <span class="se-box"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span class="se-q">beach</span><i class="se-car"></i></span>
+                  <span class="se-res"><i></i><i></i><i></i><i></i></span>
+                  <span class="se-n">4 memories found</span>
+                </div>
+
+                <div class="sd-v v4">
+                  <span class="lk-moon"><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>Sleep</span>
+                  <span class="lk-t">2:00</span>
+                  <span class="lk-n"><span class="lk-top"><i></i><b>sricloud</b><small>now</small></span><b class="lk-h">All services running</b><small class="lk-s">Nightly check passed. Nothing needs you.</small></span>
+                </div>
+              </div><i class="sd-notch"></i></div>
+
+              <div class="sd-cap">
+                <div class="sd-c"><p class="sd-t">9:40<em>AM</em></p><h4>Backed up before I am back</h4><p class="sd-l">Every photo I take at the lab is safe at home before I even reach my room.</p></div>
+                <div class="sd-c"><p class="sd-t">4:15<em>PM</em></p><h4>Picks up where I left off</h4><p class="sd-l">A file I edited on the laptop is already waiting on my phone.</p></div>
+                <div class="sd-c"><p class="sd-t">7:30<em>PM</em></p><h4>One tap from anywhere</h4><p class="sd-l">Out of the hostel, my whole library is still one tap away, over a private link only my devices can use.</p></div>
+                <div class="sd-c"><p class="sd-t">9:05<em>PM</em></p><h4>Finds any memory</h4><p class="sd-l">I type &ldquo;beach&rdquo; or a friend&rsquo;s name, and the Pi does the searching.</p></div>
+                <div class="sd-c"><p class="sd-t">2:00<em>AM</em></p><h4>Watches over itself</h4><p class="sd-l">While I sleep, it checks on itself. If anything goes wrong, my phone hears about it first.</p></div>
+              </div>
+            </div>
+            <div class="sd-tl" aria-label="Moments of the day">
+              <button type="button" class="sd-st" data-i="0" aria-pressed="true"><i></i><b>9:40 AM</b><span>Backup</span></button>
+              <button type="button" class="sd-st" data-i="1" aria-pressed="false"><i></i><b>4:15 PM</b><span>Sync</span></button>
+              <button type="button" class="sd-st" data-i="2" aria-pressed="false"><i></i><b>7:30 PM</b><span>Away</span></button>
+              <button type="button" class="sd-st" data-i="3" aria-pressed="false"><i></i><b>9:05 PM</b><span>Search</span></button>
+              <button type="button" class="sd-st" data-i="4" aria-pressed="false"><i></i><b>2:00 AM</b><span>Night watch</span></button>
+            </div>
           </div>
-          <p class="dy-hint" aria-hidden="true">Swipe through the day <span>&rarr;</span></p>
+          <p class="sd-rib"><span class="sd-rib-k">1st of every month</span><span class="sd-rib-a">&#8377;0</span><span class="sd-rib-t">No subscription to pay. Just a little electricity.</span></p>
         </section>
 
         <section class="st-sec st-close">
@@ -3358,6 +3552,25 @@ sm.addEventListener('click',e=>{if(RM.matches)return;e.preventDefault();if(a){a.
  }});
 d.querySelectorAll('.hb-tg a[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const t=document.querySelector(l.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}));
 })();
+</script>
+<script>
+(function(){var el=document.querySelector('.sd');if(!el)return;
+var ang=[-13,13,30,166,192],cum=ang[0],cur=0,timer=null,vis=false,hold=false,DUR=5200,
+arm=el.querySelector('.sd-arm'),bt=el.querySelectorAll('.sd-st'),cp=el.querySelectorAll('.sd-c'),
+rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(k){var t=ang[k];while(t<cum)t+=360;cum=t;cur=k;el.setAttribute('data-s',k);
+if(arm)arm.style.transform='rotate('+cum+'deg)';
+for(var j=0;j<bt.length;j++){bt[j].setAttribute('aria-pressed',j===k?'true':'false');bt[j].classList.toggle('past',j<k)}
+for(j=0;j<cp.length;j++){cp[j].setAttribute('aria-hidden',j===k?'false':'true')}
+sched()}
+function sched(){clearTimeout(timer);var run=vis&&!hold&&!rm;el.classList.toggle('play',run);
+if(run){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');timer=setTimeout(function(){go((cur+1)%5)},DUR)}}
+for(var j=0;j<bt.length;j++)bt[j].addEventListener('click',function(){go(+this.getAttribute('data-i'))});
+var st=el.querySelector('.sd-stage');
+st.addEventListener('mouseenter',function(){hold=true;sched()});st.addEventListener('mouseleave',function(){hold=false;sched()});
+el.addEventListener('focusin',function(){hold=true;sched()});el.addEventListener('focusout',function(){hold=false;sched()});
+if('IntersectionObserver'in window){new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vis){vis=true;go(cur)}else if(!v){vis=false;sched()}},{threshold:.4}).observe(el)}
+go(0)})();
 </script>
 </body>
 
