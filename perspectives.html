@@ -2771,7 +2771,33 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 @media (prefers-reduced-motion:reduce){
 .sd *,.sd *:before,.sd *:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
-
+/* ===== Keeping it running: clearer cards (Dec 2026) ===== */
+#hb-run .ops-intro{margin:6px 0 0!important;max-width:60ch;font:400 15.5px/1.6 var(--sans)!important;color:#4a5974!important}
+#hb-run .ops{align-items:stretch!important}
+#hb-run .op{display:flex!important;flex-direction:column!important;padding:12px 12px 16px!important;height:100%;box-sizing:border-box}
+#hb-run .op-v{flex:none!important;height:104px!important;margin-bottom:16px!important}
+#hb-run .op h5{margin:0 6px 4px!important;font:400 22px/1.2 var(--serif)!important}
+#hb-run .op-sum{margin:0 6px 12px!important;font:italic 400 16.5px/1.4 var(--serif)!important;color:#24365a!important}
+#hb-run .op-pts{list-style:none;margin:0 6px;padding:12px 0 0;border-top:1px solid #eef1f5;display:flex;flex-direction:column;gap:9px}
+#hb-run .op-pts li{display:flex;gap:10px;align-items:flex-start;font:400 13.5px/1.5 var(--sans);color:#4a5974}
+#hb-run .op-pts b{font-weight:600;color:#10213f}
+#hb-run .op-ck{flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:rgba(31,95,174,.08);color:#1f5fae}
+#hb-run .op-ck svg{width:11px!important;height:11px!important}
+#hb-run .op-tool{margin:auto 6px 0!important;padding-top:12px!important;border-top:1px solid #eef1f5;display:flex!important;flex-wrap:wrap;gap:6px 14px!important}
+#hb-run .op-pts+.op-tool{margin-top:auto!important}
+#hb-run .op-pts{margin-bottom:16px}
+#hb-run .op-tool>span{display:inline-flex;align-items:center;gap:6px}
+@supports (grid-template-rows:subgrid){
+  @media (min-width:700px){
+    #hb-run .ops{grid-auto-rows:auto!important;row-gap:0!important}
+    #hb-run .op{display:grid!important;grid-row:span 6;grid-template-rows:subgrid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:0!important;align-items:start}
+    #hb-run .op>*{grid-column:1!important}
+    #hb-run .op-v{grid-row:auto!important;height:104px!important;min-height:0!important}
+    #hb-run .op-pts{margin-bottom:16px!important;align-self:start}
+    #hb-run .op-tool{align-self:end;margin-top:0!important}
+  }
+}
+#hb-run .op-tool{font-size:11px!important;gap:6px 12px!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -3071,24 +3097,25 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
                 <section class="hb" id="hb-run">
                   <p class="hb-k"><em>C</em>Keeping it running</p>
                   <h4 class="hb-h">Set up once, then left alone</h4>
+                  <p class="ops-intro">Three things keep the Pi running without me: a private way in, safe updates, and something watching over it.</p>
                   <div class="ops">
                   <article class="op">
                     <div class="op-v ov-net"><span class="on-a"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M10.5 18h3"/></g></svg></span><span class="on-tun"><i></i><b><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g></svg></b></span><span class="on-b">sri<br>cloud</span></div>
                     <p class="op-k">Access</p><h5>Reach it from anywhere</h5>
-                    <p>Tailscale stitches my phone, laptop and the Pi into one private, encrypted network built on WireGuard. Hostel Wi-Fi, mobile data or a caf&eacute; across the city: sricloud answers by name, and the router never opens a single port to the internet.</p>
+                    <p class="op-sum">A private tunnel to the Pi, from anywhere.</p><ul class="op-pts"><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>My phone, laptop and the Pi share one encrypted network (WireGuard)</span></li><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Works on hostel Wi-Fi, mobile data or a caf&eacute;</span></li><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>I just type <b>sricloud</b>; no port is ever opened to the internet</span></li></ul>
                     <span class="op-tool"><img src="images/logos/tailscale.svg" alt="" width="18" height="18" loading="lazy" decoding="async"> Tailscale</span>
                   </article>
                   <article class="op">
                     <div class="op-v ov-up"><span class="ou-old">v3</span><span class="ou-arr"></span><span class="ou-new">v4 <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></g></svg></span><span class="ou-db">Backup saved first</span></div>
                     <p class="op-k">Updates</p><h5>Always up to date, never reckless</h5>
-                    <p>Watchtower keeps an eye on every container and flags new versions the day they land. Upgrades are just a newer image; the data never moves. Before the big jump to version&nbsp;4 of the photo app, I saved a full copy of its database first. It came back healthy.</p>
+                    <p class="op-sum">New versions arrive safely; the data never moves.</p><ul class="op-pts"><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>New versions of every app are flagged the day they land</span></li><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>An upgrade swaps only the app, never the photos and files</span></li><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Before the photo app&rsquo;s big v4 jump, a full backup came first, and it came back healthy</span></li></ul>
                     <span class="op-tool"><img src="images/logos/watchtower.svg" alt="" width="18" height="18" loading="lazy" decoding="async"> Watchtower</span>
                   </article>
                   <article class="op">
                     <div class="op-v ov-health"><ul><li><i></i>Photos</li><li><i></i>Files</li><li><i></i>Internet</li></ul><div class="oh-msg"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5h4l2.5-6 4 12 2.5-6H21"/></g></svg> All checks passing</div></div>
                     <p class="op-k">Health</p><h5>It watches itself</h5>
-                    <p>Glances tracks CPU, memory and disk in real time, and Homepage puts every service one click away. Uptime Kuma checks each app around the clock, and the moment the internet drops or a service stops, my own Telegram bot taps me on the shoulder.</p>
-                    <span class="op-tool"><img src="images/logos/glances.svg" alt="" width="18" height="18" loading="lazy" decoding="async"> Glances &nbsp; <img src="images/logos/uptime-kuma.svg" alt="" width="18" height="18" loading="lazy" decoding="async"> Uptime Kuma</span>
+                    <p class="op-sum">If something breaks, my phone knows first.</p><ul class="op-pts"><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Live CPU, memory and disk readings (Glances)</span></li><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Every service one click away on a home dashboard (Homepage)</span></li><li><span class="op-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Each app is checked round the clock; a Telegram message arrives the moment one stops or the internet drops</span></li></ul>
+                    <span class="op-tool"><span><img src="images/logos/glances.svg" alt="" width="18" height="18" loading="lazy" decoding="async"> Glances</span><span><img src="images/logos/homepage.webp" alt="" width="18" height="18" loading="lazy" decoding="async"> Homepage</span><span><img src="images/logos/uptime-kuma.svg" alt="" width="18" height="18" loading="lazy" decoding="async"> Uptime Kuma</span></span>
                   </article>
                 </div>
                 </section>
