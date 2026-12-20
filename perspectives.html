@@ -2972,7 +2972,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 
         <section class="st-sec">
           <header class="st-ch"><p class="st-k"><span>04</span>Living with it</p><h3>A day with sricloud</h3></header>
-          <p class="st-intro">Here is what that looks like on an ordinary day. Keep scrolling, and watch the hours go by.</p>
+          <p class="st-intro">Here is what that looks like on an ordinary day. Watch the hours go by, or tap any moment to jump to it.</p>
           <div class="sd-track">
           <div class="sd" data-s="0">
             <div class="sd-sky" aria-hidden="true"><i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i><i class="k6"></i><i class="k7"></i><span class="sd-stars"></span><span class="sd-arm"><b class="sd-sun"></b><b class="sd-moon"></b></span></div>
@@ -3056,7 +3056,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
               <button type="button" class="sd-st" data-i="6" aria-pressed="false"><i></i><b>2:00 AM</b><span>Night watch</span></button>
               <button type="button" class="sd-st" data-i="7" aria-pressed="false"><i></i><b>4:00 AM</b><span>Updates</span></button>
             </div>
-            <p class="sd-hint" aria-hidden="true"><i></i>Scroll through the day</p>
+            
           </div>
           </div>
           <p class="sd-rib"><span class="sd-rib-k">1st of every month</span><span class="sd-rib-a">&#8377;0</span><span class="sd-rib-t">No subscription to pay. Just a little electricity.</span></p>
@@ -3751,7 +3751,7 @@ var VH=0,NH=0,LW=0;
 function measure(){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:1px;height:100vh;visibility:hidden;pointer-events:none';
 if(window.CSS&&CSS.supports&&CSS.supports('height','100svh'))d.style.height='100svh';document.body.appendChild(d);VH=d.offsetHeight||window.innerHeight;document.body.removeChild(d);
 var n=document.querySelector('nav');NH=0;if(n){var cs=getComputedStyle(n),t=parseFloat(cs.top)||0;NH=(cs.position==='sticky'||cs.position==='fixed')?t+n.offsetHeight:0}LW=window.innerWidth}
-function layout(){measure();var h=el.offsetHeight,vh=VH,nh=NH,fits=vh>=h+nh+16;
+function layout(){measure();var h=el.offsetHeight,vh=VH,nh=NH,fits=false;
 if(fits){mode='scroll';el.classList.add('scroll');clearTimeout(timer);el.classList.remove('play','tick');
 var top=Math.max(nh+10,Math.round((vh-h)/2+nh/2));el.style.setProperty('--sdtop',top+'px');tr.style.height=(h+Math.round(vh*0.62)*N)+'px';onScroll()}
 else{mode='auto';el.classList.remove('scroll');tr.style.height='';el.style.removeProperty('--sdtop');if(cur<0)show(0);sched()}}
@@ -3792,6 +3792,14 @@ card&&card.addEventListener('click',e=>{e.preventDefault();if(art.classList.cont
 const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const t=document.getElementById(h);if(t&&(t===art||art.contains(t)))open(false,t)};
 fromHash();addEventListener('hashchange',fromHash);
 })();
+</script>
+<script>
+/* day slideshow: swipe left or right on touch screens */
+(()=>{const el=document.querySelector('.sd');if(!el)return;let x0=null,y0=0;
+el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+ if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;const n=el.querySelectorAll('.sd-st').length,c=+el.getAttribute('data-s')||0,k=(c+(dx<0?1:-1)+n)%n;
+ const b=el.querySelector('.sd-st[data-i="'+k+'"]');b&&b.click()},{passive:true});})();
 </script>
 </body>
 
