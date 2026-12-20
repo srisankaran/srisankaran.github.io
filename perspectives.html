@@ -2650,7 +2650,7 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 .sd-st.past i:before{background:var(--gold)}
 .sd-st[aria-pressed="true"] i{background:var(--gold);box-shadow:0 0 0 6px rgba(191,154,85,.22)}
 .sd-st[aria-pressed="true"] i:before{background:#fff;inset:5px}
-.sd.play.tick .sd-st[aria-pressed="true"] i:after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--gold) var(--sdp,0turn),transparent 0);-webkit-mask:radial-gradient(circle,transparent 9.5px,#000 10px);mask:radial-gradient(circle,transparent 9.5px,#000 10px);animation:sdProg 3.4s linear forwards}
+.sd.play.tick .sd-st[aria-pressed="true"] i:after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--gold) var(--sdp,0turn),transparent 0);-webkit-mask:radial-gradient(circle,transparent 9.5px,#000 10px);mask:radial-gradient(circle,transparent 9.5px,#000 10px);animation:sdProg 3s linear forwards}
 @property --sdp{syntax:"<angle>";inherits:false;initial-value:0turn}
 @keyframes sdProg{to{--sdp:1turn}}
 .sd-st b{font:600 11px/1 var(--sans);letter-spacing:.06em;color:var(--sub);transition:color .4s;white-space:nowrap}
@@ -3739,7 +3739,7 @@ d.querySelectorAll('.hb-tg a[href^="#"]').forEach(l=>l.addEventListener('click',
 <script>
 (function(){var el=document.querySelector('.sd');if(!el)return;var tr=el.parentNode;
 var N=8,ang=[-13,13,30,166,172,180,192,205],mins=[580,975,1170,1265,1350,1430,1560,1680],
-cur=-1,cum=ang[0],timer=null,vis=false,hold=false,DUR=3400,mode='',raf=0,
+cur=-1,cum=ang[0],timer=null,vis=false,hold=false,DUR=3000,mode='',raf=0,
 arm=el.querySelector('.sd-arm'),clk=el.querySelector('.sd-clk'),bt=el.querySelectorAll('.sd-st'),cp=el.querySelectorAll('.sd-c'),
 rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function fmt(m){m=Math.round(m)%1440;var h=Math.floor(m/60),mm=m%60;h=h%12||12;return h+':'+(mm<10?'0':'')+mm}
