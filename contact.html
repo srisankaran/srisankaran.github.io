@@ -1594,7 +1594,7 @@ a[href^="mailto:"]:hover,a[href^="mailto:"]:focus-visible,a.mlink:hover span,a.m
 /* card v4: back divider, tagline, QR; front watermark lower */
 .bc-back{gap:0!important}.bc-back .ssm{width:calc(50*var(--u))!important}.bk-rule{display:flex;align-items:center;gap:calc(6*var(--u));margin:calc(12*var(--u)) 0 calc(11*var(--u))}.bk-rule i{width:calc(26*var(--u));height:calc(.6*var(--u));background:linear-gradient(90deg,rgba(191,154,85,0),#bf9a55)}.bk-rule i:last-child{transform:scaleX(-1)}.bk-rule b{width:calc(3.6*var(--u));height:calc(3.6*var(--u));background:#bf9a55;transform:rotate(45deg)}.bc-back p.bk-tag{font:italic 400 calc(10.5*var(--u))/1 'Cormorant Garamond',serif!important;letter-spacing:.02em!important;text-indent:0!important;text-transform:none!important;color:#6e5120!important;margin-bottom:calc(8*var(--u))!important}.bk-qr{position:absolute;right:calc(14*var(--u));bottom:calc(14*var(--u));padding:calc(3*var(--u));background:#fff;border-radius:calc(2.5*var(--u));box-shadow:0 0 0 calc(.5*var(--u)) rgba(191,154,85,.45)}.bk-qr .qr{display:block;width:calc(44*var(--u));height:calc(44*var(--u))}.bc-front:before{width:calc(96*var(--u))!important;right:calc(18*var(--u))!important;top:auto!important;bottom:calc(-6*var(--u));transform:none!important}.bc-lines{row-gap:calc(3.2*var(--u))!important}.bc-addr{letter-spacing:.01em}
 /* card back: pure white marble with gold veins */
-.bc-back{background:#fff url(images/card-vein-white.webp) center/cover!important}
+.bc-back{background:#fff url(images/card-marble-white.webp) center/cover!important}
 .vc-card{cursor:pointer}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
@@ -2258,12 +2258,9 @@ if(!c.saveData){if(D.readyState==='complete')setTimeout(warm,600);else addEventL
 /* contact card: click, tap, Enter or the button turns it over; links on the card still work */
 (()=>{const c=document.querySelector('.vc-card'),t=document.getElementById('vcTurn');if(!c)return;
 const turn=()=>c.classList.toggle('back');
-const hov=matchMedia('(hover:hover) and (pointer:fine)').matches;
-c.addEventListener('click',e=>{if(e.target.closest('a')||hov)return;turn()});
+c.addEventListener('click',e=>{if(e.target.closest('a'))return;turn()});
 c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}});
 t&&t.addEventListener('click',turn);
-/* mouse: resting on the card turns it over, leaving turns it back */
-if(hov){let tm;c.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>c.classList.add('back'),120)});c.addEventListener('mouseleave',()=>{clearTimeout(tm);c.classList.remove('back')})}
 })();
 </script>
 </body>
