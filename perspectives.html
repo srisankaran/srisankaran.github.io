@@ -2830,6 +2830,26 @@ html{zoom:.95}
 .sb-shard{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:1px;background:#c8463a;pointer-events:none}
 
 .st-bar.is-broken .sb-track,.st-bar.is-full .sb-track{background:linear-gradient(90deg,#9e2b23,#d24a3c)}
+
+/* ===== v7: build panel reads as "continue reading", not a separate page ===== */
+.st .pv-more>summary{align-items:center!important;text-align:center;gap:16px!important;padding:34px 12px 10px!important;background:none!important;box-shadow:none!important;border-radius:0!important;transform:none!important;position:relative}
+.st .pv-more>summary:hover{background:none!important;transform:none!important}
+.st .pv-more>summary{flex-direction:column!important;justify-content:center!important}
+.st .pv-more>summary:before{display:none!important}
+.st .pv-more .lm-txt{align-items:center;gap:10px}
+.st .pv-more .lm-k{justify-content:center}
+.st .pv-more .lm-k:before{display:none}
+.st .pv-more .lm-t{font:italic 400 clamp(24px,2.6vw,30px)/1.2 var(--serif)}
+.st .pv-more .lm-s{justify-content:center}
+.st .pv-more .lm-btn{align-self:center!important;flex-direction:column;gap:6px;padding:8px 6px 0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#10213f!important;font:500 12px/1 var(--sans)!important;letter-spacing:.22em;overflow:visible!important}
+.st .pv-more .lm-btn:before{display:none!important}
+.st .pv-more .lm-btn-t{position:relative;padding-bottom:7px;color:#10213f!important}
+.st .pv-more .lm-btn-t:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#bf9a55;transform:scaleX(.35);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.st .pv-more>summary:hover .lm-btn-t:after,.st .pv-more>summary:focus-visible .lm-btn-t:after,.st .pv-more[open] .lm-btn-t:after{transform:scaleX(1)}
+.st .pv-more .lm-btn svg{width:20px!important;height:20px!important;color:#a07c3c!important;animation:lmBob 2.2s ease-in-out infinite}
+.st .pv-more[open] .lm-btn svg{animation:none;transform:rotate(180deg)}
+@keyframes lmBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.st .pv-more .lm-btn svg{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -3076,7 +3096,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
           <blockquote class="st-pq"><p>Build technology that helps every day, not technology that impresses for a day.</p></blockquote>
           <div class="pv-prose">
             <details class="pv-more">
-              <summary><span class="lm-txt"><span class="lm-k">Under the hood</span><span class="lm-t">How sricloud is built</span><span class="lm-s">Hardware<i></i>Software<i></i>Keeping it running<i></i>Extras</span></span><span class="lm-btn"><span class="lm-btn-t"><span class="lm-a">Explore the build</span><span class="lm-b">Close</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></summary>
+              <summary><span class="lm-txt"><span class="lm-k">The story continues</span><span class="lm-t">Curious how it is actually set up?</span><span class="lm-s">Hardware<i></i>Software<i></i>Keeping it running<i></i>Extras</span></span><span class="lm-btn"><span class="lm-btn-t"><span class="lm-a">Continue reading</span><span class="lm-b">Show less</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></summary>
               <div class="pm-in">
                                 <p>Three layers make sricloud work: the hardware in the box, the software running on it, and the small habits that keep it running without me. Plus two little extras, just for fun.</p>
                 <div class="hb-toc2" role="navigation" aria-label="Sections of the build"><p class="hb-toc-k">Jump to a section</p><div class="hb-tg"><a href="#hb-hw"><em>A</em><b>The hardware</b><small>Five layers in one box</small><span class="hb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></span></a><a href="#hb-sw"><em>B</em><b>The software</b><small>Every app in its own container</small><span class="hb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></span></a><a href="#hb-run"><em>C</em><b>Keeping it running</b><small>Access, updates and health</small><span class="hb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></span></a><a href="#hb-x"><em>D</em><b>Little extras</b><small>Two bonus rooms</small><span class="hb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></span></a></div></div>
