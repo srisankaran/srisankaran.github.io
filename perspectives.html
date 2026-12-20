@@ -2816,11 +2816,18 @@ a.pvc:hover .pvc-go svg{transform:translateX(5px)}
 
 /* showcase paragraph reads as normal body text */
 .st-close .st-pq-lead{max-width:none!important;margin:0 0 28px!important;text-align:left!important;font:400 17px/1.8 var(--sans)!important;color:#4a5974!important}
+
+/* story opens from its card */
+html.pv-js .pv-art:not(.is-open){display:none}
+.pv-art.is-opening{animation:pvOpen 1s cubic-bezier(.22,.8,.24,1) both}
+@keyframes pvOpen{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.pvc.is-current{box-shadow:inset 0 0 0 1px #bf9a55,0 26px 50px -34px rgba(16,33,63,.45)}
+@media (prefers-reduced-motion:reduce){.pv-art.is-opening{animation:none}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
 setTimeout(()=>{if(!document.getElementById('ssl')||!R.classList.contains('ssl-out'))R.classList.remove('ssl-on')},10000)})();</script>
-</head>
+<script>document.documentElement.classList.add("pv-js")</script></head>
 <body>
 <div id="ssl" aria-hidden="true"><div class="ssl-bg"></div><div class="ssl-c"><div class="ssl-logo"><div class="ssl-lw"><img src="/images/loader-ss.webp" alt="" width="520" height="520" decoding="sync"></div></div><div class="ssl-lines"><i></i><b></b><i></i></div><span class="ssl-nw"><span class="ssl-name">Sri Sankaran</span></span></div></div>
 <script>(()=>{const R=document.documentElement;if(!R.classList.contains('ssl-on'))return;const t0=performance.now();let done=0;
@@ -3768,6 +3775,19 @@ if('IntersectionObserver'in window){new IntersectionObserver(function(e){vis=e[0
 window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;onScroll()})},{passive:true});
 var rt;window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-LW)<2)return;clearTimeout(rt);rt=setTimeout(layout,150)});window.addEventListener('orientationchange',function(){clearTimeout(rt);rt=setTimeout(layout,300)});
 show(0);layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout)})();
+</script>
+<script>
+/* the story stays closed until its card is clicked; links straight to it still open it */
+(()=>{const art=document.getElementById('raspberry-pi-nas'),card=document.querySelector('.pvc[href="#raspberry-pi-nas"]');if(!art)return;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const open=(anim,target)=>{if(!art.classList.contains('is-open')){art.classList.add('is-open');card&&card.classList.add('is-current');
+  if(anim){art.classList.add('is-opening');setTimeout(()=>art.classList.remove('is-opening'),1100)}
+  requestAnimationFrame(()=>{dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))})}
+  const t=target||art;requestAnimationFrame(()=>requestAnimationFrame(()=>t.scrollIntoView({behavior:anim&&!RM?'smooth':'auto',block:'start'})))};
+card&&card.addEventListener('click',e=>{e.preventDefault();open(true);history.replaceState(null,'','#raspberry-pi-nas')});
+const fromHash=()=>{const h=location.hash.slice(1);if(!h)return;const t=document.getElementById(h);if(t&&(t===art||art.contains(t)))open(false,t)};
+fromHash();addEventListener('hashchange',fromHash);
+})();
 </script>
 </body>
 
