@@ -1578,6 +1578,10 @@ a[href^="mailto:"]:hover,a[href^="mailto:"]:focus-visible,a.mlink:hover span,a.m
 html{zoom:.95}
 .bgm{width:calc(100vw / .95)!important;height:calc(100vh / .95)!important}
 }
+
+/* card flip: hide the side facing away at the halfway point (Safari/iPhone ignores backface-visibility on layered children) */
+.vc-card .vc-face{transition:visibility 0s linear .42s}
+.vc-card:not(.back) .bc-back.vc-face,.vc-card.back .bc-front.vc-face{visibility:hidden}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
