@@ -230,6 +230,6 @@ else{/* arrived straight from the sign-in card but the session could not be conf
   g.innerHTML='<div style="text-align:center;padding:24px;max-width:360px"><img src="images/brand-ss.png" alt="" style="width:46px;height:46px;animation:none"><p style="margin:18px 0 6px;font:500 26px/1.2 var(--serif);color:var(--ink)">We could not confirm your sign-in.</p><p style="margin:0 0 22px;font:400 14px/1.6 var(--sans);color:var(--mute)">'+(err?'The sign-in service did not load. Check your connection and try again.':'Please sign in once more.')+'</p><button class="btn gold" id="again" type="button">Sign in again</button></div>';
   document.getElementById('again').addEventListener('click',async()=>{try{if(A&&A.configured)await A.signOut()}catch(x){}location.replace('login.html')})}
 </script>
-<script type="module" src="js/sricloud-scene.js?v=10"></script>
+<script type="module" src="js/sricloud-scene.js?v=11"></script>
 </body>
 </html>
