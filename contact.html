@@ -1395,7 +1395,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://srisankaran.com/contact.html#webpage","url":"https://srisankaran.com/contact.html","name":"Contact Sri Sankaran | IIT Bombay","description":"Get in touch with Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, for research collaborations, PhD/academic discussions and instrumentation work.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/contact.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-21T23:35:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://srisankaran.com/contact.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://srisankaran.com/contact.html#webpage","url":"https://srisankaran.com/contact.html","name":"Contact Sri Sankaran | IIT Bombay","description":"Get in touch with Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, for research collaborations, PhD/academic discussions and instrumentation work.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/contact.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-21T23:50:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://srisankaran.com/contact.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -1882,7 +1882,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
           <label class="field lt-in"><input type="text" name="name" autocomplete="name" placeholder="Your name"><span>Name · optional</span></label>
           <label class="field lt-in"><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email"><span>Email · for a reply</span></label>
         </div>
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         <div class="crow lt-send"><button type="submit" class="csend"><span class="cs-t">Seal &amp; send</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint" id="chint">Without an email address, your message arrives anonymously.</span></div>
         <p class="cerrmsg" id="cerrmsg" role="alert" hidden></p>
         <div class="csent" id="csent" hidden role="status" aria-live="polite">
@@ -2042,11 +2042,12 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
  /* Web3Forms: the access key is public by design (it only lets this form email its owner) */
  const KEY='63b7787c-831b-4ccc-995a-1ac55643bbc3',API='https://api.web3forms.com/submit';
  const send=f.querySelector('.csend'),label=send.querySelector('.cs-t'),err=document.getElementById('cerrmsg'),sent=document.getElementById('csent'),note=document.getElementById('cs-note');
+ const T0=performance.now();
  const fld=n=>f.elements[n].closest('.field');
  const bad=(n,on)=>{const l=fld(n);l.classList.toggle('bad',on);if(on)f.elements[n].addEventListener('input',()=>l.classList.remove('bad'),{once:true})};
  const showErr=m=>{err.textContent=m;err.hidden=!m};
  const payload=()=>{const name=f.elements.name.value.trim(),email=f.elements.email.value.trim(),topic=f.elements.topic.value,msg=f.elements.msg.value.trim();
-   const d={access_key:KEY,subject:'Website message'+(name?' from '+name:''),from_name:name||'Anonymous visitor',topic,message:msg,name:name||'(not given)',botcheck:f.elements._honey.value};
+   const d={access_key:KEY,subject:'Website message'+(name?' from '+name:''),from_name:name||'Anonymous visitor',topic,message:msg,name:name||'(not given)'};
    if(email){d.email=email;d.replyto=email}return d};
  const viaFrame=d=>new Promise(res=>{const n='w3f'+Date.now(),fr=document.createElement('iframe');fr.name=n;fr.hidden=true;document.body.appendChild(fr);
    const fm=document.createElement('form');fm.method='POST';fm.action=API;fm.target=n;fm.hidden=true;
@@ -2062,6 +2063,8 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
    if(!msg){showErr('Please write a message.');f.elements.msg.focus();return}
    if(!okE){showErr('That email address doesn’t look right. Fix it, or leave it blank to stay anonymous.');f.elements.email.focus();return}
    if(send.classList.contains('busy'))return;send.classList.add('busy');send.disabled=true;label.textContent='Sending…';
+   /* spam traps: a hidden field only bots fill in, and a message sent within seconds of the page opening; both look sent but nothing goes out */
+   if(f.elements.website.value||performance.now()-T0<4000){setTimeout(()=>{done(email);send.classList.remove('busy');send.disabled=false;label.textContent='Send message'},900);return}
    const d=payload();
    try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
      const fd=new FormData();Object.entries(d).forEach(([k,v])=>fd.append(k,v));
@@ -2319,11 +2322,25 @@ addEventListener('resize',size);size();
    cancelAnimationFrame(r);r=requestAnimationFrame(()=>{c.style.transform=`rotateX(${((.5-y)*5).toFixed(2)}deg) rotateY(${((x-.5)*7).toFixed(2)}deg) translateY(-3px)`})});
   c.addEventListener('mouseleave',()=>{cancelAnimationFrame(r);c.style.transform=''})}
  const b=document.getElementById('vcSave');if(!b)return;
- b.addEventListener('click',()=>{const v=['BEGIN:VCARD','VERSION:3.0','N:;Sri Sankaran;;;','FN:Sri Sankaran','TITLE:PhD Research Scholar',
+ /* the saved contact: a square photo is made from the press portrait when the button is pressed */
+ const photo=()=>new Promise(res=>{const i=new Image();i.onload=()=>{try{const n=320,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),m=Math.min(i.naturalWidth,i.naturalHeight);
+   x.drawImage(i,(i.naturalWidth-m)/2,Math.max(0,(i.naturalHeight-m)*.2),m,m,0,0,n,n);res(c.toDataURL('image/jpeg',.82).split(',')[1])}catch(_){res('')}};i.onerror=()=>res('');i.src='images/press/sri-sankaran-portrait.jpg'});
+ const fold=l=>{if(l.length<=75)return l;let o=l.slice(0,75);for(let k=75;k<l.length;k+=74)o+='\r\n '+l.slice(k,k+74);return o};
+ b.addEventListener('click',async()=>{if(b.classList.contains('busy'))return;b.classList.add('busy');const ph=await photo();
+  const v=['BEGIN:VCARD','VERSION:3.0','N:;Sri Sankaran;;;','FN:Sri Sankaran','TITLE:PhD Research Scholar',
   'ORG:Indian Institute of Technology Bombay;Department of Electrical Engineering','EMAIL;TYPE=INTERNET,WORK:srisankaran@iitb.ac.in','EMAIL;TYPE=INTERNET,HOME:srisankaran24@gmail.com',
-  'TEL;TYPE=CELL:'+(()=>{const q=[57,58,55,62,57,57,63,62,55,63];return '+91 '+q.map(c=>String.fromCharCode(c-7)).reverse().join('').replace(/^(\d{5})/,'$1 ')})(),'URL:https://srisankaran.com/','ADR;TYPE=WORK:;;Department of Electrical Engineering\\, IIT Bombay;Powai\\, Mumbai;;;India','END:VCARD'].join('\r\n');
-  const u=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));const a=document.createElement('a');a.href=u;a.download='Sri-Sankaran.vcf';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(u),2000);b.classList.add('done')})})();
+  'TEL;TYPE=CELL:'+(()=>{const q=[57,58,55,62,57,57,63,62,55,63];return '+91 '+q.map(c=>String.fromCharCode(c-7)).reverse().join('').replace(/^(\d{5})/,'$1 ')})(),
+  'ADR;TYPE=WORK:;;Department of Electrical Engineering\\, IIT Bombay;Powai\\, Mumbai;Maharashtra;400076;India',
+  'URL;TYPE=WORK:https://srisankaran.com/',
+  'item1.URL:https://scholar.google.com/citations?user=-dZZp98AAAAJ','item1.X-ABLabel:Google Scholar',
+  'item2.URL:https://www.linkedin.com/in/aryn24-li','item2.X-ABLabel:LinkedIn',
+  'item3.URL:https://www.researchgate.net/profile/Sri-Sankaran','item3.X-ABLabel:ResearchGate',
+  'item4.URL:https://orcid.org/0009-0009-8335-4376','item4.X-ABLabel:ORCID',
+  'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/aryn24-li',
+  'NOTE:PhD Research Scholar\\, Electrical Engineering\\, IIT Bombay. Embedded systems\\, intelligent sensing and automated instrumentation.'];
+  if(ph)v.push('PHOTO;ENCODING=b;TYPE=JPEG:'+ph);v.push('END:VCARD');
+  const u=URL.createObjectURL(new Blob([v.map(fold).join('\r\n')+'\r\n'],{type:'text/vcard'}));const a=document.createElement('a');a.href=u;a.download='Sri-Sankaran.vcf';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);b.classList.remove('busy');b.classList.add('done')})})();
 </script>
 <script>
 /* contact card: click, tap, Enter or the button turns it over; links on the card still work */
