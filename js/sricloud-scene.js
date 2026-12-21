@@ -1,7 +1,6 @@
 /* sricloud: the Raspberry Pi 5 in its black Geekworm enclosure, with gold data lines to four apps */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from '../vendor/three/RoundedBoxGeometry.js';
-import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js';
 
 const stage = document.querySelector('.stage');
 const canvas = stage && stage.querySelector('canvas');
@@ -21,29 +20,44 @@ function init() {
   renderer.toneMappingExposure = 1.05;
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.5;
+  // a small photo studio: long softboxes in a dark room, so black metal and gold get clean streaks of light
+  {
+    const st = new THREE.Scene(); st.background = new THREE.Color(0x050506);
+    const panel = (x, y, z, w, h, col, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); st.add(m); };
+    panel(0, 9, 2, 9, 2.4, 0xffffff, 4.5); panel(-9, 3, 4, 1.8, 9, 0xfff0d8, 8); panel(9, 3, 4, 1.6, 9, 0xfff4e4, 5);
+    panel(-8, 1.2, 8, 7, 1.6, 0xfff2dc, 5); panel(6, 0.5, 10, 8, 1.1, 0xfff6ea, 3.2); panel(6, 3.4, 10, 9, 0.5, 0xffffff, 4); panel(0, 3.2, -10, 14, 0.5, 0xfff0d8, 3);
+    panel(-9, -3.4, -2.6, 8, 3.4, 0xffe9c4, 1.55); panel(-7, -1.2, 3, 3, 1.6, 0xffedd0, 2.4); panel(9, -2.6, 3.4, 7, 1.5, 0xfff4e6, 1.5); panel(9, -5.2, 2, 8, 1.2, 0xfff4e6, 0.5);
+    const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(st, 0.025).texture;
+  }
+  scene.environmentIntensity = 0.62;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   const rig = new THREE.Group(); scene.add(rig);
   const pi = new THREE.Group(); rig.add(pi);
 
   /* ---------- materials ---------- */
-  const alu = new THREE.MeshPhysicalMaterial({ color: 0x0c0c0f, metalness: 0.88, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.32 });
-  const plastic = new THREE.MeshStandardMaterial({ color: 0x101013, metalness: 0.05, roughness: 0.72 });
-  const blade = new THREE.MeshStandardMaterial({ color: 0x2b2b31, metalness: 0.25, roughness: 0.38, side: THREE.DoubleSide });
-  const holeM = new THREE.MeshBasicMaterial({ color: 0x010102 });
-  const steel = new THREE.MeshStandardMaterial({ color: 0xc3c8d0, metalness: 1, roughness: 0.28 });
-  const darkMetal = new THREE.MeshStandardMaterial({ color: 0x24242a, metalness: 0.9, roughness: 0.35 });
-  const usb3 = new THREE.MeshStandardMaterial({ color: 0x2a6be0, roughness: 0.45, emissive: 0x0a2a6a, emissiveIntensity: 0.4 });
-  const usb2 = new THREE.MeshStandardMaterial({ color: 0x15151a, roughness: 0.6 });
-  const rubber = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.95 });
+  const grain = (() => { // fine brushed grain for the aluminium
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = '#8c8c8c'; g.fillRect(0, 0, 1024, 512);
+    for (let i = 0; i < 5200; i++) { const v = 105 + Math.random() * 95 | 0; g.fillStyle = `rgba(${v},${v},${v},.28)`; g.fillRect(Math.random() * 1024 - 100, Math.random() * 512, 60 + Math.random() * 320, 0.7); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+  })();
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0x17171b, metalness: 0.9, roughness: 0.66, roughnessMap: grain, bumpMap: grain, bumpScale: 0.2, clearcoat: 0.22, clearcoatRoughness: 0.42 });
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xe8ab45, metalness: 1, roughness: 0.26, clearcoat: 0.4, clearcoatRoughness: 0.2 });
+  const goldSoft = new THREE.MeshStandardMaterial({ color: 0xc6974a, metalness: 1, roughness: 0.4 });
+  const bronze = new THREE.MeshStandardMaterial({ color: 0xa88450, metalness: 1, roughness: 0.34 });
+  const plastic = new THREE.MeshStandardMaterial({ color: 0x101013, metalness: 0.05, roughness: 0.62 });
+  const blade = new THREE.MeshPhysicalMaterial({ color: 0x3a3a42, metalness: 0.35, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: 0x15151a, side: THREE.DoubleSide });
+  const holeM = new THREE.MeshBasicMaterial({ color: 0x020203 });
+  const ember = new THREE.MeshBasicMaterial({ color: 0x1a0f04 }); // the faint warmth inside, seen through the vents
+  const usb3 = new THREE.MeshPhysicalMaterial({ color: 0x173f96, roughness: 0.35, clearcoat: 0.5, emissive: 0x0a2460, emissiveIntensity: 0.55 });
+  const usb2 = new THREE.MeshPhysicalMaterial({ color: 0x17171b, roughness: 0.4, clearcoat: 0.4 });
 
   /* ---------- the enclosure: black aluminium box, screwed end plates, staggered slots ---------- */
   const L = 3.6, WD = 2.5, H = 1.95;          // length (x), width (z), height (y)
   const box = new THREE.Group(); box.rotation.y = 0.62; pi.add(box);
-  const body = new THREE.Mesh(new RoundedBoxGeometry(L, H, WD, 4, 0.05), alu);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(L, H, WD, 5, 0.035), alu);
   body.position.y = H / 2; box.add(body);
 
   // capsule-shaped slots, merged per face
@@ -52,7 +66,12 @@ function init() {
     sh.moveTo(x0, cy - r); sh.lineTo(x1, cy - r); sh.absarc(x1, cy, r, -Math.PI / 2, Math.PI / 2, false);
     sh.lineTo(x0, cy + r); sh.absarc(x0, cy, r, Math.PI / 2, Math.PI * 1.5, false); return sh;
   };
-  const slotFace = (shapes, place) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(shapes, 6), holeM); place(m); box.add(m); };
+  // every slot has a bright machined lip around a dark, faintly warm opening
+  const slotFace = (list, place) => {
+    const lip = new THREE.Mesh(new THREE.ShapeGeometry(list.map(([x, y, l, h]) => capsule(x, y, l + 0.016, h + 0.016)), 8), bronze);
+    const cutM = new THREE.Mesh(new THREE.ShapeGeometry(list.map(a => capsule(...a)), 8), ember);
+    place(lip, 0.0015); place(cutM, 0.003); box.add(lip, cutM);
+  };
   // top: brick pattern inside a soft rounded field, fan footprint left clear
   const FAN = 1.5, FX = 0.15, FZ = 0;
   const top = [];
@@ -61,57 +80,89 @@ function init() {
       const nx = x / (L / 2 - 0.3), nz = z / (WD / 2 - 0.28);
       if (Math.pow(Math.abs(nx), 4) + Math.pow(Math.abs(nz), 4) > 1) continue;
       if (Math.abs(x - FX) < FAN / 2 + 0.05 && Math.abs(z - FZ) < FAN / 2 + 0.05) continue;
-      top.push(capsule(x, z, 0.38, 0.062));
+      top.push([x, z, 0.38, 0.062]);
     }
   }
-  slotFace(top, m => { m.rotation.x = -Math.PI / 2; m.scale.y = -1; m.position.y = H + 0.002; });
+  slotFace(top, (m, e) => { m.rotation.x = -Math.PI / 2; m.position.y = H + e; });
   // long sides: three staggered rows near the top
   const side = [];
   for (let r = 0; r < 3; r++) {
     const y = H - 0.32 - r * 0.15;
-    for (let x = -L / 2 + 0.5 + (r % 2) * 0.22; x <= L / 2 - 0.5; x += 0.46) side.push(capsule(x, y, 0.34, 0.06));
+    for (let x = -L / 2 + 0.5 + (r % 2) * 0.22; x <= L / 2 - 0.5; x += 0.46) side.push([x, y, 0.34, 0.06]);
   }
-  slotFace(side, m => { m.position.z = WD / 2 + 0.002; });
-  slotFace(side, m => { m.position.z = -WD / 2 - 0.002; m.rotation.y = Math.PI; });
+  slotFace(side, (m, e) => { m.position.z = WD / 2 + e; });
+  slotFace(side, (m, e) => { m.position.z = -WD / 2 - e; m.rotation.y = Math.PI; });
+  // the seam where the sliding cover meets the rear section
+  const seamX = L / 2 - 0.3, seamG = new THREE.Mesh(new THREE.PlaneGeometry(0.014, WD - 0.08), holeM);
+  seamG.rotation.x = -Math.PI / 2; seamG.position.set(seamX, H + 0.002, 0); box.add(seamG);
+  for (const z of [-1, 1]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.014, H - 0.08), holeM); q.position.set(seamX, H / 2, z * (WD / 2 + 0.002)); if (z < 0) q.rotation.y = Math.PI; box.add(q); }
 
-  // end plates: a fine border and four Phillips screws each
-  const screwHead = new THREE.CylinderGeometry(0.055, 0.055, 0.02, 20);
-  const cross = new THREE.BoxGeometry(0.07, 0.012, 0.014);
-  for (const ex of [-1, 1]) {
-    const plate = new THREE.Mesh(new THREE.PlaneGeometry(WD - 0.04, H - 0.04), new THREE.MeshPhysicalMaterial({ color: 0x0e0e11, metalness: 0.85, roughness: 0.46, clearcoat: 0.3 }));
-    plate.position.set(ex * (L / 2 + 0.003), H / 2, 0); plate.rotation.y = ex * Math.PI / 2; box.add(plate);
-    for (const sy of [0.13, H - 0.13]) for (const sz of [-WD / 2 + 0.13, WD / 2 - 0.13]) {
-      const g = new THREE.Group(); g.position.set(ex * (L / 2 + 0.008), sy, sz); g.rotation.z = Math.PI / 2; box.add(g);
-      g.add(new THREE.Mesh(screwHead, darkMetal));
-      const c1 = new THREE.Mesh(cross, holeM); c1.position.y = -ex * 0.011; g.add(c1);
-      const c2 = c1.clone(); c2.rotation.y = Math.PI / 2; g.add(c2);
-    }
-  }
-
-  // ports on the near end (x = -L/2): ethernet, blue USB 3, black USB 2
-  const xE = -L / 2;
-  const port = (z, y, w, h, inner) => {
-    const cut = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.12, h + 0.12), holeM);
-    cut.position.set(xE - 0.005, y, z); cut.rotation.y = -Math.PI / 2; box.add(cut);
-    const shell = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, w), steel);
-    shell.position.set(xE - 0.01, y, z); box.add(shell);
-    inner.forEach(([dz, dy, iw, ih, mat]) => {
-      const o = new THREE.Mesh(new THREE.PlaneGeometry(iw, ih), holeM);
-      o.rotation.y = -Math.PI / 2; o.position.set(xE - 0.042, y + dy, z + dz); box.add(o);
-      if (mat) { const t = new THREE.Mesh(new THREE.PlaneGeometry(iw * 0.82, ih * 0.3), mat); t.rotation.y = -Math.PI / 2; t.position.set(xE - 0.044, y + dy - ih * 0.12, z + dz); box.add(t); }
-    });
+  // end plates: brushed, framed by a hairline of gold, four gold screws each
+  const rr = (w, h, r) => { const p = new THREE.Shape(), x = -w / 2, y = -h / 2; p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r); p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h); p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r); p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); return p; };
+  const frameShape = (w, h, r, t) => { const o = rr(w, h, r); o.holes.push(rr(w - 2 * t, h - 2 * t, Math.max(0.005, r - t))); return o; };
+  const plateM = alu.clone(); plateM.color.setHex(0x141418);
+  const hexGeo = new THREE.CylinderGeometry(0.058, 0.064, 0.03, 32), cross = new THREE.PlaneGeometry(0.062, 0.013);
+  const face = (ex) => { const g = new THREE.Group(); g.position.set(ex * L / 2, 0, 0); g.rotation.y = ex * Math.PI / 2; box.add(g); return g; };
+  const screwAt = (g, x, y, z) => {
+    const sc = new THREE.Mesh(hexGeo, gold); sc.rotation.x = Math.PI / 2; sc.position.set(x, y, z + 0.012); g.add(sc);
+    const a = 0.5 + x * 3 + y; for (const k of [0, Math.PI / 2]) { const c = new THREE.Mesh(cross, holeM); c.position.set(x, y, z + 0.0285); c.rotation.z = a + k; g.add(c); }
   };
-  const PY = 0.6;
-  port(-0.72, 0.52, 0.56, 0.5, [[0, -0.02, 0.42, 0.3, null]]);
-  port(0.02, PY, 0.5, 0.64, [[0, 0.15, 0.4, 0.15, usb3], [0, -0.15, 0.4, 0.15, usb3]]);
-  port(0.72, PY, 0.5, 0.64, [[0, 0.15, 0.4, 0.15, usb2], [0, -0.15, 0.4, 0.15, usb2]]);
-  const eLed = (z, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.04), new THREE.MeshBasicMaterial({ color: col })); m.rotation.y = -Math.PI / 2; m.position.set(xE - 0.043, 0.71, z); box.add(m); return m; };
-  eLed(-0.9, 0x8dff8a); const lnk = eLed(-0.54, 0xffc85a);
-  const actM = lnk.material;
+  const faces = [-1, 1].map(ex => {
+    const g = face(ex);
+    const pl = new THREE.Mesh(new THREE.ShapeGeometry(rr(WD - 0.05, H - 0.05, 0.03)), plateM); pl.position.set(0, H / 2, 0.003); g.add(pl);
+    const hl = new THREE.Mesh(new THREE.ShapeGeometry(frameShape(WD - 0.07, H - 0.07, 0.03, 0.009)), gold); hl.position.set(0, H / 2, 0.005); g.add(hl);
+    for (const y of [0.15, H - 0.15]) for (const x of [-WD / 2 + 0.15, WD / 2 - 0.15]) screwAt(g, x, y, 0.004);
+    return g;
+  });
+
+  // ports, all in gold: drawn facing out of the near end. In this frame x runs along the plate.
+  const xE = -L / 2, PY = 0.62, end0 = faces[0];
+  const plane = (g, w, h, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); g.add(m); return m; };
+  const block = (g, w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); g.add(m); return m; };
+  const shell = (x, y, w, h, openings) => {
+    const g = new THREE.Group(); g.position.set(x, y, 0); end0.add(g);
+    const recess = new THREE.Mesh(new THREE.ShapeGeometry(rr(w + 0.1, h + 0.1, 0.035)), holeM); recess.position.z = 0.006; g.add(recess);
+    const o = rr(w, h, 0.03); openings.forEach(p => o.holes.push(p));
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(o, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.009, bevelSize: 0.009, bevelSegments: 3, curveSegments: 8 }), gold);
+    m.position.z = 0.008; g.add(m); return g;
+  };
+  const at = (p, dx, dy) => { const q = new THREE.Path(); q.setFromPoints(p.getPoints(6).map(v => v.set(v.x + dx, v.y + dy))); return q; };
+  // Ethernet: stepped opening, eight contacts, two lights
+  {
+    const e = new THREE.Path(); [[-0.2, -0.17], [0.2, -0.17], [0.2, 0.08], [0.11, 0.08], [0.11, 0.13], [0.06, 0.13], [0.06, 0.17], [-0.06, 0.17], [-0.06, 0.13], [-0.11, 0.13], [-0.11, 0.08], [-0.2, 0.08]].forEach((p, i) => i ? e.lineTo(...p) : e.moveTo(...p)); e.closePath();
+    const g = shell(-0.72, 0.55, 0.54, 0.5, [e]);
+    for (let i = 0; i < 8; i++) block(g, 0.018, 0.1, 0.02, gold, -0.133 + i * 0.038, -0.105, 0.03);
+    plane(g, 0.42, 0.008, bronze, 0, 0.02, 0.012);
+  }
+  const eLed = (x, col) => { const m = plane(end0, 0.055, 0.03, new THREE.MeshBasicMaterial({ color: col }), x, 0.755, 0.0885); return m; };
+  eLed(-0.92, 0x9dffa0); const actM = eLed(-0.52, 0xffc85a).material;
+  // USB: two stacked sockets, coloured tongue, visible contacts, retention springs
+  const usb = (x, mat) => {
+    const hole = rr(0.4, 0.17, 0.012);
+    const g = shell(x, PY, 0.5, 0.64, [at(hole, 0, 0.155), at(hole, 0, -0.155)]);
+    for (const dy of [0.155, -0.155]) {
+      block(g, 0.35, 0.055, 0.06, mat, 0, dy + 0.028, 0.04);
+      for (let i = 0; i < 4; i++) block(g, 0.036, 0.008, 0.05, gold, -0.117 + i * 0.078, dy - 0.003, 0.042);
+      for (const sx of [-0.1, 0.1]) block(g, 0.05, 0.012, 0.03, goldSoft, sx, dy - 0.076, 0.05);
+    }
+    plane(g, 0.3, 0.006, bronze, 0, 0, 0.0885);
+  };
+  usb(0.02, usb3); usb(0.72, usb2);
+  // fine engraving above the ports
+  const inkTex = (w, h, draw) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const go = () => { const g = c.getContext('2d'); g.clearRect(0, 0, w, h); draw(g); t.needsUpdate = true; }; go(); document.fonts && document.fonts.ready.then(go); return t;
+  };
+  const engrave = tex => new THREE.MeshStandardMaterial({ map: tex, transparent: true, metalness: 0.9, roughness: 0.3, emissive: 0xd9a85a, emissiveMap: tex, emissiveIntensity: 0.62, depthWrite: false });
+  const legend = inkTex(1536, 128, g => {
+    g.font = '500 44px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#e2c480'; if ('letterSpacing' in g) g.letterSpacing = '7px';
+    const u = 1536 / 2.1; [[-0.72, 'LAN'], [0.02, 'USB 3'], [0.72, 'USB 2']].forEach(([x, t]) => { const c = (x + 1.05) * u; g.fillText(t, c, 40); g.fillRect(c - 60, 92, 120, 3); });
+  });
+  plane(end0, 2.1, 0.175, engrave(legend), 0, 1.09, 0.008);
 
   /* ---------- the black DC fan on top ---------- */
   const fan = new THREE.Group(); fan.position.set(FX, H, FZ); box.add(fan);
-  const sq = new THREE.Shape(); const S = FAN / 2, R = 0.12;
+  const sq = new THREE.Shape(); const S = FAN / 2, R = 0.13;
   sq.moveTo(-S + R, -S); sq.lineTo(S - R, -S); sq.quadraticCurveTo(S, -S, S, -S + R); sq.lineTo(S, S - R); sq.quadraticCurveTo(S, S, S - R, S);
   sq.lineTo(-S + R, S); sq.quadraticCurveTo(-S, S, -S, S - R); sq.lineTo(-S, -S + R); sq.quadraticCurveTo(-S, -S, -S + R, -S);
   const throatR = 0.69; const th = new THREE.Path(); th.absarc(0, 0, throatR, 0, Math.PI * 2, true); sq.holes.push(th);
@@ -123,45 +174,46 @@ function init() {
   const floorDisc = new THREE.Mesh(new THREE.CircleGeometry(throatR, 64), new THREE.MeshBasicMaterial({ color: 0x040405 })); floorDisc.rotation.x = -Math.PI / 2; floorDisc.position.y = 0.01; fan.add(floorDisc);
   // struts under the rotor
   for (let i = 0; i < 4; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(throatR * 2, 0.03, 0.05), plastic); st.rotation.y = i * Math.PI / 4 + Math.PI / 8; st.position.y = 0.05; fan.add(st); }
-  const rotor = new THREE.Group(); rotor.position.y = 0.2; fan.add(rotor);
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.3, 48), new THREE.MeshStandardMaterial({ color: 0x131316, metalness: 0.2, roughness: 0.45 }));
-  rotor.add(hub);
-  const bShape = new THREE.Shape();
-  bShape.moveTo(0.28, -0.1); bShape.quadraticCurveTo(0.48, -0.26, 0.67, -0.17);
-  bShape.quadraticCurveTo(0.68, 0.06, 0.58, 0.2); bShape.quadraticCurveTo(0.42, 0.13, 0.28, 0.12); bShape.closePath();
-  const bGeo = new THREE.ShapeGeometry(bShape, 12); bGeo.rotateX(-Math.PI / 2);
-  for (let i = 0; i < 7; i++) {
-    const b = new THREE.Mesh(bGeo, blade);
-    const g = new THREE.Group(); g.rotation.y = (i / 7) * Math.PI * 2; b.rotation.z = 0.22; b.position.y = 0.04; g.add(b); rotor.add(g);
+  // gold ring around the throat, gold screws in the corners
+  const lipRing = new THREE.Mesh(new THREE.TorusGeometry(throatR + 0.012, 0.0095, 12, 96), gold); lipRing.rotation.x = Math.PI / 2; lipRing.position.y = 0.392; fan.add(lipRing);
+  const fanTop = new THREE.Group(); fanTop.rotation.x = -Math.PI / 2; fanTop.position.y = 0.372; fan.add(fanTop);
+  for (const x of [-1, 1]) for (const y of [-1, 1]) screwAt(fanTop, x * (S - 0.12), y * (S - 0.12), 0);
+  const rotor = new THREE.Group(); rotor.name = 'rotor'; rotor.position.y = 0.235; fan.add(rotor);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.275, 0.29, 0.28, 64), plastic); rotor.add(hub);
+  const hubRing = new THREE.Mesh(new THREE.TorusGeometry(0.262, 0.007, 10, 72), gold); hubRing.rotation.x = Math.PI / 2; hubRing.position.y = 0.142; rotor.add(hubRing);
+  // seven swept, twisted blades
+  const bg = new THREE.PlaneGeometry(1, 1, 18, 12), bp = bg.attributes.position;
+  for (let k = 0; k < bp.count; k++) {
+    const u = bp.getX(k) + 0.5, v = bp.getY(k), r = 0.27 + u * 0.4, a = v * (0.66 + 0.16 * u) + 0.5 * Math.pow(u, 1.5);
+    bp.setXYZ(k, Math.cos(a) * r, v * (0.24 - 0.09 * u) + 0.02 * Math.sin((v + 0.5) * Math.PI), -Math.sin(a) * r);
   }
+  bg.computeVertexNormals();
+  for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(bg, blade); b.rotation.y = (i / 7) * Math.PI * 2; rotor.add(b); }
   // a gold SS on the hub sticker
   const tl = new THREE.TextureLoader();
   const ss = tl.load('images/brand-ss.png'); ss.colorSpace = THREE.SRGBColorSpace; ss.anisotropy = 8;
-  const goldInk = new THREE.MeshStandardMaterial({ map: ss, transparent: true, metalness: 0.95, roughness: 0.22, emissive: 0x6b4c18, emissiveMap: ss, emissiveIntensity: 0.6, depthWrite: false });
+  const goldInk = new THREE.MeshStandardMaterial({ map: ss, transparent: true, metalness: 0.95, roughness: 0.22, emissive: 0xc99a4c, emissiveMap: ss, emissiveIntensity: 0.6, depthWrite: false });
   const sticker = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), goldInk); sticker.rotation.x = -Math.PI / 2; sticker.position.y = 0.152; rotor.add(sticker);
   // fan leads disappearing into a slot
   const wire = (dx, col) => {
     const c = new THREE.CatmullRomCurve3([new THREE.Vector3(S - 0.05, 0.25, -S + 0.3 + dx), new THREE.Vector3(S + 0.18, 0.18, -S + 0.32 + dx), new THREE.Vector3(S + 0.34, 0.03, -S + 0.36 + dx), new THREE.Vector3(S + 0.4, -0.005, -S + 0.38 + dx)]);
     fan.add(new THREE.Mesh(new THREE.TubeGeometry(c, 24, 0.016, 6), new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })));
   };
-  wire(0, 0xb3261e); wire(0.045, 0x111111);
+  wire(0, 0x7d1d18); wire(0.045, 0x141416);
 
   /* ---------- the gold emblem on the long side ---------- */
   const emb = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.52), goldInk);
   emb.position.set(-1.05, 0.62, WD / 2 + 0.004); box.add(emb);
-  const nameCv = document.createElement('canvas'); nameCv.width = 1024; nameCv.height = 240;
-  const nameTex = new THREE.CanvasTexture(nameCv); nameTex.colorSpace = THREE.SRGBColorSpace; nameTex.anisotropy = 8;
-  const drawName = () => {
-    const c = nameCv.getContext('2d'); c.clearRect(0, 0, 1024, 240);
-    c.fillStyle = '#e2c480'; c.textBaseline = 'middle';
-    c.font = 'italic 400 132px "Cormorant Garamond", Georgia, serif'; c.fillText('sricloud', 8, 96);
-    c.font = '500 30px Inter, system-ui, sans-serif'; c.fillStyle = 'rgba(226,196,128,.72)';
-    c.fillText('R A S P B E R R Y   P I   5   ·   1  T B', 12, 196); nameTex.needsUpdate = true;
-  };
-  drawName(); document.fonts && document.fonts.ready.then(drawName);
-  const nameM = new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, metalness: 0.9, roughness: 0.25, emissive: 0x6b4c18, emissiveMap: nameTex, emissiveIntensity: 0.65, depthWrite: false });
+  const nameM = engrave(inkTex(1536, 360, c => {
+    c.fillStyle = '#ecd092'; c.textBaseline = 'middle'; c.font = 'italic 400 200px "Cormorant Garamond", Georgia, serif'; c.fillText('sricloud', 12, 140);
+    c.font = '500 42px Inter, system-ui, sans-serif'; c.fillStyle = 'rgba(226,196,128,.8)'; if ('letterSpacing' in c) c.letterSpacing = '13px';
+    c.fillText('RASPBERRY PI 5  ·  1 TB', 18, 296); if ('letterSpacing' in c) c.letterSpacing = '0px';
+  }));
   const nm = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.35), nameM);
-  nm.position.set(-0.0, 0.6, WD / 2 + 0.004); box.add(nm);
+  nm.position.set(0.02, 0.6, WD / 2 + 0.004); box.add(nm);
+  // a hairline of gold along the foot of the long sides
+  for (const z of [-1, 1]) block(box, L - 0.12, 0.011, 0.014, gold, 0, 0.075, z * (WD / 2 + 0.002));
+  box.traverse(o => { if (o.isMesh && !o.material.transparent && !o.material.isMeshBasicMaterial) { o.castShadow = o.material !== blade; o.receiveShadow = o.material !== blade; } });
   box.updateMatrix();
   const inPi = (v) => new THREE.Vector3(...v).applyMatrix4(box.matrix).toArray();
   const dirPi = (v) => new THREE.Vector3(...v).transformDirection(box.matrix).toArray();
@@ -172,48 +224,82 @@ function init() {
     const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); stops.forEach(([o, col]) => gr.addColorStop(o, col));
     g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(201,164,93,.22)'], [0.35, 'rgba(201,164,93,.07)'], [1, 'rgba(201,164,93,0)']]), transparent: true, depthWrite: false }));
-  floor.rotation.x = -Math.PI / 2; rig.add(floor);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.75, L * 1.45), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(0,0,0,.85)'], [0.55, 'rgba(0,0,0,.45)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; rig.add(shadow);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(15, 15), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(201,164,93,.2)'], [0.35, 'rgba(201,164,93,.07)'], [0.7, 'rgba(201,164,93,.014)'], [1, 'rgba(201,164,93,0)']]), transparent: true, depthWrite: false }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.14; floor.renderOrder = -9; rig.add(floor);
+
+  // plinth: polished black disc, engraved like a watch bezel
+  const PR = 2.78;
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(PR, PR, 0.13, 160, 1, true), alu); wall.position.y = -0.067; rig.add(wall);
+  const discTop = new THREE.Mesh(new THREE.CircleGeometry(PR, 160), new THREE.MeshPhysicalMaterial({ color: 0x060607, metalness: 0.2, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.35, transparent: true, depthWrite: false }));
+  discTop.rotation.x = -Math.PI / 2; discTop.renderOrder = -8; discTop.receiveShadow = true; rig.add(discTop);
+  for (const [r, y, t] of [[PR, 0, 0.012], [PR, -0.13, 0.007]]) { const q = new THREE.Mesh(new THREE.TorusGeometry(r, t, 10, 200), gold); q.rotation.x = Math.PI / 2; q.position.y = y; rig.add(q); }
+  const dial = new THREE.Mesh(new THREE.PlaneGeometry(PR * 2, PR * 2), engrave(inkTex(2048, 2048, g => {
+    g.save(); g.translate(1024, 1024); g.strokeStyle = '#e2c480'; g.lineCap = 'butt';
+    for (const [r, w, a] of [[985, 2, .55], [900, 2, .35]]) { g.globalAlpha = a; g.lineWidth = w; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+    for (let i = 0; i < 240; i++) { const big = i % 20 === 0, mid = i % 5 === 0; g.globalAlpha = big ? 1 : mid ? .75 : .42; g.lineWidth = big ? 6 : 3; g.beginPath(); g.moveTo(0, -975); g.lineTo(0, big ? -915 : mid ? -938 : -955); g.stroke(); g.rotate(Math.PI / 120); }
+    g.restore(); g.globalAlpha = 1;
+  })));
+  dial.rotation.x = -Math.PI / 2; dial.position.y = 0.002; dial.renderOrder = -5; rig.add(dial);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.36, WD * 1.5), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(0,0,0,.8)'], [0.6, 'rgba(0,0,0,.5)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false }));
+  shadow.rotation.set(-Math.PI / 2, 0, box.rotation.y); shadow.position.y = 0.003; shadow.renderOrder = -4; rig.add(shadow);
+
+  // a true mirror image in the plinth, clipped to the disc and fading with depth
+  const uCam = { value: new THREE.Vector3() }, uInv = { value: new THREE.Matrix4() }, seen = new Map();
+  const mirrorMat = m => {
+    if (seen.has(m)) return seen.get(m);
+    const c = m.clone(); c.transparent = true; c.depthWrite = true;
+    c.onBeforeCompile = sh => {
+      sh.uniforms.uCam = uCam; sh.uniforms.uInv = uInv;
+      sh.vertexShader = 'uniform mat4 uInv;varying vec3 vRig;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvRig=(uInv*modelMatrix*vec4(transformed,1.)).xyz;');
+      sh.fragmentShader = 'uniform vec3 uCam;varying vec3 vRig;\n' + sh.fragmentShader.replace('void main() {', `void main() {\nvec3 hitP=uCam+(vRig-uCam)*(uCam.y/(uCam.y-vRig.y));if(vRig.y>0.||length(hitP.xz)>${(PR - 0.02).toFixed(3)})discard;`)
+        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.a*=.34*exp(vRig.y*1.5);');
+    };
+    c.customProgramCacheKey = () => 'mirror'; seen.set(m, c); return c;
+  };
+  const mirror = new THREE.Group(); mirror.scale.y = -1; const twin = box.clone(true); mirror.add(twin); rig.add(mirror);
+  twin.traverse(o => { if (o.isMesh) { o.material = mirrorMat(o.material); o.castShadow = o.receiveShadow = false; o.renderOrder = o.material.depthTest && engraved(o) ? -6 : -7; } });
+  function engraved(o) { return !!(o.material.map && o.material.emissiveMap); }
+  const rotor2 = twin.getObjectByName('rotor');
 
   /* ---------- light ---------- */
-  scene.add(new THREE.HemisphereLight(0x39394a, 0x0b0906, 0.5));
-  const key = new THREE.DirectionalLight(0xfff0d6, 2.4); key.position.set(4, 7, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xe2b46a, 3.2); rim.position.set(-5, 3.5, -6); scene.add(rim);
-  const rim2 = new THREE.DirectionalLight(0xe2b46a, 1.6); rim2.position.set(6, 2, -4); scene.add(rim2);
-  const fill = new THREE.DirectionalLight(0x7088c8, 0.55); fill.position.set(-4, 1.5, 5); scene.add(fill);
+  scene.add(new THREE.HemisphereLight(0x3a3a46, 0x0b0906, 0.4));
+  const key = new THREE.DirectionalLight(0xfff0d6, 2.1); key.position.set(-3, 8, 5); scene.add(key);
+  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+  Object.assign(key.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: 2, far: 16 });
+  const rim = new THREE.DirectionalLight(0xe8cfa0, 1.1); rim.position.set(-5, 3.5, -6); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight(0xe8cfa0, 0.8); rim2.position.set(6, 2, -4); scene.add(rim2);
+  const portL = new THREE.DirectionalLight(0xffe6c0, 1.7); portL.position.set(-7, 1.6, 6); scene.add(portL);
 
   /* ---------- data lines to the apps ---------- */
   const dot = radial([[0, 'rgba(255,240,200,1)'], [0.25, 'rgba(232,196,120,.9)'], [1, 'rgba(232,196,120,0)']]);
   const lineMat = () => new THREE.MeshBasicMaterial({ color: 0xc9a45d, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending });
   const P = {
-    usb:   [inPi([xE - 0.05, PY + 0.15, 0.02]), dirPi([-1, 0, 0])],
-    eth:   [inPi([xE - 0.05, 0.52, -0.72]), dirPi([-1, 0, 0])],
-    fan:   [inPi([FX + 0.3, H + 0.38, FZ - 0.3]), [0, 1, 0]],
+    usb:   [inPi([xE - 0.06, PY - 0.155, 0.02]), dirPi([-1, 0, 0])],
+    eth:   [inPi([xE - 0.06, 0.55, -0.72]), dirPi([-1, 0, 0])],
+    fan:   [inPi([1.36, H + 0.01, -0.62]), [0, 1, 0]],
     side:  [inPi([1.1, H - 0.47, WD / 2 + 0.01]), dirPi([0, 0, 1])],
     usb2:  [inPi([xE - 0.05, PY - 0.15, 0.72]), dirPi([-1, 0, 0])]
   };
   const LAYOUTS = {
     wide: {
       cam: [0, 5.2, 11.0], look: [0, 0.9, 0],
-      immich:    { s: P.usb[0], n: P.usb[1], a: [-3.85, 2.75, 0.4], side: 'l' },
-      jellyfin:  { s: P.eth[0], n: P.eth[1], a: [-3.75, 0.25, 1.6], side: 'l' },
+      immich:    { s: P.eth[0], n: P.eth[1], a: [-3.85, 2.75, 0.4], side: 'l' },
+      jellyfin:  { s: P.usb[0], n: P.usb[1], a: [-3.75, 0.25, 1.6], side: 'l' },
       nextcloud: { s: P.fan[0], n: P.fan[1], a: [3.8, 2.9, 0], side: 'r' },
       glances:   { s: P.side[0], n: P.side[1], a: [3.75, 0.35, 1.6], side: 'r' }
     },
     tall: {
       cam: [0, 5.6, 19.5], look: [0, 1.05, 0],
-      immich:    { s: P.usb[0], n: P.usb[1], a: [-1.3, 4.0, 0], side: 't' },
+      immich:    { s: P.eth[0], n: P.eth[1], a: [-1.3, 4.0, 0], side: 't' },
       nextcloud: { s: P.fan[0], n: [0, 1, 0], a: [1.3, 4.0, 0], side: 't' },
-      jellyfin:  { s: P.eth[0], n: P.eth[1], a: [-1.3, -1.1, 1.8], side: 'b' },
+      jellyfin:  { s: P.usb[0], n: P.usb[1], a: [-1.3, -1.1, 1.8], side: 'b' },
       glances:   { s: P.side[0], n: P.side[1], a: [1.3, -1.1, 1.8], side: 'b' }
     }
   };
   let layout = null, links = [];
   const V = (a) => new THREE.Vector3(...a);
   function buildLinks(name) {
-    links.forEach(l => { pi.remove(l.tube); l.sparks.forEach(s => pi.remove(s)); pi.remove(l.end); l.tube.geometry.dispose(); });
+    links.forEach(l => { pi.remove(l.tube, l.plug); l.sparks.forEach(s => pi.remove(s)); pi.remove(l.end); l.tube.geometry.dispose(); });
     links = []; layout = LAYOUTS[name];
     nodes.forEach((el, i) => {
       const L = layout[el.dataset.key]; el.dataset.side = L.side;
@@ -222,16 +308,17 @@ function init() {
       const c2 = new THREE.Vector3(THREE.MathUtils.lerp(a.x, s.x, 0.35), a.y, THREE.MathUtils.lerp(a.z, s.z, 0.35));
       if (name === 'tall') c2.set(a.x, THREE.MathUtils.lerp(a.y, s.y, 0.4), a.z);
       const curve = new THREE.CubicBezierCurve3(s, c1, c2, a);
-      const geo = new THREE.TubeGeometry(curve, 140, 0.012, 6, false);
+      const geo = new THREE.TubeGeometry(curve, 160, 0.0095, 8, false);
       const tube = new THREE.Mesh(geo, lineMat()); tube.renderOrder = 2; pi.add(tube);
+      const plug = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.038, 0.13, 24), gold); plug.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n); plug.position.copy(s).addScaledVector(n, 0.05); pi.add(plug);
       const total = geo.index.count; geo.setDrawRange(0, reduce ? total : 0);
       const sparks = [0, 0.33, 0.66].map(o => {
         const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffe3a8, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-        sp.scale.setScalar(0.16); sp.userData.o = o; sp.visible = false; sp.renderOrder = 3; pi.add(sp); return sp;
+        sp.scale.setScalar(0.12); sp.userData.o = o; sp.visible = false; sp.renderOrder = 3; pi.add(sp); return sp;
       });
       const end = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xe2c480, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-      end.scale.setScalar(0.36); end.position.copy(a); pi.add(end);
-      links.push({ el, key: el.dataset.key, curve, tube, total, sparks, end, anchor: a, hover: 0, i });
+      end.scale.setScalar(0.2); end.position.copy(a); pi.add(end);
+      links.push({ el, plug, key: el.dataset.key, curve, tube, total, sparks, end, anchor: a, hover: 0, i });
     });
     camera.position.set(...layout.cam); camTarget.set(...layout.look); camHome.set(...layout.cam);
   }
@@ -270,7 +357,7 @@ function init() {
 
   /* ---------- loop ---------- */
   const proj = new THREE.Vector3(), clock = new THREE.Clock();
-  let t0 = null, running = true, visible = true, spin = 0;
+  let acc = 0, cnt = 0, tier = 0, t0 = null, running = true, visible = true, spin = 0;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) clock.getDelta(); });
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
@@ -292,11 +379,11 @@ function init() {
     rig.rotation.y = yaw; rig.rotation.x = pitch;
 
     // fan, activity light
-    spin += dt * (reduce ? 0 : 14 * Math.min(1, t / 1.6)); rotor.rotation.y = -spin;
+    spin += dt * (reduce ? 0 : 14 * Math.min(1, t / 1.6)); rotor.rotation.y = -spin; rotor2.rotation.y = -spin; ember.color.setRGB(...[0.007, 0.0035, 0.001].map(v => v * (0.75 + 0.35 * Math.sin(t * 1.1))));
     actM.color.setHex(Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14);
 
     // lines draw in one after another, then sparks run along them
-    rig.updateMatrixWorld();
+    rig.updateMatrixWorld(); camera.updateMatrixWorld(); uInv.value.copy(rig.matrixWorld).invert(); uCam.value.copy(camera.position).applyMatrix4(uInv.value);
     links.forEach(l => {
       const p = reduce ? 1 : ease((t - 1.1 - l.i * 0.22) / 1.1);
       l.tube.geometry.setDrawRange(0, Math.floor(l.total * p / 6) * 6);
@@ -308,14 +395,18 @@ function init() {
         s.visible = p >= 1 && !reduce;
         if (!s.visible) return;
         const u = (t * sp + s.userData.o) % 1; s.position.copy(l.curve.getPointAt(u));
-        const k = Math.sin(u * Math.PI); s.scale.setScalar(0.1 + 0.12 * k + 0.08 * l.hover); s.material.opacity = k;
+        const k = Math.sin(u * Math.PI); s.scale.setScalar(0.06 + 0.09 * k + 0.07 * l.hover); s.material.opacity = k;
       });
       if (p > 0.92 && !l.el.classList.contains('on')) l.el.classList.add('on');
       // pin each card to the end of its line
       proj.copy(l.anchor).applyMatrix4(pi.matrixWorld).project(camera);
-      l.el.style.transform = `translate3d(${((proj.x + 1) / 2 * w).toFixed(1)}px,${((1 - proj.y) / 2 * h).toFixed(1)}px,0)`;
+      let px = (proj.x + 1) / 2 * w; const cw = l.cw || (l.cw = l.el.firstElementChild.offsetWidth), sd = l.el.dataset.side, g = 12;
+      if (sd === 'l') px = Math.max(px, cw + 14 + g); else if (sd === 'r') px = Math.min(px, w - cw - 14 - g); else px = Math.min(Math.max(px, cw / 2 + g), w - cw / 2 - g);
+      l.el.style.transform = `translate3d(${px.toFixed(1)}px,${((1 - proj.y) / 2 * h).toFixed(1)}px,0)`;
     });
     renderer.render(scene, camera);
+    // slower devices: soften the resolution first, then drop the reflection
+    if (t > 4 && !document.hidden) { acc += dt; if (++cnt === 50) { if (acc / cnt > 0.03 && tier < 2) { tier++; if (tier === 1) { renderer.setPixelRatio(1); resize(); } else mirror.visible = false; } acc = cnt = 0; } }
   }
   requestAnimationFrame(frame);
   stage.classList.add('live');
