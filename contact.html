@@ -1612,6 +1612,12 @@ html{zoom:.95}
 .org-dl:hover{background:#e2c480;color:#10213f!important}.org-dl:hover svg{color:#10213f}
 .org-photo small{font:400 11.5px/1 var(--sans);color:#8a93a6;letter-spacing:.04em}
 @media (max-width:760px){.org-grid{grid-template-columns:minmax(0,1fr)}.org-photo{max-width:240px}.org-bio p{font-size:16px!important}}
+
+/* organisers: one quiet line instead of a card */
+.cpage .wrap>.org-line{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin-top:6px}
+.org-line>p{margin:0!important;font:italic 400 18px/1.3 var(--serif)!important;color:#4a5974!important}
+.org-acts{display:inline-flex;gap:8px;flex-wrap:wrap}
+.org-line .org-copy{text-decoration:none!important;margin-left:0}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1692,7 +1698,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="field bx"><span>Message <b class="req" aria-hidden="true">*</b></span><textarea name="msg" rows="5" placeholder="" required aria-required="true"></textarea></label>
         <div class="crow"><button type="submit" class="csend"><span class="cs-t">Send message</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="chint" id="chint">Please include an email address if you would like a reply. Messages without one are received anonymously.</span></div>
-        <p class="cpriv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your message is delivered privately to my inbox through a secure form service. Your details are never shared, sold or used for anything else.</p>
+        <p class="cpriv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Messages come privately to my inbox and are never shared.</p>
         <p class="cerrmsg" id="cerrmsg" role="alert" hidden></p>
         <div class="csent" id="csent" hidden role="status" aria-live="polite">
           <span class="cs-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
@@ -1725,17 +1731,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
       </section>
     </div>
 
-    <section class="ccard org-card reveal" id="press" aria-labelledby="c-org">
-      <span class="clk" aria-hidden="true">For organisers</span><h2 class="ch" id="c-org">Short bio &amp; photo</h2>
-      <p class="cnote">For talks, events and introductions. Please use either version as written.</p>
-      <div class="org-grid">
-        <div class="org-bios">
-          <div class="org-bio"><div class="org-h"><b>Short</b><small>54 words</small><button type="button" class="org-copy" data-copy="b50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div><p id="b50">Sri Sankaran is a PhD Research Scholar in the Department of Electrical Engineering at IIT Bombay, working on embedded systems, intelligent sensing and automated instrumentation. He holds an Integrated M.Sc. in Physics from SVNIT Surat and is a co-inventor of a granted Indian patent for an automated Van der Pauw and Hall measurement system.</p></div>
-          <div class="org-bio"><div class="org-h"><b>Longer</b><small>100 words</small><button type="button" class="org-copy" data-copy="b100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button></div><p id="b100">Sri Sankaran is a PhD Research Scholar in the Department of Electrical Engineering at IIT Bombay, working on embedded systems, intelligent sensing and automated instrumentation. He holds an Integrated M.Sc. in Physics from SVNIT Surat and is a co-inventor of a granted Indian patent for an automated Van der Pauw and Hall measurement system. Before his PhD, he built distributed sensing and control systems at BayLab, IIT Bombay, worked on edge and embedded AI at IIT Kharagpur, and developed scientific instrumentation for ultracold-atom experiments at HBCSE, TIFR. His work brings together embedded hardware, signal acquisition, sensor networks and real-time automation.</p></div>
-        </div>
-        <figure class="org-photo"><img src="images/hero-portrait.webp" alt="Portrait of Sri Sankaran" width="1000" height="1140" loading="lazy" decoding="async"><figcaption><a class="org-dl" href="images/press/sri-sankaran-portrait.jpg" download="Sri-Sankaran-portrait.jpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span>Download photo</span></a><small>JPG · 1000 × 1140</small></figcaption></figure>
-      </div>
-    </section>
+    <div class="org-line" id="press"><p>Organising a talk or event?</p><span class="org-acts"><button type="button" class="org-copy" data-copy="b100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy bio</span></button><a class="org-copy" href="images/press/sri-sankaran-portrait.jpg" download="Sri-Sankaran-portrait.jpg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span>Download photo</span></a></span><p id="b100" hidden>Sri Sankaran is a PhD Research Scholar in the Department of Electrical Engineering at IIT Bombay, working on embedded systems, intelligent sensing and automated instrumentation. He holds an Integrated M.Sc. in Physics from SVNIT Surat and is a co-inventor of a granted Indian patent for an automated Van der Pauw and Hall measurement system. Before his PhD, he built distributed sensing and control systems at BayLab, IIT Bombay, worked on edge and embedded AI at IIT Kharagpur, and developed scientific instrumentation for ultracold-atom experiments at HBCSE, TIFR. His work brings together embedded hardware, signal acquisition, sensor networks and real-time automation.</p></div>
   </div>
 </main>
 
@@ -2183,9 +2179,9 @@ t&&t.addEventListener('click',turn);
 </script>
 <script>
 /* organisers card: copy a bio to the clipboard */
-document.querySelectorAll('.org-copy').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent.trim(),l=b.querySelector('span');
+document.querySelectorAll('.org-copy[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent.trim(),l=b.querySelector('span');
  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
- b.classList.add('done');l.textContent='Copied';setTimeout(()=>{b.classList.remove('done');l.textContent='Copy'},1800)}));
+ b.classList.add('done');const o=l.textContent;l.textContent='Copied';setTimeout(()=>{b.classList.remove('done');l.textContent=o},1800)}));
 </script>
 </body>
 
