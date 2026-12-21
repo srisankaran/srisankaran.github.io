@@ -183,6 +183,9 @@ html{zoom:.95}
   .sx-k{padding-top:20px}
 }
 @media (prefers-reduced-motion:reduce){.sx,.sx-arr,.sx:before{transition:none}.sx:hover{transform:none}.sx-st i{animation:none!important}}
+
+.sx-out{width:34px;height:34px;padding:9px;border-radius:50%;border:1px solid var(--line);color:var(--mute);transition:color .4s,border-color .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.sx:hover .sx-out{color:var(--gold);border-color:rgba(226,196,128,.55);transform:translate(2px,-2px)}
 </style>
 </head>
 <body>
@@ -205,32 +208,32 @@ html{zoom:.95}
       <section class="suite" aria-labelledby="suite-h">
         <div class="suite-top"><span class="k" id="suite-h">sricloud</span><p class="suite-note">Your Raspberry Pi, reachable from any device.</p></div>
         <div class="sxg">
-        <a class="sx" href="https://sricloud.ladon-ide.ts.net:10000/" target="_blank" rel="noopener" data-ping="https://sricloud.ladon-ide.ts.net:10000/">
-          <span class="sx-top"><span class="sx-logo"><img src="images/logos/immich.svg" alt="" width="34" height="34"></span><span class="sx-st" data-st="wait"><i></i><em>Checking</em></span></span>
+        <a class="sx" href="https://sricloud.ladon-ide.ts.net:10000/" target="_blank" rel="noopener">
+          <span class="sx-top"><span class="sx-logo"><img src="images/logos/immich.svg" alt="" width="34" height="34"></span><svg class="sx-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
           <span class="sx-n">01</span>
           <span class="sx-k">Photos and videos</span>
           <b class="sx-name">Immich</b>
           <span class="sx-d">Every photo and video, backed up from your phone.</span>
           <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
         </a>
-        <a class="sx" href="https://sricloud.ladon-ide.ts.net/" target="_blank" rel="noopener" data-ping="https://sricloud.ladon-ide.ts.net/">
-          <span class="sx-top"><span class="sx-logo"><img src="images/logos/nextcloud.svg" alt="" width="34" height="34"></span><span class="sx-st" data-st="wait"><i></i><em>Checking</em></span></span>
+        <a class="sx" href="https://sricloud.ladon-ide.ts.net/" target="_blank" rel="noopener">
+          <span class="sx-top"><span class="sx-logo"><img src="images/logos/nextcloud.svg" alt="" width="34" height="34"></span><svg class="sx-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
           <span class="sx-n">02</span>
           <span class="sx-k">Files and documents</span>
           <b class="sx-name">Nextcloud</b>
           <span class="sx-d">Documents, certificates and everything in between.</span>
           <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
         </a>
-        <a class="sx" href="https://sricloud.ladon-ide.ts.net:8443/jellyfin/" target="_blank" rel="noopener" data-ping="https://sricloud.ladon-ide.ts.net:8443/jellyfin/">
-          <span class="sx-top"><span class="sx-logo"><img src="images/logos/jellyfin.svg" alt="" width="34" height="34"></span><span class="sx-st" data-st="wait"><i></i><em>Checking</em></span></span>
+        <a class="sx" href="https://sricloud.ladon-ide.ts.net:8443/jellyfin/" target="_blank" rel="noopener">
+          <span class="sx-top"><span class="sx-logo"><img src="images/logos/jellyfin.svg" alt="" width="34" height="34"></span><svg class="sx-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
           <span class="sx-n">03</span>
           <span class="sx-k">Films and shows</span>
           <b class="sx-name">Jellyfin</b>
           <span class="sx-d">Your film and series library, streamed anywhere.</span>
           <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
         </a>
-        <a class="sx" href="https://sricloud.ladon-ide.ts.net:8443/glances/" target="_blank" rel="noopener" data-ping="https://sricloud.ladon-ide.ts.net:8443/glances/">
-          <span class="sx-top"><span class="sx-logo"><img src="images/logos/glances.svg" alt="" width="34" height="34"></span><span class="sx-st" data-st="wait"><i></i><em>Checking</em></span></span>
+        <a class="sx" href="https://sricloud.ladon-ide.ts.net:8443/glances/" target="_blank" rel="noopener">
+          <span class="sx-top"><span class="sx-logo"><img src="images/logos/glances.svg" alt="" width="34" height="34"></span><svg class="sx-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
           <span class="sx-n">04</span>
           <span class="sx-k">System health</span>
           <b class="sx-name">Glances</b>
@@ -262,11 +265,8 @@ else{/* arrived straight from the sign-in card but the session could not be conf
   document.getElementById('again').addEventListener('click',async()=>{try{if(A&&A.configured)await A.signOut()}catch(x){}location.replace('login.html')})}
 </script>
 <script>
-/* apps: soft glow follows the pointer; quick reachability check */
-document.querySelectorAll('.sx').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
- const st=c.querySelector('.sx-st'),lab=st.querySelector('em'),set=(k,t)=>{st.dataset.st=k;lab.textContent=t};
- const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
- fetch(c.dataset.ping,{mode:'no-cors',cache:'no-store',signal:ctl.signal}).then(()=>set('on','Online')).catch(()=>set('off','Offline')).finally(()=>clearTimeout(tm))});
+/* apps: soft glow follows the pointer */
+document.querySelectorAll('.sx').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 </script>
 </body>
 </html>
