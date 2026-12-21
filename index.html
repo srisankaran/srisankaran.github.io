@@ -2722,8 +2722,8 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   if(fromL){try{history.replaceState({spa:1},'',HOME);history.pushState({vault:1,spa:1},'',LOGIN)}catch(e){}
     const go=async()=>{await w(300);while(R.classList.contains('ssl-on'))await w(100);await w(250);open()};
     if(D.readyState==='complete')go();else addEventListener('load',go,{once:true})}
-  /* real sign-in: Firebase Authentication through js/auth.js; on success the private space opens at /dashboard */
-  const DASH=HOME+'dashboard.html';const toDash=()=>{try{sessionStorage.setItem('ss-from-vault','1')}catch(e){}location.href=DASH};
+  /* real sign-in: Firebase Authentication through js/auth.js; on success the private space opens at /private */
+  const DASH=HOME+'private.html';const toDash=()=>{try{sessionStorage.setItem('ss-from-vault','1')}catch(e){}location.href=DASH};
   const AUTH=()=>import(HOME+'js/auth.js');
   const go=f.querySelector('.vlt-go'),lbl=go.querySelector('.vlt-lbl'),goTxt=lbl.textContent,RM=matchMedia('(prefers-reduced-motion: reduce)');
   /* every text change crossfades: the old words drift up and soften away, the new ones settle in from below */
