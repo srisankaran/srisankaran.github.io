@@ -151,6 +151,28 @@ h1{line-height:1.12;margin:10px 0 2px;padding-bottom:.06em;font-size:clamp(40px,
 @media (max-width:760px){header{width:calc(100% - 28px);padding:16px 0}.stage{min-height:min(165vw,900px);margin-top:4px}.nc{padding:12px 12px 13px;gap:9px;min-width:136px}.nl{width:48px;height:48px}.nt b{font-size:23px}.nt small{letter-spacing:.14em}.spec{letter-spacing:.16em;font-size:9.5px;gap:8px 12px}.spec span+span:before{margin-right:12px}}
 .brand,.btn{white-space:nowrap}
 @media (max-width:350px){.stage{margin-top:46px}.brand span{display:none}h1{font-size:34px}.nc{min-width:0;padding:10px 8px}.nt small{font-size:7.5px;letter-spacing:.08em}}
+
+/* ===== restraint: gold only on the ports, the SS and "Sri." ===== */
+body{background:radial-gradient(900px 600px at 50% 62%,rgba(190,190,210,.07),transparent 65%),linear-gradient(180deg,#0d0d10,#060608);background-attachment:fixed}
+header:after,.spec{--hl:rgba(255,255,255,.11)}
+header:after{background:linear-gradient(90deg,transparent,var(--hl) 18%,var(--hl) 82%,transparent)}
+.spec{border-image:linear-gradient(90deg,transparent,var(--hl),transparent) 1;color:rgba(235,233,228,.5)}
+.spec span+span:before{width:3px;height:3px;border-radius:50%;margin-bottom:3px;background:rgba(235,233,228,.4)}
+.k,.nt small{color:rgba(235,233,228,.58)}
+.k:before,.k:after,.hint:before,.hint:after{background:rgba(255,255,255,.2)}
+.btn{background:rgba(255,255,255,.04);color:#ece9e2;border-color:rgba(255,255,255,.18);box-shadow:none}
+.btn:before{background:#ece9e2}
+.btn:hover,.btn:focus-visible{color:#111;border-color:#ece9e2}
+.nc{background:linear-gradient(160deg,rgba(30,30,34,.88),rgba(14,14,16,.88));border-color:rgba(255,255,255,.1);box-shadow:0 26px 54px -28px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.nc:after{display:none}
+.nl{background:linear-gradient(160deg,#2b2b30,#161619);border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.node[data-key=glances] .nl img{filter:drop-shadow(0 0 .6px #ddd) drop-shadow(0 0 .6px #ddd)}
+.na{color:rgba(235,233,228,.45)}
+.node:hover .na{color:#fff}
+.node:hover .nc,.node:focus-visible .nc{background:linear-gradient(160deg,rgba(42,42,47,.94),rgba(20,20,23,.94));border-color:rgba(255,255,255,.3);box-shadow:0 34px 64px -26px #000,inset 0 1px 0 rgba(255,255,255,.12)}
+@media (min-width:1101px){.nc{width:284px}.na{margin-left:auto}}
+@media (max-width:1100px) and (min-width:761px){.nc{width:206px}}
+@media (max-width:760px) and (min-width:351px){.nc{width:140px}}
 </style>
 </head>
 <body>
@@ -201,6 +223,6 @@ else{/* arrived straight from the sign-in card but the session could not be conf
   g.innerHTML='<div style="text-align:center;padding:24px;max-width:360px"><img src="images/brand-ss.png" alt="" style="width:46px;height:46px;animation:none"><p style="margin:18px 0 6px;font:500 26px/1.2 var(--serif);color:var(--ink)">We could not confirm your sign-in.</p><p style="margin:0 0 22px;font:400 14px/1.6 var(--sans);color:var(--mute)">'+(err?'The sign-in service did not load. Check your connection and try again.':'Please sign in once more.')+'</p><button class="btn gold" id="again" type="button">Sign in again</button></div>';
   document.getElementById('again').addEventListener('click',async()=>{try{if(A&&A.configured)await A.signOut()}catch(x){}location.replace('login.html')})}
 </script>
-<script type="module" src="js/sricloud-scene.js?v=3"></script>
+<script type="module" src="js/sricloud-scene.js?v=5"></script>
 </body>
 </html>
