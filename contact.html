@@ -1395,7 +1395,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://srisankaran.com/contact.html#webpage","url":"https://srisankaran.com/contact.html","name":"Contact Sri Sankaran | IIT Bombay","description":"Get in touch with Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, for research collaborations, PhD/academic discussions and instrumentation work.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/contact.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-21T23:25:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://srisankaran.com/contact.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://srisankaran.com/contact.html#webpage","url":"https://srisankaran.com/contact.html","name":"Contact Sri Sankaran | IIT Bombay","description":"Get in touch with Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay, for research collaborations, PhD/academic discussions and instrumentation work.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/contact.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-21T23:30:00+05:30","mainEntity":{"@id":"https://srisankaran.com/#person"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://srisankaran.com/contact.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -1766,6 +1766,23 @@ button.copy.cx-cp:hover,button.copy.cx-cp.done{border-color:#bf9a55!important;co
 .cx-write .cx-else{order:2;margin-top:40px}
 }
 @media (prefers-reduced-motion:reduce){.cx-soc a,.cx-soc a:after{transition:none}}
+
+/* reach-me block, calmer: plain email lines with a quiet copy icon, one row of matching icons */
+.cx-mail{gap:6px!important}
+.cx-mail li{justify-content:flex-start!important;gap:8px!important}
+.cx-mail a{font-size:17px!important}
+button.copy.cx-cp{padding:0!important;width:26px!important;height:26px!important;justify-content:center;border:0!important;background:transparent!important;color:#9aa3b5!important;opacity:.0;transition:opacity .3s,color .3s}
+button.copy.cx-cp em{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button.copy.cx-cp svg{width:14px!important;height:14px!important}
+.cx-mail li:hover button.copy.cx-cp,button.copy.cx-cp:focus-visible,button.copy.cx-cp.done{opacity:1}
+button.copy.cx-cp:hover,button.copy.cx-cp.done{color:#a07c3c!important}
+button.copy.cx-cp.done svg{display:none}
+button.copy.cx-cp.done:after{content:"";width:9px;height:5px;border:solid #a07c3c;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg) translate(1px,-1px)}
+@media (hover:none){button.copy.cx-cp{opacity:.8}}
+.cx-soc{gap:8px!important;margin-top:20px!important}
+.cx-soc a{width:40px!important;height:40px!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(16,33,63,.14)!important;color:#4a5974!important}
+.cx-soc a svg{width:17px!important;height:17px!important}
+.cx-soc a:hover,.cx-soc a:focus-visible{color:#a07c3c!important;box-shadow:inset 0 0 0 1px #bf9a55!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1840,17 +1857,18 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
         <p>For research enquiries, collaborations and general correspondence. Include your email if you would like a reply.</p>
         <p class="cpriv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Messages come privately to my inbox and are never shared.</p>
         <div class="cx-else">
-          <span class="cx-else-k">Or reach me directly</span>
+          <span class="cx-else-k">Or write directly</span>
           <ul class="cx-mail">
             <li><a href="mailto:srisankaran@iitb.ac.in">srisankaran@iitb.ac.in</a><button type="button" class="copy cx-cp" data-copy="srisankaran@iitb.ac.in" aria-label="Copy srisankaran@iitb.ac.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><em>Copy</em></button></li>
             <li><a href="mailto:srisankaran24@gmail.com">srisankaran24@gmail.com</a><button type="button" class="copy cx-cp" data-copy="srisankaran24@gmail.com" aria-label="Copy srisankaran24@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><em>Copy</em></button></li>
           </ul>
-          <a class="cx-office" href="https://www.google.com/maps/search/?api=1&amp;query=Department+of+Electrical+Engineering+IIT+Bombay" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Department of Electrical Engineering, IIT Bombay<small>Powai, Mumbai 400 076 &middot; Open in Maps</small></span></a>
+          
           <div class="cx-soc" role="list" aria-label="Profiles">
             <a role="listitem" href="https://scholar.google.com/citations?user=-dZZp98AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" data-t="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 1.5 9.6 12 16.2 22.5 9.6z"/><path fill="currentColor" d="M5.6 12.6v4.2C7.3 18.6 9.5 19.6 12 19.6s4.7-1 6.4-2.8v-4.2L12 16.6z" opacity=".75"/></svg></a>
             <a role="listitem" href="https://www.linkedin.com/in/aryn24-li" target="_blank" rel="noopener" aria-label="LinkedIn" data-t="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.6" fill="currentColor"/><path fill="#fff" d="M6.9 9.9h2.3v7.5H6.9zM8.05 6.3a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7zM10.8 9.9h2.2v1c.4-.7 1.2-1.2 2.4-1.2 2.5 0 2.9 1.6 2.9 3.7v4H16v-3.5c0-.9 0-2-1.2-2s-1.5.9-1.5 1.9v3.6h-2.3z"/></svg></a>
             <a role="listitem" href="https://www.researchgate.net/profile/Sri-Sankaran" target="_blank" rel="noopener" aria-label="ResearchGate" data-t="ResearchGate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.6" fill="currentColor"/><text x="12" y="16.1" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10" letter-spacing="-.3">R<tspan font-size="6.5" dy="-3.6">G</tspan></text></svg></a>
             <a role="listitem" href="https://orcid.org/0009-0009-8335-4376" target="_blank" rel="noopener me" aria-label="ORCID" data-t="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><text x="12" y="15.6" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="9.6" letter-spacing="-.2">iD</text></svg></a>
+          <a role="listitem" href="https://www.google.com/maps/search/?api=1&amp;query=Department+of+Electrical+Engineering+IIT+Bombay" target="_blank" rel="noopener" aria-label="Office: Department of Electrical Engineering, IIT Bombay (Google Maps)" data-t="Office · IIT Bombay EE"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></a>
           </div>
         </div>
       </div>
