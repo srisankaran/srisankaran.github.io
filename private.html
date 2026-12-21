@@ -118,6 +118,39 @@ h1{view-transition-name:greet}
 @keyframes vtrIn{from{opacity:0}}
 .vt.enter h1{animation:none!important}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.nc,.na,.stage canvas,.node{transition:none}}
+
+/* ===== premium pass: full-bleed stage, finer cards, engraved details ===== */
+.wrap{width:100%!important;min-height:100svh}
+header{width:min(1280px,100% - 56px);margin:0 auto;padding:22px 0;position:relative;z-index:4}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(226,196,128,.32) 18%,rgba(226,196,128,.32) 82%,transparent)}
+.btn{position:relative;overflow:hidden;isolation:isolate;background:rgba(226,196,128,.05);color:#ecd9ae;border:1px solid rgba(226,196,128,.42);box-shadow:inset 0 1px 0 rgba(255,240,205,.12);transition:color .45s,border-color .45s}
+.btn:before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(100deg,#b98a3f,#f3dfab 45%,#cfa353);transform:translateX(-102%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.btn:hover,.btn:focus-visible{color:#1c150a;border-color:#e2c480;filter:none;box-shadow:none;outline:none}
+.btn:hover:before,.btn:focus-visible:before{transform:none}
+.hero{padding:clamp(18px,3.2vh,34px) 20px 0;pointer-events:none}
+h1{line-height:1.12;margin:10px 0 2px;padding-bottom:.06em;font-size:clamp(40px,min(5.6vw,9vh),74px)}
+.stage{margin-top:-6px;min-height:clamp(430px,58svh,900px)}
+.nc{gap:15px;padding:12px 20px 12px 12px;border:1px solid transparent;border-radius:20px;
+ background:linear-gradient(160deg,rgba(30,27,21,.86),rgba(12,11,10,.86)) padding-box,linear-gradient(150deg,rgba(246,226,176,.75),rgba(201,164,93,.16) 38%,rgba(201,164,93,.1) 62%,rgba(226,196,128,.55)) border-box;
+ box-shadow:0 26px 54px -28px #000,inset 0 1px 0 rgba(255,240,205,.09)}
+.nc:after{content:"";position:absolute;inset:4px;border-radius:16px;border:1px solid rgba(226,196,128,.07);pointer-events:none}
+.nl{position:relative;width:52px;height:52px;border-radius:15px;border:1px solid transparent;
+ background:radial-gradient(circle at 50% 32%,#3a3327,#17140f 78%) padding-box,linear-gradient(160deg,#f3dfab,#8d6a30 55%,#d8ae62) border-box;box-shadow:0 10px 20px -10px #000,inset 0 1px 0 rgba(255,240,205,.16)}
+.nl img{width:29px;height:29px}
+.node[data-key=glances] .nl img{filter:drop-shadow(0 0 .6px #f3e6c4) drop-shadow(0 0 .6px #f3e6c4)}
+.nt b{font-size:27px;letter-spacing:.005em}
+.nt small{color:#cfae6c}
+.na{color:rgba(226,196,128,.6)}
+.node:hover .nc,.node:focus-visible .nc{box-shadow:0 34px 64px -26px #000,0 0 46px -14px rgba(226,196,128,.5),inset 0 1px 0 rgba(255,240,205,.16);
+ background:linear-gradient(160deg,rgba(46,40,29,.92),rgba(16,14,11,.92)) padding-box,linear-gradient(150deg,#f6e2b0,#c9a45d 45%,#8d6a30 65%,#f3dfab) border-box}
+.spec{width:min(760px,100% - 40px);margin:0 auto;padding:16px 0 22px;border-top:1px solid;border-image:linear-gradient(90deg,transparent,rgba(226,196,128,.35),transparent) 1;color:rgba(236,228,212,.62);gap:6px 18px}
+.spec span+span:before{content:"";display:inline-block;width:5px;height:5px;margin:0 18px 2px 0;background:#c9a45d;transform:rotate(45deg)}
+.hint{bottom:12px;color:rgba(236,228,212,.6)}
+.stage.flat{width:min(900px,100% - 40px);margin:0 auto}
+@media (max-width:1100px) and (min-width:761px){.nc{padding:10px 14px 10px 10px;gap:11px}.nl{width:44px;height:44px;border-radius:13px}.nl img{width:25px;height:25px}.nt b{font-size:22px}.nt small{font-size:8.5px;letter-spacing:.18em}.na{display:none}}
+@media (max-width:760px){header{width:calc(100% - 28px);padding:16px 0}.stage{min-height:min(165vw,900px);margin-top:4px}.nc{padding:12px 12px 13px;gap:9px;min-width:136px}.nl{width:48px;height:48px}.nt b{font-size:23px}.nt small{letter-spacing:.14em}.spec{letter-spacing:.16em;font-size:9.5px;gap:8px 12px}.spec span+span:before{margin-right:12px}}
+.brand,.btn{white-space:nowrap}
+@media (max-width:350px){.stage{margin-top:46px}.brand span{display:none}h1{font-size:34px}.nc{min-width:0;padding:10px 8px}.nt small{font-size:7.5px;letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -168,6 +201,6 @@ else{/* arrived straight from the sign-in card but the session could not be conf
   g.innerHTML='<div style="text-align:center;padding:24px;max-width:360px"><img src="images/brand-ss.png" alt="" style="width:46px;height:46px;animation:none"><p style="margin:18px 0 6px;font:500 26px/1.2 var(--serif);color:var(--ink)">We could not confirm your sign-in.</p><p style="margin:0 0 22px;font:400 14px/1.6 var(--sans);color:var(--mute)">'+(err?'The sign-in service did not load. Check your connection and try again.':'Please sign in once more.')+'</p><button class="btn gold" id="again" type="button">Sign in again</button></div>';
   document.getElementById('again').addEventListener('click',async()=>{try{if(A&&A.configured)await A.signOut()}catch(x){}location.replace('login.html')})}
 </script>
-<script type="module" src="js/sricloud-scene.js"></script>
+<script type="module" src="js/sricloud-scene.js?v=3"></script>
 </body>
 </html>
