@@ -28,7 +28,7 @@
 <link rel="shortcut icon" href="/favicon.ico?v=6">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=6">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/research.html#webpage","url":"https://srisankaran.com/research.html","name":"Research | Sri Sankaran, IIT Bombay","description":"Selected research work, core expertise and recognition of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: instrumentation, embedded sensing and experimental systems.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/research.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-22T00:25:00+05:30","hasPart":{"@id":"https://srisankaran.com/#patent-609298"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/research.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://srisankaran.com/research.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630},{"@type":"CreativeWork","@id":"https://srisankaran.com/#patent-609298","name":"Standalone Van der Pauw resistivity and Hall effect measurement system","alternateName":"Indian Patent No. 609298","creator":{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"},"url":"https://srisankaran.com/files/Patent_609298.pdf"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/research.html#webpage","url":"https://srisankaran.com/research.html","name":"Research | Sri Sankaran, IIT Bombay","description":"Selected research work, core expertise and recognition of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: instrumentation, embedded sensing and experimental systems.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/research.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-22T00:40:00+05:30","hasPart":{"@id":"https://srisankaran.com/#patent-609298"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/research.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://srisankaran.com/research.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630},{"@type":"CreativeWork","@id":"https://srisankaran.com/#patent-609298","name":"Standalone Van der Pauw resistivity and Hall effect measurement system","alternateName":"Indian Patent No. 609298","creator":{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"},"url":"https://srisankaran.com/files/Patent_609298.pdf"}]}</script>
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/images/brand-ss.png?v=1" as="image" type="image/png">
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2298,31 +2298,31 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
         <article class="pj-item" data-n="01">
           <div class="pj-meta"><span class="pj-no">01</span><span>Dec 2025 – Jul 2026</span><span>IIT Bombay</span></div>
           <h3>Sense Series: Lab-Scale IoT Sensor Network</h3>
-          <p>With Prof. Anupama Kowli. A zone-resolved sensing and actuation testbed for occupant-centric building control. Each of three zones in a 9&nbsp;m × 3&nbsp;m laboratory carries an air-quality node with mmWave occupancy sensing and infrared actuation of its fan and air conditioning, alongside sub-metered energy, so that indoor environment, occupancy and consumption are recorded on a common time base. Built on an MQTT architecture with secure over-the-air updates and continuous device-health telemetry, the platform provides the experimental ground for studying the trade-off between thermal comfort and energy use.</p>
-          <dl class="pj-facts"><div><dt>Measures</dt><dd>Temperature, humidity, air quality, energy</dd></div><div><dt>Hardware</dt><dd>ESP32, ESP8266, Raspberry Pi</dd></div><div><dt>Data</dt><dd>MQTT, InfluxDB, Grafana</dd></div><div><dt>Operations</dt><dd>Secure OTA, round-the-clock monitoring</dd></div></dl>
+          <p>With Prof. Anupama Kowli. A self-supervising measurement system for thermal-comfort and energy experiments that tells device, link and controller faults apart and tags every sample with its integrity, analysed against ISO&nbsp;7726:2025.</p>
+          <dl class="pj-facts"><div><dt>Measures</dt><dd>Temperature, humidity, CO₂, air velocity, occupancy, power</dd></div><div><dt>Hardware</dt><dd>ESP32, ESP32-S3, Raspberry Pi 5</dd></div><div><dt>Network</dt><dd>ESP-NOW, dual-path</dd></div><div><dt>Standards</dt><dd>ISO 7726, ISO 7730, GUM</dd></div></dl>
         </article>
         <article class="pj-item" data-n="02">
           <div class="pj-meta"><span class="pj-no">02</span><span>Oct 2023 – Jun 2025</span><span>SVNIT Surat</span></div>
           <h3>Standalone Van der Pauw &amp; Hall Measurement System</h3>
-          <p>Final-year major project (Integrated M.Sc.) with Prof. Vipul Kheraj. Fully automated characterization with linear actuators, permanent magnets, a touchscreen interface and a <span style="white-space:nowrap">Wi-Fi</span> access point that lets users download results by QR code.</p>
+          <p>Final-year major project with Prof. Vipul Kheraj. A standalone, fully automated Van der Pauw resistivity and Hall-effect instrument with touchscreen control and results by QR code, protected by Indian Patent No.&nbsp;609298.</p>
           <div class="pj-stat"><b>0.19<small>%</small></b><span>coefficient of variation<em>Shapiro–Wilk p = 0.973</em></span></div>
         </article>
         <article class="pj-item" data-n="03">
           <div class="pj-meta"><span class="pj-no">03</span><span>Sep 2024</span><span>SVNIT Surat</span></div>
           <h3>In-Situ Optical Monitoring of Nucleation</h3>
-          <p>With Prof. Vipul Kheraj. A dual-photodiode laser transmission setup with a custom LabVIEW instrument for real-time, non-invasive tracking of nucleation kinetics in saturated NaCl–ethanol systems.</p>
+          <p>With Prof. Vipul Kheraj. A non-invasive laser-transmission method, read through a custom LabVIEW instrument, that follows the onset and kinetics of crystallization in saturated NaCl–ethanol solutions in real time.</p>
           <p class="pj-tags">Laser transmission<i></i>Photodiodes<i></i>LabVIEW</p>
         </article>
         <article class="pj-item" data-n="04">
           <div class="pj-meta"><span class="pj-no">04</span><span>Mar 2024</span><span>SVNIT Surat</span></div>
           <h3>Private Communication with Synchronized Chaos</h3>
-          <p>A hardware recreation of Cuomo and Oppenheim&rsquo;s Lorenz-circuit masking scheme (<i>Physical Review Letters</i>, 1993). Live audio from a microphone is buried in analog chaos at the transmitter, and a synchronized receiver circuit subtracts that chaos to play the voice back through a speaker.</p>
+          <p>A hardware realization of chaotic masking with synchronized Lorenz circuits (<i>Physical Review Letters</i>, 1993): speech hidden in analog chaos is recovered by a receiver that synchronizes to the same chaos.</p>
           <p class="pj-tags">Lorenz circuit<i></i>Op-amps &amp; multipliers<i></i>Chaos synchronization</p>
         </article>
         <article class="pj-item" data-n="05">
           <div class="pj-meta"><span class="pj-no">05</span><span>Dec 2023</span><span>SVNIT Surat</span></div>
           <h3>Autonomous Lane-Following RC Car</h3>
-          <p>A smartphone camera streams the road to OpenCV for real-time lane detection, and ESP32 firmware steers the car: a low-cost driver-assistance proof of concept.</p>
+          <p>A low-cost driver-assistance proof of concept that closes the loop from vision to actuation: OpenCV lane detection on a live camera feed steers the car through ESP32 firmware.</p>
           <p class="pj-tags">OpenCV<i></i>ESP32<i></i>Computer vision</p>
         </article>
       </div>
