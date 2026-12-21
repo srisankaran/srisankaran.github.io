@@ -28,7 +28,7 @@
 <link rel="shortcut icon" href="/favicon.ico?v=6">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=6">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/research.html#webpage","url":"https://srisankaran.com/research.html","name":"Research | Sri Sankaran, IIT Bombay","description":"Selected research work, core expertise and recognition of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: instrumentation, embedded sensing and experimental systems.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/research.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-22T01:25:00+05:30","hasPart":{"@id":"https://srisankaran.com/#patent-609298"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/research.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://srisankaran.com/research.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630},{"@type":"CreativeWork","@id":"https://srisankaran.com/#patent-609298","name":"Standalone Van der Pauw resistivity and Hall effect measurement system","alternateName":"Indian Patent No. 609298","creator":{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"},"url":"https://srisankaran.com/files/Patent_609298.pdf"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://srisankaran.com/research.html#webpage","url":"https://srisankaran.com/research.html","name":"Research | Sri Sankaran, IIT Bombay","description":"Selected research work, core expertise and recognition of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: instrumentation, embedded sensing and experimental systems.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/research.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-22T01:35:00+05:30","hasPart":{"@id":"https://srisankaran.com/#patent-609298"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/research.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://srisankaran.com/research.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630},{"@type":"CreativeWork","@id":"https://srisankaran.com/#patent-609298","name":"Standalone Van der Pauw resistivity and Hall effect measurement system","alternateName":"Indian Patent No. 609298","creator":{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"},"url":"https://srisankaran.com/files/Patent_609298.pdf"}]}</script>
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/images/brand-ss.png?v=1" as="image" type="image/png">
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2010,25 +2010,16 @@ html{zoom:.95}
 .pj-art.on .pulse.p2{animation-delay:2.6s}
 @media (prefers-reduced-motion:reduce){.pj-art.on .fan,.pj-art.on .sns .sn{animation:none}.pj-art .sn{transition:none}}
 
-/* Van der Pauw: square film, switching contacts */
-.vdp .ct{fill:#fff}
-.vdp .fld{stroke:#8a94a8;stroke-width:.7;opacity:.25;transition:opacity .6s,stroke .6s}
-.vdp[data-st="5"] .fld,.vdp[data-st="6"] .fld{opacity:.9;stroke:#bf9a55}
-.vdp .st{opacity:0;transition:opacity .45s ease}
-.vdp.on[data-st="1"] .s1,.vdp.on[data-st="2"] .s2,.vdp.on[data-st="3"] .s3,.vdp.on[data-st="4"] .s4,.vdp.on[data-st="5"] .s5,.vdp.on[data-st="6"] .s6{opacity:1}
-.vdp .cur{stroke:#bf9a55;stroke-width:2.2;stroke-dasharray:5 5;animation:vdpRun .7s linear infinite}
-.vdp .curh{stroke:#a07c3c;stroke-width:2}
-.vdp .vol{stroke:#13234a;stroke-width:.9;stroke-dasharray:1.5 3;opacity:.7}
-@keyframes vdpRun{to{stroke-dashoffset:-10}}
-.vdp .ci{fill:#bf9a55;stroke:#fff;stroke-width:1.2}
-.vdp .cv{fill:#13234a;stroke:#fff;stroke-width:1.2}
-.vdp .mi{fill:#bf9a55}.vdp .mv{fill:#13234a}
-.vdp text.ti,.vdp text.tv{font:600 8px var(--sans);letter-spacing:.04em;text-anchor:middle;dominant-baseline:middle}
-.vdp text.ti{fill:#a07c3c}.vdp text.tv{fill:#13234a}
-.vdp text.ro{font:500 8px var(--sans);letter-spacing:.04em;fill:#13234a;text-anchor:middle}
-.vdp text.rl{font:500 7.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;fill:#a07c3c;text-anchor:middle}
-.pj-art.vdp .pjl text.cl{font:600 8px var(--sans)!important;fill:#4a5974!important}
-@media (prefers-reduced-motion:reduce){.vdp .cur{animation:none}.vdp .st{transition:none}}
+/* Van der Pauw (original layout, square sample): polarity reverses, relay matrix steps */
+.vdp2 .mx{fill:#bf9a55;opacity:0;transition:opacity .4s}
+.vdp2[data-st="1"] .m1,.vdp2[data-st="2"] .m2,.vdp2[data-st="3"] .m3,.vdp2[data-st="4"] .m4{opacity:1}
+.vdp2 .arD{stroke:#bf9a55;opacity:0;transition:opacity .4s}.vdp2 .arU{transition:opacity .4s}
+.vdp2[data-st="2"] .arU,.vdp2[data-st="4"] .arU{opacity:0}.vdp2.on[data-st="2"] .arD,.vdp2.on[data-st="4"] .arD{opacity:1}
+.pj-art.vdp2.on[data-st="2"] .flow,.pj-art.vdp2.on[data-st="4"] .flow{animation-direction:reverse}
+.vdp2 .sg text{font:600 9px var(--sans);text-anchor:middle;fill:#a07c3c}
+.vdp2 .sg{opacity:0;transition:opacity .4s}
+.vdp2.on[data-st="1"] .sg.s1,.vdp2.on[data-st="3"] .sg.s1,.vdp2.on[data-st="2"] .sg.s2,.vdp2.on[data-st="4"] .sg.s2{opacity:1}
+@media (prefers-reduced-motion:reduce){.vdp2 .mx,.vdp2 .sg,.vdp2 .arU,.vdp2 .arD{transition:none}}
 
 /* figure animations: nucleation, chaos, lane car */
 .pj-art .an{opacity:0;transition:opacity .8s ease 1.2s}
@@ -2220,24 +2211,35 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 <circle class="d g" pathLength="1" cx="190" cy="30" r="7"/>
 <path class="d fine g" pathLength="1" d="M193.4 36.1L227.0 95.7"/><circle class="d g" pathLength="1" cx="227.0" cy="95.7" r="1.4"/>
 </g><g class="pjl"><text x="146.5" y="281.5" class="nm zl">Zone 1</text><text x="228.3" y="234.3" class="nm zl">Zone 2</text><text x="310.2" y="187.0" class="nm zl">Zone 3</text><text x="79.3" y="305.1" class="nm">Door</text><text x="310.3" y="84.5" class="nm bl le halo">AC</text><text x="290.5" y="70.1" class="nm ls halo">Exhaust</text><text x="26" y="106.6" class="nm bl">1</text><text x="38" y="107" class="nm ls">Energy meter</text><text x="262" y="264.6" class="nm bl">2</text><text x="274" y="265" class="nm ls">Air quality sensor</text><text x="274" y="275" class="nm ls">mmWave occupancy · IR</text><text x="190" y="32.6" class="nm bl">3</text><text x="202" y="33" class="nm ls">Gateway</text><text x="200.0" y="392.0">Sensor layout · 9 m × 3 m lab, three zones</text></g></svg>
-          <svg class="pj-art vdp" data-i="1" data-st="1" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="d fillq" pathLength="1" d="M78 118H212V252H78z"/>
-<path class="d fine grid" pathLength="1" d="M104.8 118V252M131.6 118V252M158.4 118V252M185.2 118V252M78 144.8H212M78 171.6H212M78 198.4H212M78 225.2H212"/>
-<g class="fld"><circle cx="100" cy="140" r="4.5"/><path d="M96.8 136.8l6.4 6.4M103.2 136.8l-6.4 6.4"/><circle cx="100" cy="185" r="4.5"/><path d="M96.8 181.8l6.4 6.4M103.2 181.8l-6.4 6.4"/><circle cx="100" cy="230" r="4.5"/><path d="M96.8 226.8l6.4 6.4M103.2 226.8l-6.4 6.4"/><circle cx="145" cy="140" r="4.5"/><path d="M141.8 136.8l6.4 6.4M148.2 136.8l-6.4 6.4"/><circle cx="145" cy="185" r="4.5"/><path d="M141.8 181.8l6.4 6.4M148.2 181.8l-6.4 6.4"/><circle cx="145" cy="230" r="4.5"/><path d="M141.8 226.8l6.4 6.4M148.2 226.8l-6.4 6.4"/><circle cx="190" cy="140" r="4.5"/><path d="M186.8 136.8l6.4 6.4M193.2 136.8l-6.4 6.4"/><circle cx="190" cy="185" r="4.5"/><path d="M186.8 181.8l6.4 6.4M193.2 181.8l-6.4 6.4"/><circle cx="190" cy="230" r="4.5"/><path d="M186.8 226.8l6.4 6.4M193.2 226.8l-6.4 6.4"/></g>
-<circle class="d ct" pathLength="1" cx="78" cy="118" r="5"/>
-<circle class="d ct" pathLength="1" cx="212" cy="118" r="5"/>
-<circle class="d ct" pathLength="1" cx="212" cy="252" r="5"/>
-<circle class="d ct" pathLength="1" cx="78" cy="252" r="5"/>
-<path class="d fine" pathLength="1" d="M282 128H366M282 149H366M282 170H366M282 191H366M282 212H366M282 128V212M303 128V212M324 128V212M345 128V212M366 128V212"/>
-<circle class="d" pathLength="1" cx="296" cy="244" r="13"/><path class="d g" pathLength="1" d="M296 252v-16M291 241l5-5 5 5"/>
-<circle class="d" pathLength="1" cx="344" cy="244" r="13"/>
-<g class="st s1"><path class="cur" d="M89.0 118.0L201.0 118.0"/><path class="curh" d="M201.0 118.0l-7.0 4.0M201.0 118.0l-7.0 -4.0"/><path class="vol" d="M89.0 252.0L201.0 252.0"/><circle class="ci" cx="78" cy="118" r="5"/><circle class="ci" cx="212" cy="118" r="5"/><circle class="cv" cx="78" cy="252" r="5"/><circle class="cv" cx="212" cy="252" r="5"/><text class="ti" x="49.5" y="108.55">I+</text><text class="ti" x="240.5" y="108.55">I−</text><text class="tv" x="49.5" y="269.85">V+</text><text class="tv" x="240.5" y="269.85">V−</text><circle class="mi" cx="292.5" cy="138.5" r="4.6"/><circle class="mi" cx="313.5" cy="159.5" r="4.6"/><circle class="mv" cx="334.5" cy="201.5" r="4.6"/><circle class="mv" cx="355.5" cy="180.5" r="4.6"/><text class="ro" x="320" y="304">Current A → B</text><text class="ro" x="320" y="316">Voltage D – C</text><text class="rl" x="320" y="332">Resistance · edge AB</text></g>
-<g class="st s2"><path class="cur" d="M201.0 118.0L89.0 118.0"/><path class="curh" d="M89.0 118.0l7.0 -4.0M89.0 118.0l7.0 4.0"/><path class="vol" d="M201.0 252.0L89.0 252.0"/><circle class="ci" cx="212" cy="118" r="5"/><circle class="ci" cx="78" cy="118" r="5"/><circle class="cv" cx="212" cy="252" r="5"/><circle class="cv" cx="78" cy="252" r="5"/><text class="ti" x="240.5" y="108.55">I+</text><text class="ti" x="49.5" y="108.55">I−</text><text class="tv" x="240.5" y="269.85">V+</text><text class="tv" x="49.5" y="269.85">V−</text><circle class="mi" cx="292.5" cy="159.5" r="4.6"/><circle class="mi" cx="313.5" cy="138.5" r="4.6"/><circle class="mv" cx="334.5" cy="180.5" r="4.6"/><circle class="mv" cx="355.5" cy="201.5" r="4.6"/><text class="ro" x="320" y="304">Current B → A</text><text class="ro" x="320" y="316">Voltage C – D</text><text class="rl" x="320" y="332">Resistance · reversed</text></g>
-<g class="st s3"><path class="cur" d="M212.0 129.0L212.0 241.0"/><path class="curh" d="M212.0 241.0l-4.0 -7.0M212.0 241.0l4.0 -7.0"/><path class="vol" d="M78.0 129.0L78.0 241.0"/><circle class="ci" cx="212" cy="118" r="5"/><circle class="ci" cx="212" cy="252" r="5"/><circle class="cv" cx="78" cy="118" r="5"/><circle class="cv" cx="78" cy="252" r="5"/><text class="ti" x="240.5" y="108.55">I+</text><text class="ti" x="240.5" y="269.85">I−</text><text class="tv" x="49.5" y="108.55">V+</text><text class="tv" x="49.5" y="269.85">V−</text><circle class="mi" cx="292.5" cy="159.5" r="4.6"/><circle class="mi" cx="313.5" cy="180.5" r="4.6"/><circle class="mv" cx="334.5" cy="138.5" r="4.6"/><circle class="mv" cx="355.5" cy="201.5" r="4.6"/><text class="ro" x="320" y="304">Current B → C</text><text class="ro" x="320" y="316">Voltage A – D</text><text class="rl" x="320" y="332">Resistance · edge BC</text></g>
-<g class="st s4"><path class="cur" d="M212.0 241.0L212.0 129.0"/><path class="curh" d="M212.0 129.0l4.0 7.0M212.0 129.0l-4.0 7.0"/><path class="vol" d="M78.0 241.0L78.0 129.0"/><circle class="ci" cx="212" cy="252" r="5"/><circle class="ci" cx="212" cy="118" r="5"/><circle class="cv" cx="78" cy="252" r="5"/><circle class="cv" cx="78" cy="118" r="5"/><text class="ti" x="240.5" y="269.85">I+</text><text class="ti" x="240.5" y="108.55">I−</text><text class="tv" x="49.5" y="269.85">V+</text><text class="tv" x="49.5" y="108.55">V−</text><circle class="mi" cx="292.5" cy="180.5" r="4.6"/><circle class="mi" cx="313.5" cy="159.5" r="4.6"/><circle class="mv" cx="334.5" cy="201.5" r="4.6"/><circle class="mv" cx="355.5" cy="138.5" r="4.6"/><text class="ro" x="320" y="304">Current C → B</text><text class="ro" x="320" y="316">Voltage D – A</text><text class="rl" x="320" y="332">Resistance · reversed</text></g>
-<g class="st s5 hall"><path class="cur" d="M85.8 125.8L204.2 244.2"/><path class="curh" d="M204.2 244.2l-7.8 -2.1M204.2 244.2l-2.1 -7.8"/><path class="vol" d="M204.2 125.8L85.8 244.2"/><circle class="ci" cx="78" cy="118" r="5"/><circle class="ci" cx="212" cy="252" r="5"/><circle class="cv" cx="212" cy="118" r="5"/><circle class="cv" cx="78" cy="252" r="5"/><text class="ti" x="49.5" y="108.55">I+</text><text class="ti" x="240.5" y="269.85">I−</text><text class="tv" x="240.5" y="108.55">V+</text><text class="tv" x="49.5" y="269.85">V−</text><circle class="mi" cx="292.5" cy="138.5" r="4.6"/><circle class="mi" cx="313.5" cy="180.5" r="4.6"/><circle class="mv" cx="334.5" cy="159.5" r="4.6"/><circle class="mv" cx="355.5" cy="201.5" r="4.6"/><text class="ro" x="320" y="304">Current A → C</text><text class="ro" x="320" y="316">Voltage B – D</text><text class="rl" x="320" y="332">Hall · field on</text></g>
-<g class="st s6 hall"><path class="cur" d="M204.2 244.2L85.8 125.8"/><path class="curh" d="M85.8 125.8l7.8 2.1M85.8 125.8l2.1 7.8"/><path class="vol" d="M85.8 244.2L204.2 125.8"/><circle class="ci" cx="212" cy="252" r="5"/><circle class="ci" cx="78" cy="118" r="5"/><circle class="cv" cx="78" cy="252" r="5"/><circle class="cv" cx="212" cy="118" r="5"/><text class="ti" x="240.5" y="269.85">I+</text><text class="ti" x="49.5" y="108.55">I−</text><text class="tv" x="49.5" y="269.85">V+</text><text class="tv" x="240.5" y="108.55">V−</text><circle class="mi" cx="292.5" cy="180.5" r="4.6"/><circle class="mi" cx="313.5" cy="138.5" r="4.6"/><circle class="mv" cx="334.5" cy="201.5" r="4.6"/><circle class="mv" cx="355.5" cy="159.5" r="4.6"/><text class="ro" x="320" y="304">Current C → A</text><text class="ro" x="320" y="316">Voltage D – B</text><text class="rl" x="320" y="332">Hall · reversed</text></g>
-</g><g class="pjl"><text x="66" y="108" class="nm cl">A</text><text x="224" y="108" class="nm cl">B</text><text x="224" y="270" class="nm cl">C</text><text x="66" y="270" class="nm cl">D</text><text x="145" y="282" class="nm">Square film · thickness d</text><text x="273" y="141.0" class="nm">A</text><text x="273" y="162.0" class="nm">B</text><text x="273" y="183.0" class="nm">C</text><text x="273" y="204.0" class="nm">D</text><text x="292.5" y="122" class="nm">I+</text><text x="313.5" y="122" class="nm">I−</text><text x="334.5" y="122" class="nm">V+</text><text x="355.5" y="122" class="nm">V−</text><text x="324" y="106">Relay matrix</text><text x="344" y="248" class="vm">V</text><text x="296" y="270" class="nm">Source</text><text x="344" y="270" class="nm">Meter</text><text x="200" y="362" class="eq">ρ = (πd / ln 2) · (R₁ + R₂) / 2 · f</text><text x="200" y="386">Four configurations, both polarities, then Hall</text></g></svg>
+          <svg class="pj-art vdp2" data-i="1" data-st="1" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="d fillq" pathLength="1" d="M146 158H254V266H146z"/>
+<path class="d fine grid" pathLength="1" d="M173 158V266M200 158V266M227 158V266M146 185H254M146 212H254M146 239H254"/>
+<circle class="d g" pathLength="1" cx="146" cy="158" r="4.5"/>
+<circle class="d g" pathLength="1" cx="254" cy="158" r="4.5"/>
+<circle class="d g" pathLength="1" cx="254" cy="266" r="4.5"/>
+<circle class="d g" pathLength="1" cx="146" cy="266" r="4.5"/>
+<path class="g pulse" pathLength="1" d="M156 176q44 36 0 72M244 176q-44 36 0 72"/>
+<circle class="d" pathLength="1" cx="70" cy="150" r="16"/>
+<path class="d g arU" pathLength="1" d="M70 160v-20M65 145l5-5 5 5"/><path class="g arD" d="M70 140v20M65 155l5 5 5-5"/>
+<path class="d flow" pathLength="1" d="M70 134V100H146V153"/>
+<path class="d flow" pathLength="1" d="M70 166V266H141"/>
+<circle class="d" pathLength="1" cx="320" cy="290" r="16"/>
+<path class="d" pathLength="1" d="M320 274V158H259"/>
+<path class="d" pathLength="1" d="M320 306V330H254V271"/>
+<path class="d" pathLength="1" d="M296 64h76v60h-76z"/>
+<path class="d fine grid" pathLength="1" d="M304 76H364M304 88H364M304 100H364M304 112H364M310 70V118M326 70V118M342 70V118M358 70V118"/>
+<g class="mx m1"><circle cx="310" cy="76" r="2.4"/><circle cx="326" cy="88" r="2.4"/><circle cx="342" cy="100" r="2.4"/><circle cx="358" cy="112" r="2.4"/></g><g class="mx m2"><circle cx="326" cy="76" r="2.4"/><circle cx="310" cy="88" r="2.4"/><circle cx="358" cy="100" r="2.4"/><circle cx="342" cy="112" r="2.4"/></g><g class="mx m3"><circle cx="358" cy="76" r="2.4"/><circle cx="342" cy="88" r="2.4"/><circle cx="326" cy="100" r="2.4"/><circle cx="310" cy="112" r="2.4"/></g><g class="mx m4"><circle cx="342" cy="76" r="2.4"/><circle cx="358" cy="88" r="2.4"/><circle cx="310" cy="100" r="2.4"/><circle cx="326" cy="112" r="2.4"/></g>
+<g class="bf"><circle cx="40" cy="262" r="7"/><path d="M35 257l10 10M45 257l-10 10"/><circle cx="40" cy="318" r="7"/><path d="M35 313l10 10M45 313l-10 10"/><circle cx="108" cy="318" r="7"/><path d="M103 313l10 10M113 313l-10 10"/><circle cx="276" cy="160" r="7"/><path d="M271 155l10 10M281 155l-10 10"/><circle cx="372" cy="170" r="7"/><path d="M367 165l10 10M377 165l-10 10"/><circle cx="140" cy="136" r="7"/><path d="M135 131l10 10M145 131l-10 10"/></g>
+<path class="d fine" pathLength="1" d="M146 286H174.4M225.6 286H254"/>
+<path class="d fine g" pathLength="1" d="M143 289l6-6M251 289l6-6"/>
+<path class="d fine" pathLength="1" d="M146 272V290M254 272V290"/>
+<circle class="d g" pathLength="1" cx="108" cy="212" r="7"/>
+<path class="d fine g" pathLength="1" d="M115 212L166 226"/>
+<circle class="d g" pathLength="1" cx="166" cy="226" r="1.4"/>
+<circle class="d g" pathLength="1" cx="214" cy="128" r="7"/>
+<path class="d fine g" pathLength="1" d="M216.5 134.6L232 176"/>
+<circle class="d g" pathLength="1" cx="236" cy="176" r="1.4"/>
+</g><g class="pjl"><text x="136" y="150" class="nm bl">A</text><text x="264" y="150" class="nm bl">B</text><text x="266" y="262" class="nm bl">C</text><text x="136" y="256" class="nm bl">D</text><text x="320" y="294" class="vm">V</text><text x="200.0" y="288.5" class="nm">W</text><text x="108" y="214.6" class="nm bl">1</text><text x="214" y="130.6" class="nm bl">2</text><text x="200" y="368" class="eq">ρ = (πd / ln 2) · (R₁ + R₂) / 2 · f</text><text x="130" y="92">Current source</text><text x="334" y="140">Relay matrix</text><text x="296" y="348">Voltmeter</text><text x="200" y="386">Magnetic field B ⊗</text><text x="200" y="212" class="lbg">Sample</text><g class="sg s1"><text x="127" y="150">+</text><text x="127" y="256">−</text><text x="273" y="150">+</text><text x="275" y="262">−</text></g><g class="sg s2"><text x="127" y="150">−</text><text x="127" y="256">+</text><text x="273" y="150">−</text><text x="275" y="262">+</text></g></g></svg>
           <svg class="pj-art" data-i="2" viewBox="0 0 400 400"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path class="d" pathLength="1" d="M20 240H380"/>
 <path class="d fine" pathLength="1" d="M28 240v3M40 240v3M52 240v3M64 240v3M76 240v3M88 240v3M100 240v3M112 240v3M124 240v3M136 240v3M148 240v3M160 240v3M172 240v3M184 240v3M196 240v3M208 240v3M220 240v3M232 240v3M244 240v3M256 240v3M268 240v3M280 240v3M292 240v3M304 240v3M316 240v3M328 240v3M340 240v3M352 240v3M364 240v3M376 240v3"/>
@@ -2933,7 +2935,7 @@ addEventListener('resize',size);size();
 <script>
 /* Van der Pauw figure: step through contact configurations while it is shown */
 (()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let n=1;
-setInterval(()=>{const svs=[...document.querySelectorAll('svg.vdp')];if(!svs.some(s=>s.classList.contains('on')))return;n=n%6+1;svs.forEach(s=>s.setAttribute('data-st',n))},rm?3800:2200)})();
+setInterval(()=>{const svs=[...document.querySelectorAll('svg.vdp2')];if(!svs.some(s=>s.classList.contains('on')))return;n=n%4+1;svs.forEach(s=>s.setAttribute('data-st',n))},rm?3800:2200)})();
 </script>
 </body>
 
