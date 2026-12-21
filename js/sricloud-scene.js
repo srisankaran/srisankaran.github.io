@@ -7,6 +7,35 @@ const canvas = stage && stage.querySelector('canvas');
 const nodes = stage ? [...stage.querySelectorAll('.node')] : [];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- is the Pi switched on? Any answer at all from it counts; asked every 3 seconds while the page is in view ---------- */
+const pi_ = { state: 'wait' };
+{
+  const URL_ = 'https://sricloud.ladon-ide.ts.net/robots.txt', EVERY = 3000, line = document.getElementById('piState');
+  const say = (st, text) => { pi_.state = st; if (line) { if (line.dataset.st !== st) line.dataset.st = st; if (line.textContent !== text) line.textContent = text; } };
+  // on a device with Tailscale, Chrome treats the Pi as a private address and asks once for permission
+  const perm = async () => { for (const name of ['local-network-access', 'local-network']) try { return (await navigator.permissions.query({ name })).state; } catch (e) { /* not in this browser */ } return ''; };
+  let misses = 0, answered = false, timer = 0, busy = false;
+  const ask = async () => {
+    clearTimeout(timer); if (busy || document.hidden) return; busy = true;
+    const p = await perm(), waiting = p === 'prompt' && !answered;     // leave Chrome's question on screen, do not cancel it
+    const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), waiting ? 30000 : 5000);
+    const nudge = waiting ? setTimeout(() => say('wait', 'Choose Allow if your browser asks'), 4000) : 0;
+    let ok = false;
+    try { await fetch(URL_ + '?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl.signal }); ok = true; } catch (e) { /* no answer */ }
+    clearTimeout(stop); clearTimeout(nudge); busy = false;
+    if (ok) { misses = 0; answered = true; say('on', 'Pi running'); }
+    else if (!document.hidden) {
+      misses++;
+      if (!navigator.onLine) say('off', 'You are offline');
+      else if (!answered && await perm() === 'denied') say('off', 'Status blocked by browser');
+      else if (misses > 1 || !answered) say('off', 'Pi not responding');   // one lost reply is not enough to stop the fan
+    }
+    timer = setTimeout(ask, EVERY);
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
+  addEventListener('online', ask); ask();
+}
+
 function flat() { stage.classList.add('flat'); nodes.forEach(n => n.classList.add('on')); }
 
 function init() {
@@ -49,7 +78,7 @@ function init() {
   const bronze = new THREE.MeshStandardMaterial({ color: 0xa88450, metalness: 1, roughness: 0.34 });
   const gun = new THREE.MeshStandardMaterial({ color: 0x3b3b42, metalness: 1, roughness: 0.36 });
   const steel = new THREE.MeshStandardMaterial({ color: 0xa9adb6, metalness: 1, roughness: 0.32 });
-  const lipM = new THREE.MeshStandardMaterial({ color: 0x9a9aa6, metalness: 0.7, roughness: 0.4, emissive: 0x2c2c33 });
+  const lipM = new THREE.MeshStandardMaterial({ color: 0x5a5a63, metalness: 0.7, roughness: 0.45, emissive: 0x141418 });
   const plastic = new THREE.MeshStandardMaterial({ color: 0x101013, metalness: 0.05, roughness: 0.62 });
   const blade = new THREE.MeshPhysicalMaterial({ color: 0x3a3a42, metalness: 0.35, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: 0x15151a, side: THREE.DoubleSide });
   const holeM = new THREE.MeshBasicMaterial({ color: 0x020203 });
@@ -71,7 +100,7 @@ function init() {
   };
   // every slot has a bright machined lip around a dark, faintly warm opening
   const slotFace = (list, place, to = box) => {
-    const lip = new THREE.Mesh(new THREE.ShapeGeometry(list.map(([x, y, l, h]) => capsule(x, y, l + 0.026, h + 0.026)), 8), lipM);
+    const lip = new THREE.Mesh(new THREE.ShapeGeometry(list.map(([x, y, l, h]) => capsule(x, y, l + 0.02, h + 0.02)), 8), lipM);
     const cutM = new THREE.Mesh(new THREE.ShapeGeometry(list.map(a => capsule(...a)), 8), holeM);
     place(lip, 0.0015); place(cutM, 0.003); to.add(lip, cutM);
   };
@@ -154,7 +183,7 @@ function init() {
     for (let i = 0; i < 8; i++) { const c = block(g, 0.016, 0.012, 0.15, goldSoft, -0.126 + i * 0.036, -0.11, -0.12); c.rotation.x = -0.45; }
   }
   const eLed = (x, col) => plane(end0, 0.06, 0.03, new THREE.MeshBasicMaterial({ color: col }), PORTS[0].x + x, PORTS[0].y + 0.135, -0.006);
-  eLed(-0.162, 0x7fe088); const actM = eLed(0.162, 0xffc85a).material;
+  const linkM = eLed(-0.162, 0x7fe088).material; const actM = eLed(0.162, 0xffc85a).material;
   // USB: two stacked sockets, coloured tongue set back inside, four contacts each
   const usb = (p, mat) => {
     const oh = (p.h - RIM * 3) / 2, dy = (oh + RIM) / 2, hole = rr(p.w - RIM * 2, oh, 0.01), g = liner(p, [at(hole, 0, dy), at(hole, 0, -dy)]);
@@ -336,7 +365,7 @@ function init() {
   new ResizeObserver(resize).observe(stage); resize();
 
   /* ---------- drag to turn ---------- */
-  let vel = 0, yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, drag = null, lastInput = -1e9;
+  let fanV = 0, vel = 0, yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, drag = null, lastInput = -1e9;
   canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: tYaw, pitch: tPitch }; canvas.setPointerCapture(e.pointerId); stage.classList.add('grab'); });
   canvas.addEventListener('pointermove', e => {
     if (!drag) return; lastInput = performance.now();
@@ -370,8 +399,8 @@ function init() {
     rig.rotation.y = yaw; rig.rotation.x = pitch;
 
     // fan, activity light
-    spin += dt * (reduce ? 0 : 14 * Math.min(1, t / 1.6)); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
-    actM.color.setHex(Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14); statusM.color.setHex(Math.sin(t * 7.3) + Math.sin(t * 19.1) > 0.7 ? 0x7dffa4 : 0x1f7a3e);
+    const on = pi_.state === 'on'; fanV += ((on ? 14 : 0) - fanV) * (1 - Math.exp(-dt / (on ? 0.9 : 1.3))); if (!on && fanV < 0.05) fanV = 0; spin += dt * (reduce ? 0 : fanV); linkM.color.setHex(on ? 0x7fe088 : 0x0e1a10); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
+    if (!on) { actM.color.setHex(0x1a1306); statusM.color.setHex(0x0e1f14); } else { actM.color.setHex(Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14); statusM.color.setHex(Math.sin(t * 7.3) + Math.sin(t * 19.1) > 0.7 ? 0x7dffa4 : 0x1f7a3e); }
 
     rig.updateMatrixWorld(); camera.updateMatrixWorld(); uInv.value.copy(rig.matrixWorld).invert(); uCam.value.copy(camera.position).applyMatrix4(uInv.value);
     homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld();
