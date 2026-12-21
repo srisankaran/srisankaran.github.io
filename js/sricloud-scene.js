@@ -48,6 +48,7 @@ function init() {
   const goldSoft = new THREE.MeshStandardMaterial({ color: 0xc6974a, metalness: 1, roughness: 0.4 });
   const bronze = new THREE.MeshStandardMaterial({ color: 0xa88450, metalness: 1, roughness: 0.34 });
   const gun = new THREE.MeshStandardMaterial({ color: 0x3b3b42, metalness: 1, roughness: 0.36 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0xa9adb6, metalness: 1, roughness: 0.32 });
   const lipM = new THREE.MeshStandardMaterial({ color: 0x9a9aa6, metalness: 0.7, roughness: 0.4, emissive: 0x2c2c33 });
   const plastic = new THREE.MeshStandardMaterial({ color: 0x101013, metalness: 0.05, roughness: 0.62 });
   const blade = new THREE.MeshPhysicalMaterial({ color: 0x3a3a42, metalness: 0.35, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: 0x15151a, side: THREE.DoubleSide });
@@ -59,8 +60,8 @@ function init() {
   const L = 3.6, WD = 2.5, H = 1.95;          // length (x), width (z), height (y)
   const CAP = 0.24;                           // depth of the port end, so the sockets are truly recessed
   const box = new THREE.Group(); box.rotation.y = 0.62; pi.add(box);
-  const body = new THREE.Mesh(new RoundedBoxGeometry(L - CAP, H, WD, 5, 0.035), alu);
-  body.position.set(CAP / 2, H / 2, 0); box.add(body);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(L - CAP * 2, H, WD, 5, 0.035), alu);
+  body.position.set(0, H / 2, 0); box.add(body);
 
   // capsule-shaped slots, merged per face
   const capsule = (cx, cy, len, ht) => {
@@ -69,10 +70,10 @@ function init() {
     sh.lineTo(x0, cy + r); sh.absarc(x0, cy, r, Math.PI / 2, Math.PI * 1.5, false); return sh;
   };
   // every slot has a bright machined lip around a dark, faintly warm opening
-  const slotFace = (list, place) => {
+  const slotFace = (list, place, to = box) => {
     const lip = new THREE.Mesh(new THREE.ShapeGeometry(list.map(([x, y, l, h]) => capsule(x, y, l + 0.026, h + 0.026)), 8), lipM);
     const cutM = new THREE.Mesh(new THREE.ShapeGeometry(list.map(a => capsule(...a)), 8), holeM);
-    place(lip, 0.0015); place(cutM, 0.003); box.add(lip, cutM);
+    place(lip, 0.0015); place(cutM, 0.003); to.add(lip, cutM);
   };
   // top: brick pattern inside a soft rounded field, fan footprint left clear
   const FAN = 1.5, FX = 0.62, FZ = 0;
@@ -85,17 +86,24 @@ function init() {
       top.push([x, z, 0.38, 0.062]);
     }
   }
+  for (let r = 1, z = -WD / 2 + 0.435; z <= WD / 2 - 0.4; z += 0.27, r++) for (const x of [-1.54]) if (Math.abs(z) < WD / 2 - 0.42) top.push([x, z, 0.062, 0.062]);
   slotFace(top, (m, e) => { m.rotation.x = -Math.PI / 2; m.position.y = H + e; });
-  // long sides: three staggered rows near the top
-  const side = [];
-  for (let r = 0; r < 3; r++) {
-    const y = H - 0.32 - r * 0.15;
-    for (let x = -L / 2 + 0.5 + (r % 2) * 0.22; x <= L / 2 - 0.5; x += 0.46) side.push([x, y, 0.34, 0.06]);
-  }
+  // rows of slots that end in a small round hole, alternating from side to side
+  const rows = (width, n, y0, pitch, ht) => {
+    const out = [], gap = 0.1, len = (width - ht - gap * n) / n;
+    for (let r = 0; r < 3; r++) {
+      const y = y0 - r * pitch; let x = -width / 2; const dotFirst = r !== 1;
+      if (dotFirst) { out.push([x + ht / 2, y, ht, ht]); x += ht + gap; }
+      for (let i = 0; i < n; i++) { out.push([x + len / 2, y, len, ht]); x += len + gap; }
+      if (!dotFirst) out.push([x + ht / 2, y, ht, ht]);
+    }
+    return out;
+  };
+  const side = rows(2.75, 6, H - 0.34, 0.16, 0.066);
   slotFace(side, (m, e) => { m.position.z = WD / 2 + e; });
   slotFace(side, (m, e) => { m.position.z = -WD / 2 - e; m.rotation.y = Math.PI; });
   // the seam where the sliding cover meets the rear section
-  const seamX = L / 2 - 0.3, seamG = new THREE.Mesh(new THREE.PlaneGeometry(0.014, WD - 0.08), holeM);
+  const seamX = L / 2 - CAP, seamG = new THREE.Mesh(new THREE.PlaneGeometry(0.014, WD - 0.08), holeM);
   seamG.rotation.x = -Math.PI / 2; seamG.position.set(seamX, H + 0.002, 0); box.add(seamG);
   for (const z of [-1, 1]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.014, H - 0.08), holeM); q.position.set(seamX, H / 2, z * (WD / 2 + 0.002)); if (z < 0) q.rotation.y = Math.PI; box.add(q); }
 
@@ -111,12 +119,12 @@ function init() {
   };
   const faces = [-1, 1].map(ex => {
     const g = face(ex);
-    if (ex > 0) { const pl = new THREE.Mesh(new THREE.ShapeGeometry(rr(WD - 0.05, H - 0.05, 0.03)), plateM); pl.position.set(0, H / 2, 0.003); g.add(pl); }
-    for (const y of [0.15, H - 0.15]) for (const x of [-WD / 2 + 0.15, WD / 2 - 0.15]) screwAt(g, x, y, 0.004);
+    if (ex < 0) for (const y of [0.15, H - 0.15]) for (const x of [-WD / 2 + 0.15, WD / 2 - 0.15]) screwAt(g, x, y, 0.004);
     return g;
   });
 
   // the port end: one thick plate with openings cut through it. In this frame x runs along the plate, +z points out.
+  let statusM;
   const end0 = faces[0], RIM = 0.018, PB = 0.24;               // rim thickness, common bottom edge
   const plane = (g, w, h, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); g.add(m); return m; };
   const block = (g, w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); g.add(m); return m; };
@@ -159,12 +167,40 @@ function init() {
 
   // far long side: USB-C power and two micro HDMI, flush with a thin rim
   const far = new THREE.Group(); far.position.z = -WD / 2; far.rotation.y = Math.PI; box.add(far);
-  const flush = (x, w, h, r) => {
-    const rim = new THREE.Mesh(new THREE.ShapeGeometry(frameShape(w + 0.03, h + 0.03, r + 0.012, 0.015), 12), gold); rim.position.set(x, 0.42, 0.004); far.add(rim);
-    const hole = new THREE.Mesh(new THREE.ShapeGeometry(rr(w, h, r), 12), holeM); hole.position.set(x, 0.42, 0.003); far.add(hole);
-    plane(far, w * 0.62, h * 0.2, r > 0.04 ? gun : usb2, x, 0.42, 0.005);
+  const hdmi = (w, h) => { const p = new THREE.Shape(), a = w / 2, b = h / 2, c = 0.045; [[-a + c, -b], [a - c, -b], [a, -b + c], [a, b], [-a, b], [-a, -b + c]].forEach((q, i) => i ? p.lineTo(...q) : p.moveTo(...q)); p.closePath(); return p; };
+  const rimM = new THREE.MeshStandardMaterial({ color: 0xe8ab45, metalness: 0.7, roughness: 0.35, emissive: 0x8a5e1e, emissiveIntensity: 0.9 });
+  const flush = (x, w, h, kind) => {
+    const t = 0.016, o = kind ? hdmi(w + t * 2, h + t * 2) : rr(w + t * 2, h + t * 2, h / 2 + t - 0.002), i = kind ? hdmi(w, h) : rr(w, h, h / 2 - 0.002);
+    const hole = new THREE.Mesh(new THREE.ShapeGeometry(i, 12), holeM); hole.position.set(x, 0.42, 0.003); far.add(hole);
+    o.holes.push(i); const rim = new THREE.Mesh(new THREE.ShapeGeometry(o, 12), rimM); rim.position.set(x, 0.42, 0.004); far.add(rim);
+    plane(far, w * 0.64, h * 0.22, gun, x, 0.42, 0.005);
   };
-  flush(-1.12, 0.3, 0.11, 0.05); flush(-0.58, 0.24, 0.11, 0.022); flush(-0.14, 0.24, 0.11, 0.022);
+  flush(-1.28, 0.32, 0.12, 0); flush(-0.74, 0.25, 0.13, 1); flush(-0.24, 0.25, 0.13, 1);
+
+  // the back: open, as on the real case. Slots, a line of ten round holes, the microSD notch and a window onto the board
+  {
+    const end1 = faces[1], N0 = 0.02, N1 = 0.6, NH = 0.27, r = 0.035, a = WD / 2;
+    const o = new THREE.Shape(); o.moveTo(-a + r, 0); o.lineTo(N0, 0); o.lineTo(N0, NH - 0.03); o.quadraticCurveTo(N0, NH, N0 + 0.03, NH); o.lineTo(N1 - 0.03, NH); o.quadraticCurveTo(N1, NH, N1, NH - 0.03); o.lineTo(N1, 0); o.lineTo(a - r, 0);
+    o.quadraticCurveTo(a, 0, a, r); o.lineTo(a, H - r); o.quadraticCurveTo(a, H, a - r, H); o.lineTo(-a + r, H); o.quadraticCurveTo(-a, H, -a, H - r); o.lineTo(-a, r); o.quadraticCurveTo(-a, 0, -a + r, 0);
+    const WX = 0.86, WY = 0.33, WW = 0.34, WH = 0.19;
+    o.holes.push(at(rr(WW, WH, 0.09), WX, WY));
+    const back = new THREE.Mesh(new THREE.ExtrudeGeometry(o, { depth: CAP + 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 3, curveSegments: 10 }), plateM);
+    back.position.z = -CAP - 0.042; end1.add(back);
+    slotFace(rows(2.02, 4, H - 0.42, 0.17, 0.07), (m, e) => { m.position.z = e; }, end1);
+    slotFace(Array.from({ length: 10 }, (_, i) => [-1.0 + i * 0.222, 0.72, 0.07, 0.07]), (m, e) => { m.position.z = e; }, end1);
+    // inside the notch: the card slot, with a card in it
+    const mid = (N0 + N1) / 2;
+    plane(end1, N1 - N0, NH, holeM, mid, NH / 2, -CAP + 0.006);
+    block(end1, N1 - N0 - 0.06, 0.022, 0.2, new THREE.MeshStandardMaterial({ color: 0x0f3d2a, roughness: 0.5, metalness: 0.2 }), mid, 0.2, -0.13);
+    block(end1, 0.42, 0.06, 0.17, steel, mid, 0.155, -0.14);
+    block(end1, 0.34, 0.03, 0.1, plastic, mid, 0.15, -0.07);
+    // behind the window: green board, power button, status light
+    plane(end1, WW + 0.04, WH + 0.04, new THREE.MeshStandardMaterial({ color: 0x1c6b48, roughness: 0.45, metalness: 0.25, emissive: 0x0a2a1c }), WX, WY, -0.075);
+    block(end1, 0.085, 0.085, 0.03, steel, WX - 0.075, WY, -0.06);
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.03, 20), plastic); btn.rotation.x = Math.PI / 2; btn.position.set(WX - 0.075, WY, -0.035); end1.add(btn);
+    for (const [dx, dy] of [[0.0, 0.05], [0.0, -0.05], [0.125, 0]]) block(end1, 0.026, 0.018, 0.012, gold, WX + dx, WY + dy, -0.068);
+    statusM = new THREE.MeshBasicMaterial({ color: 0x5dff8a }); plane(end1, 0.05, 0.032, statusM, WX + 0.068, WY + 0.005, -0.06);
+  }
 
   // fine engraving above the ports
   const inkTex = (w, h, draw) => {
@@ -179,7 +215,7 @@ function init() {
   plane(end0, 2.1, 0.175, engrave(legend), 0, 0.93, 0.004);
   const farTex = inkTex(1536, 128, g => {
     g.font = '500 44px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#a9a7a2'; if ('letterSpacing' in g) g.letterSpacing = '7px';
-    [[-1.12, 'POWER'], [-0.58, 'HDMI 0'], [-0.14, 'HDMI 1']].forEach(([x, t]) => g.fillText(t, (x + 1.68) * 731, 64));
+    [[-1.28, 'POWER'], [-0.74, 'HDMI 0'], [-0.24, 'HDMI 1']].forEach(([x, t]) => g.fillText(t, (x + 1.68) * 731, 64));
   });
   plane(far, 2.1, 0.175, engrave(farTex), -0.63, 0.62, 0.004);
 
@@ -335,7 +371,7 @@ function init() {
 
     // fan, activity light
     spin += dt * (reduce ? 0 : 14 * Math.min(1, t / 1.6)); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
-    actM.color.setHex(Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14);
+    actM.color.setHex(Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14); statusM.color.setHex(Math.sin(t * 7.3) + Math.sin(t * 19.1) > 0.7 ? 0x7dffa4 : 0x1f7a3e);
 
     rig.updateMatrixWorld(); camera.updateMatrixWorld(); uInv.value.copy(rig.matrixWorld).invert(); uCam.value.copy(camera.position).applyMatrix4(uInv.value);
     homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld();
