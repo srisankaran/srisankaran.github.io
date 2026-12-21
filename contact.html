@@ -1542,7 +1542,7 @@ a[href^="mailto:"]:hover,a[href^="mailto:"]:focus-visible,a.mlink:hover span,a.m
 .vc-card{aspect-ratio:350/200!important;min-height:0!important;padding:0!important;border-radius:6px!important;overflow:visible!important;background:none!important;container-type:inline-size;cursor:pointer;box-shadow:none!important;border:0!important}
 .vc-card:before,.vc-card:after{display:none!important}
 .vc-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.16,1,.3,1)}
-.vc-card.back .vc-flip{transform:rotateY(180deg)}
+.vc-card.is-back .vc-flip{transform:rotateY(180deg)}
 .vc-face{position:absolute!important;inset:0;width:100%!important;height:100%!important;--u:calc(100cqw/350);border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 2px rgba(16,33,63,.08),0 24px 50px -26px rgba(16,33,63,.42),0 8px 16px -10px rgba(16,33,63,.18)}
 .bc-back.vc-face{transform:rotateY(180deg)}
 .bc-front.vc-face{border:1px solid rgba(16,33,63,.06)}
@@ -1581,12 +1581,12 @@ html{zoom:.95}
 
 /* card flip: hide the side facing away at the halfway point (Safari/iPhone ignores backface-visibility on layered children) */
 .vc-card .vc-face{transition:visibility 0s linear .42s}
-.vc-card:not(.back) .bc-back.vc-face,.vc-card.back .bc-front.vc-face{visibility:hidden}
+.vc-card:not(.is-back) .bc-back.vc-face,.vc-card.is-back .bc-front.vc-face{visibility:hidden}
 
 /* card turn v2: flat squeeze-and-open turn (no 3D), identical in every browser */
-.vc-wrap .vc-card .vc-flip,.vc-wrap .vc-card.back .vc-flip{transform:none;transform-style:flat;transition:none}
+.vc-wrap .vc-card .vc-flip,.vc-wrap .vc-card.is-back .vc-flip{transform:none;transform-style:flat;transition:none}
 .vc-card .vc-face{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transition:none!important}
-.vc-card:not(.back) .bc-back.vc-face,.vc-card.back .bc-front.vc-face{visibility:hidden}
+.vc-card:not(.is-back) .bc-back.vc-face,.vc-card.is-back .bc-front.vc-face{visibility:hidden}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2135,9 +2135,9 @@ addEventListener('resize',size);size();
 /* contact card: click, tap, Enter or the button turns it over; links on the card still work */
 (()=>{const c=document.querySelector('.vc-card'),t=document.getElementById('vcTurn');if(!c)return;
 const fl=c.querySelector('.vc-flip');let busy=false;
-const turn=()=>{if(busy)return;if(!fl||matchMedia('(prefers-reduced-motion: reduce)').matches){c.classList.toggle('back');return}busy=true;
+const turn=()=>{if(busy)return;if(!fl||matchMedia('(prefers-reduced-motion: reduce)').matches){c.classList.toggle('is-back');return}busy=true;
   const a=fl.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:260,easing:'cubic-bezier(.55,0,.75,.4)'});
-  a.onfinish=()=>{c.classList.toggle('back');const b=fl.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:340,easing:'cubic-bezier(.2,.7,.25,1)'});b.onfinish=()=>{busy=false}}};
+  a.onfinish=()=>{c.classList.toggle('is-back');const b=fl.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:340,easing:'cubic-bezier(.2,.7,.25,1)'});b.onfinish=()=>{busy=false}}};
 c.addEventListener('click',e=>{if(e.target.closest('a'))return;turn()});
 c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}});
 t&&t.addEventListener('click',turn);
