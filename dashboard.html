@@ -141,6 +141,48 @@ html{zoom:.95}
 .app .tsn:before{content:"";width:5px;height:5px;border-radius:50%;border:1px solid rgba(236,228,212,.45)}
 @media (max-width:900px){.at.at4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:420px){.at.at4{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ===== private page v2: four apps ===== */
+.hero{padding:44px 0 30px!important}
+.suite{flex:1;display:flex;flex-direction:column;padding-bottom:56px}
+.suite-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding-top:26px;border-top:1px solid var(--line)}
+.suite .k{text-transform:none;letter-spacing:.22em;font-size:11px}
+.suite-note{margin:0;font:italic 400 16px/1.4 var(--serif);color:var(--mute)}
+.sxg{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(230px,1fr);gap:16px;margin-top:22px}
+.sx{position:relative;display:flex;flex-direction:column;padding:26px 28px 24px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.008) 55%),rgba(14,13,11,.6);text-decoration:none;overflow:hidden;isolation:isolate;transition:border-color .5s,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.sx:before{content:"";position:absolute;inset:-1px;z-index:-1;background:radial-gradient(420px 220px at var(--mx,80%) var(--my,0%),rgba(226,196,128,.16),transparent 65%);opacity:0;transition:opacity .5s}
+.sx:hover,.sx:focus-visible{border-color:rgba(226,196,128,.55);transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(226,196,128,.08) inset;outline:none}
+.sx:hover:before,.sx:focus-visible:before{opacity:1}
+.sx-top{display:flex;align-items:center;justify-content:space-between}
+.sx-logo{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#f7f3ea;box-shadow:0 10px 24px -12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.6)}
+.sx-logo img{width:34px;height:34px;object-fit:contain}
+.sx-st{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.sx-st em{font-style:normal}
+.sx-st i{width:6px;height:6px;border-radius:50%;background:rgba(236,228,212,.4)}
+.sx-st[data-st=wait] i{animation:sxp 1.2s ease-in-out infinite}
+.sx-st[data-st=on]{color:var(--gold);border-color:rgba(226,196,128,.4)}
+.sx-st[data-st=on] i{background:var(--gold);box-shadow:0 0 0 3px rgba(226,196,128,.18),0 0 10px rgba(226,196,128,.7)}
+.sx-st[data-st=off]{color:#e59a8a;border-color:rgba(229,154,138,.35)}
+.sx-st[data-st=off] i{background:#e59a8a}
+@keyframes sxp{0%,100%{opacity:.3}50%{opacity:1}}
+.sx-n{position:absolute;right:26px;bottom:14px;font:italic 400 92px/1 var(--serif);color:rgba(226,196,128,.06);pointer-events:none;transition:color .5s}
+.sx:hover .sx-n{color:rgba(226,196,128,.12)}
+.sx-k{margin-top:auto;padding-top:26px;font:500 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#d9b876}
+.sx-name{margin-top:10px;font:500 clamp(32px,3.2vw,44px)/1 var(--serif);color:var(--ink);letter-spacing:.005em}
+.sx-d{margin-top:10px;max-width:34ch;font-size:14.5px;line-height:1.55;color:var(--mute)}
+.sx-go{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);transition:color .4s}
+.sx-arr{width:28px;height:10px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.sx:hover .sx-go{color:var(--gold)}
+.sx:hover .sx-arr{width:46px}
+@media (max-width:760px){
+  .sxg{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .sx{padding:22px 22px 20px}
+  .sx-logo{width:50px;height:50px;border-radius:14px}
+  .sx-logo img{width:30px;height:30px}
+  .sx-n{font-size:72px;right:20px}
+  .sx-k{padding-top:20px}
+}
+@media (prefers-reduced-motion:reduce){.sx,.sx-arr,.sx:before{transition:none}.sx:hover{transform:none}.sx-st i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -160,19 +202,41 @@ html{zoom:.95}
         <p class="date" id="today"></p>
         <script>{const h=new Date().getHours();document.getElementById('hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</script>
       </section>
-      <section class="grid" aria-label="Your spaces">
-        <article class="card"><span class="soon">Coming soon</span><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/></svg></div><h2>Lab dashboard</h2><p>Live readings and trends from the ENV sensor device and the sricloud NAS.</p></article>
-        <article class="card"><span class="soon">Coming soon</span><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></div><h2>Research notes</h2><p>Ideas, reading notes and an experiment log in one place.</p></article>
-        <article class="card"><span class="soon">Coming soon</span><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></div><h2>Files</h2><p>Drafts, documents and certificates, reachable from anywhere.</p></article>
-        <article class="card"><span class="soon">Coming soon</span><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>Site insights</h2><p>Visits, popular pages and the searches that lead people to the site.</p></article>
-      </section>
-      <section class="apps" aria-labelledby="apps-h">
-        <div class="apps-top"><span class="k" id="apps-h">sricloud</span><p class="apps-note">All four open from any device.</p></div>
-        <div class="at at4">
-          <a class="app any" href="https://sricloud.ladon-ide.ts.net:10000/" target="_blank" rel="noopener"><span class="ai"><img src="images/logos/immich.svg" alt="" width="28" height="28" loading="lazy"></span><span class="an"><b>Immich</b><small>Photos and videos</small><i class="anyw">Anywhere</i></span><span class="ax" aria-hidden="true">↗</span></a>
-          <a class="app any" href="https://sricloud.ladon-ide.ts.net/" target="_blank" rel="noopener"><span class="ai"><img src="images/logos/nextcloud.svg" alt="" width="28" height="28" loading="lazy"></span><span class="an"><b>Nextcloud</b><small>Files and documents</small><i class="anyw">Anywhere</i></span><span class="ax" aria-hidden="true">↗</span></a>
-          <a class="app any" href="https://sricloud.ladon-ide.ts.net:8443/jellyfin/" target="_blank" rel="noopener"><span class="ai"><img src="images/logos/jellyfin.svg" alt="" width="28" height="28" loading="lazy"></span><span class="an"><b>Jellyfin</b><small>Films and shows</small><i class="anyw">Anywhere</i></span><span class="ax" aria-hidden="true">↗</span></a>
-          <a class="app any" href="https://sricloud.ladon-ide.ts.net:8443/glances/" target="_blank" rel="noopener"><span class="ai"><img src="images/logos/glances.svg" alt="" width="28" height="28" loading="lazy"></span><span class="an"><b>Glances</b><small>CPU, memory, temperature</small><i class="anyw">Anywhere</i></span><span class="ax" aria-hidden="true">↗</span></a>
+      <section class="suite" aria-labelledby="suite-h">
+        <div class="suite-top"><span class="k" id="suite-h">sricloud</span><p class="suite-note">Your Raspberry Pi, reachable from any device.</p></div>
+        <div class="sxg">
+        <a class="sx" href="https://sricloud.ladon-ide.ts.net:10000/" target="_blank" rel="noopener" data-ping="https://sricloud.ladon-ide.ts.net:10000/">
+          <span class="sx-top"><span class="sx-logo"><img src="images/logos/immich.svg" alt="" width="34" height="34"></span><span class="sx-st" data-st="wait"><i></i><em>Checking</em></span></span>
+          <span class="sx-n">01</span>
+          <span class="sx-k">Photos and videos</span>
+          <b class="sx-name">Immich</b>
+          <span class="sx-d">Every photo and video, backed up from your phone.</span>
+          <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+        </a>
+        <a class="sx" href="https://sricloud.ladon-ide.ts.net/" target="_blank" rel="noopener" data-ping="https://sricloud.ladon-ide.ts.net/">
+          <span class="sx-top"><span class="sx-logo"><img src="images/logos/nextcloud.svg" alt="" width="34" height="34"></span><span class="sx-st" data-st="wait"><i></i><em>Checking</em></span></span>
+          <span class="sx-n">02</span>
+          <span class="sx-k">Files and documents</span>
+          <b class="sx-name">Nextcloud</b>
+          <span class="sx-d">Documents, certificates and everything in between.</span>
+          <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+        </a>
+        <a class="sx" href="https://sricloud.ladon-ide.ts.net:8443/jellyfin/" target="_blank" rel="noopener" data-ping="https://sricloud.ladon-ide.ts.net:8443/jellyfin/">
+          <span class="sx-top"><span class="sx-logo"><img src="images/logos/jellyfin.svg" alt="" width="34" height="34"></span><span class="sx-st" data-st="wait"><i></i><em>Checking</em></span></span>
+          <span class="sx-n">03</span>
+          <span class="sx-k">Films and shows</span>
+          <b class="sx-name">Jellyfin</b>
+          <span class="sx-d">Your film and series library, streamed anywhere.</span>
+          <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+        </a>
+        <a class="sx" href="https://sricloud.ladon-ide.ts.net:8443/glances/" target="_blank" rel="noopener" data-ping="https://sricloud.ladon-ide.ts.net:8443/glances/">
+          <span class="sx-top"><span class="sx-logo"><img src="images/logos/glances.svg" alt="" width="34" height="34"></span><span class="sx-st" data-st="wait"><i></i><em>Checking</em></span></span>
+          <span class="sx-n">04</span>
+          <span class="sx-k">System health</span>
+          <b class="sx-name">Glances</b>
+          <span class="sx-d">Live CPU, memory, temperature and containers.</span>
+          <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+        </a>
         </div>
       </section>
     </main>
@@ -196,6 +260,13 @@ else{/* arrived straight from the sign-in card but the session could not be conf
   const g=document.querySelector('.gate');g.removeAttribute('aria-hidden');
   g.innerHTML='<div style="text-align:center;padding:24px;max-width:360px"><img src="images/brand-ss.png" alt="" style="width:46px;height:46px;animation:none"><p style="margin:18px 0 6px;font:500 26px/1.2 var(--serif);color:var(--ink)">We could not confirm your sign-in.</p><p style="margin:0 0 22px;font:400 14px/1.6 var(--sans);color:var(--mute)">'+(err?'The sign-in service did not load. Check your connection and try again.':'Please sign in once more.')+'</p><button class="btn gold" id="again" type="button">Sign in again</button></div>';
   document.getElementById('again').addEventListener('click',async()=>{try{if(A&&A.configured)await A.signOut()}catch(x){}location.replace('login.html')})}
+</script>
+<script>
+/* apps: soft glow follows the pointer; quick reachability check */
+document.querySelectorAll('.sx').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+ const st=c.querySelector('.sx-st'),lab=st.querySelector('em'),set=(k,t)=>{st.dataset.st=k;lab.textContent=t};
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+ fetch(c.dataset.ping,{mode:'no-cors',cache:'no-store',signal:ctl.signal}).then(()=>set('on','Online')).catch(()=>set('off','Offline')).finally(()=>clearTimeout(tm))});
 </script>
 </body>
 </html>
