@@ -198,7 +198,7 @@ header:after{background:linear-gradient(90deg,transparent,var(--hl) 18%,var(--hl
         <a class="node" data-key="nextcloud" href="https://sricloud.ladon-ide.ts.net/" target="_blank" rel="noopener"><span class="nc"><span class="nl"><img src="images/logos/nextcloud.svg" alt="" width="30" height="30"></span><span class="nt"><small>Files &amp; documents</small><b>Nextcloud</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
         <a class="node" data-key="jellyfin" href="https://sricloud.ladon-ide.ts.net:8443/jellyfin/" target="_blank" rel="noopener"><span class="nc"><span class="nl"><img src="images/logos/jellyfin.svg" alt="" width="30" height="30"></span><span class="nt"><small>Films &amp; shows</small><b>Jellyfin</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
         <a class="node" data-key="glances" href="https://sricloud.ladon-ide.ts.net:8443/glances/" target="_blank" rel="noopener"><span class="nc"><span class="nl"><img src="images/logos/glances.svg" alt="" width="30" height="30"></span><span class="nt"><small>System health</small><b>Glances</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
-        <span class="hint">Drag to turn</span>
+        <span class="hint">Drag to turn 360°</span>
       </section>
       <p class="spec"><span>Raspberry Pi 5</span><span>1 TB NVMe</span><span>Geekworm enclosure</span></p>
     </main>
@@ -223,6 +223,6 @@ else{/* arrived straight from the sign-in card but the session could not be conf
   g.innerHTML='<div style="text-align:center;padding:24px;max-width:360px"><img src="images/brand-ss.png" alt="" style="width:46px;height:46px;animation:none"><p style="margin:18px 0 6px;font:500 26px/1.2 var(--serif);color:var(--ink)">We could not confirm your sign-in.</p><p style="margin:0 0 22px;font:400 14px/1.6 var(--sans);color:var(--mute)">'+(err?'The sign-in service did not load. Check your connection and try again.':'Please sign in once more.')+'</p><button class="btn gold" id="again" type="button">Sign in again</button></div>';
   document.getElementById('again').addEventListener('click',async()=>{try{if(A&&A.configured)await A.signOut()}catch(x){}location.replace('login.html')})}
 </script>
-<script type="module" src="js/sricloud-scene.js?v=5"></script>
+<script type="module" src="js/sricloud-scene.js?v=6"></script>
 </body>
 </html>

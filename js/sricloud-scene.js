@@ -43,23 +43,24 @@ function init() {
     for (let i = 0; i < 5200; i++) { const v = 105 + Math.random() * 95 | 0; g.fillStyle = `rgba(${v},${v},${v},.28)`; g.fillRect(Math.random() * 1024 - 100, Math.random() * 512, 60 + Math.random() * 320, 0.7); }
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
   })();
-  const alu = new THREE.MeshPhysicalMaterial({ color: 0x17171b, metalness: 0.9, roughness: 0.66, roughnessMap: grain, bumpMap: grain, bumpScale: 0.2, clearcoat: 0.22, clearcoatRoughness: 0.42 });
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0x222228, metalness: 0.88, roughness: 0.66, roughnessMap: grain, bumpMap: grain, bumpScale: 0.2, clearcoat: 0.22, clearcoatRoughness: 0.42 });
   const gold = new THREE.MeshPhysicalMaterial({ color: 0xe8ab45, metalness: 1, roughness: 0.26, clearcoat: 0.4, clearcoatRoughness: 0.2 });
   const goldSoft = new THREE.MeshStandardMaterial({ color: 0xc6974a, metalness: 1, roughness: 0.4 });
   const bronze = new THREE.MeshStandardMaterial({ color: 0xa88450, metalness: 1, roughness: 0.34 });
   const gun = new THREE.MeshStandardMaterial({ color: 0x3b3b42, metalness: 1, roughness: 0.36 });
+  const lipM = new THREE.MeshStandardMaterial({ color: 0x9a9aa6, metalness: 0.7, roughness: 0.4, emissive: 0x2c2c33 });
   const plastic = new THREE.MeshStandardMaterial({ color: 0x101013, metalness: 0.05, roughness: 0.62 });
   const blade = new THREE.MeshPhysicalMaterial({ color: 0x3a3a42, metalness: 0.35, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25, emissive: 0x15151a, side: THREE.DoubleSide });
   const holeM = new THREE.MeshBasicMaterial({ color: 0x020203 });
-  const ember = new THREE.MeshBasicMaterial({ color: 0x1a0f04 }); // the faint warmth inside, seen through the vents
   const usb3 = new THREE.MeshPhysicalMaterial({ color: 0x173f96, roughness: 0.35, clearcoat: 0.5, emissive: 0x0a2460, emissiveIntensity: 0.55 });
   const usb2 = new THREE.MeshPhysicalMaterial({ color: 0x17171b, roughness: 0.4, clearcoat: 0.4 });
 
   /* ---------- the enclosure: black aluminium box, screwed end plates, staggered slots ---------- */
   const L = 3.6, WD = 2.5, H = 1.95;          // length (x), width (z), height (y)
+  const CAP = 0.24;                           // depth of the port end, so the sockets are truly recessed
   const box = new THREE.Group(); box.rotation.y = 0.62; pi.add(box);
-  const body = new THREE.Mesh(new RoundedBoxGeometry(L, H, WD, 5, 0.035), alu);
-  body.position.y = H / 2; box.add(body);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(L - CAP, H, WD, 5, 0.035), alu);
+  body.position.set(CAP / 2, H / 2, 0); box.add(body);
 
   // capsule-shaped slots, merged per face
   const capsule = (cx, cy, len, ht) => {
@@ -69,8 +70,8 @@ function init() {
   };
   // every slot has a bright machined lip around a dark, faintly warm opening
   const slotFace = (list, place) => {
-    const lip = new THREE.Mesh(new THREE.ShapeGeometry(list.map(([x, y, l, h]) => capsule(x, y, l + 0.016, h + 0.016)), 8), gun);
-    const cutM = new THREE.Mesh(new THREE.ShapeGeometry(list.map(a => capsule(...a)), 8), ember);
+    const lip = new THREE.Mesh(new THREE.ShapeGeometry(list.map(([x, y, l, h]) => capsule(x, y, l + 0.026, h + 0.026)), 8), lipM);
+    const cutM = new THREE.Mesh(new THREE.ShapeGeometry(list.map(a => capsule(...a)), 8), holeM);
     place(lip, 0.0015); place(cutM, 0.003); box.add(lip, cutM);
   };
   // top: brick pattern inside a soft rounded field, fan footprint left clear
@@ -101,7 +102,7 @@ function init() {
   // end plates: brushed, framed by a hairline of gold, four gold screws each
   const rr = (w, h, r) => { const p = new THREE.Shape(), x = -w / 2, y = -h / 2; p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r); p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h); p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r); p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); return p; };
   const frameShape = (w, h, r, t) => { const o = rr(w, h, r); o.holes.push(rr(w - 2 * t, h - 2 * t, Math.max(0.005, r - t))); return o; };
-  const plateM = alu.clone(); plateM.color.setHex(0x141418);
+  const plateM = alu.clone(); plateM.color.setHex(0x1a1a1f);
   const hexGeo = new THREE.CylinderGeometry(0.058, 0.064, 0.03, 32), cross = new THREE.PlaneGeometry(0.062, 0.013);
   const face = (ex) => { const g = new THREE.Group(); g.position.set(ex * L / 2, 0, 0); g.rotation.y = ex * Math.PI / 2; box.add(g); return g; };
   const screwAt = (g, x, y, z) => {
@@ -110,44 +111,61 @@ function init() {
   };
   const faces = [-1, 1].map(ex => {
     const g = face(ex);
-    const pl = new THREE.Mesh(new THREE.ShapeGeometry(rr(WD - 0.05, H - 0.05, 0.03)), plateM); pl.position.set(0, H / 2, 0.003); g.add(pl);
+    if (ex > 0) { const pl = new THREE.Mesh(new THREE.ShapeGeometry(rr(WD - 0.05, H - 0.05, 0.03)), plateM); pl.position.set(0, H / 2, 0.003); g.add(pl); }
     for (const y of [0.15, H - 0.15]) for (const x of [-WD / 2 + 0.15, WD / 2 - 0.15]) screwAt(g, x, y, 0.004);
     return g;
   });
 
-  // ports, all in gold: drawn facing out of the near end. In this frame x runs along the plate.
-  const xE = -L / 2, PY = 0.62, end0 = faces[0];
+  // the port end: one thick plate with openings cut through it. In this frame x runs along the plate, +z points out.
+  const end0 = faces[0], RIM = 0.018, PB = 0.24;               // rim thickness, common bottom edge
   const plane = (g, w, h, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); g.add(m); return m; };
   const block = (g, w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); g.add(m); return m; };
-  const shell = (x, y, w, h, openings) => {
-    const g = new THREE.Group(); g.position.set(x, y, 0); end0.add(g);
-    const recess = new THREE.Mesh(new THREE.ShapeGeometry(rr(w + 0.1, h + 0.1, 0.035)), holeM); recess.position.z = 0.006; g.add(recess);
-    const o = rr(w, h, 0.03); openings.forEach(p => o.holes.push(p));
-    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(o, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.009, bevelSize: 0.009, bevelSegments: 3, curveSegments: 8 }), gold);
-    m.position.z = 0.008; g.add(m); return g;
-  };
   const at = (p, dx, dy) => { const q = new THREE.Path(); q.setFromPoints(p.getPoints(6).map(v => v.set(v.x + dx, v.y + dy))); return q; };
-  // Ethernet: stepped opening, eight contacts, two lights
-  {
-    const e = new THREE.Path(); [[-0.2, -0.17], [0.2, -0.17], [0.2, 0.08], [0.11, 0.08], [0.11, 0.13], [0.06, 0.13], [0.06, 0.17], [-0.06, 0.17], [-0.06, 0.13], [-0.11, 0.13], [-0.11, 0.08], [-0.2, 0.08]].forEach((p, i) => i ? e.lineTo(...p) : e.moveTo(...p)); e.closePath();
-    const g = shell(-0.72, 0.55, 0.54, 0.5, [e]);
-    for (let i = 0; i < 8; i++) block(g, 0.018, 0.1, 0.02, gold, -0.133 + i * 0.038, -0.105, 0.03);
-    plane(g, 0.42, 0.008, bronze, 0, 0.02, 0.012);
-  }
-  const eLed = (x, col) => { const m = plane(end0, 0.055, 0.03, new THREE.MeshBasicMaterial({ color: col }), x, 0.755, 0.0885); return m; };
-  eLed(-0.92, 0x9dffa0); const actM = eLed(-0.52, 0xffc85a).material;
-  // USB: two stacked sockets, coloured tongue, visible contacts, retention springs
-  const usb = (x, mat) => {
-    const hole = rr(0.4, 0.17, 0.012);
-    const g = shell(x, PY, 0.5, 0.64, [at(hole, 0, 0.155), at(hole, 0, -0.155)]);
-    for (const dy of [0.155, -0.155]) {
-      block(g, 0.35, 0.055, 0.06, mat, 0, dy + 0.028, 0.04);
-      for (let i = 0; i < 4; i++) block(g, 0.036, 0.008, 0.05, gold, -0.117 + i * 0.078, dy - 0.003, 0.042);
-      for (const sx of [-0.1, 0.1]) block(g, 0.05, 0.012, 0.03, goldSoft, sx, dy - 0.076, 0.05);
-    }
-    plane(g, 0.3, 0.006, bronze, 0, 0, 0.0885);
+  const PORTS = [{ x: -0.7, w: 0.46, h: 0.4 }, { x: 0.02, w: 0.45, h: 0.5 }, { x: 0.72, w: 0.45, h: 0.5 }];
+  PORTS.forEach(p => { p.y = PB + p.h / 2; });
+  const capS = at(rr(WD, H, 0.035), 0, H / 2), capShape = new THREE.Shape(capS.getPoints());
+  PORTS.forEach(p => capShape.holes.push(at(rr(p.w, p.h, 0.02), p.x, p.y)));
+  const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(capShape, { depth: CAP + 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 3, curveSegments: 8 }), plateM);
+  cap.position.z = -CAP - 0.042; end0.add(cap);
+  const sock = new THREE.MeshStandardMaterial({ color: 0x2a2a30, metalness: 0.8, roughness: 0.45 });
+  // a thin gold liner sits just inside each opening, flush with the plate
+  const liner = (p, openings) => {
+    const g = new THREE.Group(); g.position.set(p.x, p.y, 0); end0.add(g);
+    const o = rr(p.w - 0.004, p.h - 0.004, 0.018); openings.forEach(q => o.holes.push(q));
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(o, { depth: 0.03, bevelEnabled: false, curveSegments: 8 }), gold);
+    m.position.z = -0.034; g.add(m);
+    const inner = new THREE.Mesh(new THREE.ExtrudeGeometry(o, { depth: CAP - 0.05, bevelEnabled: false, curveSegments: 8 }), sock);
+    inner.position.z = -CAP + 0.012; g.add(inner);
+    plane(g, p.w, p.h, holeM, 0, 0, -CAP + 0.008); return g;
   };
-  usb(0.02, usb3); usb(0.72, usb2);
+  // Ethernet: stepped opening, eight contacts, two lights either side of the latch
+  {
+    const e = new THREE.Path(), a = 0.23 - RIM, b = 0.2 - RIM;
+    [[-a, -b], [a, -b], [a, 0.07], [0.11, 0.07], [0.11, 0.125], [0.06, 0.125], [0.06, b], [-0.06, b], [-0.06, 0.125], [-0.11, 0.125], [-0.11, 0.07], [-a, 0.07]].forEach((p, i) => i ? e.lineTo(...p) : e.moveTo(...p)); e.closePath();
+    const g = liner(PORTS[0], [e]);
+    for (let i = 0; i < 8; i++) { const c = block(g, 0.016, 0.012, 0.15, goldSoft, -0.126 + i * 0.036, -0.11, -0.12); c.rotation.x = -0.45; }
+  }
+  const eLed = (x, col) => plane(end0, 0.06, 0.03, new THREE.MeshBasicMaterial({ color: col }), PORTS[0].x + x, PORTS[0].y + 0.135, -0.006);
+  eLed(-0.162, 0x7fe088); const actM = eLed(0.162, 0xffc85a).material;
+  // USB: two stacked sockets, coloured tongue set back inside, four contacts each
+  const usb = (p, mat) => {
+    const oh = (p.h - RIM * 3) / 2, dy = (oh + RIM) / 2, hole = rr(p.w - RIM * 2, oh, 0.01), g = liner(p, [at(hole, 0, dy), at(hole, 0, -dy)]);
+    for (const y of [dy, -dy]) {
+      block(g, p.w - 0.1, 0.06, 0.19, mat, 0, y + 0.03, -0.125);
+      for (let i = 0; i < 4; i++) block(g, 0.036, 0.008, 0.15, gold, -0.117 + i * 0.078, y - 0.003, -0.11);
+    }
+  };
+  usb(PORTS[1], usb3); usb(PORTS[2], usb2);
+
+  // far long side: USB-C power and two micro HDMI, flush with a thin rim
+  const far = new THREE.Group(); far.position.z = -WD / 2; far.rotation.y = Math.PI; box.add(far);
+  const flush = (x, w, h, r) => {
+    const rim = new THREE.Mesh(new THREE.ShapeGeometry(frameShape(w + 0.03, h + 0.03, r + 0.012, 0.015), 12), gold); rim.position.set(x, 0.42, 0.004); far.add(rim);
+    const hole = new THREE.Mesh(new THREE.ShapeGeometry(rr(w, h, r), 12), holeM); hole.position.set(x, 0.42, 0.003); far.add(hole);
+    plane(far, w * 0.62, h * 0.2, r > 0.04 ? gun : usb2, x, 0.42, 0.005);
+  };
+  flush(-1.12, 0.3, 0.11, 0.05); flush(-0.58, 0.24, 0.11, 0.022); flush(-0.14, 0.24, 0.11, 0.022);
+
   // fine engraving above the ports
   const inkTex = (w, h, draw) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -156,9 +174,14 @@ function init() {
   const engrave = tex => new THREE.MeshStandardMaterial({ map: tex, transparent: true, metalness: 0.4, roughness: 0.4, emissive: 0xb9b6ae, emissiveMap: tex, emissiveIntensity: 0.62, depthWrite: false });
   const legend = inkTex(1536, 128, g => {
     g.font = '500 44px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#a9a7a2'; if ('letterSpacing' in g) g.letterSpacing = '7px';
-    const u = 1536 / 2.1; [[-0.72, 'LAN'], [0.02, 'USB 3'], [0.72, 'USB 2']].forEach(([x, t]) => { const c = (x + 1.05) * u; g.fillText(t, c, 40); g.fillRect(c - 60, 92, 120, 3); });
+    const u = 1536 / 2.1; [[-0.7, 'LAN'], [0.02, 'USB 3'], [0.72, 'USB 2']].forEach(([x, t]) => { const c = (x + 1.05) * u; g.fillText(t, c, 40); g.fillRect(c - 60, 92, 120, 3); });
   });
-  plane(end0, 2.1, 0.175, engrave(legend), 0, 1.09, 0.008);
+  plane(end0, 2.1, 0.175, engrave(legend), 0, 0.93, 0.004);
+  const farTex = inkTex(1536, 128, g => {
+    g.font = '500 44px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#a9a7a2'; if ('letterSpacing' in g) g.letterSpacing = '7px';
+    [[-1.12, 'POWER'], [-0.58, 'HDMI 0'], [-0.14, 'HDMI 1']].forEach(([x, t]) => g.fillText(t, (x + 1.68) * 731, 64));
+  });
+  plane(far, 2.1, 0.175, engrave(farTex), -0.63, 0.62, 0.004);
 
   /* ---------- the black DC fan on top ---------- */
   const fan = new THREE.Group(); fan.position.set(FX, H, FZ); box.add(fan);
@@ -189,11 +212,9 @@ function init() {
   }
   bg.computeVertexNormals();
   for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(bg, blade); b.rotation.y = (i / 7) * Math.PI * 2; rotor.add(b); }
-  // a gold SS on the hub sticker
   const tl = new THREE.TextureLoader();
   const ss = tl.load('images/brand-ss.png'); ss.colorSpace = THREE.SRGBColorSpace; ss.anisotropy = 8;
   const goldInk = new THREE.MeshStandardMaterial({ map: ss, transparent: true, metalness: 0.95, roughness: 0.22, emissive: 0xc99a4c, emissiveMap: ss, emissiveIntensity: 0.6, depthWrite: false });
-  const sticker = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), goldInk); sticker.rotation.x = -Math.PI / 2; sticker.position.y = 0.152; rotor.add(sticker);
   /* ---------- the gold emblem on the long side ---------- */
   const emb = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.52), goldInk);
   emb.position.set(-1.05, 0.62, WD / 2 + 0.004); box.add(emb);
@@ -213,18 +234,14 @@ function init() {
     g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(15, 15), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(190,190,205,.12)'], [0.35, 'rgba(190,190,205,.045)'], [0.7, 'rgba(190,190,205,.01)'], [1, 'rgba(190,190,205,0)']]), transparent: true, depthWrite: false }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.14; floor.renderOrder = -9; rig.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.01; floor.renderOrder = -9; rig.add(floor);
 
-  // plinth: polished black disc, engraved like a watch bezel
-  const PR = 2.78;
-  const wall = new THREE.Mesh(new THREE.CylinderGeometry(PR, PR, 0.13, 160, 1, true), alu); wall.position.y = -0.067; rig.add(wall);
-  const discTop = new THREE.Mesh(new THREE.CircleGeometry(PR, 160), new THREE.MeshPhysicalMaterial({ color: 0x060607, metalness: 0.2, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.35, transparent: true, depthWrite: false }));
-  discTop.rotation.x = -Math.PI / 2; discTop.renderOrder = -8; discTop.receiveShadow = true; rig.add(discTop);
-  for (const [r, y, t] of [[PR, 0, 0.007]]) { const q = new THREE.Mesh(new THREE.TorusGeometry(r, t, 10, 200), gun); q.rotation.x = Math.PI / 2; q.position.y = y; rig.add(q); }
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.36, WD * 1.5), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(0,0,0,.8)'], [0.6, 'rgba(0,0,0,.5)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false }));
   shadow.rotation.set(-Math.PI / 2, 0, box.rotation.y); shadow.position.y = 0.003; shadow.renderOrder = -4; rig.add(shadow);
 
-  // a true mirror image in the plinth, clipped to the disc and fading with depth
+  const cast = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShadowMaterial({ opacity: 0.4, depthWrite: false })); cast.rotation.x = -Math.PI / 2; cast.position.y = 0.001; cast.renderOrder = -8; cast.receiveShadow = true; rig.add(cast);
+
+  // a faint mirror image on the floor that dissolves with depth
   const uCam = { value: new THREE.Vector3() }, uInv = { value: new THREE.Matrix4() }, seen = new Map();
   const mirrorMat = m => {
     if (seen.has(m)) return seen.get(m);
@@ -232,8 +249,8 @@ function init() {
     c.onBeforeCompile = sh => {
       sh.uniforms.uCam = uCam; sh.uniforms.uInv = uInv;
       sh.vertexShader = 'uniform mat4 uInv;varying vec3 vRig;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvRig=(uInv*modelMatrix*vec4(transformed,1.)).xyz;');
-      sh.fragmentShader = 'uniform vec3 uCam;varying vec3 vRig;\n' + sh.fragmentShader.replace('void main() {', `void main() {\nvec3 hitP=uCam+(vRig-uCam)*(uCam.y/(uCam.y-vRig.y));if(vRig.y>0.||length(hitP.xz)>${(PR - 0.02).toFixed(3)})discard;`)
-        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.a*=.34*exp(vRig.y*1.5);');
+      sh.fragmentShader = 'uniform vec3 uCam;varying vec3 vRig;\n' + sh.fragmentShader.replace('void main() {', `void main() {\nif(vRig.y>0.)discard;`)
+        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.a*=.2*exp(vRig.y*2.6);');
     };
     c.customProgramCacheKey = () => 'mirror'; seen.set(m, c); return c;
   };
@@ -253,9 +270,9 @@ function init() {
 
   /* ---------- where the app cards sit around the box ---------- */
   const LAYOUTS = {
-    wide: { cam: [0, 5.2, 11.0], look: [0, 0.9, 0],
-      immich: { a: [-3.35, 2.45, 0], side: 'l' }, jellyfin: { a: [-3.35, 0.35, 0.6], side: 'l' },
-      nextcloud: { a: [3.35, 2.45, 0], side: 'r' }, glances: { a: [3.35, 0.35, 0.6], side: 'r' } },
+    wide: { cam: [0, 4.9, 10.1], look: [0, 0.98, 0],
+      immich: { a: [-3.1, 2.3, 0], side: 'l' }, jellyfin: { a: [-3.1, 0.35, 0.6], side: 'l' },
+      nextcloud: { a: [3.1, 2.3, 0], side: 'r' }, glances: { a: [3.1, 0.35, 0.6], side: 'r' } },
     tall: { cam: [0, 5.6, 19.5], look: [0, 1.05, 0],
       immich: { a: [-1.32, 3.75, 0], side: 't' }, nextcloud: { a: [1.32, 3.75, 0], side: 't' },
       jellyfin: { a: [-1.32, -0.95, 1.8], side: 'b' }, glances: { a: [1.32, -0.95, 1.8], side: 'b' } }
@@ -283,12 +300,12 @@ function init() {
   new ResizeObserver(resize).observe(stage); resize();
 
   /* ---------- drag to turn ---------- */
-  let yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, drag = null, lastInput = -1e9;
+  let vel = 0, yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, drag = null, lastInput = -1e9;
   canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: tYaw, pitch: tPitch }; canvas.setPointerCapture(e.pointerId); stage.classList.add('grab'); });
   canvas.addEventListener('pointermove', e => {
     if (!drag) return; lastInput = performance.now();
-    tYaw = THREE.MathUtils.clamp(drag.yaw + (e.clientX - drag.x) * 0.006, -0.75, 0.75);
-    tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.003, -0.12, 0.2);
+    const ny = drag.yaw + (e.clientX - drag.x) * 0.0085; vel = ny - tYaw; tYaw = ny;
+    tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.003, -0.2, 0.45);
   });
   const end = () => { drag = null; stage.classList.remove('grab'); };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
@@ -312,12 +329,12 @@ function init() {
     camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4);
     camera.lookAt(camTarget);
     const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(t * 0.32) * 0.16;
-    if (!drag && now - lastInput > 2500) { tYaw *= 0.985; tPitch *= 0.985; }
-    yaw += ((tYaw + idle - off * 0.7) - yaw) * 0.07; pitch += (tPitch - pitch) * 0.07;
+    if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 2500) tPitch *= 0.985; }
+    yaw += ((tYaw + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
     rig.rotation.y = yaw; rig.rotation.x = pitch;
 
     // fan, activity light
-    spin += dt * (reduce ? 0 : 14 * Math.min(1, t / 1.6)); rotor.rotation.y = -spin; rotor2.rotation.y = -spin; ember.color.setRGB(...[0.007, 0.0035, 0.001].map(v => v * (0.75 + 0.35 * Math.sin(t * 1.1))));
+    spin += dt * (reduce ? 0 : 14 * Math.min(1, t / 1.6)); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
     actM.color.setHex(Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14);
 
     rig.updateMatrixWorld(); camera.updateMatrixWorld(); uInv.value.copy(rig.matrixWorld).invert(); uCam.value.copy(camera.position).applyMatrix4(uInv.value);
