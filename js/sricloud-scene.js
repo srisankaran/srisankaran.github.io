@@ -32,7 +32,7 @@ function init() {
   /* ---------- materials ---------- */
   const alu = new THREE.MeshPhysicalMaterial({ color: 0x0c0c0f, metalness: 0.88, roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.32 });
   const plastic = new THREE.MeshStandardMaterial({ color: 0x101013, metalness: 0.05, roughness: 0.72 });
-  const blade = new THREE.MeshStandardMaterial({ color: 0x18181d, metalness: 0.1, roughness: 0.55, side: THREE.DoubleSide });
+  const blade = new THREE.MeshStandardMaterial({ color: 0x2b2b31, metalness: 0.25, roughness: 0.38, side: THREE.DoubleSide });
   const holeM = new THREE.MeshBasicMaterial({ color: 0x010102 });
   const steel = new THREE.MeshStandardMaterial({ color: 0xc3c8d0, metalness: 1, roughness: 0.28 });
   const darkMetal = new THREE.MeshStandardMaterial({ color: 0x24242a, metalness: 0.9, roughness: 0.35 });
@@ -40,132 +40,131 @@ function init() {
   const usb2 = new THREE.MeshStandardMaterial({ color: 0x15151a, roughness: 0.6 });
   const rubber = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: 0.95 });
 
-  /* ---------- the enclosure ---------- */
-  const W = 3.3, H = 1.05, D = 2.25, FEET = 0.08, topY = H + FEET;
-  const body = new THREE.Mesh(new RoundedBoxGeometry(W, H, D, 6, 0.14), alu);
-  body.position.y = H / 2 + FEET; pi.add(body);
+  /* ---------- the enclosure: black aluminium box, screwed end plates, staggered slots ---------- */
+  const L = 3.6, WD = 2.5, H = 1.95;          // length (x), width (z), height (y)
+  const box = new THREE.Group(); box.rotation.y = 0.62; pi.add(box);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(L, H, WD, 4, 0.05), alu);
+  body.position.y = H / 2; box.add(body);
 
-
-  // feet
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const f = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, FEET, 20), rubber);
-    f.position.set(sx * (W / 2 - 0.32), FEET / 2, sz * (D / 2 - 0.3)); pi.add(f);
-  }
-
-  // top vent holes (honeycomb), leaving room for the fan and the emblem
-  const FX = 0.62, FZ = -0.02, FR = 0.66;
-  const holes = [];
-  for (let r = 0, z = -0.95; z <= 0.95; z += 0.105, r++) {
-    for (let x = -1.46 + (r % 2) * 0.06; x <= 1.46; x += 0.12) {
-      if (Math.hypot(x - FX, z - FZ) < FR) continue;
-      if (x < -0.42 && z > -0.42) continue; // emblem panel
-      holes.push([x, z]);
-    }
-  }
-  const holeGeo = new THREE.CircleGeometry(0.03, 14); holeGeo.rotateX(-Math.PI / 2);
-  const holeInst = new THREE.InstancedMesh(holeGeo, holeM, holes.length);
-  const m4 = new THREE.Matrix4();
-  holes.forEach(([x, z], i) => { m4.makeTranslation(x, topY + 0.002, z); holeInst.setMatrixAt(i, m4); });
-  pi.add(holeInst);
-
-  // side vent slots on both long faces
-  const slotGeo = new THREE.PlaneGeometry(0.2, 0.045);
-  for (const side of [1, -1]) {
-    for (let i = 0; i < 9; i++) {
-      const s = new THREE.Mesh(slotGeo, holeM);
-      s.position.set(-1.35 + i * 0.26, FEET + H * 0.8, side * (D / 2 + 0.002));
-      if (side < 0) s.rotation.y = Math.PI;
-      pi.add(s);
-    }
-  }
-
-  /* ---------- the fan on top ---------- */
-  const fan = new THREE.Group(); fan.position.set(FX, topY, FZ); pi.add(fan);
-  const fanFrame = new THREE.Mesh(new RoundedBoxGeometry(1.18, 0.24, 1.18, 4, 0.07), plastic);
-  fanFrame.position.y = 0.12; fan.add(fanFrame);
-  const throat = new THREE.Mesh(new THREE.CylinderGeometry(0.53, 0.53, 0.02, 64), holeM);
-  throat.position.y = 0.241; fan.add(throat);
-  const rotor = new THREE.Group(); rotor.position.y = 0.16; fan.add(rotor);
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.09, 40), plastic);
-  hub.position.y = 0.03; rotor.add(hub);
-  const hubCap = new THREE.Mesh(new THREE.CircleGeometry(0.11, 40), darkMetal);
-  hubCap.rotation.x = -Math.PI / 2; hubCap.position.y = 0.076; rotor.add(hubCap);
-  const bShape = new THREE.Shape();
-  bShape.moveTo(0.17, -0.05); bShape.quadraticCurveTo(0.34, -0.13, 0.5, -0.06);
-  bShape.quadraticCurveTo(0.47, 0.06, 0.4, 0.1); bShape.quadraticCurveTo(0.28, 0.05, 0.17, 0.06); bShape.closePath();
-  const bGeo = new THREE.ShapeGeometry(bShape, 10); bGeo.rotateX(-Math.PI / 2);
-  for (let i = 0; i < 7; i++) {
-    const b = new THREE.Mesh(bGeo, blade);
-    b.rotation.y = (i / 7) * Math.PI * 2; b.rotation.z = 0.1; b.position.y = 0.03; rotor.add(b);
-  }
-  // finger guard
-  for (const r of [0.2, 0.33, 0.46]) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.011, 8, 72), darkMetal);
-    ring.rotation.x = Math.PI / 2; ring.position.y = 0.26; fan.add(ring);
-  }
-  for (let i = 0; i < 4; i++) {
-    const sp = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.014, 0.022), darkMetal);
-    sp.rotation.y = i * Math.PI / 4; sp.position.y = 0.26; fan.add(sp);
-  }
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 16), steel);
-    sc.position.set(sx * 0.48, 0.245, sz * 0.48); fan.add(sc);
-  }
-
-  /* ---------- emblem: gold SS and the name ---------- */
-  const tl = new THREE.TextureLoader();
-  const ss = tl.load('images/brand-ss.png'); ss.colorSpace = THREE.SRGBColorSpace; ss.anisotropy = 8;
-  const goldInk = new THREE.MeshStandardMaterial({ map: ss, transparent: true, metalness: 0.95, roughness: 0.22, emissive: 0x6b4c18, emissiveMap: ss, emissiveIntensity: 0.55, depthWrite: false });
-  const emb = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), goldInk);
-  emb.rotation.x = -Math.PI / 2; emb.position.set(-0.98, topY + 0.004, 0.18); pi.add(emb);
-  const nameCv = document.createElement('canvas'); nameCv.width = 1024; nameCv.height = 200;
-  const nameTex = new THREE.CanvasTexture(nameCv); nameTex.colorSpace = THREE.SRGBColorSpace; nameTex.anisotropy = 8;
-  const drawName = () => {
-    const c = nameCv.getContext('2d'); c.clearRect(0, 0, 1024, 200);
-    c.fillStyle = '#e2c480'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = 'italic 400 120px "Cormorant Garamond", Georgia, serif'; c.fillText('sricloud', 512, 92);
-    c.font = '500 30px Inter, system-ui, sans-serif'; c.fillStyle = 'rgba(226,196,128,.7)';
-    c.fillText('R A S P B E R R Y   P I   5', 512, 172); nameTex.needsUpdate = true;
+  // capsule-shaped slots, merged per face
+  const capsule = (cx, cy, len, ht) => {
+    const r = ht / 2, x0 = cx - len / 2 + r, x1 = cx + len / 2 - r, sh = new THREE.Shape();
+    sh.moveTo(x0, cy - r); sh.lineTo(x1, cy - r); sh.absarc(x1, cy, r, -Math.PI / 2, Math.PI / 2, false);
+    sh.lineTo(x0, cy + r); sh.absarc(x0, cy, r, Math.PI / 2, Math.PI * 1.5, false); return sh;
   };
-  drawName(); document.fonts && document.fonts.ready.then(drawName);
-  const nameM = new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, metalness: 0.9, roughness: 0.25, emissive: 0x6b4c18, emissiveMap: nameTex, emissiveIntensity: 0.6, depthWrite: false });
-  const nm = new THREE.Mesh(new THREE.PlaneGeometry(1.02, 0.2), nameM);
-  nm.rotation.x = -Math.PI / 2; nm.position.set(-0.98, topY + 0.004, 0.66); pi.add(nm);
+  const slotFace = (shapes, place) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(shapes, 6), holeM); place(m); box.add(m); };
+  // top: brick pattern inside a soft rounded field, fan footprint left clear
+  const FAN = 1.5, FX = 0.15, FZ = 0;
+  const top = [];
+  for (let r = 0, z = -WD / 2 + 0.3; z <= WD / 2 - 0.3; z += 0.135, r++) {
+    for (let x = -L / 2 + 0.36 + (r % 2) * 0.24; x <= L / 2 - 0.36; x += 0.5) {
+      const nx = x / (L / 2 - 0.3), nz = z / (WD / 2 - 0.28);
+      if (Math.pow(Math.abs(nx), 4) + Math.pow(Math.abs(nz), 4) > 1) continue;
+      if (Math.abs(x - FX) < FAN / 2 + 0.05 && Math.abs(z - FZ) < FAN / 2 + 0.05) continue;
+      top.push(capsule(x, z, 0.38, 0.062));
+    }
+  }
+  slotFace(top, m => { m.rotation.x = -Math.PI / 2; m.scale.y = -1; m.position.y = H + 0.002; });
+  // long sides: three staggered rows near the top
+  const side = [];
+  for (let r = 0; r < 3; r++) {
+    const y = H - 0.32 - r * 0.15;
+    for (let x = -L / 2 + 0.5 + (r % 2) * 0.22; x <= L / 2 - 0.5; x += 0.46) side.push(capsule(x, y, 0.34, 0.06));
+  }
+  slotFace(side, m => { m.position.z = WD / 2 + 0.002; });
+  slotFace(side, m => { m.position.z = -WD / 2 - 0.002; m.rotation.y = Math.PI; });
 
-  /* ---------- ports ---------- */
-  const xE = W / 2;
-  const jack = (z, y, w, h, inner) => {
-    const shell = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, w), steel);
-    shell.position.set(xE + 0.012, y, z); pi.add(shell);
+  // end plates: a fine border and four Phillips screws each
+  const screwHead = new THREE.CylinderGeometry(0.055, 0.055, 0.02, 20);
+  const cross = new THREE.BoxGeometry(0.07, 0.012, 0.014);
+  for (const ex of [-1, 1]) {
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(WD - 0.04, H - 0.04), new THREE.MeshPhysicalMaterial({ color: 0x0e0e11, metalness: 0.85, roughness: 0.46, clearcoat: 0.3 }));
+    plate.position.set(ex * (L / 2 + 0.003), H / 2, 0); plate.rotation.y = ex * Math.PI / 2; box.add(plate);
+    for (const sy of [0.13, H - 0.13]) for (const sz of [-WD / 2 + 0.13, WD / 2 - 0.13]) {
+      const g = new THREE.Group(); g.position.set(ex * (L / 2 + 0.008), sy, sz); g.rotation.z = Math.PI / 2; box.add(g);
+      g.add(new THREE.Mesh(screwHead, darkMetal));
+      const c1 = new THREE.Mesh(cross, holeM); c1.position.y = -ex * 0.011; g.add(c1);
+      const c2 = c1.clone(); c2.rotation.y = Math.PI / 2; g.add(c2);
+    }
+  }
+
+  // ports on the near end (x = -L/2): ethernet, blue USB 3, black USB 2
+  const xE = -L / 2;
+  const port = (z, y, w, h, inner) => {
+    const cut = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.12, h + 0.12), holeM);
+    cut.position.set(xE - 0.005, y, z); cut.rotation.y = -Math.PI / 2; box.add(cut);
+    const shell = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, w), steel);
+    shell.position.set(xE - 0.01, y, z); box.add(shell);
     inner.forEach(([dz, dy, iw, ih, mat]) => {
       const o = new THREE.Mesh(new THREE.PlaneGeometry(iw, ih), holeM);
-      o.rotation.y = Math.PI / 2; o.position.set(xE + 0.039, y + dy, z + dz); pi.add(o);
-      if (mat) { const t = new THREE.Mesh(new THREE.PlaneGeometry(iw * 0.8, ih * 0.28), mat); t.rotation.y = Math.PI / 2; t.position.set(xE + 0.041, y + dy, z + dz); pi.add(t); }
+      o.rotation.y = -Math.PI / 2; o.position.set(xE - 0.042, y + dy, z + dz); box.add(o);
+      if (mat) { const t = new THREE.Mesh(new THREE.PlaneGeometry(iw * 0.82, ih * 0.3), mat); t.rotation.y = -Math.PI / 2; t.position.set(xE - 0.044, y + dy - ih * 0.12, z + dz); box.add(t); }
     });
   };
-  const py = FEET + 0.46;
-  jack(-0.66, py, 0.52, 0.44, [[0, 0, 0.38, 0.26, null]]);              // ethernet
-  jack(0.02, py, 0.48, 0.5, [[0, 0.11, 0.38, 0.13, usb3], [0, -0.11, 0.38, 0.13, usb3]]); // USB 3
-  jack(0.62, py, 0.48, 0.5, [[0, 0.11, 0.38, 0.13, usb2], [0, -0.11, 0.38, 0.13, usb2]]); // USB 2
-  // ethernet LEDs
-  const ledA = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.035), new THREE.MeshBasicMaterial({ color: 0x8dff8a }));
-  ledA.rotation.y = Math.PI / 2; ledA.position.set(xE + 0.04, py + 0.17, -0.82); pi.add(ledA);
-  const ledB = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.035), new THREE.MeshBasicMaterial({ color: 0xffc85a }));
-  ledB.rotation.y = Math.PI / 2; ledB.position.set(xE + 0.04, py + 0.17, -0.5); pi.add(ledB);
+  const PY = 0.6;
+  port(-0.72, 0.52, 0.56, 0.5, [[0, -0.02, 0.42, 0.3, null]]);
+  port(0.02, PY, 0.5, 0.64, [[0, 0.15, 0.4, 0.15, usb3], [0, -0.15, 0.4, 0.15, usb3]]);
+  port(0.72, PY, 0.5, 0.64, [[0, 0.15, 0.4, 0.15, usb2], [0, -0.15, 0.4, 0.15, usb2]]);
+  const eLed = (z, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.04), new THREE.MeshBasicMaterial({ color: col })); m.rotation.y = -Math.PI / 2; m.position.set(xE - 0.043, 0.71, z); box.add(m); return m; };
+  eLed(-0.9, 0x8dff8a); const lnk = eLed(-0.54, 0xffc85a);
+  const actM = lnk.material;
 
-  // front face: power, two micro HDMI, status LEDs
-  const zF = D / 2;
-  const slot = (x, w) => {
-    const rim = new THREE.Mesh(new RoundedBoxGeometry(w + 0.05, 0.12, 0.03, 3, 0.03), steel);
-    rim.position.set(x, FEET + 0.4, zF + 0.008); pi.add(rim);
-    const o = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.06), holeM); o.position.set(x, FEET + 0.4, zF + 0.025); pi.add(o);
+  /* ---------- the black DC fan on top ---------- */
+  const fan = new THREE.Group(); fan.position.set(FX, H, FZ); box.add(fan);
+  const sq = new THREE.Shape(); const S = FAN / 2, R = 0.12;
+  sq.moveTo(-S + R, -S); sq.lineTo(S - R, -S); sq.quadraticCurveTo(S, -S, S, -S + R); sq.lineTo(S, S - R); sq.quadraticCurveTo(S, S, S - R, S);
+  sq.lineTo(-S + R, S); sq.quadraticCurveTo(-S, S, -S, S - R); sq.lineTo(-S, -S + R); sq.quadraticCurveTo(-S, -S, -S + R, -S);
+  const throatR = 0.69; const th = new THREE.Path(); th.absarc(0, 0, throatR, 0, Math.PI * 2, true); sq.holes.push(th);
+  for (const hx of [-1, 1]) for (const hz of [-1, 1]) { const p = new THREE.Path(); p.absarc(hx * (S - 0.12), hz * (S - 0.12), 0.05, 0, Math.PI * 2, true); sq.holes.push(p); }
+  const fanGeo = new THREE.ExtrudeGeometry(sq, { depth: 0.36, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2, curveSegments: 48 });
+  fanGeo.rotateX(-Math.PI / 2);
+  const fanBody = new THREE.Mesh(fanGeo, new THREE.MeshStandardMaterial({ color: 0x0f0f12, metalness: 0.15, roughness: 0.5 }));
+  fanBody.position.y = 0.015; fan.add(fanBody);
+  const floorDisc = new THREE.Mesh(new THREE.CircleGeometry(throatR, 64), new THREE.MeshBasicMaterial({ color: 0x040405 })); floorDisc.rotation.x = -Math.PI / 2; floorDisc.position.y = 0.01; fan.add(floorDisc);
+  // struts under the rotor
+  for (let i = 0; i < 4; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(throatR * 2, 0.03, 0.05), plastic); st.rotation.y = i * Math.PI / 4 + Math.PI / 8; st.position.y = 0.05; fan.add(st); }
+  const rotor = new THREE.Group(); rotor.position.y = 0.2; fan.add(rotor);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.3, 48), new THREE.MeshStandardMaterial({ color: 0x131316, metalness: 0.2, roughness: 0.45 }));
+  rotor.add(hub);
+  const bShape = new THREE.Shape();
+  bShape.moveTo(0.28, -0.1); bShape.quadraticCurveTo(0.48, -0.26, 0.67, -0.17);
+  bShape.quadraticCurveTo(0.68, 0.06, 0.58, 0.2); bShape.quadraticCurveTo(0.42, 0.13, 0.28, 0.12); bShape.closePath();
+  const bGeo = new THREE.ShapeGeometry(bShape, 12); bGeo.rotateX(-Math.PI / 2);
+  for (let i = 0; i < 7; i++) {
+    const b = new THREE.Mesh(bGeo, blade);
+    const g = new THREE.Group(); g.rotation.y = (i / 7) * Math.PI * 2; b.rotation.z = 0.22; b.position.y = 0.04; g.add(b); rotor.add(g);
+  }
+  // a gold SS on the hub sticker
+  const tl = new THREE.TextureLoader();
+  const ss = tl.load('images/brand-ss.png'); ss.colorSpace = THREE.SRGBColorSpace; ss.anisotropy = 8;
+  const goldInk = new THREE.MeshStandardMaterial({ map: ss, transparent: true, metalness: 0.95, roughness: 0.22, emissive: 0x6b4c18, emissiveMap: ss, emissiveIntensity: 0.6, depthWrite: false });
+  const sticker = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), goldInk); sticker.rotation.x = -Math.PI / 2; sticker.position.y = 0.152; rotor.add(sticker);
+  // fan leads disappearing into a slot
+  const wire = (dx, col) => {
+    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(S - 0.05, 0.25, -S + 0.3 + dx), new THREE.Vector3(S + 0.18, 0.18, -S + 0.32 + dx), new THREE.Vector3(S + 0.34, 0.03, -S + 0.36 + dx), new THREE.Vector3(S + 0.4, -0.005, -S + 0.38 + dx)]);
+    fan.add(new THREE.Mesh(new THREE.TubeGeometry(c, 24, 0.016, 6), new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })));
   };
-  slot(-1.15, 0.2); slot(-0.72, 0.16); slot(-0.36, 0.16);
-  const pwr = new THREE.Mesh(new THREE.CircleGeometry(0.028, 20), new THREE.MeshBasicMaterial({ color: 0xff3b2f }));
-  pwr.position.set(1.38, FEET + 0.42, zF + 0.003); pi.add(pwr);
-  const actM = new THREE.MeshBasicMaterial({ color: 0x5dff7a });
-  const act = new THREE.Mesh(new THREE.CircleGeometry(0.028, 20), actM);
-  act.position.set(1.26, FEET + 0.42, zF + 0.003); pi.add(act);
+  wire(0, 0xb3261e); wire(0.045, 0x111111);
+
+  /* ---------- the gold emblem on the long side ---------- */
+  const emb = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.52), goldInk);
+  emb.position.set(-1.05, 0.62, WD / 2 + 0.004); box.add(emb);
+  const nameCv = document.createElement('canvas'); nameCv.width = 1024; nameCv.height = 240;
+  const nameTex = new THREE.CanvasTexture(nameCv); nameTex.colorSpace = THREE.SRGBColorSpace; nameTex.anisotropy = 8;
+  const drawName = () => {
+    const c = nameCv.getContext('2d'); c.clearRect(0, 0, 1024, 240);
+    c.fillStyle = '#e2c480'; c.textBaseline = 'middle';
+    c.font = 'italic 400 132px "Cormorant Garamond", Georgia, serif'; c.fillText('sricloud', 8, 96);
+    c.font = '500 30px Inter, system-ui, sans-serif'; c.fillStyle = 'rgba(226,196,128,.72)';
+    c.fillText('R A S P B E R R Y   P I   5   ·   1  T B', 12, 196); nameTex.needsUpdate = true;
+  };
+  drawName(); document.fonts && document.fonts.ready.then(drawName);
+  const nameM = new THREE.MeshStandardMaterial({ map: nameTex, transparent: true, metalness: 0.9, roughness: 0.25, emissive: 0x6b4c18, emissiveMap: nameTex, emissiveIntensity: 0.65, depthWrite: false });
+  const nm = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.35), nameM);
+  nm.position.set(-0.0, 0.6, WD / 2 + 0.004); box.add(nm);
+  box.updateMatrix();
+  const inPi = (v) => new THREE.Vector3(...v).applyMatrix4(box.matrix).toArray();
+  const dirPi = (v) => new THREE.Vector3(...v).transformDirection(box.matrix).toArray();
 
   /* ---------- floor glow and contact shadow ---------- */
   const radial = (stops) => {
@@ -175,7 +174,7 @@ function init() {
   };
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(201,164,93,.22)'], [0.35, 'rgba(201,164,93,.07)'], [1, 'rgba(201,164,93,0)']]), transparent: true, depthWrite: false }));
   floor.rotation.x = -Math.PI / 2; rig.add(floor);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.7, D * 1.9), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(0,0,0,.85)'], [0.55, 'rgba(0,0,0,.45)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false }));
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.75, L * 1.45), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(0,0,0,.85)'], [0.55, 'rgba(0,0,0,.45)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.002; rig.add(shadow);
 
   /* ---------- light ---------- */
@@ -188,20 +187,27 @@ function init() {
   /* ---------- data lines to the apps ---------- */
   const dot = radial([[0, 'rgba(255,240,200,1)'], [0.25, 'rgba(232,196,120,.9)'], [1, 'rgba(232,196,120,0)']]);
   const lineMat = () => new THREE.MeshBasicMaterial({ color: 0xc9a45d, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending });
+  const P = {
+    usb:   [inPi([xE - 0.05, PY + 0.15, 0.02]), dirPi([-1, 0, 0])],
+    eth:   [inPi([xE - 0.05, 0.52, -0.72]), dirPi([-1, 0, 0])],
+    fan:   [inPi([FX + 0.3, H + 0.38, FZ - 0.3]), [0, 1, 0]],
+    side:  [inPi([1.1, H - 0.47, WD / 2 + 0.01]), dirPi([0, 0, 1])],
+    usb2:  [inPi([xE - 0.05, PY - 0.15, 0.72]), dirPi([-1, 0, 0])]
+  };
   const LAYOUTS = {
     wide: {
-      cam: [0, 2.9, 9.5], look: [0, 0.6, 0],
-      immich:    { s: [-W / 2, 0.86, -0.2], n: [-1, 0, 0], a: [-3.35, 2.05, -0.1], side: 'l' },
-      jellyfin:  { s: [-W / 2, 0.42, 0.45], n: [-1, 0, 0], a: [-3.15, 0.15, 1.3], side: 'l' },
-      nextcloud: { s: [W / 2 + 0.03, py, -0.66], n: [1, 0, 0], a: [3.35, 2.05, -0.1], side: 'r' },
-      glances:   { s: [W / 2 + 0.03, py, 0.62], n: [1, 0, 0], a: [3.15, 0.15, 1.3], side: 'r' }
+      cam: [0, 5.2, 11.0], look: [0, 0.9, 0],
+      immich:    { s: P.usb[0], n: P.usb[1], a: [-3.85, 2.75, 0.4], side: 'l' },
+      jellyfin:  { s: P.eth[0], n: P.eth[1], a: [-3.75, 0.25, 1.6], side: 'l' },
+      nextcloud: { s: P.fan[0], n: P.fan[1], a: [3.8, 2.9, 0], side: 'r' },
+      glances:   { s: P.side[0], n: P.side[1], a: [3.75, 0.35, 1.6], side: 'r' }
     },
     tall: {
-      cam: [0, 2.6, 15.2], look: [0, 0.75, 0],
-      immich:    { s: [-1.2, topY, -0.6], n: [0, 1, 0], a: [-1.15, 2.85, 0], side: 't' },
-      nextcloud: { s: [FX, topY + 0.27, FZ], n: [0, 1, 0], a: [1.15, 2.85, 0], side: 't' },
-      jellyfin:  { s: [-0.72, FEET + 0.4, zF + 0.03], n: [0, 0, 1], a: [-1.15, -1.25, 1.4], side: 'b' },
-      glances:   { s: [1.26, FEET + 0.42, zF + 0.03], n: [0, 0, 1], a: [1.15, -1.25, 1.4], side: 'b' }
+      cam: [0, 5.6, 19.5], look: [0, 1.05, 0],
+      immich:    { s: P.usb[0], n: P.usb[1], a: [-1.3, 4.0, 0], side: 't' },
+      nextcloud: { s: P.fan[0], n: [0, 1, 0], a: [1.3, 4.0, 0], side: 't' },
+      jellyfin:  { s: P.eth[0], n: P.eth[1], a: [-1.3, -1.1, 1.8], side: 'b' },
+      glances:   { s: P.side[0], n: P.side[1], a: [1.3, -1.1, 1.8], side: 'b' }
     }
   };
   let layout = null, links = [];
@@ -211,7 +217,7 @@ function init() {
     links = []; layout = LAYOUTS[name];
     nodes.forEach((el, i) => {
       const L = layout[el.dataset.key]; el.dataset.side = L.side;
-      const s = V(L.s), a = V(L.a), n = V(L.n);
+      const s = V(L.s), a = V(L.a), n = V(L.n).normalize();
       const c1 = s.clone().add(n.clone().multiplyScalar(name === 'wide' ? 0.9 : 1.1));
       const c2 = new THREE.Vector3(THREE.MathUtils.lerp(a.x, s.x, 0.35), a.y, THREE.MathUtils.lerp(a.z, s.z, 0.35));
       if (name === 'tall') c2.set(a.x, THREE.MathUtils.lerp(a.y, s.y, 0.4), a.z);
@@ -287,7 +293,7 @@ function init() {
 
     // fan, activity light
     spin += dt * (reduce ? 0 : 14 * Math.min(1, t / 1.6)); rotor.rotation.y = -spin;
-    actM.color.setHex(Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0x9dffaa : 0x1d6b2c);
+    actM.color.setHex(Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14);
 
     // lines draw in one after another, then sparks run along them
     rig.updateMatrixWorld();
