@@ -20,70 +20,107 @@ addEventListener('pagereveal',e=>{if(e.viewTransition)document.documentElement.c
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'Inter';src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Inter';src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
-:root{--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--gold:#e2c480;--gold2:#c9a45d;--ink:#f4efe4;--mute:rgba(236,228,212,.58);--line:rgba(226,196,128,.22)}
+:root{--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--navy:#10213f;--slate:#4a5974;--mute:#7a869c;--gold:#a07c3c;--gold2:#bf9a55;--gold3:#e2c480;--line:rgba(160,124,60,.28)}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100vh;background:#0e0d0b;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(1200px 700px at 18% -10%,rgba(201,164,93,.16),transparent 60%),radial-gradient(900px 600px at 110% 110%,rgba(201,164,93,.10),transparent 60%),linear-gradient(180deg,#121110,#0b0a09);background-attachment:fixed}
+html,body{margin:0;min-height:100vh;color:var(--navy);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background:
+  radial-gradient(900px 520px at 12% -8%,rgba(226,196,128,.22),transparent 62%),
+  radial-gradient(800px 600px at 110% 100%,rgba(191,154,85,.14),transparent 60%),
+  linear-gradient(180deg,#fdfcf9,#f6f3ec);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(16,33,63,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,33,63,.035) 1px,transparent 1px);background-size:28px 28px;-webkit-mask:radial-gradient(ellipse at 50% 55%,#000 40%,transparent 85%);mask:radial-gradient(ellipse at 50% 55%,#000 40%,transparent 85%)}
 a{color:inherit}
+*,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
 /* gate: nothing private shows until sign-in is confirmed */
-.gate{position:fixed;inset:0;display:grid;place-items:center;transition:opacity .7s ease,visibility 0s linear .7s}
+.gate{position:fixed;inset:0;display:grid;place-items:center;z-index:5;transition:opacity .7s ease,visibility 0s linear .7s}
 .gate img{width:52px;height:52px;animation:breathe 2.4s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
 .locked .shell{opacity:0;visibility:hidden}
 html:not(.locked) .gate{opacity:0;visibility:hidden}
-.shell{opacity:1;transition:opacity .9s cubic-bezier(.22,.61,.36,1) .1s}
-.shell{min-height:100vh}
+.shell{position:relative;min-height:100vh;opacity:1;transition:opacity .9s cubic-bezier(.22,.61,.36,1) .1s}
 .wrap{width:min(1200px,100% - 64px);margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;display:flex;flex-direction:column}
-.grid{flex:1;grid-auto-rows:minmax(190px,1fr)}
-@media (min-width:1800px){html{zoom:1.12}}@media (min-width:2200px){html{zoom:1.3}}@media (min-width:3000px){html{zoom:1.6}}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:34px;height:34px}
-.brand span{font:500 19px/1 var(--serif);letter-spacing:.01em}
-.acts{display:flex;align-items:center;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font:500 12px/1 var(--sans);letter-spacing:.08em;text-decoration:none;cursor:pointer;transition:border-color .35s,background .35s,color .35s}
-.btn:hover{border-color:rgba(226,196,128,.55);background:rgba(226,196,128,.06)}
-.btn.gold{background:linear-gradient(135deg,#f6e2b0,#d8ae62 45%,#b2843d 75%,#e0bd78);color:#1c150a;border-color:transparent}
-.btn.gold:hover{filter:brightness(1.05)}
-.hero{padding:56px 0 40px}
-.k{display:flex;align-items:center;gap:12px;font:500 10px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#d9b876}
-.k:before{content:"";width:26px;height:1px;background:var(--gold2)}
-h1{margin:18px 0 10px;font:500 clamp(40px,6vw,64px)/1.04 var(--serif);letter-spacing:.005em}
+.brand span{font:500 20px/1 var(--serif);color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--gold2);background:var(--navy);color:#fff;font:500 12.5px/1 var(--sans);letter-spacing:.06em;cursor:pointer;box-shadow:0 12px 24px -14px rgba(16,33,63,.55);transition:background .35s,color .35s,box-shadow .35s}
+.btn:hover{background:linear-gradient(135deg,#f3dfab,#d8ae62 50%,#b2843d);color:var(--navy);box-shadow:0 14px 28px -14px rgba(160,124,60,.6)}
+.btn:disabled{opacity:.7;cursor:default}
+.gold{}
+.hero{padding:30px 0 8px;text-align:center}
+.k{display:inline-flex;align-items:center;gap:12px;font:600 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.k:before,.k:after{content:"";width:26px;height:1px;background:var(--gold2)}
+h1{margin:16px 0 8px;font:500 clamp(42px,6vw,72px)/1.02 var(--serif);letter-spacing:-.01em;color:var(--navy)}
 h1 em{font-style:italic;font-weight:400;color:var(--gold)}
-.date{margin:0;font:italic 400 18px/1.4 var(--serif);color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{position:relative;overflow:hidden;padding:28px 28px 26px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,236,196,.06);transition:border-color .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.card:hover{border-color:rgba(226,196,128,.42);transform:translateY(-2px)}
-.card .ic{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--gold);margin-bottom:22px}
-.card .ic svg{width:20px;height:20px}
-.card h2{margin:0 0 6px;font:500 26px/1.15 var(--serif)}
-.card p{margin:0;font:400 14px/1.6 var(--sans);color:var(--mute);max-width:42ch}
-.soon{position:absolute;top:26px;right:26px;font:500 9.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#d9b876;padding:7px 10px;border-radius:999px;border:1px solid var(--line)}
-.links{margin:40px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
-.links .k{margin-bottom:18px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-footer{padding:46px 0 40px;font:italic 400 15px/1.4 var(--serif);color:rgba(236,228,212,.4)}
-@media (max-width:760px){.grid{grid-template-columns:1fr;grid-auto-rows:auto}.hero{padding:30px 0 28px}.wrap{width:calc(100% - 32px)}.brand span{display:none}.soon{top:22px;right:22px}.card{padding:24px 22px 22px}}
-@media (max-width:380px){.btn{padding:0 12px}.btn .t{display:none}}
-@media (prefers-reduced-motion:reduce){.gate img{animation:none}.card,.shell,.gate{transition:none}.card:hover{transform:none}}
-
-/* arriving from the sign-in card: everything simply fades up out of the dark, calmly, one line after another */
+.date{margin:0;font:italic 400 19px/1.4 var(--serif);color:var(--slate)}
+/* the drawing sheet */
+.sheet{position:relative;margin:34px 0 0;padding:clamp(14px,2.4vw,30px);border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.62);box-shadow:0 1px 0 #fff inset,0 40px 80px -50px rgba(16,33,63,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet:before{content:"";position:absolute;inset:8px;border:1px solid rgba(191,154,85,.22);border-radius:3px;pointer-events:none}
+.sheet i.cm{position:absolute;width:14px;height:14px;border-color:var(--gold2);border-style:solid;border-width:0}
+.cm.tl{left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}.cm.tr{right:-1px;top:-1px;border-right-width:2px;border-top-width:2px}
+.cm.bl{left:-1px;bottom:-1px;border-left-width:2px;border-bottom-width:2px}.cm.br{right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
+.sch{display:block;width:100%;height:auto;overflow:visible}
+.sch-port{display:none}
+@media (max-width:760px){.sch-land{display:none}.sch-port{display:block}}
+.sheet-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:10px;padding:12px 6px 0;border-top:1px solid rgba(160,124,60,.2);font:500 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.sheet-foot em{font:italic 400 15px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--slate)}
+/* board drawing */
+.pcb{fill:#fff;stroke:var(--navy);stroke-width:1.6}
+.pcb-in{fill:none;stroke:rgba(16,33,63,.12);stroke-width:1;stroke-dasharray:3 4}
+.hole{fill:#f6f3ec;stroke:var(--navy);stroke-width:1.1}.hole-in{fill:#fff;stroke:rgba(16,33,63,.35);stroke-width:.8}
+.cmp{fill:#f3f5f9;stroke:var(--navy);stroke-width:1.1}
+.metal{fill:#eef1f6}
+.slot{fill:#fff;stroke:rgba(16,33,63,.45);stroke-width:.9}
+.pin{fill:#fff;stroke:var(--gold);stroke-width:.9}
+.chip{fill:#e9edf4;stroke:var(--navy);stroke-width:1.1}
+.soc{stroke:var(--navy);stroke-width:1.3}
+.sch-land .soc{fill:url(#socg-land)}.sch-port .soc{fill:url(#socg-port)}
+.soc-in{fill:none;stroke:rgba(16,33,63,.3);stroke-width:.8}
+.silk{fill:var(--navy);font-family:var(--sans)}
+.silk-s{font-size:7.5px;letter-spacing:.12em;fill:var(--slate)}
+.silk-soc{font-size:10px;font-weight:600;letter-spacing:.12em}
+.silk-name{font:italic 400 14px var(--serif);fill:var(--gold)}
+.nvme rect{fill:#fbfaf6;stroke:var(--navy);stroke-width:1;stroke-dasharray:4 3}
+.nvme .nv-chip{fill:#eef1f6;stroke-dasharray:none;stroke:rgba(16,33,63,.5)}
+.nvme text{font:600 9px var(--sans);letter-spacing:.14em;fill:var(--navy)}.nvme .nv-s{font-weight:500;fill:var(--slate)}
+.sheet-t{font:600 10px var(--sans);letter-spacing:.32em;fill:var(--mute)}
+/* traces */
+.tr-base{fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linejoin:round;opacity:.75;transition:stroke-width .4s,opacity .4s}
+.tr-glow{fill:none;stroke:var(--gold3);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:5 95;stroke-dashoffset:100;filter:drop-shadow(0 0 3px rgba(226,196,128,.9));animation:flow 3.6s linear infinite}
+.tr-nextcloud .tr-glow{animation-delay:-.9s}.tr-jellyfin .tr-glow{animation-delay:-1.8s}.tr-glances .tr-glow{animation-delay:-2.7s}
+@keyframes flow{to{stroke-dashoffset:0}}
+.via{fill:#fff;stroke:var(--gold);stroke-width:1.4}
+/* app nodes */
+.nd{cursor:pointer;outline:none}
+.nd-g{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.nd-box{fill:#fff;stroke:rgba(160,124,60,.38);stroke-width:1.2;transition:stroke .4s,stroke-width .4s}
+.nd-logo{fill:#f7f3ea;stroke:rgba(160,124,60,.25);stroke-width:1}
+.nd-lab{font-family:var(--sans);font-weight:600;letter-spacing:.24em;fill:var(--gold)}
+.nd-name{font-family:var(--serif);font-weight:500;fill:var(--navy)}
+.nd-arr{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-linecap:round;transition:stroke .4s,transform .4s}
+.nd:hover .nd-g,.nd:focus-visible .nd-g{transform:translateY(-4px)}
+.nd:hover .nd-box,.nd:focus-visible .nd-box{stroke:var(--gold);stroke-width:1.8}
+.nd:hover .nd-arr,.nd:focus-visible .nd-arr{stroke:var(--gold);transform:translate(2px,-2px)}
+.sch:has(.nd-immich:hover,.nd-immich:focus-visible) .tr-immich .tr-base,
+.sch:has(.nd-nextcloud:hover,.nd-nextcloud:focus-visible) .tr-nextcloud .tr-base,
+.sch:has(.nd-jellyfin:hover,.nd-jellyfin:focus-visible) .tr-jellyfin .tr-base,
+.sch:has(.nd-glances:hover,.nd-glances:focus-visible) .tr-glances .tr-base{stroke:var(--gold);stroke-width:2.6;opacity:1}
+.sch:has(.nd-immich:hover) .tr-immich .tr-glow,.sch:has(.nd-nextcloud:hover) .tr-nextcloud .tr-glow,.sch:has(.nd-jellyfin:hover) .tr-jellyfin .tr-glow,.sch:has(.nd-glances:hover) .tr-glances .tr-glow{animation-duration:1.4s}
+footer{padding:26px 0 34px}
+@media (min-width:1800px){html{zoom:1.12}}@media (min-width:2200px){html{zoom:1.3}}@media (min-width:3000px){html{zoom:1.6}}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){html{zoom:.95}}
+@media (max-width:760px){.wrap{width:min(1200px,100% - 32px)}.hero{padding-top:18px}.sheet{margin-top:24px}.sheet-foot{justify-content:center;text-align:center}}
+@media (max-width:380px){.btn{padding:0 13px}}
+/* arriving from the sign-in card: fade up calmly */
 .from-vault .gate img{opacity:0;animation:none}
 .enter .shell{transition:none}
 @keyframes calmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.enter header{animation:calmIn 0.85s cubic-bezier(.16,1,.3,1) both 0.06s}
-.enter .k{animation:calmIn 0.85s cubic-bezier(.16,1,.3,1) both 0.12s}
-.enter h1{animation:calmIn 1s cubic-bezier(.16,1,.3,1) both 0.18s}
-.enter .date{animation:calmIn 0.85s cubic-bezier(.16,1,.3,1) both 0.30s}
-.enter .card{animation:calmIn 0.85s cubic-bezier(.16,1,.3,1) both}
-.enter .card:nth-child(1){animation-delay:0.39s}.enter .card:nth-child(2){animation-delay:0.44s}.enter .card:nth-child(3){animation-delay:0.49s}.enter .card:nth-child(4){animation-delay:0.53s}
-.enter .links{animation:calmIn 0.85s cubic-bezier(.16,1,.3,1) both 0.6s}
-.enter footer{animation:calmIn 0.85s cubic-bezier(.16,1,.3,1) both 0.66s}
+.enter header{animation:calmIn .85s cubic-bezier(.16,1,.3,1) both .06s}
+.enter .k{animation:calmIn .85s cubic-bezier(.16,1,.3,1) both .12s}
+.enter h1{animation:calmIn 1s cubic-bezier(.16,1,.3,1) both .18s}
+.enter .date{animation:calmIn .85s cubic-bezier(.16,1,.3,1) both .3s}
+.enter .sheet{animation:calmIn 1s cubic-bezier(.16,1,.3,1) both .42s}
 .leaving .shell{opacity:0;transition:opacity .5s ease}
-@media (prefers-reduced-motion:reduce){.enter header,.enter .k,.enter h1,.enter .date,.enter .card,.enter .links,.enter footer{animation:none}}
-
-/* the greeting on the sign-in card glides up and becomes this heading (browsers with page transitions) */
 @view-transition{navigation:auto}
 h1{view-transition-name:greet}
 ::view-transition-group(greet){animation-duration:1s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
@@ -93,99 +130,10 @@ h1{view-transition-name:greet}
 @keyframes vtgIn{from{opacity:0;filter:blur(6px)}40%{opacity:.4}to{opacity:1;filter:none}}
 ::view-transition-old(root){animation:vtrOut .5s ease both}
 ::view-transition-new(root){animation:vtrIn .7s cubic-bezier(.16,1,.3,1) both .1s}
-@keyframes vtrOut{to{opacity:0}}@keyframes vtrIn{from{opacity:0}}
+@keyframes vtrOut{to{opacity:0}}
+@keyframes vtrIn{from{opacity:0}}
 .vt.enter h1{animation:none!important}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-
-/* numbers sit at full height, matching the letters (the serif font otherwise uses old-style figures that dip below the line) */
-*,*:before,*:after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1}
-
-
-/* ===== site scale: laptops and desktops render at 95% (phones and tablets unchanged) ===== */
-@media (min-width:1100px) and (hover:hover) and (pointer:fine){
-html{zoom:.95}
-.bgm{width:calc(100vw / .95)!important;height:calc(100vh / .95)!important}
-}
-
-/* sricloud apps */
-.apps{margin:44px 0 0;padding:28px 0 0;border-top:1px solid var(--line)}
-.apps-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:6px}
-.apps .k{text-transform:none;letter-spacing:.2em;font-size:11px}
-.apps-note{margin:0;font:italic 400 15px/1.4 var(--serif);color:var(--mute)}
-.ag{margin-top:26px}
-.ag h3{margin:0 0 12px;font:500 10px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(236,228,212,.45)}
-.at{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.app{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.008));text-decoration:none;transition:border-color .4s,background .4s,transform .4s cubic-bezier(.2,.7,.2,1)}
-.app:hover,.app:focus-visible{border-color:rgba(226,196,128,.5);background:linear-gradient(160deg,rgba(226,196,128,.08),rgba(255,255,255,.01));transform:translateY(-2px);outline:none}
-.ai{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 1px rgba(226,196,128,.25)}
-.ai img{width:26px;height:26px;object-fit:contain}
-.an{display:flex;flex-direction:column;gap:4px;min-width:0}
-.an b{font:500 19px/1.1 var(--serif);color:var(--ink)}
-.an small{font:400 12px/1.3 var(--sans);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ax{margin-left:auto;font-size:14px;color:rgba(226,196,128,.0);transition:color .4s,transform .4s}
-.app:hover .ax{color:var(--gold);transform:translate(2px,-2px)}
-.enter .apps{animation:calmIn 0.85s cubic-bezier(.16,1,.3,1) both 0.56s}
-@media (max-width:760px){.at{grid-template-columns:1fr 1fr}.app{padding:12px;gap:10px}.ai{width:38px;height:38px}.ai img{width:22px;height:22px}.an b{font-size:17px}.ax{display:none}}
-@media (max-width:380px){.at{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.app{transition:none}.app:hover{transform:none}}
-
-/* apps reachable from anywhere (Tailscale Funnel) */
-.app .anyw{display:inline-flex;align-items:center;gap:5px;margin-top:5px;font:600 9.5px/1 var(--sans,Inter,system-ui,sans-serif);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#a07c3c}
-.app .anyw:before{content:"";width:5px;height:5px;border-radius:50%;background:#bf9a55;box-shadow:0 0 0 3px rgba(191,154,85,.18)}
-.app .an{display:flex;flex-direction:column}
-
-.at.at4{margin-top:22px;grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.app,.app .an{min-width:0}
-.app .an small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.app .tsn{display:inline-flex;align-items:center;gap:5px;margin-top:5px;font:600 9.5px/1 var(--sans,Inter,system-ui,sans-serif);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,228,212,.45)}
-.app .tsn:before{content:"";width:5px;height:5px;border-radius:50%;border:1px solid rgba(236,228,212,.45)}
-@media (max-width:900px){.at.at4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media (max-width:420px){.at.at4{grid-template-columns:minmax(0,1fr)!important}}
-
-/* ===== private page v2: four apps ===== */
-.hero{padding:44px 0 30px!important}
-.suite{flex:1;display:flex;flex-direction:column;padding-bottom:56px}
-.suite-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding-top:26px;border-top:1px solid var(--line)}
-.suite .k{text-transform:none;letter-spacing:.22em;font-size:11px}
-.suite-note{margin:0;font:italic 400 16px/1.4 var(--serif);color:var(--mute)}
-.sxg{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(230px,1fr);gap:16px;margin-top:22px}
-.sx{position:relative;display:flex;flex-direction:column;padding:26px 28px 24px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.008) 55%),rgba(14,13,11,.6);text-decoration:none;overflow:hidden;isolation:isolate;transition:border-color .5s,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.sx:before{content:"";position:absolute;inset:-1px;z-index:-1;background:radial-gradient(420px 220px at var(--mx,80%) var(--my,0%),rgba(226,196,128,.16),transparent 65%);opacity:0;transition:opacity .5s}
-.sx:hover,.sx:focus-visible{border-color:rgba(226,196,128,.55);transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(226,196,128,.08) inset;outline:none}
-.sx:hover:before,.sx:focus-visible:before{opacity:1}
-.sx-top{display:flex;align-items:center;justify-content:space-between}
-.sx-logo{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#f7f3ea;box-shadow:0 10px 24px -12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.6)}
-.sx-logo img{width:34px;height:34px;object-fit:contain}
-.sx-st{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.sx-st em{font-style:normal}
-.sx-st i{width:6px;height:6px;border-radius:50%;background:rgba(236,228,212,.4)}
-.sx-st[data-st=wait] i{animation:sxp 1.2s ease-in-out infinite}
-.sx-st[data-st=on]{color:var(--gold);border-color:rgba(226,196,128,.4)}
-.sx-st[data-st=on] i{background:var(--gold);box-shadow:0 0 0 3px rgba(226,196,128,.18),0 0 10px rgba(226,196,128,.7)}
-.sx-st[data-st=off]{color:#e59a8a;border-color:rgba(229,154,138,.35)}
-.sx-st[data-st=off] i{background:#e59a8a}
-@keyframes sxp{0%,100%{opacity:.3}50%{opacity:1}}
-.sx-n{position:absolute;right:26px;bottom:14px;font:italic 400 92px/1 var(--serif);color:rgba(226,196,128,.06);pointer-events:none;transition:color .5s}
-.sx:hover .sx-n{color:rgba(226,196,128,.12)}
-.sx-k{margin-top:auto;padding-top:26px;font:500 10px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#d9b876}
-.sx-name{margin-top:10px;font:500 clamp(32px,3.2vw,44px)/1 var(--serif);color:var(--ink);letter-spacing:.005em}
-.sx-d{margin-top:10px;max-width:34ch;font-size:14.5px;line-height:1.55;color:var(--mute)}
-.sx-go{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);transition:color .4s}
-.sx-arr{width:28px;height:10px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.sx:hover .sx-go{color:var(--gold)}
-.sx:hover .sx-arr{width:46px}
-@media (max-width:760px){
-  .sxg{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
-  .sx{padding:22px 22px 20px}
-  .sx-logo{width:50px;height:50px;border-radius:14px}
-  .sx-logo img{width:30px;height:30px}
-  .sx-n{font-size:72px;right:20px}
-  .sx-k{padding-top:20px}
-}
-@media (prefers-reduced-motion:reduce){.sx,.sx-arr,.sx:before{transition:none}.sx:hover{transform:none}.sx-st i{animation:none!important}}
-
-.sx-out{width:34px;height:34px;padding:9px;border-radius:50%;border:1px solid var(--line);color:var(--mute);transition:color .4s,border-color .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.sx:hover .sx-out{color:var(--gold);border-color:rgba(226,196,128,.55);transform:translate(2px,-2px)}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.tr-glow{animation:none;opacity:0}.nd-g,.nd-arr{transition:none}.nd:hover .nd-g{transform:none}}
 </style>
 </head>
 <body>
@@ -195,54 +143,180 @@ html{zoom:.95}
     <header>
       <a class="brand" href="./"><img src="images/brand-ss.png" alt=""><span>Sri Sankaran</span></a>
       <div class="acts">
-        <button class="btn gold" id="out" type="button" title="Signs you out and returns to the site"><span aria-hidden="true">←</span><span>Return to site</span></button>
+        <button class="btn gold" id="out" type="button" title="Signs you out and returns to the site"><span aria-hidden="true">←</span><span class="t">Return to site</span></button>
       </div>
     </header>
     <main>
       <section class="hero">
-        <span class="k">Private space</span>
+        <span class="k">Private</span>
         <h1><span id="hi">Welcome back</span>, <em>Sri.</em></h1>
         <p class="date" id="today"></p>
         <script>{const h=new Date().getHours();document.getElementById('hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</script>
       </section>
-      <section class="suite" aria-labelledby="suite-h">
-        <div class="suite-top"><span class="k" id="suite-h">sricloud</span><p class="suite-note">Your Raspberry Pi, reachable from any device.</p></div>
-        <div class="sxg">
-        <a class="sx" href="https://sricloud.ladon-ide.ts.net:10000/" target="_blank" rel="noopener">
-          <span class="sx-top"><span class="sx-logo"><img src="images/logos/immich.svg" alt="" width="34" height="34"></span><svg class="sx-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
-          <span class="sx-n">01</span>
-          <span class="sx-k">Photos and videos</span>
-          <b class="sx-name">Immich</b>
-          <span class="sx-d">Every photo and video, backed up from your phone.</span>
-          <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-        </a>
-        <a class="sx" href="https://sricloud.ladon-ide.ts.net/" target="_blank" rel="noopener">
-          <span class="sx-top"><span class="sx-logo"><img src="images/logos/nextcloud.svg" alt="" width="34" height="34"></span><svg class="sx-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
-          <span class="sx-n">02</span>
-          <span class="sx-k">Files and documents</span>
-          <b class="sx-name">Nextcloud</b>
-          <span class="sx-d">Documents, certificates and everything in between.</span>
-          <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-        </a>
-        <a class="sx" href="https://sricloud.ladon-ide.ts.net:8443/jellyfin/" target="_blank" rel="noopener">
-          <span class="sx-top"><span class="sx-logo"><img src="images/logos/jellyfin.svg" alt="" width="34" height="34"></span><svg class="sx-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
-          <span class="sx-n">03</span>
-          <span class="sx-k">Films and shows</span>
-          <b class="sx-name">Jellyfin</b>
-          <span class="sx-d">Your film and series library, streamed anywhere.</span>
-          <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-        </a>
-        <a class="sx" href="https://sricloud.ladon-ide.ts.net:8443/glances/" target="_blank" rel="noopener">
-          <span class="sx-top"><span class="sx-logo"><img src="images/logos/glances.svg" alt="" width="34" height="34"></span><svg class="sx-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
-          <span class="sx-n">04</span>
-          <span class="sx-k">System health</span>
-          <b class="sx-name">Glances</b>
-          <span class="sx-d">Live CPU, memory, temperature and containers.</span>
-          <span class="sx-go">Open<svg class="sx-arr" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-        </a>
-        </div>
+      <section class="sheet" aria-label="sricloud apps">
+        <i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i>
+        <svg class="sch sch-land" viewBox="0 0 1200 600" role="group" aria-label="sricloud: Raspberry Pi with four apps"><defs><filter id="ndsh-land" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#10213f" flood-opacity=".12"/></filter><linearGradient id="socg-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f0e0"/><stop offset=".5" stop-color="#e7d6b0"/><stop offset="1" stop-color="#cdb27a"/></linearGradient></defs><g class="board"><rect class="pcb" x="410" y="190" width="380" height="250.4" rx="13.4"/>
+<rect class="pcb-in" x="416" y="196" width="368" height="238.4" rx="8.4"/>
+<circle class="hole" cx="425.6" cy="205.6" r="6"/><circle class="hole-in" cx="425.6" cy="205.6" r="3.1"/>
+<circle class="hole" cx="684.9" cy="205.6" r="6"/><circle class="hole-in" cx="684.9" cy="205.6" r="3.1"/>
+<circle class="hole" cx="425.6" cy="424.7" r="6"/><circle class="hole-in" cx="425.6" cy="424.7" r="3.1"/>
+<circle class="hole" cx="684.9" cy="424.7" r="6"/><circle class="hole-in" cx="684.9" cy="424.7" r="3.1"/>
+<rect class="cmp" x="441.7" y="194.5" width="227.1" height="22.8" rx="2"/>
+<rect class="pin" x="445.2" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="445.2" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="456.6" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="456.6" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="467.9" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="467.9" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="479.3" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="479.3" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="490.6" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="490.6" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="502" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="502" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="513.4" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="513.4" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="524.7" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="524.7" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="536.1" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="536.1" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="547.4" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="547.4" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="558.8" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="558.8" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="570.1" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="570.1" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="581.5" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="581.5" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="592.8" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="592.8" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="604.2" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="604.2" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="615.5" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="615.5" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="626.9" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="626.9" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="638.3" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="638.3" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="649.6" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="649.6" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="661" y="197.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="661" y="209.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="cmp metal" x="696.1" y="201.2" width="102.8" height="71.5" rx="2"/>
+<rect class="slot" x="709.5" y="214.6" width="76" height="44.7" rx="1.5"/>
+<text class="silk silk-s" x="747.5" y="242.3" text-anchor="middle" opacity="0">ETH</text>
+<rect class="cmp metal" x="696.1" y="283.9" width="102.8" height="64.8" rx="2"/>
+<rect class="slot" x="709.5" y="293.7" width="76" height="15.2" rx="1"/>
+<rect class="slot" x="709.5" y="322.3" width="76" height="15.2" rx="1"/>
+<text class="silk silk-s" x="747.5" y="321.7" text-anchor="middle" opacity="0">USB 3</text>
+<rect class="cmp metal" x="696.1" y="362.1" width="102.8" height="64.8" rx="2"/>
+<rect class="slot" x="709.5" y="372" width="76" height="15.2" rx="1"/>
+<rect class="slot" x="709.5" y="400.6" width="76" height="15.2" rx="1"/>
+<text class="silk silk-s" x="747.5" y="399.9" text-anchor="middle" opacity="0">USB 2</text>
+<rect class="cmp metal" x="425.6" y="415.8" width="40.2" height="31.3" rx="2.5"/>
+<rect class="slot" x="431" y="423.4" width="29.5" height="11.6" rx="2"/>
+<rect class="cmp metal" x="483.3" y="415.8" width="31.3" height="31.3" rx="2.5"/>
+<rect class="slot" x="488.7" y="423.4" width="20.6" height="11.6" rx="2"/>
+<rect class="cmp metal" x="542.3" y="415.8" width="31.3" height="31.3" rx="2.5"/>
+<rect class="slot" x="547.7" y="423.4" width="20.6" height="11.6" rx="2"/>
+<rect class="cmp" x="597.8" y="321.9" width="10.7" height="51.4" rx="1"/>
+<rect class="cmp" x="616.5" y="321.9" width="10.7" height="51.4" rx="1"/>
+<rect class="cmp" x="412.7" y="268.2" width="13.4" height="62.6" rx="1"/>
+<rect class="chip" x="454.7" y="230.2" width="44.7" height="33.1" rx="2"/>
+<text class="silk silk-s" x="477.1" y="249.9" text-anchor="middle">LPDDR4X</text>
+<rect class="soc" x="516.2" y="279.2" width="62.6" height="62.6" rx="5"/>
+<rect class="soc-in" x="523.2" y="286.2" width="48.6" height="48.6" rx="3"/>
+<text class="silk silk-soc" x="547.5" y="311.5" text-anchor="middle">BCM2712</text>
+<text class="silk silk-s" x="547.5" y="322.5" text-anchor="middle">2.4 GHz</text>
+<rect class="chip" x="626.8" y="260.6" width="35.8" height="35.8" rx="2"/>
+<text class="silk silk-s" x="644.7" y="281.5" text-anchor="middle">RP1</text>
+<rect class="cmp" x="633.5" y="312.9" width="20.1" height="8" rx="1"/>
+<circle class="cmp" cx="424.3" cy="377.8" r="6.7"/>
+<text class="silk silk-name" x="434.1" y="362.6">Raspberry Pi 5</text>
+<g class="nvme"><rect x="485" y="455.4" width="160" height="44" rx="5"/><rect class="nv-chip" x="501" y="465.4" width="40" height="24" rx="2"/><rect class="nv-chip" x="549" y="465.4" width="40" height="24" rx="2"/><text x="617" y="475.4" text-anchor="middle">NVMe</text><text x="617" y="488.4" text-anchor="middle" class="nv-s">1 TB</text></g></g><g class="traces"><g class="tr tr-immich"><path class="tr-base" d="M516.2 300.2 H430 V118 H332"/><path class="tr-glow" d="M516.2 300.2 H430 V118 H332" pathLength="100"/><circle class="via" cx="430" cy="300.2" r="4"/><circle class="via" cx="430" cy="118" r="4"/></g><g class="tr tr-nextcloud"><path class="tr-base" d="M565.2 279.2 V238 H682 V118 H868"/><path class="tr-glow" d="M565.2 279.2 V238 H682 V118 H868" pathLength="100"/><circle class="via" cx="565.2" cy="238" r="4"/><circle class="via" cx="682" cy="238" r="4"/><circle class="via" cx="682" cy="118" r="4"/></g><g class="tr tr-jellyfin"><path class="tr-base" d="M529.2 341.8 V384 H473 V518 H332"/><path class="tr-glow" d="M529.2 341.8 V384 H473 V518 H332" pathLength="100"/><circle class="via" cx="529.2" cy="384" r="4"/><circle class="via" cx="473" cy="384" r="4"/><circle class="via" cx="473" cy="518" r="4"/></g><g class="tr tr-glances"><path class="tr-base" d="M565.2 341.8 V392 H660 V518 H868"/><path class="tr-glow" d="M565.2 341.8 V392 H660 V518 H868" pathLength="100"/><circle class="via" cx="565.2" cy="392" r="4"/><circle class="via" cx="660" cy="392" r="4"/><circle class="via" cx="660" cy="518" r="4"/></g></g><g class="nodes" style="filter:url(#ndsh-land)"><a class="nd nd-immich" href="https://sricloud.ladon-ide.ts.net:10000/" target="_blank" rel="noopener" aria-label="Open Immich"><g class="nd-g"><rect class="nd-box" x="40" y="68" width="292" height="100" rx="18"/><rect class="nd-logo" x="63" y="91" width="54" height="54" rx="14"/><image href="images/logos/immich.svg" x="74" y="102" width="32" height="32"/><text class="nd-lab" x="140" y="108" style="font-size:10px">PHOTOS & VIDEOS</text><text class="nd-name" x="140" y="136" style="font-size:28px">Immich</text><path class="nd-arr" d="M302 98 l10 -10 M305 88 h7 v7" /></g></a><a class="nd nd-nextcloud" href="https://sricloud.ladon-ide.ts.net/" target="_blank" rel="noopener" aria-label="Open Nextcloud"><g class="nd-g"><rect class="nd-box" x="868" y="68" width="292" height="100" rx="18"/><rect class="nd-logo" x="891" y="91" width="54" height="54" rx="14"/><image href="images/logos/nextcloud.svg" x="902" y="102" width="32" height="32"/><text class="nd-lab" x="968" y="108" style="font-size:10px">FILES & DOCUMENTS</text><text class="nd-name" x="968" y="136" style="font-size:28px">Nextcloud</text><path class="nd-arr" d="M1130 98 l10 -10 M1133 88 h7 v7" /></g></a><a class="nd nd-jellyfin" href="https://sricloud.ladon-ide.ts.net:8443/jellyfin/" target="_blank" rel="noopener" aria-label="Open Jellyfin"><g class="nd-g"><rect class="nd-box" x="40" y="468" width="292" height="100" rx="18"/><rect class="nd-logo" x="63" y="491" width="54" height="54" rx="14"/><image href="images/logos/jellyfin.svg" x="74" y="502" width="32" height="32"/><text class="nd-lab" x="140" y="508" style="font-size:10px">FILMS & SHOWS</text><text class="nd-name" x="140" y="536" style="font-size:28px">Jellyfin</text><path class="nd-arr" d="M302 498 l10 -10 M305 488 h7 v7" /></g></a><a class="nd nd-glances" href="https://sricloud.ladon-ide.ts.net:8443/glances/" target="_blank" rel="noopener" aria-label="Open Glances"><g class="nd-g"><rect class="nd-box" x="868" y="468" width="292" height="100" rx="18"/><rect class="nd-logo" x="891" y="491" width="54" height="54" rx="14"/><image href="images/logos/glances.svg" x="902" y="502" width="32" height="32"/><text class="nd-lab" x="968" y="508" style="font-size:10px">SYSTEM HEALTH</text><text class="nd-name" x="968" y="536" style="font-size:28px">Glances</text><path class="nd-arr" d="M1130 498 l10 -10 M1133 488 h7 v7" /></g></a></g></svg>
+        <svg class="sch sch-port" viewBox="0 0 600 1050" role="group" aria-label="sricloud: Raspberry Pi with four apps"><defs><filter id="ndsh-port" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#10213f" flood-opacity=".12"/></filter><linearGradient id="socg-port" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f0e0"/><stop offset=".5" stop-color="#e7d6b0"/><stop offset="1" stop-color="#cdb27a"/></linearGradient></defs><g class="board"><rect class="pcb" x="110" y="400" width="380" height="250.4" rx="13.4"/>
+<rect class="pcb-in" x="116" y="406" width="368" height="238.4" rx="8.4"/>
+<circle class="hole" cx="125.6" cy="415.6" r="6"/><circle class="hole-in" cx="125.6" cy="415.6" r="3.1"/>
+<circle class="hole" cx="384.9" cy="415.6" r="6"/><circle class="hole-in" cx="384.9" cy="415.6" r="3.1"/>
+<circle class="hole" cx="125.6" cy="634.7" r="6"/><circle class="hole-in" cx="125.6" cy="634.7" r="3.1"/>
+<circle class="hole" cx="384.9" cy="634.7" r="6"/><circle class="hole-in" cx="384.9" cy="634.7" r="3.1"/>
+<rect class="cmp" x="141.7" y="404.5" width="227.1" height="22.8" rx="2"/>
+<rect class="pin" x="145.2" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="145.2" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="156.6" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="156.6" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="167.9" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="167.9" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="179.3" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="179.3" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="190.6" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="190.6" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="202" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="202" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="213.4" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="213.4" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="224.7" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="224.7" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="236.1" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="236.1" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="247.4" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="247.4" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="258.8" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="258.8" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="270.1" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="270.1" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="281.5" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="281.5" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="292.8" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="292.8" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="304.2" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="304.2" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="315.5" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="315.5" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="326.9" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="326.9" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="338.3" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="338.3" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="349.6" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="349.6" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="361" y="407.9" width="4.4" height="4.4" rx=".8"/>
+<rect class="pin" x="361" y="419.3" width="4.4" height="4.4" rx=".8"/>
+<rect class="cmp metal" x="396.1" y="411.2" width="102.8" height="71.5" rx="2"/>
+<rect class="slot" x="409.5" y="424.6" width="76" height="44.7" rx="1.5"/>
+<text class="silk silk-s" x="447.5" y="452.3" text-anchor="middle" opacity="0">ETH</text>
+<rect class="cmp metal" x="396.1" y="493.9" width="102.8" height="64.8" rx="2"/>
+<rect class="slot" x="409.5" y="503.7" width="76" height="15.2" rx="1"/>
+<rect class="slot" x="409.5" y="532.3" width="76" height="15.2" rx="1"/>
+<text class="silk silk-s" x="447.5" y="531.7" text-anchor="middle" opacity="0">USB 3</text>
+<rect class="cmp metal" x="396.1" y="572.1" width="102.8" height="64.8" rx="2"/>
+<rect class="slot" x="409.5" y="582" width="76" height="15.2" rx="1"/>
+<rect class="slot" x="409.5" y="610.6" width="76" height="15.2" rx="1"/>
+<text class="silk silk-s" x="447.5" y="609.9" text-anchor="middle" opacity="0">USB 2</text>
+<rect class="cmp metal" x="125.6" y="625.8" width="40.2" height="31.3" rx="2.5"/>
+<rect class="slot" x="131" y="633.4" width="29.5" height="11.6" rx="2"/>
+<rect class="cmp metal" x="183.3" y="625.8" width="31.3" height="31.3" rx="2.5"/>
+<rect class="slot" x="188.7" y="633.4" width="20.6" height="11.6" rx="2"/>
+<rect class="cmp metal" x="242.3" y="625.8" width="31.3" height="31.3" rx="2.5"/>
+<rect class="slot" x="247.7" y="633.4" width="20.6" height="11.6" rx="2"/>
+<rect class="cmp" x="297.8" y="531.9" width="10.7" height="51.4" rx="1"/>
+<rect class="cmp" x="316.5" y="531.9" width="10.7" height="51.4" rx="1"/>
+<rect class="cmp" x="112.7" y="478.2" width="13.4" height="62.6" rx="1"/>
+<rect class="chip" x="154.7" y="440.2" width="44.7" height="33.1" rx="2"/>
+<text class="silk silk-s" x="177.1" y="459.9" text-anchor="middle">LPDDR4X</text>
+<rect class="soc" x="216.2" y="489.2" width="62.6" height="62.6" rx="5"/>
+<rect class="soc-in" x="223.2" y="496.2" width="48.6" height="48.6" rx="3"/>
+<text class="silk silk-soc" x="247.5" y="521.5" text-anchor="middle">BCM2712</text>
+<text class="silk silk-s" x="247.5" y="532.5" text-anchor="middle">2.4 GHz</text>
+<rect class="chip" x="326.8" y="470.6" width="35.8" height="35.8" rx="2"/>
+<text class="silk silk-s" x="344.7" y="491.5" text-anchor="middle">RP1</text>
+<rect class="cmp" x="333.5" y="522.9" width="20.1" height="8" rx="1"/>
+<circle class="cmp" cx="124.3" cy="587.8" r="6.7"/>
+<text class="silk silk-name" x="134.1" y="572.6">Raspberry Pi 5</text>
+<g class="nvme"><rect x="185" y="665.4" width="160" height="44" rx="5"/><rect class="nv-chip" x="201" y="675.4" width="40" height="24" rx="2"/><rect class="nv-chip" x="249" y="675.4" width="40" height="24" rx="2"/><text x="317" y="685.4" text-anchor="middle">NVMe</text><text x="317" y="698.4" text-anchor="middle" class="nv-s">1 TB</text></g></g><g class="traces"><g class="tr tr-immich"><path class="tr-base" d="M216.2 510.2 H130 V268 H161 V208"/><path class="tr-glow" d="M216.2 510.2 H130 V268 H161 V208" pathLength="100"/><circle class="via" cx="130" cy="510.2" r="4"/><circle class="via" cx="130" cy="268" r="4"/><circle class="via" cx="161" cy="268" r="4"/></g><g class="tr tr-nextcloud"><path class="tr-base" d="M265.2 489.2 V448 H382 V268 H439 V208"/><path class="tr-glow" d="M265.2 489.2 V448 H382 V268 H439 V208" pathLength="100"/><circle class="via" cx="265.2" cy="448" r="4"/><circle class="via" cx="382" cy="448" r="4"/><circle class="via" cx="382" cy="268" r="4"/><circle class="via" cx="439" cy="268" r="4"/></g><g class="tr tr-jellyfin"><path class="tr-base" d="M229.2 551.8 V594 H173 V810 H161 V872"/><path class="tr-glow" d="M229.2 551.8 V594 H173 V810 H161 V872" pathLength="100"/><circle class="via" cx="229.2" cy="594" r="4"/><circle class="via" cx="173" cy="594" r="4"/><circle class="via" cx="173" cy="810" r="4"/><circle class="via" cx="161" cy="810" r="4"/></g><g class="tr tr-glances"><path class="tr-base" d="M265.2 551.8 V602 H360 V810 H439 V872"/><path class="tr-glow" d="M265.2 551.8 V602 H360 V810 H439 V872" pathLength="100"/><circle class="via" cx="265.2" cy="602" r="4"/><circle class="via" cx="360" cy="602" r="4"/><circle class="via" cx="360" cy="810" r="4"/><circle class="via" cx="439" cy="810" r="4"/></g></g><g class="nodes" style="filter:url(#ndsh-port)"><a class="nd nd-immich" href="https://sricloud.ladon-ide.ts.net:10000/" target="_blank" rel="noopener" aria-label="Open Immich"><g class="nd-g"><rect class="nd-box" x="30" y="50" width="262" height="158" rx="20"/><rect class="nd-logo" x="131" y="70" width="60" height="60" rx="15"/><image href="images/logos/immich.svg" x="143" y="82" width="36" height="36"/><text class="nd-name" x="161" y="168" text-anchor="middle" style="font-size:34px">Immich</text><text class="nd-lab" x="161" y="192" text-anchor="middle" style="font-size:12.5px">PHOTOS & VIDEOS</text><path class="nd-arr" d="M262 80 l10 -10 M265 70 h7 v7" /></g></a><a class="nd nd-nextcloud" href="https://sricloud.ladon-ide.ts.net/" target="_blank" rel="noopener" aria-label="Open Nextcloud"><g class="nd-g"><rect class="nd-box" x="308" y="50" width="262" height="158" rx="20"/><rect class="nd-logo" x="409" y="70" width="60" height="60" rx="15"/><image href="images/logos/nextcloud.svg" x="421" y="82" width="36" height="36"/><text class="nd-name" x="439" y="168" text-anchor="middle" style="font-size:34px">Nextcloud</text><text class="nd-lab" x="439" y="192" text-anchor="middle" style="font-size:12.5px">FILES & DOCUMENTS</text><path class="nd-arr" d="M540 80 l10 -10 M543 70 h7 v7" /></g></a><a class="nd nd-jellyfin" href="https://sricloud.ladon-ide.ts.net:8443/jellyfin/" target="_blank" rel="noopener" aria-label="Open Jellyfin"><g class="nd-g"><rect class="nd-box" x="30" y="872" width="262" height="158" rx="20"/><rect class="nd-logo" x="131" y="892" width="60" height="60" rx="15"/><image href="images/logos/jellyfin.svg" x="143" y="904" width="36" height="36"/><text class="nd-name" x="161" y="990" text-anchor="middle" style="font-size:34px">Jellyfin</text><text class="nd-lab" x="161" y="1014" text-anchor="middle" style="font-size:12.5px">FILMS & SHOWS</text><path class="nd-arr" d="M262 902 l10 -10 M265 892 h7 v7" /></g></a><a class="nd nd-glances" href="https://sricloud.ladon-ide.ts.net:8443/glances/" target="_blank" rel="noopener" aria-label="Open Glances"><g class="nd-g"><rect class="nd-box" x="308" y="872" width="262" height="158" rx="20"/><rect class="nd-logo" x="409" y="892" width="60" height="60" rx="15"/><image href="images/logos/glances.svg" x="421" y="904" width="36" height="36"/><text class="nd-name" x="439" y="990" text-anchor="middle" style="font-size:34px">Glances</text><text class="nd-lab" x="439" y="1014" text-anchor="middle" style="font-size:12.5px">SYSTEM HEALTH</text><path class="nd-arr" d="M540 902 l10 -10 M543 892 h7 v7" /></g></a></g></svg>
+        <div class="sheet-foot"><span>sricloud · Raspberry Pi 5 · 1 TB NVMe</span><em>Choose an app to open it.</em></div>
       </section>
     </main>
+    <footer></footer>
   </div>
 </div>
 <script type="module">
@@ -263,10 +337,6 @@ else{/* arrived straight from the sign-in card but the session could not be conf
   const g=document.querySelector('.gate');g.removeAttribute('aria-hidden');
   g.innerHTML='<div style="text-align:center;padding:24px;max-width:360px"><img src="images/brand-ss.png" alt="" style="width:46px;height:46px;animation:none"><p style="margin:18px 0 6px;font:500 26px/1.2 var(--serif);color:var(--ink)">We could not confirm your sign-in.</p><p style="margin:0 0 22px;font:400 14px/1.6 var(--sans);color:var(--mute)">'+(err?'The sign-in service did not load. Check your connection and try again.':'Please sign in once more.')+'</p><button class="btn gold" id="again" type="button">Sign in again</button></div>';
   document.getElementById('again').addEventListener('click',async()=>{try{if(A&&A.configured)await A.signOut()}catch(x){}location.replace('login.html')})}
-</script>
-<script>
-/* apps: soft glow follows the pointer */
-document.querySelectorAll('.sx').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 </script>
 </body>
 </html>
