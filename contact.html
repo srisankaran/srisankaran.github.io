@@ -1582,6 +1582,11 @@ html{zoom:.95}
 /* card flip: hide the side facing away at the halfway point (Safari/iPhone ignores backface-visibility on layered children) */
 .vc-card .vc-face{transition:visibility 0s linear .42s}
 .vc-card:not(.back) .bc-back.vc-face,.vc-card.back .bc-front.vc-face{visibility:hidden}
+
+/* card turn v2: flat squeeze-and-open turn (no 3D), identical in every browser */
+.vc-wrap .vc-card .vc-flip,.vc-wrap .vc-card.back .vc-flip{transform:none;transform-style:flat;transition:none}
+.vc-card .vc-face{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transition:none!important}
+.vc-card:not(.back) .bc-back.vc-face,.vc-card.back .bc-front.vc-face{visibility:hidden}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2129,7 +2134,10 @@ addEventListener('resize',size);size();
 <script>
 /* contact card: click, tap, Enter or the button turns it over; links on the card still work */
 (()=>{const c=document.querySelector('.vc-card'),t=document.getElementById('vcTurn');if(!c)return;
-const turn=()=>c.classList.toggle('back');
+const fl=c.querySelector('.vc-flip');let busy=false;
+const turn=()=>{if(busy)return;if(!fl||matchMedia('(prefers-reduced-motion: reduce)').matches){c.classList.toggle('back');return}busy=true;
+  const a=fl.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:260,easing:'cubic-bezier(.55,0,.75,.4)'});
+  a.onfinish=()=>{c.classList.toggle('back');const b=fl.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:340,easing:'cubic-bezier(.2,.7,.25,1)'});b.onfinish=()=>{busy=false}}};
 c.addEventListener('click',e=>{if(e.target.closest('a'))return;turn()});
 c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}});
 t&&t.addEventListener('click',turn);
