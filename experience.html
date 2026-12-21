@@ -1974,6 +1974,19 @@ section.contact a.cgo,section.contact a.cgo>span,section.contact a.cgo .lq-top s
 html{zoom:.95}
 .bgm{width:calc(100vw / .95)!important;height:calc(100vh / .95)!important}
 }
+
+/* ===== education: M.Sc. companion plaque (Class X and XII removed) ===== */
+#experience .eq-ms{position:relative;display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:36px;margin-top:22px;padding:34px 46px;border-radius:24px;background:linear-gradient(160deg,#ffffff 0%,#fdfaf3 100%);box-shadow:inset 0 0 0 1px rgba(191,154,85,.34),0 26px 50px -40px rgba(16,33,63,.45)}
+#experience .eq-ms:before{content:"";position:absolute;inset:8px;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(191,154,85,.16);pointer-events:none}
+.eq-ms-seal{position:relative;display:grid;place-items:center;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0%,#fcf8ee 65%,#f0e3c4 100%);box-shadow:inset 0 0 0 1.5px #c39a48,inset 0 0 0 6px #fffdf8,inset 0 0 0 7px rgba(191,154,85,.45),0 12px 26px -14px rgba(160,124,60,.55)}
+.eq-ms-seal i{display:block;width:66%;aspect-ratio:700/669;background:linear-gradient(135deg,#8f6824,#c39a48 40%,#e0c27a 48%,#9c732b 60%,#b48a3e);-webkit-mask:url(images/positions/svnit-full.webp) center/contain no-repeat;mask:url(images/positions/svnit-full.webp) center/contain no-repeat}
+.eq-ms-when{display:flex;align-items:center;gap:10px;margin:0 0 10px!important;font:600 11px/1 var(--sans)!important;letter-spacing:.24em;color:#4a5974!important}
+.eq-ms-when i{width:6px;height:6px;border-radius:50%;background:#bf9a55;box-shadow:0 0 0 3px rgba(191,154,85,.18)}
+#experience .eq-ms h3{margin:0 0 8px!important;font:400 clamp(28px,3vw,38px)/1.1 var(--serif)!important;color:#10213f!important}
+#experience .eq-ms h3 em{font-style:italic;color:#a07c3c}
+.eq-ms-inst{margin:0!important;font:400 19px/1.4 var(--serif)!important;color:#10213f!important}
+.eq-ms-note{margin:10px 0 0!important;font:500 10.5px/1 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:#8a93a6!important}
+@media (max-width:640px){#experience .eq-ms{grid-template-columns:minmax(0,1fr);gap:18px;padding:26px 24px}.eq-ms-seal{width:76px;height:76px}.eq-ms-inst{font-size:17px!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -2047,11 +2060,15 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
             </svg><span class="eq-crest" role="img" aria-label="IIT Bombay emblem"></span>
         </div>
       </article>
-      <div class="eq-row">
-        <article class="eq-e"><p class="eq-yr">2025</p><h3>Integrated M.Sc., Physics</h3><p class="eq-i">Sardar Vallabhbhai National Institute of Technology, Surat</p></article>
-        <article class="eq-e"><p class="eq-yr">2020</p><h3>Higher Secondary, Class&nbsp;XII</h3><p class="eq-i">Kuriakose Elias English Medium School, Mannanam</p><p class="eq-m">Computer Science · DHSE&nbsp;Kerala</p></article>
-        <article class="eq-e"><p class="eq-yr">2018</p><h3>Secondary School, Class&nbsp;X</h3><p class="eq-i">Rajagiri Higher Secondary School, Kalamassery</p><p class="eq-m">Kerala State Board</p></article>
-      </div>
+      <article class="eq-ms">
+        <span class="eq-ms-seal" role="img" aria-label="SVNIT Surat"><i></i></span>
+        <div class="eq-ms-main">
+          <p class="eq-ms-when"><i aria-hidden="true"></i>2020 – 2025</p>
+          <h3>Integrated M.Sc., <em>Physics</em></h3>
+          <p class="eq-ms-inst">Sardar Vallabhbhai National Institute of Technology, Surat</p>
+          <p class="eq-ms-note">Five-year integrated programme</p>
+        </div>
+      </article>
     <div class="xsub xsub2"><span>Research positions</span></div>
     <div class="xp">
       <span class="xp-rail" aria-hidden="true"><i></i></span>
