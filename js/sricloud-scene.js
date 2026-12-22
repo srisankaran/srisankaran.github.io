@@ -11,7 +11,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pi_ = { state: 'wait' };
 {
   const URL_ = 'https://sricloud.ladon-ide.ts.net/robots.txt', EVERY = 3000, line = document.getElementById('piState');
-  const say = (st, text) => { pi_.state = st; if (line) { if (line.dataset.st !== st) line.dataset.st = st; if (line.textContent !== text) line.textContent = text; } };
+  const say = (st, text) => { pi_.state = st; document.documentElement.dataset.pi = st; if (line) { if (line.dataset.st !== st) line.dataset.st = st; if (line.textContent !== text) line.textContent = text; } };
   // on a device with Tailscale, Chrome treats the Pi as a private address and asks once for permission
   const perm = async () => { for (const name of ['local-network-access', 'local-network']) try { return (await navigator.permissions.query({ name })).state; } catch (e) { /* not in this browser */ } return ''; };
   let misses = 0, answered = false, timer = 0, busy = false;
@@ -351,6 +351,10 @@ function init() {
   }
   const camTarget = new THREE.Vector3(), camHome = new THREE.Vector3();
 
+  // the box turns a little towards the app you are looking at
+  let lean = 0, leanT = 0;
+  nodes.forEach(el => { const s = () => { leanT = el.dataset.side === 'l' ? 0.3 : el.dataset.side === 'r' ? -0.3 : 0; }, o = () => { leanT = 0; }; el.addEventListener('pointerenter', s); el.addEventListener('focus', s); el.addEventListener('pointerleave', o); el.addEventListener('blur', o); });
+
   /* ---------- size ---------- */
   let w = 0, h = 0;
   function resize() {
@@ -395,7 +399,7 @@ function init() {
     camera.lookAt(camTarget);
     const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(t * 0.32) * 0.16;
     if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 2500) tPitch *= 0.985; }
-    yaw += ((tYaw + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
+    lean += (leanT - lean) * (reduce ? 0 : 0.05); yaw += ((tYaw + lean + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
     rig.rotation.y = yaw; rig.rotation.x = pitch;
 
     // fan, activity light
