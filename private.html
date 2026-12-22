@@ -263,6 +263,9 @@ html[data-pi=off] .art .hb{animation:none;opacity:0}
 .hint span{white-space:nowrap}
 @media (max-width:760px){.hint{display:inline-flex;bottom:4px}.hint:before,.hint:after,.hint span{display:none}}
 @media (max-width:760px){.stage{margin-bottom:34px}.hint{bottom:-30px}.spec{gap:9px 18px}.spec span+span:before{content:none}}
+/* large screens scale the page up, so viewport heights are divided by the same factor */
+:root{--z:1}@media (min-width:1800px){:root{--z:1.12}}@media (min-width:2200px){:root{--z:1.3}}@media (min-width:3000px){:root{--z:1.6}}
+@media (min-width:1800px){.wrap,.shell,body,html{min-height:calc(100svh / var(--z))!important}.stage{min-height:min(clamp(430px,calc(58svh / var(--z)),900px),calc(100svh / var(--z) - 330px))}}
 </style>
 </head>
 <body>
@@ -336,6 +339,6 @@ document.querySelectorAll('.node').forEach(n=>{const c=n.firstElementChild,s=(k,
  n.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;s('--mx',(x*100).toFixed(1)+'%');s('--my',(y*100).toFixed(1)+'%');s('--ry',((x-.5)*9).toFixed(2)+'deg');s('--rx',((.5-y)*8).toFixed(2)+'deg')});
  n.addEventListener('pointerleave',()=>{s('--rx','0deg');s('--ry','0deg')})});
 </script>
-<script type="module" src="js/sricloud-scene.js?v=13"></script>
+<script type="module" src="js/sricloud-scene.js?v=14"></script>
 </body>
 </html>
