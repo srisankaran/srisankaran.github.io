@@ -2865,7 +2865,9 @@ html{zoom:.95}
 .st .pv-more>summary:hover .lm-btn,.st .pv-more>summary:focus-visible .lm-btn{color:#10213f!important}
 .st .pv-more>summary:hover .lm-btn svg,.st .pv-more>summary:focus-visible .lm-btn svg{color:#10213f!important}
 
-.st-bar .sb-fill{transition:width .6s cubic-bezier(.25,.8,.3,1),background .45s ease}
+.st-bar .sb-fill{transition:width .32s cubic-bezier(.25,.8,.3,1),background .3s ease}
+@keyframes sbAlert{0%{box-shadow:0 0 0 0 rgba(200,64,52,.5)}60%{box-shadow:0 0 0 14px rgba(200,64,52,0)}100%{box-shadow:0 0 0 0 rgba(200,64,52,0)}}
+.st-bar.is-full .sb-stage{border-radius:999px;animation:sbAlert 1.1s cubic-bezier(.2,.7,.3,1) 2}
 
 .st-bar .sb-fill{animation:none!important}
 
@@ -2899,6 +2901,76 @@ html{zoom:.95}
 .sv:hover .sv-i img,.sv:focus-visible .sv-i img{transform:scale(1.035);filter:brightness(1.28)}
 @media (max-width:720px){.sv{grid-template-columns:minmax(0,1fr)}.sv-i{order:-1;min-height:0;aspect-ratio:3/2;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}.sv-t{padding:6px 24px 30px}}
 @media (prefers-reduced-motion:reduce){.sv *{transition:none!important}}
+
+/* ===== one container per app: the black case, the containers inside it, the drive below ===== */
+.cz{--g:#bf9a55;margin:30px 0 10px;padding:clamp(18px,3vw,34px) clamp(12px,2.8vw,32px) clamp(20px,3vw,34px);border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px #e6eaf1,0 30px 60px -42px rgba(16,33,63,.35);font-family:var(--sans);container-type:inline-size}
+.cz img{display:block!important;margin:0!important;border-radius:0!important;box-shadow:none!important;object-fit:contain}
+.cz p{margin:0!important}
+.cz-dev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.cz-dev span{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 12.5px/1.2 var(--sans);color:#3f4d68}
+.cz-dev svg{width:38px;height:38px;color:#13234a}
+.cz-fan{display:block;width:100%;height:46px;margin-top:10px;overflow:visible}
+.cz-fan path{fill:none;stroke:rgba(191,154,85,.5);stroke-width:1.2}
+.cz-fan g path{stroke:#b98c3a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:9 191;stroke-dashoffset:10}
+.cz .cz-net{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;width:fit-content;max-width:100%;margin:0 auto!important;padding:11px 20px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(191,154,85,.5);font:500 12.5px/1.3 var(--sans);color:#13234a;background:#fffdf9}
+.cz-net span{display:inline-flex;align-items:center;gap:8px}.cz-net img{width:14px;height:14px}.cz-net em{font:italic 400 15px/1 var(--serif);color:#8a6a30}
+.cz-w{position:relative;width:1px;height:30px;margin:0 auto;background:rgba(191,154,85,.55)}
+.cz-w:after{content:"";position:absolute;left:-1.5px;top:0;width:4px;height:12px;border-radius:4px;background:#b98c3a;opacity:0}
+.cz-w2{height:38px}
+.cz-case{position:relative;padding:clamp(12px,2.4cqw,18px);border-radius:20px;background:linear-gradient(165deg,#26282d,#141518 34%,#0e0f11);color:#f2efe8;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05),0 34px 60px -34px rgba(8,10,16,.75)}
+.cz-top{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:4px 6px 16px}
+.cz-id{display:inline-flex;align-items:center;gap:10px}.cz-id img{width:20px;height:24px}.cz-id b{font:500 21px/1 var(--serif);color:#f7f3ea}
+.cz-vent{display:flex;gap:5px;flex:1;justify-content:center;max-width:170px}.cz-vent i{height:6px;border-radius:6px;background:#050506;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.09);flex:1}.cz-vent i:nth-child(2n){flex:2.1}
+.cz-spec{font:400 12.5px/1.3 var(--sans);color:rgba(240,235,224,.66);text-align:right}
+.cz-dock{padding:clamp(12px,2.4cqw,18px);border-radius:14px;background:rgba(255,255,255,.028);box-shadow:inset 0 0 0 1px rgba(226,196,128,.26)}
+.cz-dh{display:flex;align-items:center;justify-content:space-between;gap:4px 14px;padding:0 2px 14px}
+.cz-dh span{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--sans);color:#f2efe8}.cz-dh img{width:22px;height:15px;filter:invert(1)}
+.cz-dh em{font:italic 400 16px/1.2 var(--serif);color:#dcbf80}
+.cz .cz-r{display:flex;align-items:center;gap:12px;margin:16px 2px 10px!important;font:400 12px/1 var(--sans);color:rgba(240,235,224,.62)}
+.cz-r:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08)}
+.cz-g2,.cz-g3,.cz-g5{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.cz-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.cz-g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+/* a container: sealed box, faint ribs down its side like the real thing */
+.cz-a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;margin:0;padding:15px 6px 13px;border:0;border-radius:12px;background:linear-gradient(170deg,#2b2d33,#1b1c20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.08);color:inherit;font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.cz-a:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 9px)}
+.cz-a:after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s ease;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--ac) 34%,transparent),transparent 72%)}
+.cz-a.on,.cz-a:focus-visible{outline:none;transform:translateY(-3px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 75%,transparent),0 16px 30px -18px color-mix(in srgb,var(--ac) 70%,transparent)}
+.cz-a.on:after,.cz-a:focus-visible:after{opacity:1}
+.cz-l{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#0f1012;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);flex:none}.cz-l img{width:24px;height:24px}
+.cz-a b{margin-top:10px;font:500 17.5px/1.1 var(--serif);color:#f7f3ea}
+.cz-a small{margin-top:5px;font:400 11.5px/1.25 var(--sans);color:rgba(240,235,224,.62)}
+.cz-big{align-items:stretch;padding:14px;text-align:left}
+.cz-h{display:flex;align-items:center;gap:13px}.cz-h>span:last-child{display:flex;flex-direction:column-reverse;gap:4px}.cz-big .cz-l{width:48px;height:48px}.cz-big .cz-l img{width:29px;height:29px}
+.cz-big b{margin:0;font-size:24px}.cz-big small{margin:0;font-size:12.5px}
+.cz-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}
+.cz-in i{display:grid;place-items:center;padding:9px 8px;border-radius:7px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font:400 12px/1.15 var(--sans);font-style:normal;color:rgba(244,240,232,.84);text-align:center}
+.cz-in i:first-child:nth-last-child(3){grid-column:span 2}
+.cz .cz-say{display:grid;place-items:center;min-height:48px;padding:14px 8px 2px;text-align:center;font:italic 400 17px/1.35 var(--serif);color:rgba(244,240,232,.8)}
+.cz-say b{font-weight:500;color:#e9cb8c}.cz-say span{transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)}.cz-say.sw span{opacity:0;transform:translateY(5px)}
+/* the drive: an M.2 stick, gold contacts on the left, screw notch on the right */
+.cz-ssd{position:relative;display:flex;align-items:center;gap:16px;padding:12px 34px 12px 30px;border-radius:7px;background:linear-gradient(170deg,#23262d,#101216);color:#f2efe8;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 24px 40px -26px rgba(8,10,16,.7)}
+.cz-pins{position:absolute;left:0;top:6px;bottom:6px;width:13px;border-radius:2px;background:repeating-linear-gradient(180deg,#e2bd62 0 3px,#17191d 3px 5px);-webkit-mask:linear-gradient(#000 0 62%,transparent 62% 72%,#000 72%);mask:linear-gradient(#000 0 62%,transparent 62% 72%,#000 72%)}
+.cz-screw{position:absolute;right:-7px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#b7bcc7 60%,#8c929f);box-shadow:0 0 0 4px #fff}
+.cz-screw:after{content:"";position:absolute;inset:5px;background:linear-gradient(#5a5f6a,#5a5f6a) 50%/100% 1.6px no-repeat,linear-gradient(#5a5f6a,#5a5f6a) 50%/1.6px 100% no-repeat}
+.cz-name{display:flex;flex-direction:column;gap:4px;flex:none}.cz-name small{font:400 12px/1 var(--sans);color:rgba(240,235,224,.66)}.cz-name b{font:500 24px/1 var(--serif);color:#f7f3ea}
+.cz-seg{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cz-seg i{padding:13px 4px;border-radius:6px;background:#0b0c0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:400 12.5px/1 var(--sans);font-style:normal;text-align:center;color:rgba(244,240,232,.8);transition:box-shadow .45s ease,background .45s ease,color .45s ease}
+.cz-seg i.lit{color:#fff;background:color-mix(in srgb,var(--ac,#bf9a55) 30%,#0b0c0f);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac,#bf9a55) 80%,transparent),0 0 20px -4px color-mix(in srgb,var(--ac,#bf9a55) 60%,transparent)}
+@media (prefers-reduced-motion:no-preference){
+.cz.play .cz-fan g path{animation:czFlow 3.6s linear infinite}.cz.play .cz-fan g path:nth-child(2){animation-delay:1.2s}.cz.play .cz-fan g path:nth-child(3){animation-delay:2.4s}
+.cz.play .cz-w:after{animation:czDrop 1.2s linear infinite}
+.cz .cz-w2.rest:after{animation:none!important}}
+@keyframes czFlow{0%{stroke-dashoffset:10}33%,100%{stroke-dashoffset:-101}}
+@keyframes czDrop{0%{transform:none;opacity:0}20%,75%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@container (max-width:470px){
+.cz-g2{grid-template-columns:minmax(0,1fr)}.cz-vent{display:none}
+.cz-g5{grid-template-columns:repeat(6,minmax(0,1fr))}.cz-g5 .cz-a{grid-column:span 2}.cz-g5 .cz-a:nth-child(n+4){grid-column:span 3}
+.cz-a b{font-size:16px}.cz-big b{font-size:24px}.cz-spec{font-size:12px}
+.cz-ssd{padding:16px 24px 16px 26px}.cz-seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cz .cz-say{min-height:70px}.cz .cz-net{border-radius:20px;padding:11px 16px}}
+.cz-id{white-space:nowrap}
+@container (max-width:470px){.cz .cz-net{flex-direction:column;gap:3px;padding:13px 26px;border-radius:22px}}
+@container (max-width:290px){.cz .cz-a{padding-left:3px;padding-right:3px}.cz .cz-big{padding:14px}.cz-ssd{gap:12px;padding:14px 18px 14px 22px}.cz-seg i{font-size:11.5px;padding:12px 2px}.cz .cz-g5 b{font-size:14.5px}.cz-g3{gap:6px}.cz-top,.cz-dh{flex-direction:column;align-items:flex-start}.cz-spec{text-align:left}.cz-a b{font-size:15px}.cz-g3 small{font-size:11px}.cz-net em{display:none}}
+@media (prefers-reduced-motion:reduce){.cz *{transition:none!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -3170,30 +3242,26 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
                   <p class="hb-k"><em>B</em>The software</p>
                   <h4 class="hb-h">One container per app</h4>
                   <p>Nothing is installed directly on the Pi. It runs Raspberry Pi OS (64-bit), and every app lives in its own Docker container: a sealed box holding exactly the software that app needs, described by a Compose file in its own folder. Any app can be started, stopped, updated or rebuilt without touching the others, and if one breaks, the rest carry on. I manage them all from a browser with Dockge. Here is the whole stack, from my phone down to the drive:</p>
-                  <div class="pv-arch" role="img" aria-label="Architecture: phone, laptop and browser connect over the home network or Tailscale to a Raspberry Pi 5 running Raspberry Pi OS and Docker, with one container stack per app, all storing data on a 1 TB NVMe SSD">
-                <div class="ar-tier"><span class="ar-l">Devices</span><div class="ar-chips"><i>Phone</i><i>Laptop</i><i>Any browser</i></div></div>
-                <div class="ar-link"><span class="ar-li ar-net"><em>Home network</em><em class="ar-dot">&middot;</em><em><img class="ar-lg" src="images/logos/tailscale.svg" alt="" width="22" height="22" loading="lazy">Tailscale private network</em></span></div>
-                <div class="ar-host">
-                  <div class="ar-hh"><span class="ar-l ar-li"><img class="ar-lg" src="images/logos/raspberry-pi.svg" alt="" width="22" height="22" loading="lazy">Raspberry Pi 5</span><span class="ar-sub">8&nbsp;GB RAM &middot; Raspberry Pi OS 64-bit</span></div>
-                  <div class="ar-dock">
-                    <div class="ar-dh"><span class="ar-l ar-li"><img class="ar-lg" src="images/logos/docker.svg" alt="" width="22" height="22" loading="lazy">Docker</span><span class="ar-sub">one Compose project per app</span></div>
-                    <div class="ar-grid">
-                      <div class="ar-c ar-x"><small>Photos</small><b><img class="ar-lg" src="images/logos/immich.svg" alt="" width="22" height="22" loading="lazy">Immich</b><span>Server &middot; Machine learning &middot; PostgreSQL &middot; Valkey</span></div>
-                      <div class="ar-c ar-x"><small>Files</small><b><img class="ar-lg" src="images/logos/nextcloud.svg" alt="" width="22" height="22" loading="lazy">Nextcloud</b><span>App &middot; Database &middot; Redis</span></div>
-                      <div class="ar-c"><small>Quick files</small><b><img class="ar-lg" src="images/logos/filebrowser.svg" alt="" width="22" height="22" loading="lazy">File Browser</b></div>
-                      <div class="ar-c"><small>Movies &amp; shows</small><b><img class="ar-lg" src="images/logos/jellyfin.svg" alt="" width="22" height="22" loading="lazy">Jellyfin</b></div>
-                      <div class="ar-c"><small>Books &amp; comics</small><b><img class="ar-lg" src="images/logos/kavita.svg" alt="" width="22" height="22" loading="lazy">Kavita</b></div>
-                      <div class="ar-c"><small>Dashboard</small><b><img class="ar-lg" src="images/logos/homepage.webp" alt="" width="22" height="22" loading="lazy">Homepage</b></div>
-                      <div class="ar-c"><small>Uptime &amp; alerts</small><b><img class="ar-lg" src="images/logos/uptime-kuma.svg" alt="" width="22" height="22" loading="lazy">Uptime Kuma</b></div>
-                      <div class="ar-c"><small>System health</small><b><img class="ar-lg" src="images/logos/glances.svg" alt="" width="22" height="22" loading="lazy">Glances</b></div>
-                      <div class="ar-c"><small>Stack manager</small><b><img class="ar-lg" src="images/logos/dockge.svg" alt="" width="22" height="22" loading="lazy">Dockge</b></div>
-                      <div class="ar-c"><small>Update watch</small><b><img class="ar-lg" src="images/logos/watchtower.svg" alt="" width="22" height="22" loading="lazy">Watchtower</b></div>
-                    </div>
+                  <figure class="cz" aria-label="How sricloud is stacked: a phone, laptop or any browser reaches the Raspberry Pi 5 over the home network or Tailscale. Inside it, Docker runs one sealed container project per app, and they all store their data on the 1 TB NVMe SSD.">
+                <div class="cz-dev"><span><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="4" width="12" height="24" rx="2.6"/><path d="M14.5 24.8h3"/></g></svg>Phone</span><span><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="20" height="13.5" rx="1.8"/><path d="M3 24.5h26"/></g></svg>Laptop</span><span><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="6" width="23" height="20" rx="2.4"/><path d="M4.5 11.5h23M8 8.8h.01M11 8.8h.01"/></g></svg>Any browser</span></div>
+                <svg class="cz-fan" viewBox="0 0 600 54" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0C100 38 300 14 300 54M300 0V54M500 0C500 38 300 14 300 54"/><g><path pathLength="100" d="M100 0C100 38 300 14 300 54"/><path pathLength="100" d="M300 0V54"/><path pathLength="100" d="M500 0C500 38 300 14 300 54"/></g></svg>
+                <p class="cz-net"><span>Home network</span><em>or</em><span><img src="images/logos/tailscale.svg" alt="" width="26" height="26" loading="lazy" decoding="async">Tailscale, from anywhere</span></p>
+                <div class="cz-w" aria-hidden="true"></div>
+                <div class="cz-case">
+                  <div class="cz-top"><span class="cz-id"><img src="images/logos/raspberry-pi.svg" alt="" width="26" height="26" loading="lazy" decoding="async"><b>Raspberry Pi 5</b></span><span class="cz-vent" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="cz-spec">8&nbsp;GB RAM &middot; Pi OS 64-bit</span></div>
+                  <div class="cz-dock">
+                    <p class="cz-dh"><span><img src="images/logos/docker.svg" alt="" width="26" height="26" loading="lazy" decoding="async">Docker</span><em>one sealed project per app</em></p>
+                    <div class="cz-g2"><button type="button" class="cz-a cz-big" style="--ac:#fa7a4a" data-s="photos db" data-t="<b>Immich</b> keeps every photo and video, with its own database beside it."><span class="cz-h"><span class="cz-l"><img src="images/logos/immich.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span><small>Photos</small><b>Immich</b></span></span><span class="cz-in"><i>Server</i><i>Machine learning</i><i>PostgreSQL</i><i>Valkey</i></span></button><button type="button" class="cz-a cz-big" style="--ac:#2f9be8" data-s="files db" data-t="<b>Nextcloud</b> holds my files and documents, with its own database beside it."><span class="cz-h"><span class="cz-l"><img src="images/logos/nextcloud.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span><small>Files</small><b>Nextcloud</b></span></span><span class="cz-in"><i>App</i><i>Database</i><i>Redis</i></span></button></div>
+                    <p class="cz-r"><span>Everyday</span></p>
+                    <div class="cz-g3"><button type="button" class="cz-a" style="--ac:#40c4ff" data-s="files" data-t="<b>File Browser</b> opens any folder on the drive, straight from a browser."><span class="cz-l"><img src="images/logos/filebrowser.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><b>File Browser</b><small>Quick files</small></button><button type="button" class="cz-a" style="--ac:#9d6bea" data-s="media" data-t="<b>Jellyfin</b> streams my films and shows from the drive."><span class="cz-l"><img src="images/logos/jellyfin.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><b>Jellyfin</b><small>Movies &amp; shows</small></button><button type="button" class="cz-a" style="--ac:#4ac694" data-s="media" data-t="<b>Kavita</b> is the bookshelf, and remembers the page I stopped on."><span class="cz-l"><img src="images/logos/kavita.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><b>Kavita</b><small>Books &amp; comics</small></button></div>
+                    <p class="cz-r"><span>Keeping watch</span></p>
+                    <div class="cz-g5"><button type="button" class="cz-a" style="--ac:#36b3d9" data-s="" data-t="<b>Homepage</b> puts every app one tap away."><span class="cz-l"><img src="images/logos/homepage.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></span><b>Homepage</b><small>Dashboard</small></button><button type="button" class="cz-a" style="--ac:#5cdd8b" data-s="" data-t="<b>Uptime Kuma</b> checks each app and tells me if one goes down."><span class="cz-l"><img src="images/logos/uptime-kuma.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><b>Uptime Kuma</b><small>Alerts</small></button><button type="button" class="cz-a" style="--ac:#6fd36f" data-s="" data-t="<b>Glances</b> shows how the Pi itself is doing."><span class="cz-l"><img src="images/logos/glances.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><b>Glances</b><small>Health</small></button><button type="button" class="cz-a" style="--ac:#74c2ff" data-s="" data-t="<b>Dockge</b> starts, stops and updates all the others."><span class="cz-l"><img src="images/logos/dockge.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><b>Dockge</b><small>Manager</small></button><button type="button" class="cz-a" style="--ac:#8fb4c6" data-s="" data-t="<b>Watchtower</b> flags new versions the day they land."><span class="cz-l"><img src="images/logos/watchtower.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><b>Watchtower</b><small>Updates</small></button></div>
                   </div>
+                  <p class="cz-say" aria-live="off"><span>Stop any one of them, and the rest carry on.</span></p>
                 </div>
-                <div class="ar-link"><span>Reads and writes</span></div>
-                <div class="ar-tier ar-disk"><span class="ar-l">NVMe SSD &middot; 1&nbsp;TB</span><div class="ar-chips"><i>Photos</i><i>Files</i><i>Media</i><i>Databases</i></div></div>
-              </div>
+                <div class="cz-w cz-w2" aria-hidden="true"></div>
+                <div class="cz-ssd"><span class="cz-pins" aria-hidden="true"></span><span class="cz-name"><small>NVMe SSD</small><b>1&nbsp;TB</b></span><span class="cz-seg"><i data-k="photos">Photos</i><i data-k="files">Files</i><i data-k="media">Media</i><i data-k="db">Databases</i></span><span class="cz-screw" aria-hidden="true"></span></div>
+              </figure>
                   <p class="hb-sub">The two apps that matter most</p>
                   <div class="swap2"><article class="apx"><div class="apx-top"><span class="apx-old"><img src="images/logos/google-photos.svg" alt="Google Photos" width="40" height="40" loading="lazy" decoding="async"><small>Google Photos</small></span><span class="apx-line" aria-hidden="true"><i></i></span><span class="apx-new"><img src="images/logos/immich.svg" alt="Immich" width="40" height="40" loading="lazy" decoding="async"><small>Immich</small></span></div><p class="apx-k">Photos</p><h5 class="apx-h">Immich<span>replaced Google Photos</span></h5><ul class="apx-pts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>The phone backs up on its own</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Faces, objects and smart search, worked out entirely on the Pi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Photos stay ordinary files on the SSD, never locked inside an app</span></li></ul><p class="apx-u"><span>Under the hood</span><i>Server</i><i>Machine learning</i><i>PostgreSQL + vector search</i><i>Valkey</i></p></article><article class="apx"><div class="apx-top"><span class="apx-old"><img src="images/logos/google-drive.svg" alt="Google Drive" width="40" height="40" loading="lazy" decoding="async"><small>Google Drive</small></span><span class="apx-line" aria-hidden="true"><i></i></span><span class="apx-new"><img src="images/logos/nextcloud.svg" alt="Nextcloud" width="40" height="40" loading="lazy" decoding="async"><small>Nextcloud</small></span></div><p class="apx-k">Files</p><h5 class="apx-h">Nextcloud<span>replaced Google Drive</span></h5><ul class="apx-pts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Files stay in sync across laptop and phone</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Its own database and Redis cache keep it quick</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>File Browser sits alongside for drag-and-drop in any browser</span></li></ul><p class="apx-u"><span>Under the hood</span><i>App</i><i>Database</i><i>Redis</i><i>File Browser</i></p></article></div>
                 </section>
@@ -3787,9 +3855,9 @@ const crack=()=>{const L='polygon(0 0,58% 0,55% 32%,61% 58%,56% 100%,0 100%)',R=
   for(let i=0;i<7;i++){const d=document.createElement('i');d.className='sb-shard';d.style.left=x+'px';stage.appendChild(d);extra.push(d);
     const a=(i/7)*Math.PI*2+.3,r=18+Math.random()*26;
     d.animate([{transform:'none',opacity:1},{transform:'translate('+(Math.cos(a)*r)+'px,'+(Math.sin(a)*r+22)+'px) rotate('+(120+i*40)+'deg)',opacity:0}],{duration:900+i*60,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'})}};
-const breakIt=()=>{broken=true;clearTimeout(tm);say('Almost full');tm=setTimeout(()=>{fig.classList.add('is-full');say('Storage full')},700)};
+const breakIt=()=>{broken=true;clearTimeout(tm);say('Almost full');tm=setTimeout(()=>{fig.classList.add('is-full');say('Storage full')},220)};
 const update=()=>{const r=fig.getBoundingClientRect(),vh=innerHeight;
-  const p=Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.5)));
+  const p=Math.min(1,Math.max(0,(vh*.94-r.top)/(vh*.28)));   /* full while the bar is still in the lower third of the screen */
   fill.style.width=(18+82*p).toFixed(2)+'%';
   if(p>=1){if(!broken)breakIt()}
   else{if(broken&&p<.96)mend();if(!broken)say(p>.72?'Almost full':'Filling up')}};
@@ -3813,6 +3881,18 @@ const tick=()=>{raf=0;const w=want();cur=cur<0?w:cur+(w-cur)*.2;if(Math.abs(w-cu
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 const size=()=>{const h=pin.offsetHeight;if(h)f.style.setProperty('--exh',h+'px');go()};
 new ResizeObserver(size).observe(pin);addEventListener('scroll',go,{passive:true});addEventListener('resize',size);size()})();
+</script>
+<script>
+/* the container diagram: each app lights up in turn with the part of the drive it uses; pointing at one or tapping it takes over */
+(()=>{const f=document.querySelector('.cz');if(!f)return;const A=[...f.querySelectorAll('.cz-a')],S=[...f.querySelectorAll('.cz-seg i')],say=f.querySelector('.cz-say'),line=say.firstElementChild,w2=f.querySelector('.cz-w2'),base=line.innerHTML,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=null,n=-1,tm=0,st=0,seen=false,held=0;
+const show=a=>{if(a===cur)return;cur=a;A.forEach(x=>x.classList.toggle('on',x===a));const u=a?a.dataset.s.split(' '):[],c=a?a.style.getPropertyValue('--ac'):'';
+ S.forEach(x=>{const y=u.includes(x.dataset.k);x.classList.toggle('lit',y);if(y)x.style.setProperty('--ac',c)});w2.classList.toggle('rest',!!a&&!a.dataset.s);
+ clearTimeout(st);say.classList.add('sw');st=setTimeout(()=>{line.innerHTML=a?a.dataset.t:base;say.classList.remove('sw')},RM?0:240)};
+const next=()=>{clearTimeout(tm);if(!seen||RM||document.hidden)return;tm=setTimeout(()=>{if(performance.now()>held){n=(n+1)%(A.length+1);show(A[n]||null)}next()},n<0?1100:2900)};
+A.forEach((a,i)=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;held=1e15;n=i;show(a)});a.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')held=performance.now()+1500});
+ a.addEventListener('focus',()=>{if(a.matches(':focus-visible')){held=performance.now()+8000;n=i;show(a)}});a.addEventListener('click',()=>{held=performance.now()+8000;n=i;show(a)})});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;f.classList.toggle('play',seen);next()},{threshold:.15}).observe(f);document.addEventListener('visibilitychange',next)})();
 </script>
 </body>
 
