@@ -415,10 +415,10 @@ function init(startTour) {
     }
     links.forEach(l => { l.cw = 0; });
     camera.updateProjectionMatrix(); homeCam.fov = camera.fov; homeCam.updateProjectionMatrix();
-    if (tour) { renderer.setSize(...tour.size(), false); tour.arrange(camera.fov, w, h); }
+    if (tour) { renderer.setSize(...tour.size(), false); tour.arrange(); }
   }
   // the page that shows how the box is built passes a tour in; everywhere else the box is on its own
-  const film = document.querySelector('.film'), tour = startTour ? startTour({ ...kit, floor, stage, canvas, renderer, scene, camera, box, lid, fan, socks, faces, seams, vent, ventM, L, WD, H, CAP, capsule, rr, at, run, face, screwAt, M: { alu, plateM, holeM, lipM }, home: { pos: camHome, look: camTarget }, resize, settle }) : null;
+  const film = document.querySelector('.film'), tour = startTour ? startTour({ ...kit, floor, stage, canvas, renderer, scene, camera, box, lid, fan, socks, faces, seams, vent, ventM, L, WD, H, CAP, capsule, rr, at, run, face, screwAt, M: { alu, plateM, holeM, lipM }, resize, settle }) : null;
   new ResizeObserver(resize).observe(stage); resize();
 
   /* ---------- drag to turn ---------- */
@@ -429,7 +429,7 @@ function init(startTour) {
   pad.addEventListener('pointermove', e => {
     if (!drag) return; lastInput = performance.now();
     const ny = drag.yaw + (e.clientX - drag.x) * 0.0085; vel = ny - tYaw; tYaw = ny;
-    if (!tour || tour.t < 0.2) tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.0075, -1.95, 1.2); label();
+    if (!tour || tour.t < 0) tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.0075, -1.95, 1.2); label();
   });
   });
   // one press shows the underside, the next puts the case back on its feet; a double click resets the view
@@ -448,7 +448,9 @@ function init(startTour) {
   const still_ = { c: blade.color.clone(), e: blade.emissive.clone(), s: new THREE.Color(0xffffff) }, moving = { c: new THREE.Color(0x222b4a), e: new THREE.Color(0x0a1026), s: new THREE.Color(0x7f98ec) };
   const tint = v => { v = Math.min(1, v); blade.color.copy(still_.c).lerp(moving.c, v); blade.emissive.copy(still_.e).lerp(moving.e, v); blade.specularColor.copy(still_.s).lerp(moving.s, v); blade.clearcoat = 0.6 - 0.5 * v; };
   let acc = 0, cnt = 0, tier = 0, t0 = null, running = true, visible = true, spin = 0;
-  new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }).observe(canvas);
+  // it runs only while a place where the box can be seen is on screen, or just about to be
+  const near = new Set(), eye = new IntersectionObserver(es => { for (const e of es) near[e.isIntersecting ? 'add' : 'delete'](e.target); const was = visible; visible = near.size > 0; if (visible && !was) clock.getDelta(); }, { rootMargin: '160px 0px' });
+  pads.forEach(p => eye.observe(p));
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) clock.getDelta(); });
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
@@ -465,7 +467,7 @@ function init(startTour) {
     // camera glides in, enclosure settles
     const off = 1 - intro; { const u = reduce || quick ? 1 : Math.min(1, t / 2.2); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
     if (act) act.aim(off); else { camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4); camera.lookAt(camTarget); }
-    const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(Math.max(0, t - (quick ? 1.7 : 0)) * 0.32) * (act ? 0.16 - 0.1 * act.near : 0.16);
+    const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(Math.max(0, t - (quick ? 1.7 : 0)) * 0.32) * (act ? 0.06 : 0.16);
     if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 2500 && Math.abs(tPitch) < 0.35) tPitch *= 0.985; }
     lean += (leanT - lean) * (reduce ? 0 : 0.05); yaw += ((tYaw + lean + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
     rig.rotation.y = yaw + (act ? act.yaw : 0); rig.rotation.x = pitch;
@@ -495,7 +497,7 @@ function init(startTour) {
     });
     renderer.render(scene, camera);
     // slower devices: soften the resolution first, then drop the reflection
-    if (t > 4 && !document.hidden) { acc += dt; if (++cnt === 50) { if (acc / cnt > 0.03 && tier < 2) { tier++; if (tier === 1) { renderer.setPixelRatio(1); resize(); }  } acc = cnt = 0; } }
+    if (t > 4 && !document.hidden) { acc += dt; if (++cnt === 50) { if (acc / cnt > 0.03 && tier < 2) { tier++; if (tier === 1) { renderer.setPixelRatio(1); resize(); if (act) act.aim(off); renderer.render(scene, camera); } } acc = cnt = 0; } }
   }
   requestAnimationFrame(frame);
   stage.classList.add('live'); film && film.classList.add('live');
@@ -503,5 +505,5 @@ function init(startTour) {
 
 if (stage && canvas) {
   const root = document.documentElement, go = m => { try { init(m && m.startTour); } catch (e) { console.warn('sricloud scene:', e); flat(); } };
-  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=1').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
+  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=2').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
 }
