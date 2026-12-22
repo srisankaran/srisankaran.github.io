@@ -101,7 +101,7 @@ function init() {
   /* ---------- the enclosure: black aluminium box, screwed end plates, staggered slots ---------- */
   const L = 3.6, WD = 2.5, H = 1.95;          // length (x), width (z), height (y)
   const CAP = 0.24;                           // depth of the port end, so the sockets are truly recessed
-  const box = new THREE.Group(); box.rotation.y = 0.62; pi.add(box);
+  const box = new THREE.Group(); box.rotation.y = 0.62; box.position.y = 0.075; pi.add(box);
   const body = new THREE.Mesh(new RoundedBoxGeometry(L - CAP * 2, H, WD, 5, 0.035), alu);
   body.position.set(0, H / 2, 0); box.add(body);
 
@@ -252,6 +252,30 @@ function init() {
   plane(end0, 2.1, 0.21875, engrave(0.3, labels([[-0.7, 'LAN'], [0.02, 'USB 3'], [0.72, 'USB 2']], 1.05)), 0, 0.87, 0.004);
   plane(far, 2.1, 0.21875, engrave(0.3, labels([[-1.336, 'POWER'], [-0.736, 'HDMI 0'], [-0.204, 'HDMI 1']], 1.68)), -0.63, 0.64, 0.004);
 
+  /* ---------- the underside, as on the real case: feet, screws, wall-mount keyholes, vents onto the green board ---------- */
+  {
+    const und = new THREE.Group(); und.rotation.x = Math.PI / 2; box.add(und);     // here x runs along the case, y across it, +z points down
+    const pS = new THREE.Shape(), X = L / 2 - 0.02, Y = WD / 2 - 0.03, n = CAP + 0.03;   // satin base plate with the card notch cut out
+    pS.moveTo(-X, -Y); pS.lineTo(X, -Y); pS.lineTo(X, -0.374); pS.lineTo(X - n + 0.02, -0.374); pS.lineTo(X - n + 0.02, 0.096); pS.lineTo(X, 0.096); pS.lineTo(X, Y); pS.lineTo(-X, Y); pS.closePath();
+    const plate = new THREE.Mesh(new THREE.ShapeGeometry(pS), new THREE.MeshStandardMaterial({ color: 0x26262b, metalness: 0.35, roughness: 0.62, bumpMap: grain, bumpScale: 0.12 })); plate.position.z = 0.001; und.add(plate);
+    const pc = document.createElement('canvas'); pc.width = 1024; pc.height = 712; const g = pc.getContext('2d');
+    g.fillStyle = '#0d3a27'; g.fillRect(0, 0, 1024, 712);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    g.strokeStyle = '#1a5a3e'; g.lineWidth = 2; for (let i = 0; i < 260; i++) { let x = rnd() * 1024, y = rnd() * 712; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 3; k++) { if (rnd() > 0.5) x += (rnd() - 0.5) * 150; else y += (rnd() - 0.5) * 110; g.lineTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 520; i++) { g.fillStyle = ['#b9a05a', '#c9cdc9', '#0a2017', '#8d9a92'][rnd() * 4 | 0]; const k = 2 + rnd() * 7; g.fillRect(rnd() * 1024, rnd() * 712, k, 2 + rnd() * 6); }
+    const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; pt.repeat.set(1 / 3.6, 1 / 2.5); pt.offset.set(0.5, 0.5); pt.anisotropy = 8;
+    const pcb = new THREE.MeshStandardMaterial({ map: pt, roughness: 0.6, metalness: 0.15, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: 0.1 });
+    const open = (shapes, lips) => { const a = new THREE.Mesh(new THREE.ShapeGeometry(lips, 14), lipM), b = new THREE.Mesh(new THREE.ShapeGeometry(shapes, 14), pcb); a.position.z = 0.002; b.position.z = 0.004; und.add(a, b); };
+    const slots = []; for (let c = 0; c < 8; c++) run([0.0785, 0.226, 0.305, 0.415, 0.478], 0.0785, -0.905, c % 2 === 0).forEach(([x, l]) => slots.push([x, (c - 3.5) * 0.153, l, 0.074]));
+    open(slots.map(a => capsule(...a)), slots.map(([x, y, l, h]) => capsule(x, y, l + 0.02, h + 0.02)));
+    const key = (y, d) => { const k = new THREE.Shape(), h = 0.065 + d, R = 0.1225 + d, a = Math.asin(h / R), L2 = 0.425 + d; k.moveTo(-L2 + h, y - h); k.lineTo(-R * Math.cos(a) + 0.03, y - h); k.absarc(0.03, y, R, Math.PI + a, -a, false); k.lineTo(L2 - h + 0.03, y - h); k.absarc(L2 - h + 0.03, y, h, -Math.PI / 2, Math.PI / 2, false); k.lineTo(R * Math.cos(a) + 0.03, y + h); k.absarc(0.03, y, R, a, Math.PI - a, false); k.lineTo(-L2 + h, y + h); k.absarc(-L2 + h, y, h, Math.PI / 2, Math.PI * 1.5, false); return k; };
+    open([key(-0.95, 0), key(0.95, 0)], [key(-0.95, 0.011), key(0.95, 0.011)]);
+    const rubberM = new THREE.MeshPhysicalMaterial({ color: 0x0b0b0d, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 });
+    const dome = new THREE.SphereGeometry(0.185, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2); dome.rotateX(Math.PI / 2); dome.scale(1, 1, 0.42);
+    for (const x of [-1.3, 1.3]) for (const y of [-0.7, 0.7]) { const f = new THREE.Mesh(dome, rubberM); f.position.set(x, y, 0); und.add(f); const r = new THREE.Mesh(new THREE.TorusGeometry(0.186, 0.008, 8, 48), gun); r.position.set(x, y, 0.004); und.add(r); }
+    for (const x of [-0.64, 1.56]) for (const y of [-1.12, 0.74]) { screwAt(und, x, y, -0.012); const r = new THREE.Mesh(new THREE.RingGeometry(0.062, 0.092, 36), steel); r.position.set(x, y, 0.003); und.add(r); }
+  }
+
   /* ---------- the black DC fan on top ---------- */
   const fan = new THREE.Group(); fan.position.set(FX, H, FZ); box.add(fan);
   const sq = new THREE.Shape(); const S = FAN / 2, R = 0.13;
@@ -306,16 +330,16 @@ function init() {
   const cast = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShadowMaterial({ opacity: 0.4, depthWrite: false })); cast.rotation.x = -Math.PI / 2; cast.position.y = 0.001; cast.renderOrder = -8; cast.receiveShadow = true; rig.add(cast);
 
   // a faint mirror image on the floor that dissolves with depth
-  const uCam = { value: new THREE.Vector3() }, uInv = { value: new THREE.Matrix4() }, seen = new Map();
+  const uFade = { value: 1 }, uCam = { value: new THREE.Vector3() }, uInv = { value: new THREE.Matrix4() }, seen = new Map();
   const mirrorMat = m => {
     if (m === ventM) m = holeM;
     if (seen.has(m)) return seen.get(m);
     const c = m.clone(); c.transparent = true; c.depthWrite = true;
     c.onBeforeCompile = sh => {
-      sh.uniforms.uCam = uCam; sh.uniforms.uInv = uInv;
+      sh.uniforms.uFade = uFade; sh.uniforms.uCam = uCam; sh.uniforms.uInv = uInv;
       sh.vertexShader = 'uniform mat4 uInv;varying vec3 vRig;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvRig=(uInv*modelMatrix*vec4(transformed,1.)).xyz;');
-      sh.fragmentShader = 'uniform vec3 uCam;varying vec3 vRig;\n' + sh.fragmentShader.replace('void main() {', `void main() {\nif(vRig.y>0.)discard;`)
-        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.a*=.2*exp(vRig.y*2.6);');
+      sh.fragmentShader = 'uniform float uFade;uniform vec3 uCam;varying vec3 vRig;\n' + sh.fragmentShader.replace('void main() {', `void main() {\nif(vRig.y>0.)discard;`)
+        .replace('#include <opaque_fragment>', '#include <opaque_fragment>\ngl_FragColor.a*=uFade*.2*exp(vRig.y*2.6);');
     };
     c.customProgramCacheKey = () => 'mirror'; seen.set(m, c); return c;
   };
@@ -329,6 +353,7 @@ function init() {
   const key = new THREE.DirectionalLight(0xf2f4ff, 2.1); key.position.set(-3, 8, 5); scene.add(key);
   key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
   Object.assign(key.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: 2, far: 16 });
+  const under_ = new THREE.DirectionalLight(0xf2f4ff, 0); under_.position.set(-2, 3.5, 9); scene.add(under_);   // only while the underside faces you
   const rim = new THREE.DirectionalLight(0xf2f4ff, 1.1); rim.position.set(-5, 3.5, -6); scene.add(rim);
   const rim2 = new THREE.DirectionalLight(0xf2f4ff, 0.8); rim2.position.set(6, 2, -4); scene.add(rim2);
   const portL = new THREE.DirectionalLight(0xf2f4ff, 1.7); portL.position.set(-7, 1.6, 6); scene.add(portL);
@@ -374,8 +399,13 @@ function init() {
   canvas.addEventListener('pointermove', e => {
     if (!drag) return; lastInput = performance.now();
     const ny = drag.yaw + (e.clientX - drag.x) * 0.0085; vel = ny - tYaw; tYaw = ny;
-    tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.003, -0.2, 0.45);
+    tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.0075, -1.95, 1.2); label();
   });
+  // one press shows the underside, the next puts the case back on its feet; a double click resets the view
+  const flip = document.getElementById('flip'), under = () => tPitch < -0.8;
+  function label() { if (flip) { const t = under() ? 'Stand it up' : 'See underside'; if (flip.textContent !== t) flip.textContent = t; } }
+  flip && flip.addEventListener('click', () => { lastInput = performance.now(); vel = 0; tPitch = under() ? 0 : -1.72; label(); });
+  canvas.addEventListener('dblclick', () => { vel = 0; tPitch = 0; tYaw = Math.round(tYaw / (Math.PI * 2)) * Math.PI * 2; label(); });
   const end = () => { drag = null; stage.classList.remove('grab'); };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
 
@@ -398,9 +428,13 @@ function init() {
     camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4);
     camera.lookAt(camTarget);
     const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(t * 0.32) * 0.16;
-    if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 2500) tPitch *= 0.985; }
+    if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 2500 && Math.abs(tPitch) < 0.35) tPitch *= 0.985; }
     lean += (leanT - lean) * (reduce ? 0 : 0.05); yaw += ((tYaw + lean + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
     rig.rotation.y = yaw; rig.rotation.x = pitch;
+    const mid = H / 2 + 0.075; rig.position.set(0, mid - mid * Math.cos(pitch), -mid * Math.sin(pitch));
+    // the floor only makes sense while the case stands on it
+    const step = THREE.MathUtils.smoothstep, stand = (1 - step(-pitch, 0.05, 0.32)) * (1 - step(pitch, 0.4, 0.75));
+    floor.material.opacity = shadow.material.opacity = stand; cast.material.opacity = 0.4 * stand; uFade.value = stand; under_.intensity = 1.1 * step(-pitch, 0.4, 1.4); mirror.visible = tier < 2 && stand > 0.01;
 
     // fan, activity light
     const on = pi_.state === 'on'; fanV += ((on ? 14 : 0) - fanV) * (1 - Math.exp(-dt / (on ? 0.9 : 1.3))); if (!on && fanV < 0.05) fanV = 0; spin += dt * (reduce ? 0 : fanV); linkM.color.setHex(on ? 0x7fe088 : 0x0e1a10); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
@@ -422,7 +456,7 @@ function init() {
     });
     renderer.render(scene, camera);
     // slower devices: soften the resolution first, then drop the reflection
-    if (t > 4 && !document.hidden) { acc += dt; if (++cnt === 50) { if (acc / cnt > 0.03 && tier < 2) { tier++; if (tier === 1) { renderer.setPixelRatio(1); resize(); } else mirror.visible = false; } acc = cnt = 0; } }
+    if (t > 4 && !document.hidden) { acc += dt; if (++cnt === 50) { if (acc / cnt > 0.03 && tier < 2) { tier++; if (tier === 1) { renderer.setPixelRatio(1); resize(); }  } acc = cnt = 0; } }
   }
   requestAnimationFrame(frame);
   stage.classList.add('live');
