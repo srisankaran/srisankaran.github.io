@@ -383,7 +383,7 @@ function init() {
   /* ---------- size ---------- */
   let w = 0, h = 0;
   function resize() {
-    const r = stage.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height);
+    w = Math.max(1, stage.clientWidth); h = Math.max(1, stage.clientHeight);   // layout pixels, so page zoom on large screens cannot shift the cards
     renderer.setSize(w, h, false); camera.aspect = w / h;
     const want = w / h < 0.95 ? 'tall' : 'wide';
     if (!layout || layout !== LAYOUTS[want]) buildLinks(want);
