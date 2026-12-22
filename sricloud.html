@@ -3,9 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Inside sricloud: a Raspberry Pi 5 home cloud | Sri Sankaran</title>
+<meta name="description" content="How sricloud is built: a Raspberry Pi 5 with a 1 TB NVMe drive that does the job of Google Photos and Google Drive, taken apart in 3D, with the ten apps it runs.">
+<meta name="author" content="Sri Sankaran">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://srisankaran.com/sricloud.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sri Sankaran">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Inside sricloud: a Raspberry Pi 5 home cloud | Sri Sankaran">
+<meta property="og:description" content="How sricloud is built: a Raspberry Pi 5 with a 1 TB NVMe drive that does the job of Google Photos and Google Drive, taken apart in 3D, with the ten apps it runs.">
+<meta property="og:url" content="https://srisankaran.com/sricloud.html">
+<meta property="og:image" content="https://srisankaran.com/images/share-sricloud.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="sricloud taken apart: the tray, the Raspberry Pi 5, the drive board, the slotted cover and the fan, floating one above the other">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inside sricloud: a Raspberry Pi 5 home cloud | Sri Sankaran">
+<meta name="twitter:description" content="How sricloud is built: a Raspberry Pi 5 with a 1 TB NVMe drive that does the job of Google Photos and Google Drive, taken apart in 3D, with the ten apps it runs.">
+<meta name="twitter:image" content="https://srisankaran.com/images/share-sricloud.jpg">
+<meta name="twitter:image:alt" content="sricloud taken apart: the tray, the Raspberry Pi 5, the drive board, the slotted cover and the fan, floating one above the other">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://srisankaran.com/sricloud.html#webpage","url":"https://srisankaran.com/sricloud.html","name":"Inside sricloud: a Raspberry Pi 5 home cloud | Sri Sankaran","description":"How sricloud is built: a Raspberry Pi 5 with a 1 TB NVMe drive that does the job of Google Photos and Google Drive, taken apart in 3D, with the ten apps it runs.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"author":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-23T00:24:00+05:30","primaryImageOfPage":{"@type":"ImageObject","url":"https://srisankaran.com/images/share-sricloud.jpg","width":1200,"height":630},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"},{"@type":"ListItem","position":3,"name":"Inside sricloud","item":"https://srisankaran.com/sricloud.html"}]}},{"@type":"TechArticle","@id":"https://srisankaran.com/sricloud.html#article","headline":"Inside sricloud","description":"How sricloud is built: a Raspberry Pi 5 with a 1 TB NVMe drive that does the job of Google Photos and Google Drive, taken apart in 3D, with the ten apps it runs.","url":"https://srisankaran.com/sricloud.html","datePublished":"2026-12-23T00:24:00+05:30","dateModified":"2026-12-23T00:24:00+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"mainEntityOfPage":{"@id":"https://srisankaran.com/sricloud.html#webpage"},"isBasedOn":{"@id":"https://srisankaran.com/perspectives.html#raspberry-pi-nas"},"image":"https://srisankaran.com/images/share-sricloud.jpg","keywords":["Raspberry Pi 5","home NAS","self-hosting","NVMe","Docker","Immich","Nextcloud","Tailscale"]},{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"}]}</script>
 <meta name="theme-color" content="#0e0d0b">
-<title>sricloud · Sri Sankaran</title>
 <link rel="icon" href="images/favicon-32.png?v=6" sizes="32x32" type="image/png">
 <link rel="icon" href="images/favicon-192.png?v=6" sizes="192x192" type="image/png">
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,12 +33,19 @@
 <link rel="preload" href="images/brand-ss.png" as="image">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
 <script>
+/* the pinned 3D tour, wherever the browser can draw it and motion is welcome */
+if('WebGL2RenderingContext' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('film-on');
 /* from the sign-in card the seal is already on screen in the same place, so it is simply there; otherwise it fades in */
 try{if(sessionStorage.getItem('ss-carried')==='1')document.documentElement.classList.add('carried')}catch(e){}
 addEventListener('pagereveal',e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});v.skipTransition()}});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="js/sricloud-scene.js?v=24">
+<link rel="modulepreload" href="js/sricloud-tour.js?v=1">
+<link rel="modulepreload" href="js/sricloud-parts.js?v=1">
+<noscript><style>.gate{display:none}.hold header>*,.hold .hero>*,.hold .hint,.hold .spec,.hold .ap,.hold .brand img{opacity:1!important}</style></noscript>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
@@ -312,11 +339,241 @@ html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
 .hint{bottom:0}}
 @media (max-width:350px){.arena .stage{margin-top:0}.ac{gap:8px}.al{width:34px;height:34px}.al img{width:20px;height:20px}.ac{padding-right:4px}.at b{font-size:15.5px}.at small{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.ac,.al img{transition:none;transform:none}}
+/* ===== below the first screen: how it is built, what runs on it, what keeps it running ===== */
+:root{--vh:calc(100vh / var(--z));--soft:rgba(235,233,228,.68);--hair:rgba(255,255,255,.1)}
+@supports (height:100svh){:root{--vh:calc(100svh / var(--z))}}
+.kk{display:inline-flex;align-items:center;gap:12px;margin:0;font:500 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#e2c480}
+.kk:before{content:"";width:26px;height:1px;background:rgba(226,196,128,.6)}
+h2{margin:18px 0 0;font:500 clamp(34px,4.1vw,58px)/1.06 var(--serif);letter-spacing:-.01em;color:#f1ebdf;text-wrap:balance}
+h2 em{font-style:italic;font-weight:400;padding-right:.05em;background:linear-gradient(135deg,#f6e2b0,#d8ae62 50%,#b2843d);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{margin:0;font:500 clamp(27px,2.7vw,38px)/1.12 var(--serif);color:#f1ebdf;text-wrap:balance}
+.shell p b{font-weight:500;color:#efe9dc}
+/* the pinned tour */
+.open{position:relative}
+.film{display:none}
+.t-lines,.t-lab,.t-note{display:none}
+.film-on .rail{position:absolute;inset:0;z-index:0}
+.film-on .film{display:block;position:sticky;top:0;height:var(--vh);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.film canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;cursor:grab;transition:opacity 1.2s ease}
+.film.live canvas{opacity:1}.film.grab canvas,.stage.grab{cursor:grabbing}
+.film-on .open>.wrap{position:relative;z-index:1}
+.film-on .stage{cursor:grab}
+.film-on .stage.live .hint,.film-on .wrap .spec{opacity:calc(1 - var(--gone,0))}
+.film-on .tour{position:relative;z-index:1;height:calc(var(--vh) * 6.3);pointer-events:none}
+.film-on .t-pin{position:sticky;top:0;height:var(--vh);overflow:clip}
+.film-on .t-still{display:none}
+.film-on .t-pin>.film{position:absolute;inset:0;height:auto;pointer-events:auto}
+.t-caps{list-style:none;margin:0;padding:0}
+.t-lead,.t-cap p{margin:18px 0 0;font:400 16px/1.72 var(--sans);color:var(--soft);text-wrap:pretty}
+.t-cap .t-n{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:500 10.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#e2c480}
+.t-bars{display:flex;flex-direction:column-reverse;gap:3px}
+.t-bars i{display:block;width:22px;height:2px;border-radius:2px;background:rgba(255,255,255,.2)}
+.t-cap:nth-child(1) .t-bars i:nth-child(1),.t-cap:nth-child(2) .t-bars i:nth-child(2),.t-cap:nth-child(3) .t-bars i:nth-child(3),.t-cap:nth-child(4) .t-bars i:nth-child(4),.t-cap:nth-child(5) .t-bars i:nth-child(5){background:#e2c480;box-shadow:0 0 8px rgba(226,196,128,.55)}
+.film-on .t-head,.film-on .t-caps{position:absolute;z-index:2;left:max(calc((100% - 1280px) / 2),28px);width:clamp(290px,33%,420px);top:50%;transform:translateY(-50%)}
+.film-on .t-caps{display:grid;align-items:center}
+.film-on .t-cap{grid-area:1/1}
+.film-on .t-head,.film-on .t-cap{opacity:0;transition:opacity .45s ease,translate .7s cubic-bezier(.16,1,.3,1);translate:0 18px}
+.film-on .t-head.on,.film-on .t-cap.on{opacity:1;translate:0 0;transition-delay:.12s}
+.film-on .t-cap .t-on{opacity:0;transition:opacity .9s ease,translate .9s cubic-bezier(.16,1,.3,1);translate:0 10px}
+.film-on .t-cap .t-on.on{opacity:1;translate:0 0}
+.film-on .t-lines{display:block;position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible}
+.t-lines g{opacity:0;transition:opacity .4s ease}.t-lines g.on{opacity:1}
+.t-lines path{fill:none;stroke:rgba(226,196,128,.55);stroke-width:1}.t-lines circle{fill:#e8cb8d}
+.film-on .t-lab,.film-on .t-note{display:block;position:absolute;left:0;top:0;z-index:2;opacity:0;transition:opacity .4s ease;white-space:nowrap}
+.t-lab.on,.t-note.on{opacity:1!important}
+.t-lab i{font:italic 400 21px/1 var(--serif);color:#e2c480;margin-right:11px}
+.t-lab b{font:500 20px/1 var(--serif);color:#efe9dc}
+.t-note{padding:3px 0;font:400 12.5px/1.25 var(--sans);color:rgba(240,235,224,.86)}
+/* taller than wide: the box above, the words below */
+.film-on .tall .t-head{top:max(26px,5.5%);left:22px;right:22px;width:auto;max-width:620px;margin:0 auto;transform:none;text-align:center}
+.film-on .tall .t-caps{top:auto;bottom:max(24px,5%);left:22px;right:22px;width:auto;max-width:560px;margin:0 auto;transform:none;align-items:end}
+.t-lab .sm{display:none}
+.tall .t-lab b{font-size:17.5px}.tall .t-lab i{font-size:18px;margin-right:9px}
+@media (max-width:699px){.t-lab .lg{display:none}.t-lab .sm{display:inline}}
+.tall .t-note{font-size:11.5px}
+.tall h3{font-size:clamp(25px,6.6vw,34px)}
+.tall .t-cap p{margin-top:12px;font-size:15px;line-height:1.62}.tall .t-cap .t-n{margin:0 0 12px;font-size:10.5px;line-height:1}
+.tall .t-lead{font-size:15.5px;margin-top:14px}.tall h2{font-size:clamp(31px,8.2vw,50px);margin-top:14px}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.film-on .t-cap p{font-size:14px;line-height:1.55;margin-top:10px}.film-on .t-cap .t-n{margin-bottom:10px}.film-on h2{font-size:30px;margin-top:12px}.film-on h3{font-size:24px}.film-on .t-lead{font-size:14px;margin-top:10px}}
+.film-on .t-lead .st,html:not(.film-on) .t-lead .mv{display:none}
+/* without the 3D tour: the drawing, then the five layers */
+html:not(.film-on) .tour{width:min(1180px,100% - 44px);margin:0 auto;padding:70px 0 40px}
+html:not(.film-on) .t-still{margin:34px 0}
+html:not(.film-on) .t-still img{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+html:not(.film-on) .t-caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px 40px}
+/* "See how it's built", beside the other small button */
+.hint .see{display:inline-flex;align-items:center;gap:9px;padding:9px 14px 9px 16px;border-radius:999px;border:1px solid rgba(226,196,128,.34);background:rgba(20,20,23,.7);color:#e9d3a0;font:500 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;white-space:nowrap;pointer-events:auto;transition:border-color .4s,color .4s}
+.hint .see:hover,.hint .see:focus-visible{border-color:rgba(226,196,128,.85);color:#f6e2b0;outline:none}
+.hint .see svg{width:11px;height:11px;animation:seeDown 2.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes seeDown{0%,55%,100%{transform:none}28%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.hint .see svg{animation:none}.film-on .t-head,.film-on .t-cap{transition:none}}
+/* no 3D at all: a still of the closed box in its place */
+.arena .stage.flat{display:block;width:100%;padding:0;background:url(images/sricloud-box-wide.webp) center 46%/min(520px,78vw) auto no-repeat}
+.arena .stage.flat .hint{display:inline-flex;opacity:1}.arena .stage.flat .hint span,.arena .stage.flat #flip{display:none}
+@media (max-width:380px){.hint{gap:8px}.hint button,.hint .see{padding:9px 11px;letter-spacing:.16em}}
+
+/* ===== the software: one sealed container per app ===== */
+.sec{position:relative;z-index:1;width:min(1180px,100% - 56px);margin:0 auto;padding:clamp(84px,13vh,150px) 0 0}
+.sec-h{all:unset;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(30px,6vw,90px);align-items:end}
+.sec-h .t-lead{margin:0;max-width:54ch}
+.map{position:relative;isolation:isolate;margin:clamp(44px,7vh,76px) 0 0;font-family:var(--sans)}
+.map p{margin:0}.map img{display:block;object-fit:contain}
+.m-lines{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.m-lines path{fill:none;stroke-linecap:round}
+.m-lines .w{stroke:rgba(226,196,128,.26);stroke-width:1}
+.m-lines .r{stroke:rgba(226,196,128,.5);stroke-width:1.1;opacity:0;transition:opacity .5s ease}
+.m-lines .r.on{opacity:1}
+.m-lines .p{stroke:#ffe3a6;stroke-width:2.1;opacity:0;filter:drop-shadow(0 0 4px rgba(255,205,110,.9))}
+.map.play .m-lines .p.on{opacity:1;animation:mRun 2.1s cubic-bezier(.45,.05,.45,1) infinite}
+@keyframes mRun{0%{stroke-dashoffset:var(--in)}100%{stroke-dashoffset:var(--out)}}
+.m-devs{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);width:min(620px,100%);margin:0 auto;text-align:center}
+.m-dev{display:flex;flex-direction:column;align-items:center;gap:7px;font:400 13px/1.2 var(--sans);color:rgba(235,233,228,.62);transition:color .5s ease}
+.m-dev svg{width:44px;height:44px;color:rgba(235,233,228,.6);transition:color .5s ease,filter .5s ease}
+.m-dev.on{color:#f3e6c6}.m-dev.on svg{color:#e8cb8d;filter:drop-shadow(0 0 10px rgba(226,196,128,.45))}
+.map .m-gate{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;width:fit-content;max-width:100%;margin:58px auto 0;padding:12px 22px;border-radius:999px;border:1px solid rgba(226,196,128,.36);background:#0f0f12;font:500 13px/1.3 var(--sans);color:#e9e3d6}
+.m-gate span{display:inline-flex;align-items:center;gap:9px}.m-gate em{font:italic 400 17px/1 var(--serif);color:#d9b876}
+.m-gate img,.m-dh img{filter:invert(1);opacity:.86}
+.m-case{position:relative;margin-top:44px;padding:0 clamp(12px,1.7vw,20px) clamp(12px,1.7vw,20px);border-radius:24px;border:1px solid rgba(255,255,255,.11);background:linear-gradient(168deg,rgba(33,33,38,.72),rgba(12,12,15,.82) 46%,rgba(9,9,11,.86));box-shadow:0 60px 110px -60px #000,inset 0 1px 0 rgba(255,255,255,.09)}
+.m-top,.m-dh,.m-say span{position:relative;z-index:1}
+.m-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,330px) minmax(0,1fr);align-items:center;gap:10px 24px;min-height:70px;padding:0 6px}
+.m-id{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}.m-id img{width:22px;height:27px}.m-id b{font:500 25px/1 var(--serif);color:#f1ebdf}
+.m-vent{display:flex;gap:7px}
+.m-vent i{flex:1;height:9px;border-radius:9px;background:#050507;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:background .9s ease,box-shadow .9s ease}.m-vent i:nth-child(2n){flex:2.2}.m-vent i:nth-child(3n){flex:1.4}
+.map.play .m-vent i{background:linear-gradient(90deg,#0a1a86,#1b39d6 50%,#0a1a86);box-shadow:inset 0 0 0 1px rgba(120,150,255,.24),0 0 14px -2px rgba(40,80,255,.55);animation:mVent 3.4s ease-in-out infinite}
+.map.play .m-vent i:nth-child(2){animation-delay:.3s}.map.play .m-vent i:nth-child(3){animation-delay:.9s}.map.play .m-vent i:nth-child(4){animation-delay:.5s}.map.play .m-vent i:nth-child(5){animation-delay:1.3s}.map.play .m-vent i:nth-child(6){animation-delay:.2s}
+@keyframes mVent{0%,100%{opacity:.62}50%{opacity:1}}
+.m-spec{font:400 13px/1.35 var(--sans);color:rgba(235,233,228,.55);text-align:right}
+.m-dock{position:relative;padding:clamp(12px,1.7vw,20px);border-radius:16px;border:1px solid rgba(226,196,128,.26);background:rgba(8,8,10,.55)}
+.map .m-dh{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;padding:0 2px 16px}
+.m-dh span{display:inline-flex;align-items:center;gap:11px;font:500 14px/1 var(--sans);color:#ece6d9}.m-dh img{width:24px;height:16px}
+.m-dh em{font:italic 400 18px/1.2 var(--serif);color:#d9b876}
+.m-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.m-g8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:30px}
+.m-a{position:relative;z-index:1;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-width:0;margin:0;padding:15px 8px 14px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:linear-gradient(165deg,#212126,#111114);color:inherit;font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:border-color .5s ease,box-shadow .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.m-a:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .55s ease;background:radial-gradient(130% 100% at 50% 0,color-mix(in srgb,var(--ac) 30%,transparent),transparent 72%)}
+.m-h{display:flex;flex-direction:column;align-items:center;gap:11px}
+.m-l{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,#2b2b30,#161619);transition:border-color .5s ease,box-shadow .5s ease}.m-l img{width:25px;height:25px}
+.m-t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.m-t small{order:2;font:400 12px/1.2 var(--sans);color:rgba(235,233,228,.58)}
+.m-t b{font:500 18.5px/1.05 var(--serif);color:#f1ebdf}
+.m-big{padding:18px;text-align:left}.m-big .m-h{flex-direction:row;gap:16px}.m-big .m-l{width:54px;height:54px;border-radius:16px}.m-big .m-l img{width:32px;height:32px}
+.m-big .m-t small{order:0;font-size:13px}.m-big .m-t b{font-size:29px}
+.m-in{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,auto);gap:8px;margin-top:17px}
+.m-in i{padding:10px 8px;border-radius:9px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);font:400 12.5px/1.15 var(--sans);font-style:normal;color:rgba(235,233,228,.72);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-a.on,.m-a:focus-visible{outline:none;border-color:color-mix(in srgb,var(--ac) 70%,transparent);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 22px 44px -26px #000,0 14px 40px -20px color-mix(in srgb,var(--ac) 70%,transparent)}
+.m-a.on:before,.m-a:focus-visible:before{opacity:1}
+.m-a.on .m-l{border-color:color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:0 0 24px -6px var(--ac)}
+.map .m-say{display:grid;place-items:center;min-height:56px;padding:18px 8px 0;text-align:center;font:italic 400 19px/1.35 var(--serif);color:rgba(240,235,224,.72)}
+.m-say b{font-weight:500!important;color:#e8cb8d!important}.m-say span{padding:3px 18px;border-radius:99px;background:#09090b;transition:opacity .3s ease,translate .5s cubic-bezier(.2,.8,.2,1)}.m-say.swap span{opacity:0;translate:0 5px}
+.m-ssd{position:relative;z-index:1;display:flex;align-items:center;gap:22px;width:min(900px,100%);margin:46px auto 0;padding:14px 46px 14px 40px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(172deg,#26262b,#121215);box-shadow:0 40px 70px -44px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.m-pins{position:absolute;left:-1px;top:7px;bottom:7px;width:17px;border-radius:2px;background:repeating-linear-gradient(180deg,#e0b65e 0 3px,#6d5423 3px 5px);-webkit-mask:linear-gradient(#000 0 62%,transparent 62% 71%,#000 71%);mask:linear-gradient(#000 0 62%,transparent 62% 71%,#000 71%)}
+.m-screw{position:absolute;right:-9px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#f7f7f9,#a5a9b3 58%,#6d717b);box-shadow:0 0 0 5px #0b0b0d,0 0 0 6px rgba(226,196,128,.5)}
+.m-screw:after{content:"";position:absolute;inset:7px;background:linear-gradient(#3f434c,#3f434c) 50%/100% 2px no-repeat,linear-gradient(#3f434c,#3f434c) 50%/2px 100% no-repeat}
+.m-name{display:flex;flex-direction:column;gap:5px;flex:none}.m-name small{font:400 12.5px/1 var(--sans);color:rgba(235,233,228,.58)}.m-name b{font:500 30px/1 var(--serif);color:#f1ebdf}
+.m-seg{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.m-seg i{padding:15px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);font:400 13.5px/1 var(--sans);font-style:normal;text-align:center;color:rgba(235,233,228,.74);transition:border-color .5s ease,background .5s ease,box-shadow .5s ease,color .5s ease}
+.m-seg i.lit{color:#fff;border-color:color-mix(in srgb,var(--ac,#e2c480) 75%,transparent);background:color-mix(in srgb,var(--ac,#e2c480) 20%,transparent);box-shadow:0 0 26px -8px var(--ac,#e2c480)}
+/* what replaced what */
+.pair{margin-top:clamp(64px,10vh,110px)}
+.pair-h{margin:0;font:italic 400 clamp(24px,2.6vw,32px)/1.2 var(--serif);color:#ead9b0;text-align:center}
+.sws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.sw{position:relative;overflow:hidden;padding:12px 12px 26px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(165deg,rgba(32,32,37,.8),rgba(12,12,15,.86));box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.sw-v{position:relative;display:flex;align-items:center;justify-content:center;gap:20px;height:158px;margin-bottom:24px;border-radius:15px;background:radial-gradient(70% 120% at 74% 50%,color-mix(in srgb,var(--ac) 17%,transparent),transparent 70%),#0b0b0e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.sw-o,.sw-n{display:flex;flex-direction:column;align-items:center;gap:11px;width:104px;flex:none}
+.sw-v img{display:block;box-sizing:content-box;object-fit:contain}
+.sw-o img{width:26px;height:26px;padding:12px;border-radius:15px;background:rgba(255,255,255,.05);filter:grayscale(1);opacity:.5}
+.sw-n img{width:38px;height:38px;padding:14px;border-radius:19px;border:1px solid rgba(226,196,128,.7);background:linear-gradient(160deg,#2b2b30,#161619);box-shadow:0 0 40px -10px var(--ac)}
+.sw-v small{font:400 12px/1 var(--sans);color:rgba(235,233,228,.5);white-space:nowrap}.sw-o small{text-decoration:line-through;text-decoration-color:rgba(235,233,228,.35)}.sw-n small{color:#ead9b0}
+.sw-l{position:relative;flex:1;max-width:150px;height:1px;margin-bottom:23px;background:linear-gradient(90deg,rgba(226,196,128,.1),rgba(226,196,128,.75))}
+.sw-l:after{content:"";position:absolute;right:0;top:-3.5px;width:7px;height:7px;border-top:1px solid #e2c480;border-right:1px solid #e2c480;transform:rotate(45deg)}
+.sw-l i{position:absolute;left:0;top:-1.5px;width:34%;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#ffe3a6);filter:drop-shadow(0 0 5px rgba(255,205,110,.9));animation:swGo 3.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes swGo{0%{left:-6%;opacity:0}18%{opacity:1}62%{left:64%;opacity:1}74%,100%{left:66%;opacity:0}}
+.sw-k{margin:0 16px 8px;font:400 13px/1 var(--sans);color:rgba(235,233,228,.55)}
+.sw h3{margin:0 16px;font-size:clamp(27px,2.6vw,34px)}.sw h3 em{display:block;margin-top:5px;font:italic 400 19px/1.3 var(--serif);color:rgba(235,233,228,.55)}
+.sw ul,.kp ul{list-style:none;margin:20px 16px 0;padding:0;display:grid;gap:12px}
+.sw li,.kp li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start;font:400 15px/1.6 var(--sans);color:var(--soft)}
+.sw li svg,.kp li svg{width:16px;height:16px;margin-top:4px;color:#e2c480}
+@media (max-width:1000px){
+.sec-h{grid-template-columns:minmax(0,1fr);gap:18px}
+.m-g8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m-top{grid-template-columns:auto minmax(0,1fr) auto}.m-in{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.m-in i:first-child:nth-last-child(3){grid-column:span 2}}
+@media (max-width:760px){
+.sec{width:calc(100% - 40px);padding-top:84px}
+.map .m-gate{margin-top:46px}.m-case{margin-top:36px;border-radius:20px}
+.m-top{grid-template-columns:auto minmax(0,1fr);padding:16px 4px 15px;min-height:0}.m-vent{order:3;grid-column:1/-1}.m-spec{font-size:12px}
+.m-id b{font-size:22px}
+.m-g2{grid-template-columns:minmax(0,1fr);gap:11px}
+.m-g8{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:14px}.m-g8 .m-a{grid-column:span 2}.m-g8 .m-a:nth-child(n+4){grid-column:span 2}.m-g8 .m-a:nth-child(n+7){grid-column:span 3}
+.m-t b{font-size:16.5px}.m-t small{font-size:11.5px}.m-big .m-t b{font-size:26px}
+.map .m-say{font-size:18px;min-height:78px}
+.m-ssd{gap:16px;margin-top:38px;padding:16px 26px 16px 32px}.m-seg{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.m-seg i{padding:13px 4px;font-size:13px}
+.sws{grid-template-columns:minmax(0,1fr);gap:16px}.sw-v{height:138px;gap:12px}.sw-o,.sw-n{width:92px}}
+@media (max-width:430px){.map .m-gate{flex-direction:column;gap:5px;padding:14px 28px;border-radius:24px}}
+@media (max-width:380px){.m-in i{padding:9px 3px;font-size:11.5px}.m-in{gap:6px}.m-seg i{font-size:12px;padding:12px 1px}.m-ssd{gap:12px;padding-left:28px;padding-right:22px}}
+@media (max-width:335px){.m-in i{font-size:10.5px}}
+@media (max-width:350px){.m-t b{font-size:15px}.m-t small{font-size:10.5px}.m-g8{gap:7px}.m-a{padding-left:4px;padding-right:4px}.m-big{padding:14px}.m-spec{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.m-lines .p,.sw-l i{display:none}.map.play .m-vent i{animation:none}.m-a,.m-say span{transition:none}}
+
+/* ===== keeping it running ===== */
+.kps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(44px,7vh,72px)}
+.kp{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;padding:12px 12px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(165deg,rgba(32,32,37,.8),rgba(12,12,15,.86));box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.kps{grid-auto-rows:auto;row-gap:22px}
+.kp-v{display:grid;place-items:center;height:172px;margin-bottom:24px;border-radius:15px;background:radial-gradient(80% 120% at 50% 40%,rgba(226,196,128,.075),transparent 70%),#0b0b0e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.kv{display:block;width:100%;height:100%;max-width:360px;overflow:visible;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.kv .ln{stroke:rgba(235,233,228,.42)}.kv .gd{stroke:#e2c480}
+.kv text{fill:rgba(235,233,228,.74);stroke:none;font:400 11.5px var(--sans);text-anchor:middle}.kv text.l{text-anchor:start}
+.kv .run{stroke:#ffe3a6;stroke-width:2;stroke-dasharray:14 140;stroke-dashoffset:16;filter:drop-shadow(0 0 4px rgba(255,205,110,.9))}
+.kv .disc{fill:#0b0b0e;stroke:rgba(226,196,128,.6)}
+.kv .led{fill:#2446e8;filter:drop-shadow(0 0 4px rgba(50,90,255,.75))}
+.play .run.a{animation:kRun 3.6s cubic-bezier(.4,0,.4,1) infinite}.play .run.b{animation:kRun 3.6s cubic-bezier(.4,0,.4,1) 1.8s infinite}
+@keyframes kRun{0%{stroke-dashoffset:16}50%,100%{stroke-dashoffset:-102}}
+.play .led rect{animation:mVent 2.6s ease-in-out infinite}.play .led rect:nth-child(2n){animation-delay:.7s}.play .led rect:nth-child(3n){animation-delay:1.3s}
+/* updates: the backup first, then only the app changes; the slab under it stays */
+.kv .slab{stroke:rgba(226,196,128,.55);fill:rgba(226,196,128,.07)}
+.kv .box{fill:#17171b;stroke:rgba(235,233,228,.4)}.kv .box.g{stroke:#e2c480;fill:#1b1914}
+.kv text.vn{font:500 24px var(--serif);fill:rgba(235,233,228,.72)}.kv text.vn.g{fill:#f0d9a3}
+.kv .bk rect{stroke:rgba(226,196,128,.4);stroke-dasharray:3 3.4}.kv .bk text{fill:rgba(226,196,128,.8);font-size:11px}
+.kv .old{opacity:0}
+.play .bk{animation:uBk 8s ease infinite}.play .old{animation:uOld 8s cubic-bezier(.6,0,.2,1) infinite}.play .new{animation:uNew 8s cubic-bezier(.2,.8,.2,1) infinite}
+.play .run.c{animation:uC 8s ease infinite}
+@keyframes uBk{0%,12%{opacity:0;transform:translateX(-14px)}22%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes uC{0%,10%{stroke-dashoffset:16}22%,100%{stroke-dashoffset:-102}}
+@keyframes uOld{0%{opacity:0;transform:none}5%,32%{opacity:1;transform:none}44%,100%{opacity:0;transform:translate(-64px,-6px)}}
+@keyframes uNew{0%,40%{opacity:0;transform:translate(64px,-6px)}54%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+/* health: all well, then one app stops for a moment and the phone hears of it */
+.kv .chips rect{stroke:rgba(255,255,255,.14);fill:rgba(255,255,255,.035)}
+.kv .ok{fill:#6fd08a;filter:drop-shadow(0 0 4px rgba(111,208,138,.8))}
+.kv .ecg{stroke:rgba(235,233,228,.24)}
+.kv .msg{opacity:0}.kv .msg rect{fill:#1b1914;stroke:rgba(226,196,128,.6)}.kv .msg text{fill:#efe2c2}
+.play .run.e{animation:kE 3.2s linear infinite}
+.play .bad{animation:hBad 9.6s linear infinite}.play .msg{animation:hMsg 9.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes kE{from{stroke-dashoffset:16}to{stroke-dashoffset:-102}}
+@keyframes hBad{0%,52%{fill:#6fd08a;filter:drop-shadow(0 0 4px rgba(111,208,138,.8))}54%,86%{fill:#e2685a;filter:drop-shadow(0 0 5px rgba(226,104,90,.95))}89%,100%{fill:#6fd08a}}
+@keyframes hMsg{0%,56%{opacity:0;transform:translateY(12px)}62%,86%{opacity:1;transform:none}91%,100%{opacity:0;transform:translateY(-6px)}}
+.kp h3{margin:0 16px;font-size:clamp(25px,2.3vw,30px)}
+.kp li b{font-weight:500;color:#efe9dc}
+.kp-s{margin:9px 16px 0;font:italic 400 19px/1.4 var(--serif);color:rgba(235,233,228,.6)}
+.kp ul{align-content:start;margin-top:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+.kp-t{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 16px 0;font:400 13px/1 var(--sans);color:rgba(235,233,228,.62)}
+.kp-t span{display:inline-flex;align-items:center;gap:8px}.kp-t img{display:block;width:18px;height:18px;object-fit:contain}.kp-t img[src*=tailscale]{filter:invert(1);opacity:.85;width:15px;height:15px}
+/* the end */
+.end{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:clamp(100px,17vh,190px) 24px clamp(80px,12vh,130px);text-align:center}
+.end img{width:54px;height:54px}
+.end-l{margin:26px 0 38px;font:500 clamp(34px,4.4vw,60px)/1.12 var(--serif);letter-spacing:-.01em;color:#f1ebdf;text-wrap:balance}
+.end-l em{font-weight:400;padding-right:.05em;background:linear-gradient(135deg,#f6e2b0,#d8ae62 50%,#b2843d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.end .btn{height:48px;padding:0 26px;font-size:13.5px}
+.ft{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;width:min(1180px,100% - 56px);margin:0 auto;padding:22px 0 30px;border-top:1px solid rgba(255,255,255,.09);font:400 12.5px/1.5 var(--sans);color:rgba(235,233,228,.5)}
+@media (max-width:1000px){.kps{grid-template-columns:minmax(0,1fr);gap:18px}
+.kp{grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(220px,38%) minmax(0,1fr);column-gap:22px;align-items:start}.kp-v{grid-row:1/span 5;height:100%;min-height:190px;margin:0}.kp>.sw-k{margin-top:12px}}
+@media (max-width:680px){.kp{display:block}.kp-v{height:164px;min-height:0;margin-bottom:22px}.kp>.sw-k{margin-top:0}.ft{width:calc(100% - 40px);flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.kv .run{display:none}.kv *{animation:none!important}}
 </style>
 </head>
 <body class="solo">
 <div class="gate" aria-hidden="true"><span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span></div>
 <div class="shell">
+  <div class="open">
+  <div class="rail" aria-hidden="true"><div class="film"></div></div>
   <div class="wrap">
     <header>
       <a class="brand" href="./"><img src="images/brand-ss.png" alt=""><span>Sri Sankaran</span></a>
@@ -335,13 +592,71 @@ html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
       <div class="arena">
       <section class="stage" aria-label="sricloud, a Raspberry Pi in a black vented case, in 3D">
         <canvas aria-hidden="true"></canvas>
-        <div class="hint"><span>Drag to turn</span><button type="button" id="flip">See underside</button></div>
+        <div class="hint"><span>Drag to turn</span><button type="button" id="flip">See underside</button><a class="see" href="#build">See how it&rsquo;s built<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></a></div>
       </section>
       <div class="apps"><ul class="apl" aria-label="What it runs for me"><li class="ap" style="--ac:#f0a35e;--i:0"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H26 L46 38 L56 51 L74 24 L102 66 H120"/><circle class="aux sun" cx="50" cy="22" r="5.5"/><path class="hb" pathLength="100" d="M0 66 H26 L46 38 L56 51 L74 24 L102 66 H120"/></svg><span class="al"><img src="images/logos/immich.svg" alt="" width="26" height="26"></span><span class="at"><small>Photos &amp; videos</small><b>Immich</b></span></span></li><li class="ap" style="--ac:#3f9fe0;--i:1"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H42 C27 66 24 47 40 45 C39 28 61 22 69 34 C80 25 96 34 93 47 C107 48 106 66 92 66 H120"/><path class="aux up" d="M66 60 V45 M60.5 50 L66 44.5 L71.5 50"/><path class="hb" pathLength="100" d="M0 66 H42 C27 66 24 47 40 45 C39 28 61 22 69 34 C80 25 96 34 93 47 C107 48 106 66 92 66 H120"/></svg><span class="al"><img src="images/logos/nextcloud.svg" alt="" width="26" height="26"></span><span class="at"><small>Files &amp; documents</small><b>Nextcloud</b></span></span></li><li class="ap" style="--ac:#40c4ff;--i:2"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H42 V28 H60 L66 36 H98 V66 H120"/><path class="aux" d="M52 47 H88 M52 56 H76"/><path class="hb" pathLength="100" d="M0 66 H42 V28 H60 L66 36 H98 V66 H120"/></svg><span class="al"><img src="images/logos/filebrowser.svg" alt="" width="26" height="26"></span><span class="at"><small>Quick files</small><b>File Browser</b></span></span></li><li class="ap" style="--ac:#a277e8;--i:3"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 46 H46 V70 L87 46 L46 22 V46 H120"/><path class="aux tick" d="M8 41 V51 M18 43 V49 M28 43 V49 M38 41 V51 M97 43 V49 M107 41 V51 M117 43 V49"/><path class="hb" pathLength="100" d="M0 46 H46 V70 L87 46 L46 22 V46 H120"/></svg><span class="al"><img src="images/logos/jellyfin.svg" alt="" width="26" height="26"></span><span class="at"><small>Films &amp; shows</small><b>Jellyfin</b></span></span></li><li class="ap" style="--ac:#4ac694;--i:4"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H38 V32 C49 26 61 28 69 37 C77 28 89 26 100 32 V66 H120"/><path class="aux" d="M69 37 V69 M38 66 C49 60 61 62 69 69 C77 62 89 60 100 66"/><path class="hb" pathLength="100" d="M0 66 H38 V32 C49 26 61 28 69 37 C77 28 89 26 100 32 V66 H120"/></svg><span class="al"><img src="images/logos/kavita.svg" alt="" width="26" height="26"></span><span class="at"><small>Books &amp; comics</small><b>Kavita</b></span></span></li></ul><ul class="apr" aria-label="What keeps it running"><li class="ap" style="--ac:#36b3d9;--i:0"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H46 V45 L70 23 L94 45 V66 H120"/><path class="aux" d="M63 66 V51 H77 V66"/><path class="hb" pathLength="100" d="M0 66 H46 V45 L70 23 L94 45 V66 H120"/></svg><span class="al"><img src="images/logos/homepage.webp" alt="" width="26" height="26"></span><span class="at"><small>Dashboard</small><b>Homepage</b></span></span></li><li class="ap" style="--ac:#5cdd8b;--i:1"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 46 H48 C48 17 92 17 92 46 C92 75 48 75 48 46 M92 46 H120"/><path class="aux" d="M60 46 L67 53 L80 39"/><path class="hb" pathLength="100" d="M0 46 H48 C48 17 92 17 92 46 C92 75 48 75 48 46 M92 46 H120"/></svg><span class="al"><img src="images/logos/uptime-kuma.svg" alt="" width="26" height="26"></span><span class="at"><small>Alerts</small><b>Uptime Kuma</b></span></span></li><li class="ap" style="--ac:#5ecf8b;--i:2"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 50 H34 l5 -7 l5 7 h8 l4 6 l7 -38 l8 50 l5 -18 h9 l5 -8 l6 8 H120"/><path class="hb" pathLength="100" d="M0 50 H34 l5 -7 l5 7 h8 l4 6 l7 -38 l8 50 l5 -18 h9 l5 -8 l6 8 H120"/></svg><span class="al"><img src="images/logos/glances.svg" alt="" width="26" height="26"></span><span class="at"><small>System health</small><b>Glances</b></span></span></li><li class="ap" style="--ac:#74c2ff;--i:3"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H42 V50 H56 V34 H84 V50 H98 V66 H120"/><path class="aux" d="M56 50 H84 M56 66 V50 M70 66 V50 M84 66 V50"/><path class="hb" pathLength="100" d="M0 66 H42 V50 H56 V34 H84 V50 H98 V66 H120"/></svg><span class="al"><img src="images/logos/dockge.svg" alt="" width="26" height="26"></span><span class="at"><small>Manager</small><b>Dockge</b></span></span></li><li class="ap" style="--ac:#8fb4c6;--i:4"><span class="ac"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 68 H56 L62 38 H58 V25 H82 V38 H78 L84 68 H120"/><path class="aux" d="M53 31 L36 23 M53 31 L36 40 M87 31 L104 23 M87 31 L104 40"/><path class="hb" pathLength="100" d="M0 68 H56 L62 38 H58 V25 H82 V38 H78 L84 68 H120"/></svg><span class="al"><img src="images/logos/watchtower.svg" alt="" width="26" height="26"></span><span class="at"><small>Updates</small><b>Watchtower</b></span></span></li></ul></div>
       </div>
       <p class="spec"><span class="pist" id="piState" role="status" data-st="wait">Checking Pi</span><span>Raspberry Pi 5</span><span>Geekworm X1004</span><span>1 TB NVMe</span><span>8 GB RAM</span></p>
     </main>
   </div>
+    <section class="tour" id="build" aria-labelledby="build-h">
+      <div class="t-pin">
+        <div class="t-head">
+          <p class="kk">Inside the box</p>
+          <h2 id="build-h">Five layers, one <em>quiet</em> machine.</h2>
+          <p class="t-lead">The same box, taken apart. <span class="mv">Keep scrolling and it goes back together, one layer at a time, from the bottom up.</span><span class="st">From the bottom up, this is everything inside.</span></p>
+        </div>
+        <figure class="t-still"><img src="images/sricloud-exploded.webp" alt="sricloud taken apart, from the bottom up: the black tray with its port plate, the Raspberry Pi 5, the X1004 board with a 1 TB drive on brass posts, the slotted cover, and a small fan on top" width="1200" height="1500" loading="lazy" decoding="async"></figure>
+        <ol class="t-caps">
+          <li class="t-cap"><p class="t-n"><span class="t-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Layer 1</p><h3>Base tray and port plate</h3><p>A slotted floor and a vented back let cool air in. Two keyholes hang the whole box on a wall, and the front plate is cut out for Ethernet and USB.</p></li>
+          <li class="t-cap"><p class="t-n"><span class="t-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Layer 2</p><h3>Raspberry Pi 5</h3><p>The brain of the box: a complete computer the size of a bank card, with 8&nbsp;GB of memory. One Ethernet cable joins it to my hostel router.</p></li>
+          <li class="t-cap"><p class="t-n"><span class="t-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Layer 3</p><h3>Geekworm X1004 and a 1&nbsp;TB SSD</h3><p>A second board on brass posts, with room for two drives. A short ribbon links it straight to the Pi&rsquo;s PCIe port, so it is far faster and more reliable than an SD card or a USB stick.</p></li>
+          <li class="t-cap"><p class="t-n"><span class="t-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Layer 4</p><h3>Slotted cover</h3><p>Top and sides in one piece, with openings for power and HDMI. Warm air leaves through the slots, and the fan rests on top.</p></li>
+          <li class="t-cap"><p class="t-n"><span class="t-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Layer 5</p><h3>Small DC fan</h3><p>Not really needed, just extra cool.</p><p class="t-on"><b>Power on.</b> The lights come up, and ten apps go to work.</p></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+  <section class="sec soft" id="software" aria-labelledby="soft-h">
+    <header class="sec-h"><div><p class="kk">The software</p><h2 id="soft-h">One container <em>per app.</em></h2></div><p class="t-lead">Nothing is installed directly on the Pi. Every app lives in its own sealed container, holding exactly what it needs, so it can be started, stopped or updated without touching the others. If one breaks, the rest carry on.</p></header>
+    <figure class="map" aria-label="How sricloud is put together. A phone, a laptop or any browser reaches the Raspberry Pi 5 over the home network or through Tailscale. Inside, Docker runs one sealed project per app, and the apps keep their data on the 1 TB NVMe drive.">
+      <div class="m-devs"><span class="m-dev" data-d="phone"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13.5" y="5" width="13" height="30" rx="3.2"/><path d="M18 31h4"/></svg>Phone</span><span class="m-dev" data-d="laptop"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="9" width="23" height="16.5" rx="2"/><path d="M4.5 30.5h31"/></svg>Laptop</span><span class="m-dev" data-d="browser"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="8" width="29" height="24" rx="3"/><path d="M5.5 14.5h29M9.5 11.3h.01M12.5 11.3h.01"/></svg>Any browser</span></div>
+      <p class="m-gate"><span>Home network</span><em>or</em><span><img src="images/logos/tailscale.svg" alt="" width="15" height="15" loading="lazy" decoding="async">Tailscale, from anywhere</span></p>
+      <div class="m-case">
+        <div class="m-top"><span class="m-id"><img src="images/logos/raspberry-pi.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><b>Raspberry Pi 5</b></span><span class="m-vent" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="m-spec">8&nbsp;GB RAM &middot; Raspberry Pi OS, 64-bit</span></div>
+        <div class="m-dock">
+          <p class="m-dh"><span><img src="images/logos/docker.svg" alt="" width="22" height="22" loading="lazy" decoding="async">Docker</span><em>one sealed project per app</em></p>
+          <div class="m-g2"><button type="button" class="m-a m-big" style="--ac:#f0a35e" data-d="phone" data-s="photos db" data-t="<b>Immich</b> takes every new photo from my phone, and keeps its own database beside it."><span class="m-h"><span class="m-l"><img src="images/logos/immich.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Photos</small><b>Immich</b></span></span><span class="m-in"><i>Server</i><i>Machine learning</i><i>PostgreSQL</i><i>Valkey</i></span></button><button type="button" class="m-a m-big" style="--ac:#3f9fe0" data-d="laptop" data-s="files db" data-t="<b>Nextcloud</b> keeps my files and documents in sync, with its own database beside it."><span class="m-h"><span class="m-l"><img src="images/logos/nextcloud.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Files</small><b>Nextcloud</b></span></span><span class="m-in"><i>App</i><i>Database</i><i>Redis</i></span></button></div>
+          <div class="m-g8"><button type="button" class="m-a" style="--ac:#40c4ff" data-d="browser" data-s="files" data-t="<b>File Browser</b> opens any folder on the drive, straight from a browser."><span class="m-h"><span class="m-l"><img src="images/logos/filebrowser.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Quick files</small><b>File Browser</b></span></span></button><button type="button" class="m-a" style="--ac:#a277e8" data-d="laptop" data-s="media" data-t="<b>Jellyfin</b> streams my films and shows from the drive."><span class="m-h"><span class="m-l"><img src="images/logos/jellyfin.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Films &amp; shows</small><b>Jellyfin</b></span></span></button><button type="button" class="m-a" style="--ac:#4ac694" data-d="phone" data-s="media" data-t="<b>Kavita</b> is the bookshelf, and remembers the page I stopped on."><span class="m-h"><span class="m-l"><img src="images/logos/kavita.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Books &amp; comics</small><b>Kavita</b></span></span></button><button type="button" class="m-a" style="--ac:#36b3d9" data-d="browser" data-s="" data-t="<b>Homepage</b> puts every app one tap away."><span class="m-h"><span class="m-l"><img src="images/logos/homepage.webp" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Dashboard</small><b>Homepage</b></span></span></button><button type="button" class="m-a" style="--ac:#5cdd8b" data-d="phone" data-s="" data-t="<b>Uptime Kuma</b> checks each app, and tells my phone if one goes down."><span class="m-h"><span class="m-l"><img src="images/logos/uptime-kuma.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Alerts</small><b>Uptime Kuma</b></span></span></button><button type="button" class="m-a" style="--ac:#6fd36f" data-d="browser" data-s="" data-t="<b>Glances</b> shows how the Pi itself is doing."><span class="m-h"><span class="m-l"><img src="images/logos/glances.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Health</small><b>Glances</b></span></span></button><button type="button" class="m-a" style="--ac:#74c2ff" data-d="laptop" data-s="" data-t="<b>Dockge</b> starts, stops and updates all the others."><span class="m-h"><span class="m-l"><img src="images/logos/dockge.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Manager</small><b>Dockge</b></span></span></button><button type="button" class="m-a" style="--ac:#8fb4c6" data-d="" data-s="" data-t="<b>Watchtower</b> flags new versions the day they land."><span class="m-h"><span class="m-l"><img src="images/logos/watchtower.svg" alt="" width="26" height="26" loading="lazy" decoding="async"></span><span class="m-t"><small>Updates</small><b>Watchtower</b></span></span></button></div>
+          <p class="m-say" aria-live="off"><span>Stop any one of them, and the rest carry on.</span></p>
+        </div>
+      </div>
+      <div class="m-ssd"><span class="m-pins" aria-hidden="true"></span><span class="m-name"><small>NVMe SSD</small><b>1&nbsp;TB</b></span><span class="m-seg"><i data-k="photos">Photos</i><i data-k="files">Files</i><i data-k="media">Media</i><i data-k="db">Databases</i></span><span class="m-screw" aria-hidden="true"></span></div>
+      <svg class="m-lines" aria-hidden="true"></svg>
+    </figure>
+    <div class="pair">
+      <p class="pair-h">The two apps that matter most</p>
+      <div class="sws"><article class="sw" style="--ac:#f0a35e">
+          <div class="sw-v"><span class="sw-o"><img src="images/logos/google-photos.svg" alt="" width="30" height="30" loading="lazy" decoding="async"><small>Google Photos</small></span><span class="sw-l" aria-hidden="true"><i></i></span><span class="sw-n"><img src="images/logos/immich.svg" alt="" width="38" height="38" loading="lazy" decoding="async"><small>Immich</small></span></div>
+          <p class="sw-k">Photos</p><h3>Immich <em>replaced Google Photos</em></h3>
+          <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>The phone backs up on its own</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>Faces, objects and smart search, all worked out on the Pi</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>Photos stay ordinary files on the drive, never locked inside an app</span></li></ul>
+        </article><article class="sw" style="--ac:#3f9fe0">
+          <div class="sw-v"><span class="sw-o"><img src="images/logos/google-drive.svg" alt="" width="30" height="30" loading="lazy" decoding="async"><small>Google Drive</small></span><span class="sw-l" aria-hidden="true"><i></i></span><span class="sw-n"><img src="images/logos/nextcloud.svg" alt="" width="38" height="38" loading="lazy" decoding="async"><small>Nextcloud</small></span></div>
+          <p class="sw-k">Files</p><h3>Nextcloud <em>replaced Google Drive</em></h3>
+          <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>Files stay in sync across laptop and phone</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>Its own database and cache keep it quick</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>File Browser sits beside it, for drag and drop in any browser</span></li></ul>
+        </article></div>
+    </div>
+  </section>
+  <section class="sec keep" id="upkeep" aria-labelledby="keep-h">
+    <header class="sec-h"><div><p class="kk">Keeping it running</p><h2 id="keep-h">Set up once, then <em>left alone.</em></h2></div><p class="t-lead">Three things keep it going without me: a private way in, updates that never touch the data, and something watching over it day and night.</p></header>
+    <div class="kps"><article class="kp"><div class="kp-v"><svg class="kv kv-net" viewBox="0 0 340 150" aria-hidden="true"><g class="ln"><rect x="34" y="40" width="37" height="70" rx="8"/><path d="M48 101h9"/><path d="M92 61H230M92 89H230"/><path d="M92 61c-5 0-5 28 0 28M230 61c5 0 5 28 0 28"/></g><path class="run a" pathLength="100" d="M76 75H242"/><path class="run b" pathLength="100" d="M242 75H76"/><circle class="disc" cx="161" cy="75" r="17"/><g class="gd"><rect x="154" y="73.5" width="14" height="10.5" rx="2.4"/><path d="M157 73.5v-3.4a4 4 0 0 1 8 0v3.4"/></g><g class="ln"><rect x="250" y="50" width="62" height="50" rx="6"/><rect x="265" y="41" width="32" height="9" rx="2"/></g><g class="led"><rect x="259" y="60" width="15" height="4.6" rx="2.3"/><rect x="277.500" y="60" width="9" height="4.6" rx="2.3"/><rect x="290" y="60" width="13" height="4.600" rx="2.3"/><rect x="259" y="68.5" width="9" height="4.6" rx="2.3"/><rect x="271.500" y="68.500" width="15" height="4.6" rx="2.3"/></g><path class="gd" d="M259 89.500h18"/></svg></div><p class="sw-k">Access</p><h3>Reach it from anywhere</h3><p class="kp-s">A private tunnel to the Pi.</p><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>My phone, my laptop and the Pi share one encrypted network, built on WireGuard</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>It works on hostel Wi-Fi, mobile data or in a caf&eacute;</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>I just type <b>sricloud</b>; no port has to be opened on the router</span></li></ul><p class="kp-t"><span><img src="images/logos/tailscale.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Tailscale</span></p></article><article class="kp"><div class="kp-v"><svg class="kv kv-upd" viewBox="0 0 340 150" aria-hidden="true"><g transform="translate(-31 0)"><g class="bk"><rect x="242" y="107" width="66" height="22" rx="6"/><text x="275" y="122">Backup</text></g><g class="ln"><rect class="slab" x="96" y="105" width="136" height="26" rx="7"/></g><text x="164" y="122.500">Photos and files</text><path class="run c" pathLength="100" d="M232 118H242"/><g class="old"><rect class="box" x="118" y="30" width="92" height="66" rx="11"/><text class="vn" x="164" y="70">v3</text></g><g class="new"><rect class="box g" x="118" y="30" width="92" height="66" rx="11"/><text class="vn g" x="157" y="70">v4</text><path class="gd" d="m173 63.500 3.600 3.700 7-7.600"/></g></g></svg></div><p class="sw-k">Updates</p><h3>Updated, never reckless</h3><p class="kp-s">The app changes. The data never moves.</p><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>New versions of every app are flagged the day they land</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>An upgrade swaps only the app, never the photos and files</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>Before the photo app&rsquo;s big jump to v4, a full backup came first</span></li></ul><p class="kp-t"><span><img src="images/logos/watchtower.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Watchtower</span><span><img src="images/logos/dockge.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Dockge</span></p></article><article class="kp"><div class="kp-v"><svg class="kv kv-hea" viewBox="0 0 340 150" aria-hidden="true"><g class="chips"><rect x="30" y="22" width="82" height="27" rx="13.500"/><rect x="124" y="22" width="72" height="27" rx="13.500"/><rect x="208" y="22" width="92" height="27" rx="13.500"/><circle class="ok" cx="46" cy="35.500" r="3.600"/><circle class="ok bad" cx="140" cy="35.500" r="3.600"/><circle class="ok" cx="224" cy="35.500" r="3.600"/><text class="l" x="57" y="39.500">Photos</text><text class="l" x="151" y="39.500">Files</text><text class="l" x="235" y="39.500">Internet</text></g><path class="ecg" d="M18 84H96l7-7 8 14 9-27 10 34 7-14H196l7-7 8 14 9-27 10 34 7-14H322"/><path class="run e" pathLength="100" d="M18 84H96l7-7 8 14 9-27 10 34 7-14H196l7-7 8 14 9-27 10 34 7-14H322"/><g class="msg"><rect x="92" y="107" width="156" height="31" rx="15.500"/><path class="gd" d="M118.500 116.500 107 121l4 1.800M118.500 116.500l-2.600 11.500-4.900-5.200M118.500 116.500 111 122.800v4.700l2.500-2.600"/><text class="l" x="128" y="126.500">Files has stopped</text></g></svg></div><p class="sw-k">Health</p><h3>It watches itself</h3><p class="kp-s">If something breaks, my phone knows first.</p><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>Live processor, memory and disk readings</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>Every service one tap away on a home dashboard</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.4 11.8 13 4.8"/></svg><span>Each app is checked round the clock, and a Telegram message arrives the moment one stops or the internet drops</span></li></ul><p class="kp-t"><span><img src="images/logos/glances.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Glances</span><span><img src="images/logos/homepage.webp" alt="" width="18" height="18" loading="lazy" decoding="async">Homepage</span><span><img src="images/logos/uptime-kuma.svg" alt="" width="18" height="18" loading="lazy" decoding="async">Uptime Kuma</span></p></article></div>
+  </section>
+  <section class="end" aria-label="The end">
+    <img src="images/brand-ss.png" alt="" width="54" height="54" loading="lazy" decoding="async">
+    <p class="end-l">One small box, ten apps, <em>no subscription.</em></p>
+    <button class="btn gold back" type="button"><span aria-hidden="true">&larr;</span><span class="t">Back to Notes</span></button>
+  </section>
+  <footer class="ft"><span>&copy; 2026 Sri Sankaran &middot; Indian Institute of Technology Bombay</span><span>App names and logos belong to their owners.</span></footer>
 </div>
 <script type="module">
 const R=document.documentElement,$=q=>document.querySelector(q),w=ms=>new Promise(r=>setTimeout(r,ms)),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -349,7 +664,7 @@ const bar=$('.seal b'),go=v=>{bar.style.transform=`scaleX(${v})`};
 let carried=false;try{carried=sessionStorage.getItem('ss-carried')==='1';sessionStorage.removeItem('ss-carried')}catch(e){}
 R.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);
 requestAnimationFrame(()=>go(carried?.55:.3));
-const ready=new Promise(r=>{if(R.dataset.scene)r();else addEventListener('scene-ready',r,{once:true});setTimeout(r,6000)}),out=$('#out');
+const ready=new Promise(r=>{if(R.dataset.scene)r();else addEventListener('scene-ready',r,{once:true});setTimeout(r,6000)});
 async function reveal(){
   go(.8);await Promise.all([ready,document.fonts.ready,w(carried?450:750)]);go(1);await w(RM?0:620);
   /* the seal flies to its place in the header while the lights come up */
@@ -363,12 +678,12 @@ window.__cloud='';dispatchEvent(new Event('cloud-ready'));
 const line=$('#piState');
 import('./js/beat.js?v=2').then(m=>m.listen(st=>{line.hidden=st==='unknown';R.classList.toggle('nostat',st==='unknown');line.dataset.st=st==='on'?'on':'off';line.textContent=st==='on'?'Pi running':'Pi not responding';
   R.dataset.pi=st==='off'?'off':'on';window.__box=R.dataset.pi;dispatchEvent(new CustomEvent('box-state',{detail:window.__box}))})).catch(()=>{line.hidden=true;R.classList.add('nostat')});
-out.addEventListener('click',async()=>{if(out.disabled)return;out.disabled=true;R.classList.add('leaving');await w(RM?0:520);let same=false;try{const u=new URL(document.referrer);same=u.origin===location.origin&&/perspectives/.test(u.pathname)}catch(x){}if(same&&history.length>1)history.back();else location.href='perspectives.html#sricloud-end'});
+document.querySelectorAll('.btn.gold').forEach(b=>b.addEventListener('click',async()=>{if(b.disabled)return;b.disabled=true;R.classList.add('leaving');await w(RM?0:520);let same=false;try{const u=new URL(document.referrer);same=u.origin===location.origin&&/perspectives/.test(u.pathname)}catch(x){}if(same&&history.length>1)history.back();else location.href='perspectives.html#raspberry-pi-nas'}));
 reveal();
 </script>
 <script>
 /* Return to site: the home button's liquid gold, running the other way */
-(()=>{const b=document.getElementById('out');if(!b)return;const cv=document.createElement('canvas');cv.className='lq';cv.setAttribute('aria-hidden','true');
+document.querySelectorAll('.btn.gold').forEach(b=>{const cv=document.createElement('canvas');cv.className='lq';cv.setAttribute('aria-hidden','true');
 const top=document.createElement('span');top.className='lq-top';top.setAttribute('aria-hidden','true');[...b.children].forEach(n=>top.appendChild(n.cloneNode(true)));b.appendChild(top);b.prepend(cv);
 const c=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,d=1,L=0,T=0,raf=0,ag=0,last=0;
 const size=()=>{d=Math.min(devicePixelRatio||1,2);W=b.clientWidth;H=b.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d)};
@@ -383,12 +698,45 @@ function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=
   const p=(T*.2)%1.6-.3,C=v=>Math.max(0,Math.min(1,v)),s=c.createLinearGradient(0,0,W,H*.6);s.addColorStop(C(p-.12),'rgba(255,255,255,0)');s.addColorStop(C(p),'rgba(255,248,225,.28)');s.addColorStop(C(p+.12),'rgba(255,255,255,0)');
   c.globalCompositeOperation='source-atop';c.fillStyle=s;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}
  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));if(L>.001||tgt)raf=requestAnimationFrame(f)}
-const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);size()})();
+const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);new ResizeObserver(size).observe(b);size()});
 /* the cards lean towards the pointer and catch its light */
 document.querySelectorAll('.ap').forEach(n=>{const c=n.firstElementChild,p=(k,v)=>c.style.setProperty(k,v);
  n.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=n.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;p('--mx',(x*100).toFixed(1)+'%');p('--my',(y*100).toFixed(1)+'%');p('--ry',((x-.5)*8).toFixed(2)+'deg');p('--rx',((.5-y)*7).toFixed(2)+'deg')});
  n.addEventListener('pointerleave',()=>{p('--rx','0deg');p('--ry','0deg')})});
 </script>
-<script type="module" src="js/sricloud-scene.js?v=23"></script>
+<script>
+/* the software map: each app lights up in turn, with the device it is used from and the part of the drive it needs. Pointing at one, or tapping it, takes over */
+(()=>{const f=document.querySelector('.map');if(!f)return;const $=(q,o=f)=>o.querySelector(q),A=[...f.querySelectorAll('.m-a')],S=[...f.querySelectorAll('.m-seg i')],V=[...f.querySelectorAll('.m-dev')],say=$('.m-say'),line=say.firstElementChild,svg=$('.m-lines'),base=line.innerHTML,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+const path=c=>{const p=document.createElementNS(NS,'path');p.setAttribute('class',c);svg.appendChild(p);return p},wires=path('w'),route=path('r'),pulse=path('p');
+/* on narrow screens the names in the case reach the middle, so the line is not drawn behind them */
+const cp=document.createElementNS(NS,'clipPath'),hole=document.createElementNS(NS,'path');cp.id='m-clip';hole.setAttribute('clip-rule','evenodd');cp.appendChild(hole);svg.appendChild(cp);[route,pulse].forEach(p=>p.setAttribute('clip-path','url(#m-clip)'));
+let cur=null,n=-1,tm=0,st=0,seen=false,held=0,B=null;
+/* positions of everything, in the map's own pixels */
+const measure=()=>{const o=f.getBoundingClientRect(),z=o.width/(f.offsetWidth||1)||1,r=e=>{const b=e.getBoundingClientRect();return{l:(b.left-o.left)/z,r:(b.right-o.left)/z,t:(b.top-o.top)/z,b:(b.bottom-o.top)/z,x:((b.left+b.right)/2-o.left)/z}};
+ B={g:r($('.m-gate')),c:r($('.m-case')),d:Object.fromEntries(V.map(v=>[v.dataset.d,r(v)])),g2:r($('.m-g2')),g8:r($('.m-g8')),k:r($('.m-dock')),s:r($('.m-ssd')),a:A.map(r),seg:Object.fromEntries(S.map(s=>[s.dataset.k,r(s)]))};
+ B.x=B.g.x;
+ const W=f.offsetWidth,H=f.offsetHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);hole.setAttribute('d',`M0 -9H${W}V${H+9}H0Z`+(W<760?`M0 ${B.c.t+1}H${W}V${B.g2.t-2}H0Z`:''));
+ const top=Object.values(B.d).map(d=>curve(d)).join('');wires.setAttribute('d',top+`M${B.x} ${B.g.b}V${B.c.t}`+Object.values(B.seg).map(q=>`M${q.x} ${B.c.b}V${B.s.t}`).join(''));draw(cur)};
+const curve=d=>{const y=d.b+9,h=B.g.t-y;return Math.abs(d.x-B.x)<2?`M${B.x} ${y}V${B.g.t}`:`M${d.x} ${y}C${d.x} ${y+h*.72} ${B.x} ${y+h*.2} ${B.x} ${B.g.t}`};
+const bend=(x0,y0,x1,y1,my,r=9)=>{const s=Math.sign(x1-x0);if(Math.abs(x1-x0)<r*2)return`L${x0} ${y1}`;return`L${x0} ${my-r}Q${x0} ${my} ${x0+s*r} ${my}L${x1-s*r} ${my}Q${x1} ${my} ${x1} ${my+(y1>my?r:-r)}L${x1} ${y1}`};
+/* one continuous run: from the device, through the network, behind the case's parts to the app, and on to the drive */
+const draw=a=>{if(!B)return;const i=A.indexOf(a);[route,pulse].forEach(p=>p.classList.remove('on'));if(i<0)return;const b=B.a[i],d=B.d[a.dataset.d],k=(a.dataset.s||'').split(' ').filter(Boolean),x=B.x;if(!d)return;
+ const my=i<2?b.t-9:b.t-B.g8.t<5?(B.g2.b+B.g8.t)/2:b.t-5;let p=curve(d)+bend(x,B.g.b,b.x,b.t,my);
+ if(k.length){const o=i<2&&B.a[1].t<B.a[0].b?b.x+(i?46:-46):b.x;p+=`L${o} ${b.b}`+bend(o,b.b,B.seg[k[0]].x,B.seg[k[0]].t,(B.c.b+B.s.t)/2,7)}   /* the two large ones leave a little to the side, clear of the sentence */
+ [route,pulse].forEach(e=>e.setAttribute('d',p));const L=pulse.getTotalLength(),w=Math.min(110,L*.15);pulse.style.strokeDasharray=`${w} ${L+w}`;pulse.style.setProperty('--in',w+'px');pulse.style.setProperty('--out',-L+'px');pulse.style.animationDuration=Math.max(1.6,L/470).toFixed(2)+'s';void pulse.getBoundingClientRect();[route,pulse].forEach(e=>e.classList.add('on'))};
+const show=a=>{if(a===cur)return;cur=a;A.forEach(x=>x.classList.toggle('on',x===a));V.forEach(v=>v.classList.toggle('on',!!a&&v.dataset.d===a.dataset.d));const u=a?a.dataset.s.split(' '):[],c=a?a.style.getPropertyValue('--ac'):'';
+ S.forEach(x=>{const y=u.includes(x.dataset.k);x.classList.toggle('lit',y);if(y)x.style.setProperty('--ac',c)});draw(a);
+ clearTimeout(st);say.classList.add('swap');st=setTimeout(()=>{line.innerHTML=a?a.dataset.t:base;say.classList.remove('swap')},RM?0:240)};
+const next=()=>{clearTimeout(tm);if(!seen||RM||document.hidden)return;tm=setTimeout(()=>{if(performance.now()>held){n=(n+1)%(A.length+1);show(A[n]||null)}next()},n<0?900:3300)};
+A.forEach((a,i)=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;held=1e15;n=i;show(a)});a.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')held=performance.now()+1500});
+ a.addEventListener('focus',()=>{if(a.matches(':focus-visible')){held=performance.now()+9000;n=i;show(a)}});a.addEventListener('click',()=>{held=performance.now()+9000;n=i;show(a)})});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;f.classList.toggle('play',seen);next()},{threshold:.12}).observe(f);document.addEventListener('visibilitychange',next);
+new ResizeObserver(measure).observe(f);document.fonts&&document.fonts.ready.then(measure)})();
+/* the three small drawings run only while they are on screen */
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{threshold:.25});document.querySelectorAll('.kp-v').forEach(v=>io.observe(v))})();
+/* "See how it's built" glides down to the tour, so the box is seen moving to its new place */
+document.querySelector('.see')?.addEventListener('click',e=>{const t=document.getElementById('build');if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(history.state,'','#build')});
+</script>
+<script type="module" src="js/sricloud-scene.js?v=24"></script>
 </body>
 </html>

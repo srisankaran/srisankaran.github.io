@@ -43,10 +43,10 @@ const pi_ = { state: 'wait' };
 }
 
 const tell = () => { document.documentElement.dataset.scene = '1'; dispatchEvent(new Event('scene-ready')); };
-function flat() { tell(); stage.classList.add('flat'); nodes.forEach(n => n.classList.add('on')); }
+function flat() { document.documentElement.classList.remove('film-on'); tell(); stage.classList.add('flat'); nodes.forEach(n => n.classList.add('on')); }
 
-function init() {
-  let renderer;
+function init(startTour) {
+  let renderer; const kit = { legacy: [], screws: [] };       // kit: shapes and pieces the build tour needs
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { flat(); return; }
@@ -88,14 +88,14 @@ function init() {
   const steel = new THREE.MeshStandardMaterial({ color: 0xa9adb6, metalness: 1, roughness: 0.32 });
   const lipM = new THREE.MeshStandardMaterial({ color: 0x5a5a63, metalness: 0.7, roughness: 0.45, emissive: 0x141418 });
   // blue LEDs on the NVMe board inside: each vent looks along the line of sight into the case, so the light shifts as the box turns
-  const vent = { uOn: { value: 0 }, uFlick: { value: 1 }, uCamB: { value: new THREE.Vector3() }, uBoxInv: { value: new THREE.Matrix4() } };
+  const vent = { uOn: { value: 0 }, uShut: { value: 1 }, uFlick: { value: 1 }, uCamB: { value: new THREE.Vector3() }, uBoxInv: { value: new THREE.Matrix4() } };
   const ventM = new THREE.ShaderMaterial({ uniforms: vent,
     vertexShader: 'uniform mat4 uBoxInv;varying vec3 vB;void main(){vec4 w=modelMatrix*vec4(position,1.);vB=(uBoxInv*w).xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader: `uniform float uOn,uFlick;uniform vec3 uCamB;varying vec3 vB;
+    fragmentShader: `uniform float uOn,uFlick,uShut;uniform vec3 uCamB;varying vec3 vB;
       float led(vec3 L,float k){vec3 d=normalize(vB-uCamB),q=L-vB;float a=max(dot(q,d),0.),r=length(q-d*a),n=length(q);
         return k*(1.05*exp(-r*r/.006)+.3*exp(-r*r/.075)+.17*exp(-n*2.7));}
       void main(){float g=led(vec3(1.18,1.2,-.42),uFlick)+led(vec3(1.05,1.22,.5),1.)+led(vec3(-.35,1.24,.1),.8)+led(vec3(-.95,1.22,-.55),.55*uFlick);
-        vec3 c=mix(vec3(.01,.09,.95),vec3(.35,.62,1.),smoothstep(.55,1.5,g))*g;gl_FragColor=vec4(c*uOn*.62+vec3(.0012),1.);
+        vec3 c=mix(vec3(.01,.09,.95),vec3(.35,.62,1.),smoothstep(.55,1.5,g))*g;gl_FragColor=vec4(c*uOn*.62+vec3(.0012),uShut);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
@@ -110,7 +110,9 @@ function init() {
   const CAP = 0.24;                           // depth of the port end, so the sockets are truly recessed
   const box = new THREE.Group(); box.rotation.y = 0.62; box.position.y = 0.075; pi.add(box);
   const body = new THREE.Mesh(new RoundedBoxGeometry(L - CAP * 2, H, WD, 5, 0.035), alu);
-  body.position.set(0, H / 2, 0); box.add(body);
+  // the parts that come off as one: the cover carries its vents, side openings, emblem and name
+  const lid = new THREE.Group(); box.add(lid);
+  body.position.set(0, H / 2, 0); lid.add(body);
 
   // capsule-shaped slots, merged per face
   const capsule = (cx, cy, len, ht) => {
@@ -119,10 +121,10 @@ function init() {
     sh.lineTo(x0, cy + r); sh.absarc(x0, cy, r, Math.PI / 2, Math.PI * 1.5, false); return sh;
   };
   // every slot has a bright machined lip around a dark, faintly warm opening
-  const slotFace = (list, place, to = box) => {
+  const slotFace = (list, place, to = lid) => {
     const lip = new THREE.Mesh(new THREE.ShapeGeometry(list.map(([x, y, l, h]) => capsule(x, y, l + 0.02, h + 0.02)), 8), lipM);
     const cutM = new THREE.Mesh(new THREE.ShapeGeometry(list.map(a => capsule(...a)), 8), ventM);
-    place(lip, 0.0015); place(cutM, 0.003); to.add(lip, cutM);
+    place(lip, 0.0015); place(cutM, 0.003); to.add(lip, cutM); kit.legacy.push(lip);
   };
   // vents measured from the real case: every line runs from a round hole through longer and longer slots, neighbours reversed
   const FAN = 1.5, FX = 0.62, FZ = 0;
@@ -130,14 +132,15 @@ function init() {
   const TOP = [0.095, 0.27, 0.3575, 0.4525, 0.5275, 0.61], SIDE = [0.105, 0.235, 0.31, 0.39, 0.47, 0.565], BACK = [0.1, 0.215, 0.285, 0.365, 0.46];
   const top = [];                                               // twelve lines across the lid
   for (let c = 0; c < 12; c++) run(TOP, 0.0625, -1.4625, c % 2 === 0).forEach(([x, l]) => top.push([x, (c - 5.5) * 0.1435, l, 0.09]));
-  slotFace(top, (m, e) => { m.rotation.x = -Math.PI / 2; m.position.y = H + e; });
+  kit.top = top; slotFace(top, (m, e) => { m.rotation.x = -Math.PI / 2; m.position.y = H + e; });
   const sideRows = back => [[H - 0.39, !back], [H - 0.61, back]].flatMap(([y, flip]) => run(SIDE, 0.068, back ? -1.16 : -1.255, flip).map(([x, l]) => [x, y, l, 0.105]));
-  slotFace(sideRows(false), (m, e) => { m.position.z = WD / 2 + e; });
+  kit.sideRows = sideRows; slotFace(sideRows(false), (m, e) => { m.position.z = WD / 2 + e; });
   slotFace(sideRows(true), (m, e) => { m.position.z = -WD / 2 - e; m.rotation.y = Math.PI; });
   // the seam where the sliding cover meets the rear section
+  const seams = new THREE.Group(); box.add(seams);
   const seamX = L / 2 - CAP, seamG = new THREE.Mesh(new THREE.PlaneGeometry(0.014, WD - 0.08), holeM);
-  seamG.rotation.x = -Math.PI / 2; seamG.position.set(seamX, H + 0.002, 0); box.add(seamG);
-  for (const z of [-1, 1]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.014, H - 0.08), holeM); q.position.set(seamX, H / 2, z * (WD / 2 + 0.002)); if (z < 0) q.rotation.y = Math.PI; box.add(q); }
+  seamG.rotation.x = -Math.PI / 2; seamG.position.set(seamX, H + 0.002, 0); seams.add(seamG);
+  for (const z of [-1, 1]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.014, H - 0.08), holeM); q.position.set(seamX, H / 2, z * (WD / 2 + 0.002)); if (z < 0) q.rotation.y = Math.PI; seams.add(q); }
 
   // end plates: brushed, framed by a hairline of gold, four gold screws each
   const rr = (w, h, r) => { const p = new THREE.Shape(), x = -w / 2, y = -h / 2; p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.quadraticCurveTo(x + w, y, x + w, y + r); p.lineTo(x + w, y + h - r); p.quadraticCurveTo(x + w, y + h, x + w - r, y + h); p.lineTo(x + r, y + h); p.quadraticCurveTo(x, y + h, x, y + h - r); p.lineTo(x, y + r); p.quadraticCurveTo(x, y, x + r, y); return p; };
@@ -151,7 +154,7 @@ function init() {
   };
   const faces = [-1, 1].map(ex => {
     const g = face(ex);
-    if (ex < 0) for (const y of [0.15, H - 0.15]) for (const x of [-WD / 2 + 0.15, WD / 2 - 0.15]) screwAt(g, x, y, 0.004);
+    if (ex < 0) for (const y of [0.15, H - 0.15]) for (const x of [-WD / 2 + 0.15, WD / 2 - 0.15]) { const s = new THREE.Group(); s.position.set(x, y, 0); s.rotation.z = s.userData.a = x * 3 + y; screwAt(s, 0, 0, 0.004); g.add(s); kit.screws.push(s); }
     return g;
   });
 
@@ -162,7 +165,7 @@ function init() {
     g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
   let statusM, haloM, lit = 0;
-  const end0 = faces[0], RIM = 0.018, PB = 0.24;               // rim thickness, common bottom edge
+  const end0 = faces[0], socks = face(-1), RIM = 0.018, PB = 0.24;               // rim thickness, common bottom edge
   const plane = (g, w, h, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); g.add(m); return m; };
   const block = (g, w, h, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); g.add(m); return m; };
   const at = (p, dx, dy) => { const q = new THREE.Path(); q.setFromPoints(p.getPoints(6).map(v => v.set(v.x + dx, v.y + dy))); return q; };
@@ -171,11 +174,11 @@ function init() {
   const capS = at(rr(WD, H, 0.035), 0, H / 2), capShape = new THREE.Shape(capS.getPoints());
   PORTS.forEach(p => capShape.holes.push(at(rr(p.w, p.h, 0.02), p.x, p.y)));
   const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(capShape, { depth: CAP + 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 3, curveSegments: 8 }), plateM);
-  cap.position.z = -CAP - 0.042; end0.add(cap);
+  cap.position.z = -CAP - 0.042; end0.add(cap); kit.legacy.push(body, seams, cap); kit.capShape = capShape; kit.PORTS = PORTS;
   const sock = new THREE.MeshStandardMaterial({ color: 0x2a2a30, metalness: 0.8, roughness: 0.45 });
   // a thin gold liner sits just inside each opening, flush with the plate
   const liner = (p, openings) => {
-    const g = new THREE.Group(); g.position.set(p.x, p.y, 0); end0.add(g);
+    const g = new THREE.Group(); g.position.set(p.x, p.y, 0); socks.add(g);
     const o = rr(p.w - 0.004, p.h - 0.004, 0.018); openings.forEach(q => o.holes.push(q));
     const m = new THREE.Mesh(new THREE.ExtrudeGeometry(o, { depth: 0.03, bevelEnabled: false, curveSegments: 8 }), titan);
     m.position.z = -0.034; g.add(m);
@@ -190,7 +193,7 @@ function init() {
     const g = liner(PORTS[0], [e]);
     for (let i = 0; i < 8; i++) { const c = block(g, 0.016, 0.012, 0.15, titan, -0.126 + i * 0.036, -0.11, -0.12); c.rotation.x = -0.45; }
   }
-  const eLed = (x, col) => plane(end0, 0.06, 0.03, new THREE.MeshBasicMaterial({ color: col }), PORTS[0].x + x, PORTS[0].y + 0.135, -0.006);
+  const eLed = (x, col) => plane(socks, 0.06, 0.03, new THREE.MeshBasicMaterial({ color: col }), PORTS[0].x + x, PORTS[0].y + 0.135, -0.006);
   const linkM = eLed(-0.162, 0x7fe088).material; const actM = eLed(0.162, 0xffc85a).material;
   // USB: two stacked sockets, coloured tongue set back inside, four contacts each
   const usb = (p, mat) => {
@@ -203,7 +206,7 @@ function init() {
   usb(PORTS[1], usb3); usb(PORTS[2], usb2);
 
   // far long side: USB-C power and two micro HDMI, flush with a thin rim
-  const far = new THREE.Group(); far.position.z = -WD / 2; far.rotation.y = Math.PI; box.add(far);
+  const far = new THREE.Group(); far.position.z = -WD / 2; far.rotation.y = Math.PI; lid.add(far);
   const hdmi = (w, h) => { const p = new THREE.Shape(), a = w / 2, b = h / 2, c = 0.045; [[-a + c, -b], [a - c, -b], [a, -b + c], [a, b], [-a, b], [-a, -b + c]].forEach((q, i) => i ? p.lineTo(...q) : p.moveTo(...q)); p.closePath(); return p; };
   const rimM = new THREE.MeshStandardMaterial({ color: 0x666a74, metalness: 0.8, roughness: 0.4, emissive: 0x2b2d33, emissiveIntensity: 1 });
   const flush = (x, w, h, kind) => {
@@ -213,6 +216,7 @@ function init() {
     plane(far, w * 0.64, h * 0.22, gun, x, 0.42, 0.005);
   };
   flush(-1.336, 0.32, 0.12, 0); flush(-0.736, 0.25, 0.13, 1); flush(-0.204, 0.25, 0.13, 1);
+  kit.sideHoles = [[rr(0.32, 0.12, 0.058), -1.336], [hdmi(0.25, 0.13), -0.736], [hdmi(0.25, 0.13), -0.204]];
 
   // the back: open, as on the real case. Slots, a line of ten round holes, the microSD notch and a window onto the board
   {
@@ -223,14 +227,14 @@ function init() {
     o.holes.push(at(rr(WW, WH, 0.09), WX, WY));
     const back = new THREE.Mesh(new THREE.ExtrudeGeometry(o, { depth: CAP + 0.03, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelOffset: -0.012, bevelSegments: 3, curveSegments: 10 }), plateM);
     back.position.z = -CAP - 0.042; end1.add(back);
-    slotFace([[1.5, false], [1.3, true]].flatMap(([y, flip]) => run(BACK, 0.07, -0.95, flip).map(([x, l]) => [x, y, l, 0.1])), (m, e) => { m.position.z = e; }, end1);
-    slotFace(Array.from({ length: 10 }, (_, i) => [-0.906 + i * 0.175, 0.61, 0.09, 0.09]), (m, e) => { m.position.z = e; }, end1);
+    const rows = [[1.5, false], [1.3, true]].flatMap(([y, flip]) => run(BACK, 0.07, -0.95, flip).map(([x, l]) => [x, y, l, 0.1])), dots = Array.from({ length: 10 }, (_, i) => [-0.906 + i * 0.175, 0.61, 0.09, 0.09]);
+    slotFace(rows, (m, e) => { m.position.z = e; }, end1);
+    slotFace(dots, (m, e) => { m.position.z = e; }, end1); kit.backShape = o; kit.backSlots = [...rows, ...dots]; kit.legacy.push(back);
     // inside the notch: the card slot, with a card in it
     const mid = (N0 + N1) / 2;
-    plane(end1, N1 - N0, NH, holeM, mid, NH / 2, -CAP + 0.006);
-    block(end1, N1 - N0 - 0.06, 0.022, 0.2, new THREE.MeshStandardMaterial({ color: 0x0f3d2a, roughness: 0.5, metalness: 0.2 }), mid, 0.19, -0.13);
-    block(end1, 0.38, 0.06, 0.17, steel, mid, 0.14, -0.14);
-    block(end1, 0.32, 0.03, 0.1, plastic, mid, 0.135, -0.07);
+    kit.legacy.push(plane(end1, N1 - N0, NH, holeM, mid, NH / 2, -CAP + 0.006),
+      block(end1, N1 - N0 - 0.06, 0.022, 0.2, new THREE.MeshStandardMaterial({ color: 0x0f3d2a, roughness: 0.5, metalness: 0.2 }), mid, 0.19, -0.13),
+      block(end1, 0.38, 0.06, 0.17, steel, mid, 0.14, -0.14), block(end1, 0.32, 0.03, 0.1, plastic, mid, 0.135, -0.07));
     // the window is closed by a frosted cover: the board's green light only diffuses through it
     const tex = (() => {
       const c = document.createElement('canvas'); c.width = 512; c.height = 286; const g = c.getContext('2d');
@@ -274,9 +278,9 @@ function init() {
     const pcb = new THREE.MeshStandardMaterial({ map: pt, roughness: 0.6, metalness: 0.15, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: 0.1 });
     const open = (shapes, lips) => { const a = new THREE.Mesh(new THREE.ShapeGeometry(lips, 14), lipM), b = new THREE.Mesh(new THREE.ShapeGeometry(shapes, 14), pcb); a.position.z = 0.002; b.position.z = 0.004; und.add(a, b); };
     const slots = []; for (let c = 0; c < 8; c++) run([0.0785, 0.226, 0.305, 0.415, 0.478], 0.0785, -0.905, c % 2 === 0).forEach(([x, l]) => slots.push([x, (c - 3.5) * 0.153, l, 0.074]));
-    open(slots.map(a => capsule(...a)), slots.map(([x, y, l, h]) => capsule(x, y, l + 0.02, h + 0.02)));
+    kit.floorSlots = slots; open(slots.map(a => capsule(...a)), slots.map(([x, y, l, h]) => capsule(x, y, l + 0.02, h + 0.02)));
     const key = (y, d) => { const k = new THREE.Shape(), h = 0.065 + d, R = 0.1225 + d, a = Math.asin(h / R), L2 = 0.425 + d; k.moveTo(-L2 + h, y - h); k.lineTo(-R * Math.cos(a) + 0.03, y - h); k.absarc(0.03, y, R, Math.PI + a, -a, false); k.lineTo(L2 - h + 0.03, y - h); k.absarc(L2 - h + 0.03, y, h, -Math.PI / 2, Math.PI / 2, false); k.lineTo(R * Math.cos(a) + 0.03, y + h); k.absarc(0.03, y, R, a, Math.PI - a, false); k.lineTo(-L2 + h, y + h); k.absarc(-L2 + h, y, h, Math.PI / 2, Math.PI * 1.5, false); return k; };
-    open([key(-0.95, 0), key(0.95, 0)], [key(-0.95, 0.011), key(0.95, 0.011)]);
+    kit.keyhole = key; open([key(-0.95, 0), key(0.95, 0)], [key(-0.95, 0.011), key(0.95, 0.011)]);
     const rubberM = new THREE.MeshPhysicalMaterial({ color: 0x0b0b0d, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 });
     const dome = new THREE.SphereGeometry(0.185, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2); dome.rotateX(Math.PI / 2); dome.scale(1, 1, 0.42);
     for (const x of [-1.3, 1.3]) for (const y of [-0.7, 0.7]) { const f = new THREE.Mesh(dome, rubberM); f.position.set(x, y, 0); und.add(f); const r = new THREE.Mesh(new THREE.TorusGeometry(0.186, 0.008, 8, 48), gun); r.position.set(x, y, 0.004); und.add(r); }
@@ -317,14 +321,14 @@ function init() {
   const goldInk = new THREE.MeshStandardMaterial({ map: ss, transparent: true, metalness: 0.95, roughness: 0.22, emissive: 0xc99a4c, emissiveMap: ss, emissiveIntensity: 0.6, depthWrite: false });
   /* ---------- the gold emblem on the long side ---------- */
   const emb = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.52), goldInk);
-  emb.position.set(-1.05, 0.62, WD / 2 + 0.004); box.add(emb);
+  emb.position.set(-1.05, 0.62, WD / 2 + 0.004); lid.add(emb);
   const nameM = engrave(0.82, inkTex(1536, 360, c => {
     c.fillStyle = '#e9e4d8'; c.textBaseline = 'middle'; c.font = 'italic 400 200px "Cormorant Garamond", Georgia, serif'; c.fillText('sricloud', 12, 128);
     c.font = '600 64px Inter, system-ui, sans-serif'; c.fillStyle = '#e6e3dc'; if ('letterSpacing' in c) c.letterSpacing = '9px';
     c.fillText('RASPBERRY PI 5  ·  1 TB', 16, 294); if ('letterSpacing' in c) c.letterSpacing = '0px';
   }));
   const nm = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.4219), nameM);
-  nm.position.set(0.17, 0.6, WD / 2 + 0.004); box.add(nm);
+  nm.position.set(0.17, 0.6, WD / 2 + 0.004); lid.add(nm);
   box.traverse(o => { if (o.isMesh && !o.material.transparent && !o.material.isMeshBasicMaterial && !o.material.isShaderMaterial) { o.castShadow = o.material !== blade; o.receiveShadow = o.material !== blade; } });
 
   /* ---------- floor glow and contact shadow ---------- */
@@ -391,7 +395,7 @@ function init() {
   let w = 0, h = 0, gutter = 12; const corner = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   function resize() {
     w = Math.max(1, stage.clientWidth); h = Math.max(1, stage.clientHeight);   // layout pixels, so page zoom on large screens cannot shift the cards
-    renderer.setSize(w, h, false); camera.aspect = w / h;
+    if (!tour) renderer.setSize(w, h, false); camera.aspect = w / h;
     const want = w / h < 0.95 ? 'tall' : 'wide';
     if (!layout || layout !== LAYOUTS[want]) buildLinks(want);
     if (!nodes.length && want === 'tall') { const z = Math.min(19, Math.max(11, 11.6 * h / w)); camHome.set(0, z * 0.315, z); }   // on its own, the box fills the width
@@ -411,24 +415,32 @@ function init() {
     }
     links.forEach(l => { l.cw = 0; });
     camera.updateProjectionMatrix(); homeCam.fov = camera.fov; homeCam.updateProjectionMatrix();
+    if (tour) { renderer.setSize(...tour.size(), false); tour.arrange(camera.fov, w, h); }
   }
+  // the page that shows how the box is built passes a tour in; everywhere else the box is on its own
+  const film = document.querySelector('.film'), tour = startTour ? startTour({ ...kit, floor, stage, canvas, renderer, scene, camera, box, lid, fan, socks, faces, seams, vent, ventM, L, WD, H, CAP, capsule, rr, at, run, face, screwAt, M: { alu, plateM, holeM, lipM }, home: { pos: camHome, look: camTarget }, resize, settle }) : null;
   new ResizeObserver(resize).observe(stage); resize();
 
   /* ---------- drag to turn ---------- */
   let fanV = 0, vel = 0, yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, drag = null, lastInput = -1e9;
-  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: tYaw, pitch: tPitch }; canvas.setPointerCapture(e.pointerId); stage.classList.add('grab'); });
-  canvas.addEventListener('pointermove', e => {
+  const pads = tour ? [stage, film] : [canvas];
+  pads.forEach(pad => {
+  pad.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; drag = { x: e.clientX, y: e.clientY, yaw: tYaw, pitch: tPitch }; pad.setPointerCapture(e.pointerId); pads.forEach(p => p.classList.add('grab')); stage.classList.add('grab'); });
+  pad.addEventListener('pointermove', e => {
     if (!drag) return; lastInput = performance.now();
     const ny = drag.yaw + (e.clientX - drag.x) * 0.0085; vel = ny - tYaw; tYaw = ny;
-    tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.0075, -1.95, 1.2); label();
+    if (!tour || tour.t < 0.2) tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.0075, -1.95, 1.2); label();
+  });
   });
   // one press shows the underside, the next puts the case back on its feet; a double click resets the view
   const flip = document.getElementById('flip'), under = () => tPitch < -0.8;
   function label() { if (flip) { const t = under() ? 'Stand it up' : 'See underside'; if (flip.textContent !== t) flip.textContent = t; } }
   flip && flip.addEventListener('click', () => { lastInput = performance.now(); vel = 0; tPitch = under() ? 0 : -1.72; label(); });
-  canvas.addEventListener('dblclick', () => { vel = 0; tPitch = 0; tYaw = Math.round(tYaw / (Math.PI * 2)) * Math.PI * 2; label(); });
-  const end = () => { drag = null; stage.classList.remove('grab'); };
-  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  pads.forEach(pad => pad.addEventListener('dblclick', () => { vel = 0; tPitch = 0; tYaw = Math.round(tYaw / (Math.PI * 2)) * Math.PI * 2; label(); }));
+  const end = () => { drag = null; stage.classList.remove('grab'); pads.forEach(p => p.classList.remove('grab')); };
+  pads.forEach(pad => { pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end); });
+  // scrolling on into the tour brings the box back to the pose the tour expects
+  function settle(k, at) { if (drag) return; if (at > 0.12 && tPitch) { tPitch = 0; label(); } if (at > 0.12) { const turn = Math.PI * 2, near = Math.round(tYaw / turn) * turn; vel = 0; tYaw += (near - tYaw) * (k >= 1 ? 1 : Math.min(0.5, k)); } }
 
   /* ---------- loop ---------- */
   const proj = new THREE.Vector3(), clock = new THREE.Clock();
@@ -436,7 +448,7 @@ function init() {
   const still_ = { c: blade.color.clone(), e: blade.emissive.clone(), s: new THREE.Color(0xffffff) }, moving = { c: new THREE.Color(0x222b4a), e: new THREE.Color(0x0a1026), s: new THREE.Color(0x7f98ec) };
   const tint = v => { v = Math.min(1, v); blade.color.copy(still_.c).lerp(moving.c, v); blade.emissive.copy(still_.e).lerp(moving.e, v); blade.specularColor.copy(still_.s).lerp(moving.s, v); blade.clearcoat = 0.6 - 0.5 * v; };
   let acc = 0, cnt = 0, tier = 0, t0 = null, running = true, visible = true, spin = 0;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+  new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; }).observe(canvas);
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) clock.getDelta(); });
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
@@ -448,23 +460,22 @@ function init() {
     // while the seal is on screen, draw one hidden frame so everything is loaded, then wait
     if (root_.classList.contains('hold')) { t0 = null; if (!warm) { warm = true; renderer.render(scene, camera); tell(); } return; }
     if (t0 === null) t0 = now;
-    const t = (now - t0) / 1000, intro = reduce || quick ? 1 : ease(t / 2.4);
+    const t = (now - t0) / 1000, intro = reduce || quick ? 1 : ease(t / 2.4), act = tour ? tour.step(dt) : null;
 
     // camera glides in, enclosure settles
     const off = 1 - intro; { const u = reduce || quick ? 1 : Math.min(1, t / 2.2); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
-    camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4);
-    camera.lookAt(camTarget);
-    const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(Math.max(0, t - (quick ? 1.7 : 0)) * 0.32) * 0.16;
+    if (act) act.aim(off); else { camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4); camera.lookAt(camTarget); }
+    const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(Math.max(0, t - (quick ? 1.7 : 0)) * 0.32) * (act ? 0.16 - 0.1 * act.near : 0.16);
     if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 2500 && Math.abs(tPitch) < 0.35) tPitch *= 0.985; }
     lean += (leanT - lean) * (reduce ? 0 : 0.05); yaw += ((tYaw + lean + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
-    rig.rotation.y = yaw; rig.rotation.x = pitch;
+    rig.rotation.y = yaw + (act ? act.yaw : 0); rig.rotation.x = pitch;
     const mid = H / 2 + 0.075; rig.position.set(0, mid - mid * Math.cos(pitch), -mid * Math.sin(pitch));
     // the floor only makes sense while the case stands on it
     const step = THREE.MathUtils.smoothstep, stand = (1 - step(-pitch, 0.05, 0.32)) * (1 - step(pitch, 0.4, 0.75));
-    floor.material.opacity = shadow.material.opacity = stand; cast.material.opacity = 0.4 * stand; uFade.value = stand; under_.intensity = 1.1 * step(-pitch, 0.4, 1.4); mirror.visible = tier < 2 && stand > 0.01;
+    floor.material.opacity = shadow.material.opacity = stand; cast.material.opacity = 0.4 * stand; uFade.value = stand * (act ? act.floor : 1); under_.intensity = 1.1 * step(-pitch, 0.4, 1.4); mirror.visible = tier < 2 && uFade.value > 0.01;
 
     // fan, activity light
-    const on = pi_.state === 'on'; fanV += ((on ? 14 : 0) - fanV) * (1 - Math.exp(-dt / (on ? 0.9 : 1.3))); if (!on && fanV < 0.05) fanV = 0; tint(fanV / 14); spin += dt * (reduce ? 0 : fanV); linkM.color.setHex(on ? 0x7fe088 : 0x0e1a10); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
+    const on = act ? act.power(pi_.state === 'on') : pi_.state === 'on'; fanV += ((on ? 14 : 0) - fanV) * (1 - Math.exp(-dt / (on ? 0.9 : 1.3))); if (!on && fanV < 0.05) fanV = 0; tint(fanV / 14); spin += dt * (reduce ? 0 : fanV); linkM.color.setHex(on ? 0x7fe088 : 0x0e1a10); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
     lit += ((on ? 1 : 0) - lit) * (1 - Math.exp(-dt / 0.7));
     actM.color.setHex(!on ? 0x1a1306 : Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14);
     const blink = 0.86 + 0.14 * (Math.sin(t * 7.3) + Math.sin(t * 19.1) > 0.7 ? 1 : -0.4);
@@ -473,6 +484,7 @@ function init() {
     vent.uOn.value = lit; vent.uFlick.value = Math.sin(t * 11) + Math.sin(t * 27.1) + Math.sin(t * 4.3) > 1.1 ? 0.45 : 1; // drive activity
 
     rig.updateMatrixWorld(); camera.updateMatrixWorld(); uInv.value.copy(rig.matrixWorld).invert(); uCam.value.copy(camera.position).applyMatrix4(uInv.value); vent.uBoxInv.value.copy(box.matrixWorld).invert(); vent.uCamB.value.copy(camera.position).applyMatrix4(vent.uBoxInv.value);
+    if (act) act.after();
     homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld();
     links.forEach(l => {
       if ((reduce || t > (quick ? 0.05 : 1.2) + l.i * 0.13) && !l.el.classList.contains('on')) l.el.classList.add('on');
@@ -486,9 +498,10 @@ function init() {
     if (t > 4 && !document.hidden) { acc += dt; if (++cnt === 50) { if (acc / cnt > 0.03 && tier < 2) { tier++; if (tier === 1) { renderer.setPixelRatio(1); resize(); }  } acc = cnt = 0; } }
   }
   requestAnimationFrame(frame);
-  stage.classList.add('live');
+  stage.classList.add('live'); film && film.classList.add('live');
 }
 
 if (stage && canvas) {
-  try { init(); } catch (e) { console.warn('sricloud scene:', e); flat(); }
+  const root = document.documentElement, go = m => { try { init(m && m.startTour); } catch (e) { console.warn('sricloud scene:', e); flat(); } };
+  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=1').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
 }
