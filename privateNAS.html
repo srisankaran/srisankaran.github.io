@@ -333,6 +333,6 @@ document.querySelectorAll('.node').forEach(n=>{const c=n.firstElementChild,s=(k,
  n.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;s('--mx',(x*100).toFixed(1)+'%');s('--my',(y*100).toFixed(1)+'%');s('--ry',((x-.5)*9).toFixed(2)+'deg');s('--rx',((.5-y)*8).toFixed(2)+'deg')});
  n.addEventListener('pointerleave',()=>{s('--rx','0deg');s('--ry','0deg')})});
 </script>
-<script type="module" src="js/sricloud-scene.js?v=20"></script>
+<script type="module" src="js/sricloud-scene.js?v=21"></script>
 </body>
 </html>
