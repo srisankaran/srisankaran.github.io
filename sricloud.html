@@ -361,7 +361,7 @@ async function reveal(){
 window.__cloud='';dispatchEvent(new Event('cloud-ready'));
 /* the box reports every two seconds; the line, the fan, the lights and the pulses follow it */
 const line=$('#piState');
-import('./js/beat.js').then(m=>m.listen(st=>{line.hidden=st==='unknown';R.classList.toggle('nostat',st==='unknown');line.dataset.st=st==='on'?'on':'off';line.textContent=st==='on'?'Pi running':'Pi not responding';
+import('./js/beat.js?v=2').then(m=>m.listen(st=>{line.hidden=st==='unknown';R.classList.toggle('nostat',st==='unknown');line.dataset.st=st==='on'?'on':'off';line.textContent=st==='on'?'Pi running':'Pi not responding';
   R.dataset.pi=st==='off'?'off':'on';window.__box=R.dataset.pi;dispatchEvent(new CustomEvent('box-state',{detail:window.__box}))})).catch(()=>{line.hidden=true;R.classList.add('nostat')});
 out.addEventListener('click',async()=>{if(out.disabled)return;out.disabled=true;R.classList.add('leaving');await w(RM?0:520);let same=false;try{const u=new URL(document.referrer);same=u.origin===location.origin&&/perspectives/.test(u.pathname)}catch(x){}if(same&&history.length>1)history.back();else location.href='perspectives.html#sricloud-end'});
 reveal();

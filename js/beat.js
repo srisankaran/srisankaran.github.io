@@ -1,6 +1,6 @@
 /* Is the box on? It says "on" every two seconds to two public MQTT servers; this page listens there and nowhere else,
    so it never knows, or contacts, the box itself. No word for five seconds means it is off. */
-const TOPIC = 'sricloud-5a4aef61bf3c6a38/beat', LIMIT = 4900;
+const TOPIC = 'sricloud-5a4aef61bf3c6a38/beat', LIMIT = 4500;
 const HOSTS = window.__beatHosts || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const enc = new TextEncoder(), dec = new TextDecoder();
 const str = s => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
