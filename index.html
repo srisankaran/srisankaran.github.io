@@ -2708,7 +2708,7 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   const f=V.querySelector('form'),msg=V.querySelector('.vlt-msg'),w=ms=>new Promise(r=>setTimeout(r,ms));
   const open=async()=>{if(busy)return;busy=true;R.classList.add('vault-anim');void R.offsetWidth;R.classList.add('vault-on');await w(420);
     const d=window.__ink?window.__ink(true,P.x,P.y):0;await w(d?d-450:600);
-    V.hidden=false;V.classList.remove('out');void V.offsetWidth;V.classList.add('show');['sricloud.html','vendor/three/three.module.min.js'].forEach(u=>{if(!D.querySelector('link[href="'+u+'"]')){const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}});msg.textContent='';f.reset();setTimeout(()=>V.querySelector('input').focus({preventScroll:true}),300);busy=false};
+    V.hidden=false;V.classList.remove('out');void V.offsetWidth;V.classList.add('show');['private.html'].forEach(u=>{if(!D.querySelector('link[href="'+u+'"]')){const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}});msg.textContent='';f.reset();setTimeout(()=>V.querySelector('input').focus({preventScroll:true}),300);busy=false};
   const close=async()=>{if(busy||V.hidden)return;busy=true;V.classList.add('out');V.classList.remove('show');await w(650);
     const d=window.__ink?window.__ink(false,innerWidth/2,innerHeight/2):0;await w(d?Math.max(0,d-1100):0);
     R.classList.remove('vault-on');setTimeout(()=>{V.hidden=true;V.classList.remove('out')},400);await w(1250);R.classList.remove('vault-anim');busy=false;img.focus&&img.focus({preventScroll:true})};
@@ -2726,8 +2726,8 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   if(fromL){try{history.replaceState({spa:1},'',HOME);history.pushState({vault:1,spa:1},'',LOGIN)}catch(e){}
     const go=async()=>{await w(300);while(R.classList.contains('ssl-on'))await w(100);await w(250);open()};
     if(D.readyState==='complete')go();else addEventListener('load',go,{once:true})}
-  /* real sign-in: Firebase Authentication through js/auth.js; on success the private space opens at /sricloud.html */
-  const DASH=HOME+'sricloud.html';const toDash=()=>{try{sessionStorage.setItem('ss-from-vault','1')}catch(e){}location.href=DASH};
+  /* real sign-in: Firebase Authentication through js/auth.js; on success the private page opens */
+  const DASH=HOME+'private.html';const toDash=()=>{try{sessionStorage.setItem('ss-from-vault','1')}catch(e){}location.href=DASH};
   const AUTH=()=>import(HOME+'js/auth.js');
   const go=f.querySelector('.vlt-go'),lbl=go.querySelector('.vlt-lbl'),goTxt=lbl.textContent,RM=matchMedia('(prefers-reduced-motion: reduce)');
   /* every text change crossfades: the old words drift up and soften away, the new ones settle in from below */

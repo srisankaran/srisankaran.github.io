@@ -14,7 +14,7 @@
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
 <script>
 /* from the sign-in card the seal is already on screen in the same place, so it is simply there; otherwise it fades in */
-try{if(sessionStorage.getItem('ss-from-vault')==='1')document.documentElement.classList.add('carried')}catch(e){}
+try{if(sessionStorage.getItem('ss-carried')==='1')document.documentElement.classList.add('carried')}catch(e){}
 addEventListener('pagereveal',e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});v.skipTransition()}});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script>
@@ -277,9 +277,7 @@ html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
 /* readers: the same page as a showcase */
 .node:not([href]){cursor:default}.node:not([href]):active .nc{scale:1}
 .acts{display:flex;align-items:center;gap:22px}
-.own{display:none;font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:rgba(236,228,212,.66);text-decoration:none;padding:12px 2px;transition:color .3s}.own:hover,.own:focus-visible{color:var(--gold)}
-.guest .own{display:block}
-.own{white-space:nowrap}.btn{white-space:nowrap}.node:not([href]) .na{display:none}
+.btn{white-space:nowrap}.node:not([href]) .na{display:none}
 @media (max-width:480px){.acts{gap:14px}.guest .brand span{display:none}}
 </style>
 </head>
@@ -290,7 +288,7 @@ html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
     <header>
       <a class="brand" href="./"><img src="images/brand-ss.png" alt=""><span>Sri Sankaran</span></a>
       <div class="acts">
-        <a class="own" href="login.html">Sign in</a>
+        
         <button class="btn gold" id="out" type="button" ><span aria-hidden="true">←</span><span class="t">Return to site</span></button>
       </div>
     </header>
@@ -309,36 +307,37 @@ html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
         <a class="node" data-key="glances"><span class="nc"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 50 H34 l5 -7 l5 7 h8 l4 6 l7 -38 l8 50 l5 -18 h9 l5 -8 l6 8 H120"/><path class="hb" pathLength="100" d="M0 50 H34 l5 -7 l5 7 h8 l4 6 l7 -38 l8 50 l5 -18 h9 l5 -8 l6 8 H120"/></svg><span class="nl"><img src="images/logos/glances.svg" alt="" width="30" height="30"></span><span class="nt"><small>System health</small><b>Glances</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
         <div class="hint"><span>Drag to turn</span><button type="button" id="flip">See underside</button></div>
       </section>
-      <p class="spec"><span class="pist" id="piState" role="status" data-st="wait">Checking Pi</span><span>Raspberry Pi 5</span><span>8 GB RAM</span><span>1 TB NVMe</span><span>Geekworm X1004</span></p>
+      <p class="spec"><span>Raspberry Pi 5</span><span>8 GB RAM</span><span>1 TB NVMe</span><span>Geekworm X1004</span></p>
     </main>
   </div>
 </div>
 <script type="module">
 const R=document.documentElement,$=q=>document.querySelector(q),w=ms=>new Promise(r=>setTimeout(r,ms)),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bar=$('.seal b'),go=v=>{bar.style.transform=`scaleX(${v})`};
-let fromVault=false;try{fromVault=sessionStorage.getItem('ss-from-vault')==='1';sessionStorage.removeItem('ss-from-vault')}catch(e){}
+let carried=false,own=false;try{carried=sessionStorage.getItem('ss-carried')==='1';sessionStorage.removeItem('ss-carried');own=localStorage.getItem('ss-own')==='1'}catch(e){}
 R.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);
-requestAnimationFrame(()=>go(fromVault?.55:.3));
+requestAnimationFrame(()=>go(carried?.55:.3));
 const ready=new Promise(r=>{if(R.dataset.scene)r();else addEventListener('scene-ready',r,{once:true});setTimeout(r,6000)});
-const APPS={immich:'https://sricloud.ladon-ide.ts.net:10000/',nextcloud:'https://sricloud.ladon-ide.ts.net/',jellyfin:'https://sricloud.ladon-ide.ts.net:8443/jellyfin/',glances:'https://sricloud.ladon-ide.ts.net:8443/glances/'};
-let A=null;
-const who=(async()=>{try{A=await import('./js/auth.js');if(!A.configured)return null;let u=await A.currentUser();if(!u&&fromVault){await w(1200);u=await A.currentUser()}return u}catch(e){return null}})();
+/* this page knows no addresses: they come from the owner's account, and only after signing in on the private page */
+let A=null,host='';
+const who=own?(async()=>{try{A=await import('./js/auth.js');if(!await A.currentUser())return false;host=await A.cloudHost();return !!host}catch(e){return false}})():Promise.resolve(false);
 const out=$('#out'),label=t=>document.querySelectorAll('#out .t').forEach(e=>{e.textContent=t});
 let isOwner=false;
 function owner(){isOwner=true;R.classList.remove('guest');const h=new Date().getHours();
   $('#eye').textContent='sricloud';$('h1').innerHTML=`<span>${h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}</span>, <em>Sri.</em>`;
   $('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  document.querySelectorAll('.node').forEach(n=>{n.href=APPS[n.dataset.key];n.target='_blank';n.rel='noopener'});label('Return to site');dispatchEvent(new Event('resize'))}
-function guest(){R.classList.add('guest');$('#eye').textContent='A personal cloud';$('h1').innerHTML='Inside <em>sricloud.</em>';
+  const APPS={immich:':10000/',nextcloud:'/',jellyfin:':8443/jellyfin/',glances:':8443/glances/'};window.__cloud=host;
+  $('.spec').insertAdjacentHTML('afterbegin','<span class="pist" id="piState" role="status" data-st="wait">Checking Pi</span>');dispatchEvent(new Event('cloud-ready'));
+  document.querySelectorAll('.node').forEach(n=>{n.href='https://'+host+APPS[n.dataset.key];n.target='_blank';n.rel='noopener'});label('Back');dispatchEvent(new Event('resize'))}
+function guest(){R.classList.add('guest');window.__cloud='';dispatchEvent(new Event('cloud-ready'));$('#eye').textContent='A personal cloud';$('h1').innerHTML='Inside <em>sricloud.</em>';
   $('#today').textContent='The small box that keeps my photos and files safe.';label('Back to Notes');dispatchEvent(new Event('resize'))}
-/* the owner's way out signs out; a reader goes back to where the note was left */
+/* the owner returns to the private page; a reader goes back to where the note was left */
 out.addEventListener('click',async()=>{if(out.disabled)return;out.disabled=true;R.classList.add('leaving');const t=w(RM?0:520);
-  if(isOwner){try{await A.signOut()}catch(x){}await t;location.replace('./')}
+  if(isOwner){await t;location.href='private.html'}
   else{await t;let same=false;try{const u=new URL(document.referrer);same=u.origin===location.origin&&/perspectives/.test(u.pathname)}catch(x){}if(same&&history.length>1)history.back();else location.href='perspectives.html#sricloud-end'}});
 /* who is here: wait for the answer, but never keep a reader waiting on it */
-const user=await Promise.race([who,w(fromVault?9000:3500).then(()=>undefined)]);
-user?owner():guest();if(user===undefined)who.then(u=>{if(u)owner()});
-go(.8);await Promise.all([ready,document.fonts.ready,w(fromVault?500:750)]);go(1);await w(RM?0:620);
+const mine=await Promise.race([who,w(8000).then(()=>false)]);mine?owner():guest();
+go(.8);await Promise.all([ready,document.fonts.ready,w(carried?450:750)]);go(1);await w(RM?0:620);
 /* the seal flies to its place in the header while the lights come up */
 const a=$('.seal img'),b=$('.brand img'),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),z=parseFloat(getComputedStyle(R).zoom)||1;
 R.classList.remove('hold');R.classList.add('up');
@@ -369,6 +368,6 @@ document.querySelectorAll('.node').forEach(n=>{const c=n.firstElementChild,s=(k,
  n.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;s('--mx',(x*100).toFixed(1)+'%');s('--my',(y*100).toFixed(1)+'%');s('--ry',((x-.5)*9).toFixed(2)+'deg');s('--rx',((.5-y)*8).toFixed(2)+'deg')});
  n.addEventListener('pointerleave',()=>{s('--rx','0deg');s('--ry','0deg')})});
 </script>
-<script type="module" src="js/sricloud-scene.js?v=16"></script>
+<script type="module" src="js/sricloud-scene.js?v=17"></script>
 </body>
 </html>

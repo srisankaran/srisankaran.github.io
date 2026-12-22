@@ -7,16 +7,16 @@ const canvas = stage && stage.querySelector('canvas');
 const nodes = stage ? [...stage.querySelectorAll('.node')] : [];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- is the Pi switched on? Any answer at all from it counts; asked every 3 seconds while the page is in view ---------- */
+/* ---------- is the Pi switched on? Any answer at all from it counts; asked every 3 seconds, and only in the owner's view ---------- */
 const pi_ = { state: 'wait' };
 {
-  const URL_ = 'https://sricloud.ladon-ide.ts.net/robots.txt', EVERY = 3000, line = document.getElementById('piState');
-  const say = (st, text) => { pi_.state = st; document.documentElement.dataset.pi = st; if (line) { if (line.dataset.st !== st) line.dataset.st = st; if (line.textContent !== text) line.textContent = text; } };
+  let URL_ = ''; const EVERY = 3000, line_ = () => document.getElementById('piState');
+  const say = (st, text) => { pi_.state = st; document.documentElement.dataset.pi = st; const line = line_(); if (line) { if (line.dataset.st !== st) line.dataset.st = st; if (line.textContent !== text) line.textContent = text; } };
   // on a device with Tailscale, Chrome treats the Pi as a private address and asks once for permission
   const perm = async () => { for (const name of ['local-network-access', 'local-network']) try { return (await navigator.permissions.query({ name })).state; } catch (e) { /* not in this browser */ } return ''; };
   let misses = 0, answered = false, timer = 0, busy = false;
   const ask = async () => {
-    clearTimeout(timer); if (busy || document.hidden) return; busy = true;
+    clearTimeout(timer); if (!URL_ || busy || document.hidden) return; busy = true;
     const p = await perm(), waiting = p === 'prompt' && !answered;     // leave Chrome's question on screen, do not cancel it
     const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), waiting ? 30000 : 5000);
     const nudge = waiting ? setTimeout(() => say('wait', 'Choose Allow if your browser asks'), 4000) : 0;
@@ -30,10 +30,13 @@ const pi_ = { state: 'wait' };
       else if (!answered && await perm() === 'denied') say('off', 'Status blocked by browser');
       else if (misses > 1 || !answered) say('off', 'Pi not responding');   // one lost reply is not enough to stop the fan
     }
-    timer = setTimeout(ask, (document.documentElement.classList.contains('guest') ? 15000 : EVERY));
+    timer = setTimeout(ask, EVERY);
   };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
-  addEventListener('online', ask); ask();
+  addEventListener('online', ask);
+  // readers see the box as it looks when it is on; only the owner's view knows where to ask
+  const begin = () => { const h = window.__cloud; if (h) { URL_ = 'https://' + h + '/robots.txt'; say('wait', 'Checking Pi'); ask(); } else pi_.state = 'on'; };
+  addEventListener('cloud-ready', begin); if (window.__cloud !== undefined) begin();
 }
 
 const tell = () => { document.documentElement.dataset.scene = '1'; dispatchEvent(new Event('scene-ready')); };

@@ -49,3 +49,20 @@ export function friendlyError(e) {
   if (/user-disabled/.test(c)) return 'This account is disabled.';
   return 'Sign-in failed. Please try again.';
 }
+
+/* The address of the box is stored in the signed-in account itself, so it never appears in the site's code. */
+export const HOST = /^(?=.{4,120}$)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/;
+export const cleanHost = v => String(v || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[/:?#].*$/, '');
+export async function cloudHost() {
+  const { auth, m } = await load();
+  if (!auth.currentUser) return '';
+  let h = cleanHost(auth.currentUser.displayName);
+  if (!HOST.test(h)) { try { await m.reload(auth.currentUser); } catch (e) { /* offline */ } h = cleanHost(auth.currentUser.displayName); }
+  return HOST.test(h) ? h : '';
+}
+export async function saveCloudHost(v) {
+  const { auth, m } = await load(), h = cleanHost(v);
+  if (!HOST.test(h)) throw Object.assign(new Error('bad-host'), { code: 'bad-host' });
+  await m.updateProfile(auth.currentUser, { displayName: h });
+  return h;
+}
