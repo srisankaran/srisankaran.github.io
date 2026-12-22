@@ -1,5 +1,5 @@
-/* How the box is built, on the sricloud page. The box stays on screen while the page scrolls: it comes apart, then goes back together from the tray up.
-   Everything here follows the scroll position; nothing takes the scroll over. */
+/* How the box is built, on the sricloud page. The box leaves with the first screen and comes back here, where it stays on screen while the page scrolls:
+   it comes apart, then goes back together from the tray up. Everything follows the scroll position; nothing takes the scroll over. */
 import * as THREE from 'three';
 import { buildParts } from './sricloud-parts.js?v=1';
 
@@ -7,17 +7,16 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) 
 const smooth = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); }, land = x => 1 - Math.pow(1 - clamp(x), 3), lift = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 
 export function startTour(k) {
-  const { stage, canvas, camera, box, lid, fan, socks, faces, und, seams, legacy, vent, ventM, lamps0, home, L, WD, H } = k;
+  const { stage, canvas, camera, box, lid, fan, socks, faces, legacy, vent, ventM, L, H } = k;
   const D = document, $ = q => D.querySelector(q), R = D.documentElement;
-  const open = $('.open'), rail = $('.rail'), film = $('.film'), run = $('.tour'), pin = $('.t-pin'), head = $('.t-head'), caps = $('.t-caps');
-  if (!open || !rail || !film || !run || !pin) return null;
-  const items = [...D.querySelectorAll('.t-cap')], after = $('.t-on'), cue = $('.first-out');
+  const film = $('.film'), run = $('.tour'), pin = $('.t-pin'), head = $('.t-head'), caps = $('.t-caps');
+  if (!film || !run || !pin) return null;
+  const items = [...D.querySelectorAll('.t-cap')], after = $('.t-on');
 
-  /* ---------- the story, in screens of scrolling: 0 is the first screen, 1 is when the tour takes the whole view ---------- */
+  /* ---------- the build, in screens of scrolling: 1 is when it takes the whole view, below 1 it is still on its way in ---------- */
   const rad = Math.PI / 180;
   // el: camera height in degrees, d: distance, y: the height it looks at, yaw: how far the box has turned
   const KEYS = {
-    A: { el: 0, d: 0, y: 0, yaw: 0, plate: 0, screw: 0, pi: 0, hat: 0, lid: 0, fan: 0 },
     B: { el: 20, d: 12, y: 1.05, yaw: -0.1, plate: 0, screw: 0, pi: 0, hat: 0, lid: 0, fan: 0 },
     C: { el: 26, d: 28, y: 3.5, yaw: 1.72, plate: 0.95, screw: 0.26, pi: 0.86, hat: 1.95, lid: 4.3, fan: 4.95 },
     D: { el: 34, d: 17, y: 0.55, yaw: 1.42, plate: 0.8, screw: 0.24, pi: 6, hat: 7.2, lid: 8.4, fan: 9.2 },
@@ -28,7 +27,6 @@ export function startTour(k) {
   };
   const PARTS = ['plate', 'screw', 'pi', 'hat', 'lid', 'fan'], EYE = ['el', 'd', 'y', 'yaw', 's', 'cx', 'cy'];
   const LEGS = [
-    { a: 'A', b: 'B', t: [0.04, 0.8] },
     { a: 'B', b: 'C', t: [1.12, 1.78], w: { screw: [0, 0.34], plate: [0.16, 0.72], fan: [0.08, 0.86], lid: [0.16, 0.92], hat: [0.28, 0.96], pi: [0.4, 1] }, e: lift, eye: [0, 0.8] },
     { a: 'C', b: 'D', t: [2.16, 2.68], w: { fan: [0, 0.6], lid: [0.03, 0.68], hat: [0.08, 0.76], pi: [0.14, 0.86] }, e: lift },
     { a: 'D', b: 'E', t: [2.98, 3.5], w: { plate: [0, 0.62], screw: [0, 0.4], pi: [0.12, 1] }, e: land },
@@ -38,7 +36,7 @@ export function startTour(k) {
   ];
   const END = 6.3;
   // which words are up, and for how long
-  const TEXT = [[head, 0.6, 2.12], [items[0], 2.36, 3.1], [items[1], 3.2, 3.98], [items[2], 4.08, 4.86], [items[3], 4.96, 5.52], [items[4], 5.6, 99]];
+  const TEXT = [[head, -9, 2.12], [items[0], 2.36, 3.1], [items[1], 3.2, 3.98], [items[2], 4.08, 4.86], [items[3], 4.96, 5.52], [items[4], 5.6, 99]];
 
   /* ---------- the inside is built once the first screen is up, so it never delays it ---------- */
   // lights for the tour are here from the start at zero, so nothing has to be recompiled when they come up
@@ -63,15 +61,9 @@ export function startTour(k) {
   }
 
   /* ---------- layout ---------- */
-  const beside = matchMedia('(min-width:1001px)');
-  let W = 1, HT = 1, joined = true, away = false, t = -1, tv = 0, frames = {}, base = null, seen = -1;
-  function place() {
-    joined = beside.matches;
-    const at = joined ? rail : pin; if (film.parentNode !== at) at.prepend(film);
-    const to = joined || away ? film : stage; if (canvas.parentNode !== to) { to.prepend(canvas); if (to === film && !joined) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); return true; }
-    return false;
-  }
-  function size() { place(); const h = canvas.parentNode; W = Math.max(1, film.clientWidth); HT = Math.max(1, film.clientHeight); return [Math.max(1, h.clientWidth), Math.max(1, h.clientHeight)]; }
+  let W = 1, HT = 1, away = false, t = -1, tv = 1, seen = -1;
+  const host = () => away ? film : stage;
+  function size() { const to = host(); if (canvas.parentNode !== to) { to.prepend(canvas); if (away) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); } return [Math.max(1, to.clientWidth), Math.max(1, to.clientHeight)]; }
 
   // the solid shapes used to frame each picture, in the box's own frame: x0 x1 y0 y1 z0 z1
   const SHAPES = { tray: [-1.55, 1.8, 0, 1.95, -1.25, 1.25], plate: [-1.8, -1.72, 0, 1.95, -1.25, 1.25], pi: [-1.8, 1.75, 0.17, 0.8, -1.2, 1.12], hat: [-1.7, 1.75, 0.9, 1.4, -1.12, 1.12], lid: [-1.74, 1.51, 0, 1.95, -1.25, 1.25], fan: [-0.14, 1.38, 1.95, 2.36, -0.76, 0.76] };
@@ -87,9 +79,8 @@ export function startTour(k) {
     const b = bounds(key, names), f = Math.min((x1 - x0) / (b[1] - b[0]), (y1 - y0) / (b[3] - b[2]), most * KEYS[key].d);
     return { s: f / KEYS[key].d, cx: (x0 + x1) / 2 - f * (b[0] + b[1]) / 2, cy: (y0 + y1) / 2 - f * (b[2] + b[3]) / 2 };
   }
-  let labX = 0, wide = true, late = 0;
-  function arrange(fov, w, h) {
-    if (fov) base = { fov, w, h };
+  let labX = 0, wide = true, late = 0, frames = {};
+  function arrange() {
     W = Math.max(1, film.clientWidth); HT = Math.max(1, film.clientHeight); wide = W / HT > 1.02; pin.classList.toggle('tall', !wide);
     const m = Math.max((W - 1280) / 2, W < 700 ? 20 : 28), all = ['tray', 'plate', 'pi', 'hat', 'lid', 'fan'];
     const zoom = pin.getBoundingClientRect().width / (pin.clientWidth || 1) || 1, rel = el => { const a = el.getBoundingClientRect(), p = pin.getBoundingClientRect(); return { l: (a.left - p.left) / zoom, r: (a.right - p.left) / zoom, t: (a.top - p.top) / zoom, b: (a.bottom - p.top) / zoom }; };
@@ -103,20 +94,11 @@ export function startTour(k) {
       frames = { B: fit('B', ['tray', 'fan'], W * 0.1, W * 0.9, hd.b + 8, HT * 0.96), C: fit('C', all, W * 0.03, labX - 8, hd.b + 10, HT * 0.975), D: fit('D', ['tray', 'plate'], a, b, HT * 0.06, foot), E: fit('E', ['tray', 'pi'], a, b, HT * 0.06, foot), F: fit('F', ['tray', 'hat'], a, b, HT * 0.06, foot), G: fit('G', ['tray', 'lid', 'plate'], W * 0.09, W * 0.91, HT * 0.14, foot), H: fit('H', ['tray', 'fan'], W * 0.09, W * 0.91, HT * 0.06, foot) };
     }
     for (const n in frames) Object.assign(KEYS[n], frames[n]);
-    // the first screen's own framing, seen from the full-height canvas
-    if (joined && base) {
-      const o = open.getBoundingClientRect(), s = stage.getBoundingClientRect(), z = o.width / (open.clientWidth || 1) || 1, dy = home.pos.y - home.look.y, dz = home.pos.z, d = Math.hypot(dy, dz), f = base.h / 2 / Math.tan(base.fov * rad / 2);
-      Object.assign(KEYS.A, { el: Math.atan2(dy, dz) / rad, d, y: home.look.y, s: f / d, cx: (s.left - o.left) / z + base.w / 2, cy: (s.top - o.top) / z + base.h / 2 });
-    } else Object.assign(KEYS.A, KEYS.B);
     seen = -1;
   }
 
   /* ---------- where we are ---------- */
-  function where() {
-    const f = film.getBoundingClientRect(), r = run.getBoundingClientRect(), h = f.height || 1;
-    if (!joined) return clamp(1 - r.top / h, 0.2, END);
-    const o = open.getBoundingClientRect(), y = f.top - o.top, a = r.top - o.top; return y < a ? y / a : Math.min(END, 1 + (y - a) / h);
-  }
+  function where() { const r = run.getBoundingClientRect(), h = film.getBoundingClientRect().height || 1; return clamp(1 - r.top / h, 0.2, END); }
   const S = {};
   function solve(x) {
     let leg = LEGS[0]; for (const l of LEGS) if (x >= l.t[0]) leg = l;
@@ -147,7 +129,7 @@ export function startTour(k) {
   const q3 = new THREE.Vector3();
   function spot(part, p) { const up = part === 'plate' || part === 'tray' ? 0 : S[part], out = part === 'plate' ? -S.plate : 0; q3.set(p[0] + out, p[1] + up, p[2]); box.localToWorld(q3).project(camera); return [(q3.x + 1) / 2 * W, (1 - q3.y) / 2 * HT]; }
   function words(x) {
-    for (const [el, a, b] of TEXT) { const v = x < b && (x >= a || el === head && !joined); if (el && el.__on !== v) { el.__on = v; el.classList.toggle('on', v); } }
+    for (const [el, a, b] of TEXT) { const v = x >= a && x < b; if (el && el.__on !== v) { el.__on = v; el.classList.toggle('on', v); } }
     if (after) { const v = x > 5.84; if (after.__on !== v) { after.__on = v; after.classList.toggle('on', v); } }
     // the names keep the height of their layer, never closer than a line to each other
     const ok = P && Math.abs(tv - x) < 0.05, lab = ok && x > 1.7 && x < 2.26, y = []; const gap = wide ? 40 : 34;
@@ -158,9 +140,9 @@ export function startTour(k) {
   }
 
   /* ---------- every frame ---------- */
-  let lampV = 1, go = 0;
+  let lampV = 1;
   const act = {
-    yaw: 0, floor: 1, near: 0,
+    yaw: 0, floor: 1,
     aim(off) {
       const e = S.el * rad, f = S.s * S.d; camera.position.set(off * 2.2, S.y + Math.sin(e) * S.d + off * 1.6, Math.cos(e) * S.d + off * 4); camera.lookAt(0, S.y, 0);
       camera.fov = 2 * Math.atan(HT / 2 / f) / rad; camera.aspect = W / HT; camera.setViewOffset(W, HT, W / 2 - S.cx, HT / 2 - S.cy, W, HT);
@@ -169,14 +151,12 @@ export function startTour(k) {
     after() { words(t); }
   };
   function step(dt) {
-    if (!joined) {                                                  // on phones the box lives in the first screen until that has gone by
-      const r = stage.getBoundingClientRect(), gone = r.bottom < r.height * 0.2; if (gone !== away) { away = gone; k.resize(); }
-      if (!away) { if (t >= 0) { t = -1; reset(); } return null; }
-    }
+    const gone = stage.getBoundingClientRect().bottom < 0; if (gone !== away) { away = gone; k.resize(); }   // the box belongs to the first screen until that has gone by
+    if (!away) { if (t >= 0) { t = -1; reset(); } return null; }
     const x = where(); t = t < 0 || Math.abs(x - t) > 2.5 ? x : t + (x - t) * (1 - Math.exp(-dt * 9)); if (Math.abs(x - t) < 0.0004) t = x;
     if (seen < 0) seen = t;
     { const moved = Math.abs(t - seen); if (moved > 0.002) { k.settle(Math.min(1, moved * 9), Math.max(t, seen)); seen = t; } }
-    if (t > 0.12 && !hurry) { hurry = true; build(); }
+    if (!hurry && x > 0.3) { hurry = true; build(); }
     if (!P) tv = Math.min(t, 1); else if (tv !== t) { const go_ = t - tv; tv = Math.abs(go_) < 0.35 || late <= 0 ? t : tv + Math.sign(go_) * Math.min(Math.abs(go_), dt * 2.4); if (tv === t) late = 0; }
     solve(tv);
     const out = Math.max(S.plate, S.pi, S.hat, S.lid, S.fan, S.screw * 0.5), isOpen = out > 0.0005; if (P) parts(isOpen);
@@ -185,18 +165,16 @@ export function startTour(k) {
     vent.uShut.value = isOpen ? 1 - clamp((S.lid - 0.02) / 0.3) : 1;
     const lampT = tv < 1.3 || tv > 4.3 ? 1 : 0; lampV += (lampT - lampV) * (1 - Math.exp(-dt / 0.35));
     if (P) { const f = lampV * vent.uFlick.value; P.lamps.forEach((q, i) => { const g = i ? lampV * 0.85 : f; q.m.emissiveIntensity = g * 2.6; q.s.material.opacity = g * 0.75; }); }
-    const near = clamp((tv - 0.05) / 0.6), amt = near * (1 - 0.55 * lift((tv - 4.9) / 0.4)); blue.position.set(1.62, 1.42 + S.hat, 0.78); blue.intensity = isOpen && S.hat < 5 ? lampV * 1.3 : 0;
-    k.scene.environmentIntensity = env0 + amt * 0.3; backL.intensity = amt * 0.42; sideL.intensity = amt * 0.95; k.floor.scale.setScalar(1 - 0.4 * near);   // the pool of light ends inside the picture, so its edge never shows
-    act.yaw = S.yaw; act.floor = 1 - clamp(out * 6); act.near = clamp((t - 0.05) / 0.4);
-    const g = joined ? clamp(t / 0.2) : 0; if (Math.abs(g - go) > 0.004 || (g !== go && (g === 0 || g === 1))) { go = g; open.style.setProperty('--gone', g.toFixed(3)); }
+    const amt = 1 - 0.55 * lift((tv - 4.9) / 0.4); blue.position.set(1.62, 1.42 + S.hat, 0.78); blue.intensity = isOpen && S.hat < 5 ? lampV * 1.3 : 0;
+    k.scene.environmentIntensity = env0 + amt * 0.3; backL.intensity = amt * 0.42; sideL.intensity = amt * 0.95; k.floor.scale.setScalar(0.6);   // the pool of light ends inside the picture, so its edge never shows
+    act.yaw = S.yaw; act.floor = 1 - clamp(out * 6);
     return act;
   }
-  function reset() { k.settle(1, 1); solve(0); for (const n of PARTS) S[n] = 0; parts(false); lid.visible = fan.visible = socks.visible = faces[0].visible = true; lid.position.y = 0; fan.position.y = H; socks.position.y = 0; faces[0].position.x = -L / 2; k.screws.forEach(g => { g.position.z = 0; g.rotation.z = g.userData.a; }); vent.uShut.value = 1; blue.intensity = backL.intensity = sideL.intensity = 0; k.scene.environmentIntensity = env0; k.floor.scale.setScalar(1); camera.clearViewOffset(); words(0); }
+  function reset() { k.settle(1, 1); solve(1); for (const n of PARTS) S[n] = 0; parts(false); lid.visible = fan.visible = socks.visible = faces[0].visible = true; lid.position.y = 0; fan.position.y = H; socks.position.y = 0; faces[0].position.x = -L / 2; k.screws.forEach(g => { g.position.z = 0; g.rotation.z = g.userData.a; }); vent.uShut.value = 1; blue.intensity = backL.intensity = sideL.intensity = 0; k.scene.environmentIntensity = env0; k.floor.scale.setScalar(1); camera.clearViewOffset(); words(-99); }
 
-  beside.addEventListener('change', () => { away = false; t = -1; reset(); k.resize(); });
   new ResizeObserver(() => k.resize()).observe(film); D.fonts && D.fonts.ready.then(() => k.resize());
   const later = window.requestIdleCallback || (f => setTimeout(f, 300)), start = () => later(() => build(), { timeout: 1500 });
   if (R.classList.contains('hold')) { const mo = new MutationObserver(() => { if (!R.classList.contains('hold')) { mo.disconnect(); setTimeout(start, 900); } }); mo.observe(R, { attributes: true, attributeFilter: ['class'] }); } else start();
   R.classList.add('film-ready');
-  return { size, step, arrange, get joined() { return joined; }, get away() { return away; }, build, get t() { return t; } };
+  return { size, step, arrange, get t() { return t; } };
 }
