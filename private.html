@@ -113,21 +113,15 @@ main{align-items:center;justify-content:center;padding:30px 0 9vh;text-align:cen
 @media (max-width:480px){.wrap{width:calc(100% - 32px)}.brand span{display:none}.go{padding:8px 16px 8px 22px;gap:8px}.addr{padding:22px 20px}.addr div{flex-direction:column}.addr input,.addr button{flex:none;width:100%}}
 @media (prefers-reduced-motion:reduce){.up *,.up header:after{animation-duration:.01s!important;animation-delay:0s!important}.go,.go *{transition:none}}
 
-/* going to sricloud: the room goes dark, the seal appears, and the next page picks it up in the same place */
-.veil{position:fixed;left:0;top:0;width:calc(100vw / var(--uz,1));height:100%;z-index:2147483000;display:grid;place-items:center;background:#0b0b0d;opacity:0;transition:opacity .6s cubic-bezier(.45,0,.2,1);pointer-events:all}
-.veil.on{opacity:1}
-.veil .seal img{opacity:0;transform:scale(.94);filter:blur(5px);transition:opacity .75s ease .3s,transform 1s cubic-bezier(.16,1,.3,1) .3s,filter .75s ease .3s}.veil.on .seal img{opacity:1;transform:none;filter:none}
-.veil .seal i{opacity:0;transition:opacity .5s ease .65s}.veil.on .seal i{opacity:1}.veil .seal i b{transition:transform .8s cubic-bezier(.4,0,.2,1) .7s}.veil.on .seal i b{transform:scaleX(.4)}
-@media (prefers-reduced-motion:reduce){.veil,.veil *{transition-duration:.01s!important;transition-delay:0s!important}}
-/* backdrop: polished black marble with gold veins, the night side of the site's white marble */
+/* backdrop: black satin in slow motion */
 html{background:radial-gradient(900px 600px at 50% 62%,rgba(190,190,210,.07),transparent 65%),linear-gradient(180deg,#0d0d10,#060608) #0b0b0d}body{background:none}
-.stone{position:fixed;left:0;top:0;width:calc(100vw / var(--z,1));height:calc(100vh / var(--z,1));z-index:-1;pointer-events:none;display:block;opacity:0;transition:opacity 1.6s ease}
-.stone.on{opacity:1}.leaving .stone{opacity:0;transition-duration:.5s}
-@supports (height:100lvh){.stone{height:calc(100lvh / var(--z,1))}}
+.satin{position:fixed;left:0;top:0;width:calc(100vw / var(--z,1));height:calc(100vh / var(--z,1));z-index:-1;pointer-events:none;display:block;opacity:0;transition:opacity 1.6s ease}
+.satin.on{opacity:1}.leaving .satin{opacity:0;transition-duration:.5s}
+@supports (height:100lvh){.satin{height:calc(100lvh / var(--z,1))}}
 .btn{background:rgba(15,15,18,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .go{background:linear-gradient(160deg,rgba(27,27,31,.95),rgba(14,14,17,.96));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .date{color:rgba(236,228,212,.72)}
-@media (prefers-reduced-motion:reduce){.stone{transition:none}}
+@media (prefers-reduced-motion:reduce){.satin{transition:none}}
 </style>
 </head>
 <body>
@@ -141,7 +135,7 @@ html{background:radial-gradient(900px 600px at 50% 62%,rgba(190,190,210,.07),tra
     <main>
       <section class="hero"><span class="k">Private</span><h1><span id="hi">Welcome</span>, <em>Sri.</em></h1><p class="date" id="today"></p></section>
       <section class="door">
-        <a class="go" id="go" data-veil href="privateNAS.html"><span><b>sricloud</b><span>Photos, files, films and system health</span></span><img src="images/sricloud-visit-light.webp" alt="" width="905" height="687"></a>
+        <a class="go" id="go" href="privateNAS.html"><span><b>sricloud</b><span>Photos, files, films and system health</span></span><img src="images/sricloud-visit-light.webp" alt="" width="905" height="687"></a>
         <form class="addr" id="addr" hidden novalidate><label for="host">sricloud address</label><p>Saved in your own account, never in the website.</p><div><input id="host" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name.example.ts.net"><button type="submit">Save</button></div><output for="host" role="status"></output></form>
       </section>
     </main>
@@ -170,14 +164,8 @@ else{
   R.classList.add('landed')}
 </script>
 <script>
-/* into sricloud: darken, show the seal, then go */
-(()=>{const D=document,R=D.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let v=null;
-D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-veil]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();e.stopImmediatePropagation();if(v)return;
- v=D.createElement('div');v.className='veil';v.setAttribute('aria-hidden','true');v.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);v.innerHTML='<span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span>';D.body.appendChild(v);void v.offsetWidth;v.classList.add('on');
- setTimeout(()=>{try{sessionStorage.setItem('ss-carried','1')}catch(x){}location.href=a.href},RM?120:1500)},true);
-addEventListener('pageshow',e=>{if(e.persisted&&v){v.remove();v=null}});
-const warm=()=>['privateNAS.html','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
-const t=D.querySelector('a[data-veil]');if(t)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();warm()}},{rootMargin:'600px'}).observe(t)})();
+/* have sricloud ready, so it opens at once */
+(()=>{const D=document;addEventListener('load',()=>setTimeout(()=>['privateNAS.html','js/sricloud-scene.js?v=20','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}),800))})();
 </script>
 <script>
 /* Return to site: the home button's liquid gold, running the other way */
@@ -199,65 +187,46 @@ function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=
 const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);size()})();
 </script>
 <script>
-/* black marble: the stone is drawn once into a texture; after that only the light over it moves */
-(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=document.createElement('canvas');cv.className='stone';cv.setAttribute('aria-hidden','true');
-const g=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return;document.body.prepend(cv);
-const V=`#version 300 es
-in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`,
-A=`#version 300 es
-precision highp float;uniform vec2 r;uniform float u;out vec4 o;
-float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float F(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<6;i++){s+=a*n(p);p=m*p*2.03+7.1;a*=.5;}return s;}
-/* a line of even width along the contour f = 0 */
-float L(float f,float w){return 1.-smoothstep(0.,w,abs(f)/max(length(vec2(dFdx(f),dFdy(f))),1e-5));}
-/* a seam: a diagonal line at distance d from the centre, bent by the stone, with hair-thin branches leaving it */
-void main(){vec2 v=gl_FragCoord.xy/r-.5,q=(gl_FragCoord.xy-.5*r)/u;vec2 a=q*1.5+vec2(3.7,1.9);
-vec2 w=vec2(F(a*1.1),F(a*1.1+5.2))-.5;float big=F(a*.9+w+3.)-.5,mid=F(a*2.6+w*1.4+13.)-.5,fin=F(a*7.+31.)-.5;
-float bend=big*.95+mid*.24+fin*.045,px=u/900.;
-vec2 k=vec2(.62,.78);float s=dot(v,k)*1.28,al=dot(v,vec2(-k.y,k.x));
-float vv=0.,ha=0.;
-#define S(off,am,wd,op){float f=s-(off)+bend*am;float t=F(vec2(al*3.1+off*17.,off*9.+2.)+mid*.6),th=smoothstep(.30,.68,t);vv=max(vv,L(f,wd*(.5+1.5*th)*px)*op*(.35+.65*th));ha+=L(f,wd*13.*px)*op*th*.55;}
-S(.50,.42,1.9,1.)
-S(.57,.52,.85,.75)
-S(.445,.62,.7,.5)
-S(.76,.40,1.,.7)
-S(-.50,.42,1.8,1.)
-S(-.44,.60,.75,.55)
-S(-.585,.50,.8,.7)
-S(-.80,.42,1.,.65)
-float f3=al*.9+bend*.9-.36,f4=al*.9-bend*.8+.40;
-float c=max(L(f3,.8*px),L(f4,.8*px))*smoothstep(.40,.64,F(a*1.6+41.))*.9;
-o=vec4(vv,clamp(ha,0.,1.),F(a*1.3+w*1.6+31.),c);}`,
-B=`#version 300 es
-precision highp float;uniform sampler2D s;uniform vec2 r,l;uniform float t,k;out vec4 o;
-float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-void main(){vec2 v=gl_FragCoord.xy/r;vec4 m=texture(s,v);float as=r.x/r.y;vec2 d=(v-l)*vec2(max(as,.8),1.);
-float lit=exp(-dot(d,d)*2.6),sw=exp(-pow(((v.x*as+v.y*.6)-t)*2.1,2.));
-vec3 c=mix(vec3(.020,.020,.025),vec3(.074,.073,.084),smoothstep(.30,.72,m.b));
-c*=.72+.75*lit;c+=vec3(.86,.88,1.)*m.a*(.035+.07*lit);
-vec3 au=mix(vec3(.46,.31,.12),vec3(.98,.82,.50),clamp(.16+.62*lit+.75*sw,0.,1.));
-c+=au*m.g*(.045+.10*lit+.05*sw);c=mix(c,au,m.r*clamp(.42+.38*lit+.35*sw,0.,1.));
-/* calm around the greeting, falling away at the edges */
-vec2 e=(v-vec2(.5,.52))*vec2(min(as,1.5)*1.25,1.75);float q=smoothstep(.20,.74,length(e));c=mix(c*.30+vec3(.007,.007,.008),c,q);
-c*=1.-.42*pow(length((v-.5)*vec2(1.05,1.15))*1.25,2.6);
-o=vec4(c*k+(h(gl_FragCoord.xy)-.5)/255.*1.6,1.);}`;
-const P=f=>{const p=g.createProgram();for(const [t,c] of [[g.VERTEX_SHADER,V],[g.FRAGMENT_SHADER,f]]){const x=g.createShader(t);g.shaderSource(x,c);g.compileShader(x);g.attachShader(p,x)}g.bindAttribLocation(p,0,'p');g.linkProgram(p);return g.getProgramParameter(p,g.LINK_STATUS)?p:null};
-let pa,pb,tx,fb,W=0,H=0,raf=0,ok=false,last=0,T=0;const cur=[.68,.8],aim=[.68,.8];let ptr=0;
-const init=()=>{pa=P(A);pb=P(B);if(!pa||!pb)return false;g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);tx=g.createTexture();fb=g.createFramebuffer();return true};
-const U=(p,n)=>g.getUniformLocation(p,n);
-const stone=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2,Math.sqrt(5e6/Math.max(1,b.width*b.height))),w=Math.round(b.width*d),h=Math.round(b.height*d);if(!w||!h||(w===W&&h===H))return;W=cv.width=w;H=cv.height=h;
- g.bindTexture(g.TEXTURE_2D,tx);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,W,H,0,g.RGBA,g.UNSIGNED_BYTE,null);for(const k of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.LINEAR);for(const k of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);
- g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tx,0);g.viewport(0,0,W,H);g.useProgram(pa);g.uniform2f(U(pa,'r'),W,H);g.uniform1f(U(pa,'u'),Math.max(H,W*.62,620*d));g.drawArrays(g.TRIANGLES,0,3);g.bindFramebuffer(g.FRAMEBUFFER,null)};
-const draw=now=>{raf=0;if(!ok)return;if(!RM&&now-last<30){raf=requestAnimationFrame(draw);return}const dt=Math.min(.1,(now-(last||now))/1000);last=now;T+=dt;
- if(now-ptr>4000||!ptr){aim[0]=.5+.34*Math.cos(T*.11+.9);aim[1]=.62+.26*Math.sin(T*.16+.8)}for(const i of [0,1])cur[i]+=(aim[i]-cur[i])*(1-Math.exp(-dt*1.4));
- g.viewport(0,0,W,H);g.useProgram(pb);g.bindTexture(g.TEXTURE_2D,tx);g.uniform2f(U(pb,'r'),W,H);g.uniform2f(U(pb,'l'),cur[0],cur[1]);g.uniform1f(U(pb,'t'),RM?-9:(T*.17)%4.6-.9);g.uniform1f(U(pb,'k'),1);g.drawArrays(g.TRIANGLES,0,3);
- cv.classList.add('on');if(!RM&&!document.hidden)raf=requestAnimationFrame(draw)};
+/* black satin: long folds roll slowly across the page and the cloth dips under the cursor */
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=document.createElement('canvas');cv.className='satin';cv.setAttribute('aria-hidden','true');
+const g=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return;document.body.prepend(cv);
+const V='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',
+F=`precision highp float;uniform vec2 r,m;uniform float t,u,a;
+float H(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
+/* height of the cloth */
+float C(vec2 q){vec2 p=mat2(.86,.51,-.51,.86)*q;p.y*=.55;
+float w=N(p*1.1+vec2(t*.055,-t*.04)),w2=N(p*2.1+vec2(-t*.05,t*.06)+7.);
+float x=p.x*3.1+w*4.2+w2*1.1;
+float h=sin(x+t*.22)*.5+.5;h=h*h*(3.-2.*h);
+h+=.36*sin(x*1.9-p.y*2.2-t*.17+w2*2.6)+.10*sin(x*4.3+p.y*3.+t*.26);
+vec2 d=q-m;return h-a*.55*exp(-dot(d,d)*9.);}
+void main(){vec2 v=gl_FragCoord.xy/r,q=(gl_FragCoord.xy-.5*r)/u;float e=.004,c=C(q);
+vec3 n=normalize(vec3(-(C(q+vec2(e,0))-c)/e*.23,-(C(q+vec2(0,e))-c)/e*.23,1.));
+vec3 l1=normalize(vec3(-.55,.62,.62)),l2=normalize(vec3(.72,-.28,.55)),z=vec3(0,0,1);
+float d1=max(dot(n,l1),0.),s1=pow(max(dot(n,normalize(l1+z)),0.),26.),s2=pow(max(dot(n,normalize(l2+z)),0.),18.),rim=pow(1.-n.z,1.6);
+vec3 o=vec3(.017,.017,.022)+vec3(.050,.050,.062)*d1*smoothstep(-.4,1.3,c);
+o+=vec3(.30,.285,.265)*s1*.62;o+=vec3(.085,.105,.19)*s2*.75;o+=vec3(.05,.05,.065)*rim;
+/* quieter behind the words, softer at the edges */
+vec2 k=(v-vec2(.5,.56))*vec2(min(r.x/r.y,1.6)*1.1,1.9);o*=mix(.36,1.,smoothstep(.12,.72,length(k)));
+o*=1.-.5*smoothstep(.45,1.05,length((v-.5)*vec2(1.15,1.25)));
+gl_FragColor=vec4(o+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/150.,1.);}`;
+let pr,L={},W=0,Hh=0,U0=1,raf=0,ok=false,last=0,T=14,amp=0,tgt=0;const cur=[0,0],aim=[0,0];
+const init=()=>{pr=g.createProgram();for(const [k,c] of [[g.VERTEX_SHADER,V],[g.FRAGMENT_SHADER,F]]){const x=g.createShader(k);g.shaderSource(x,c);g.compileShader(x);g.attachShader(pr,x)}g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return false;g.useProgram(pr);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const i=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(i);g.vertexAttribPointer(i,2,g.FLOAT,false,0,0);for(const k of 'rmtua')L[k]=g.getUniformLocation(pr,k);return true};
+let q=1,slow=0,seen=0;
+const size=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5,Math.sqrt(9e5/Math.max(1,b.width*b.height)))*q,w=Math.max(1,Math.round(b.width*d)),h=Math.max(1,Math.round(b.height*d));if(w===W&&h===Hh)return;W=cv.width=w;Hh=cv.height=h;U0=Math.max(h,w*.6);g.viewport(0,0,W,Hh)};
+const draw=now=>{raf=0;if(!ok)return;const gap=last?now-last:16;last=now;const dt=Math.min(.05,gap/1000);T+=dt;
+ /* a slow device gets fewer pixels, never a stutter */
+ if(gap<400&&++seen>20){slow+=gap>30?1:-.5;slow=Math.max(0,slow);if(slow>24&&q>.4){q*=.75;slow=0;size()}}
+ const f=1-Math.exp(-dt*3);cur[0]+=(aim[0]-cur[0])*f;cur[1]+=(aim[1]-cur[1])*f;amp+=(tgt-amp)*(1-Math.exp(-dt*1.8));
+ g.uniform2f(L.r,W,Hh);g.uniform2f(L.m,cur[0],cur[1]);g.uniform1f(L.t,T*1.9);g.uniform1f(L.u,U0);g.uniform1f(L.a,amp);g.drawArrays(g.TRIANGLES,0,3);cv.classList.add('on');if(!RM&&!document.hidden)raf=requestAnimationFrame(draw)};
 const kick=()=>{if(ok&&!raf&&!document.hidden){last=0;raf=requestAnimationFrame(draw)}};
-if(!init()){cv.remove();return}ok=true;stone();kick();
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;ptr=performance.now();aim[0]=e.clientX/innerWidth;aim[1]=1-e.clientY/innerHeight},{passive:true});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{stone();kick()},160)});document.addEventListener('visibilitychange',kick);
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;cancelAnimationFrame(raf);raf=0;cv.classList.remove('on')});cv.addEventListener('webglcontextrestored',()=>{W=H=0;ok=init();if(ok){stone();kick()}})})();
+if(!init()){cv.remove();return}ok=true;size();kick();
+if(!RM){addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=cv.getBoundingClientRect(),k=W/b.width;aim[0]=(e.clientX-b.width/2)*k/U0;aim[1]=(b.height/2-e.clientY)*k/U0;if(!tgt&&amp<.02){cur[0]=aim[0];cur[1]=aim[1]}tgt=1},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{tgt=0})}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();kick()},120)});document.addEventListener('visibilitychange',kick);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;cancelAnimationFrame(raf);raf=0;cv.classList.remove('on')});cv.addEventListener('webglcontextrestored',()=>{W=Hh=0;ok=init();if(ok){size();kick()}})})();
 </script>
 </body>
 </html>
