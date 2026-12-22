@@ -110,7 +110,6 @@ main{align-items:center;justify-content:center;padding:30px 0 9vh;text-align:cen
 .addr div{display:flex;gap:10px}.addr input{flex:1;min-width:0;height:46px;padding:0 16px;border:0;border-radius:12px;background:#08080a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--ink);font:400 16px/1 var(--sans);outline:none}.addr input:focus{box-shadow:inset 0 0 0 1px #e2c480}
 .addr button{height:46px;padding:0 24px;border:0;border-radius:12px;background:linear-gradient(135deg,#f0dba6,#cda252 60%,#b2843d);color:#1c150a;font:600 14px/1 var(--sans);cursor:pointer}.addr button:disabled{opacity:.6}
 .addr output{display:block;min-height:20px;margin-top:12px;font:400 14px/1.4 var(--sans);color:#e8b9a8}
-.chg{margin-top:18px;padding:10px;border:0;background:none;font:400 13px/1 var(--sans);color:rgba(236,228,212,.55);cursor:pointer;transition:color .3s}.chg:hover,.chg:focus-visible{color:#e2c480}
 @media (max-width:480px){.wrap{width:calc(100% - 32px)}.brand span{display:none}.go{padding:8px 16px 8px 22px;gap:8px}.addr{padding:22px 20px}.addr div{flex-direction:column}.addr input,.addr button{flex:none;width:100%}}
 @media (prefers-reduced-motion:reduce){.up *,.up header:after{animation-duration:.01s!important;animation-delay:0s!important}.go,.go *{transition:none}}
 
@@ -133,9 +132,8 @@ main{align-items:center;justify-content:center;padding:30px 0 9vh;text-align:cen
     <main>
       <section class="hero"><span class="k">Private</span><h1><span id="hi">Welcome</span>, <em>Sri.</em></h1><p class="date" id="today"></p></section>
       <section class="door">
-        <a class="go" id="go" data-veil href="sricloud.html" hidden><span><b>sricloud</b><span>Photos, files, films and system health</span></span><img src="images/sricloud-visit-light.webp" alt="" width="905" height="687"></a>
-        <form class="addr" id="addr" hidden novalidate><label for="host">Where is sricloud?</label><p>Enter its address once. It is saved in your own account, never in the website.</p><div><input id="host" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name.example.ts.net"><button type="submit">Save</button></div><output for="host" role="status"></output></form>
-        <button class="chg" id="chg" type="button" hidden>Change address</button>
+        <a class="go" id="go" data-veil href="privateNAS.html"><span><b>sricloud</b><span>Photos, files, films and system health</span></span><img src="images/sricloud-visit-light.webp" alt="" width="905" height="687"></a>
+        <form class="addr" id="addr" hidden novalidate><label for="host">sricloud address</label><p>Saved in your own account, never in the website.</p><div><input id="host" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name.example.ts.net"><button type="submit">Save</button></div><output for="host" role="status"></output></form>
       </section>
     </main>
   </div>
@@ -145,18 +143,17 @@ const R=document.documentElement,$=q=>document.querySelector(q),w=ms=>new Promis
 const bar=$('.seal b'),go=v=>{bar.style.transform=`scaleX(${v})`};let fromVault=false;
 try{fromVault=sessionStorage.getItem('ss-from-vault')==='1';sessionStorage.removeItem('ss-from-vault')}catch(e){}
 R.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);requestAnimationFrame(()=>go(fromVault?.6:.35));
-const own=v=>{try{v?localStorage.setItem('ss-own','1'):localStorage.removeItem('ss-own')}catch(e){}};
 let A=null,user=null;try{A=await import('./js/auth.js');user=await A.currentUser();if(!user&&fromVault){await w(1200);user=await A.currentUser()}}catch(e){}
-if(!user){own(false);location.replace('login.html')}
+if(!user){location.replace('login.html')}
 else{
-  own(true);const h=new Date().getHours();$('#hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const h=new Date().getHours();$('#hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
   $('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const door=$('#go'),f=$('#addr'),inp=$('#host'),msg=f.querySelector('output'),chg=$('#chg'),show=has=>{door.hidden=!has;f.hidden=has;chg.hidden=!has};
-  let host='';try{host=await A.cloudHost()}catch(e){}show(!!host);
-  chg.addEventListener('click',()=>{show(false);inp.value=host;inp.focus()});
+  /* the address is already in the account; this form appears only at private.html#address, or if it ever goes missing */
+  const door=$('#go'),f=$('#addr'),inp=$('#host'),msg=f.querySelector('output'),ask=location.hash==='#address';
+  door.hidden=ask;f.hidden=!ask;if(ask)A.cloudHost().then(h=>{inp.value=h}).catch(()=>{});
   f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;msg.textContent='';
-    try{host=await A.saveCloudHost(inp.value);show(true);door.focus()}catch(x){msg.textContent=x&&x.code==='bad-host'?'That does not look like an address. It should look like name.example.ts.net.':'Could not save it. Check your connection and try again.'}b.disabled=false});
-  $('#out').addEventListener('click',async e=>{e.currentTarget.disabled=true;own(false);R.classList.add('leaving');try{await A.signOut()}catch(x){}setTimeout(()=>location.replace('./'),RM?0:520)});
+    try{await A.saveCloudHost(inp.value);history.replaceState(null,'',location.pathname);f.hidden=true;door.hidden=false;door.focus()}catch(x){msg.textContent=x&&x.code==='bad-host'?'That does not look like an address. It should look like name.example.ts.net.':'Could not save it. Check your connection and try again.'}b.disabled=false});
+  $('#out').addEventListener('click',async e=>{e.currentTarget.disabled=true;R.classList.add('leaving');try{await A.signOut()}catch(x){}setTimeout(()=>location.replace('./'),RM?0:520)});
   await Promise.all([document.fonts.ready,w(fromVault?350:600)]);go(1);await w(RM?0:560);
   const a=$('.seal img'),b=$('.brand img'),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),z=parseFloat(getComputedStyle(R).zoom)||1;
   R.classList.remove('hold');R.classList.add('up');
@@ -170,7 +167,7 @@ D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[dat
  v=D.createElement('div');v.className='veil';v.setAttribute('aria-hidden','true');v.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);v.innerHTML='<span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span>';D.body.appendChild(v);void v.offsetWidth;v.classList.add('on');
  setTimeout(()=>{try{sessionStorage.setItem('ss-carried','1')}catch(x){}location.href=a.href},RM?120:1500)},true);
 addEventListener('pageshow',e=>{if(e.persisted&&v){v.remove();v=null}});
-const warm=()=>['sricloud.html','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
+const warm=()=>['privateNAS.html','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
 const t=D.querySelector('a[data-veil]');if(t)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();warm()}},{rootMargin:'600px'}).observe(t)})();
 </script>
 <script>

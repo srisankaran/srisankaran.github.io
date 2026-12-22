@@ -142,7 +142,6 @@ h1{line-height:1.12;margin:10px 0 2px;padding-bottom:.06em;font-size:clamp(40px,
 .nl{position:relative;width:52px;height:52px;border-radius:15px;border:1px solid transparent;
  background:radial-gradient(circle at 50% 32%,#3a3327,#17140f 78%) padding-box,linear-gradient(160deg,#f3dfab,#8d6a30 55%,#d8ae62) border-box;box-shadow:0 10px 20px -10px #000,inset 0 1px 0 rgba(255,240,205,.16)}
 .nl img{width:29px;height:29px}
-.node[data-key=glances] .nl img{filter:drop-shadow(0 0 .6px #f3e6c4) drop-shadow(0 0 .6px #f3e6c4)}
 .nt b{font-size:27px;letter-spacing:.005em}
 .nt small{color:#cfae6c}
 .na{color:rgba(226,196,128,.6)}
@@ -171,7 +170,6 @@ header:after{background:linear-gradient(90deg,transparent,var(--hl) 18%,var(--hl
 .nc{background:linear-gradient(160deg,rgba(30,30,34,.88),rgba(14,14,16,.88));border-color:rgba(255,255,255,.1);box-shadow:0 26px 54px -28px #000,inset 0 1px 0 rgba(255,255,255,.06)}
 .nc:after{display:none}
 .nl{background:linear-gradient(160deg,#2b2b30,#161619);border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-.node[data-key=glances] .nl img{filter:drop-shadow(0 0 .6px #ddd) drop-shadow(0 0 .6px #ddd)}
 .na{color:rgba(235,233,228,.45)}
 .node:hover .na{color:#fff}
 .node:hover .nc,.node:focus-visible .nc{background:linear-gradient(160deg,rgba(42,42,47,.94),rgba(20,20,23,.94));border-color:rgba(255,255,255,.3);box-shadow:0 34px 64px -26px #000,inset 0 1px 0 rgba(255,255,255,.12)}
@@ -198,7 +196,6 @@ header:after{background:linear-gradient(90deg,transparent,var(--hl) 18%,var(--hl
 .btn:hover>span:first-of-type:not(.lq-top),.btn:hover .lq-top>span:first-child{translate:-3px 0}
 /* ===== app cards: each with a small living scene of its own ===== */
 .node{--ac:#e6b866;--mx:50%;--my:50%;--rx:0deg;--ry:0deg}
-.node[data-key=immich]{--ac:#f0a35e}.node[data-key=nextcloud]{--ac:#3f9fe0}.node[data-key=jellyfin]{--ac:#a277e8}.node[data-key=glances]{--ac:#5ecf8b}
 .nc{overflow:hidden;isolation:isolate;min-height:96px;transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));transition:border-color .45s,box-shadow .45s,background .45s,translate .5s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1)}
 .nc:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s;background:radial-gradient(190px circle at var(--mx) var(--my),color-mix(in srgb,var(--ac) 26%,transparent),transparent 72%)}
 .nc:after{content:"";display:block!important;position:absolute;inset:0;border:1px solid transparent;border-radius:inherit;opacity:0;transition:opacity .45s;pointer-events:none;
@@ -210,10 +207,6 @@ header:after{background:linear-gradient(90deg,transparent,var(--hl) 18%,var(--hl
 .nl{transition:border-color .45s,box-shadow .45s}
 .node:hover .nl,.node:focus-visible .nl{border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 0 22px -6px var(--ac),inset 0 1px 0 rgba(255,255,255,.1)}
 .nl img{transition:transform .9s cubic-bezier(.3,1.3,.4,1)}
-.node[data-key=immich]:hover .nl img{transform:rotate(72deg) scale(1.08)}
-.node[data-key=nextcloud]:hover .nl img{transform:scale(1.16)}
-.node[data-key=jellyfin]:hover .nl img{transform:rotate(120deg) scale(1.08)}
-.node[data-key=glances]:hover .nl img{transform:rotate(-8deg) scale(1.1)}
 .na{position:absolute!important;top:11px;right:11px;margin:0!important;width:14px!important;height:14px!important;z-index:2;opacity:0;transform:translate(-4px,4px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
 .node:hover .na,.node:focus-visible .na{opacity:.9;transform:none}
 .art{position:absolute;right:0;top:0;height:100%;width:132px;z-index:-1;opacity:.5;color:#c9c9d2;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;transition:opacity .5s,color .5s;-webkit-mask:linear-gradient(90deg,transparent,#000 48%);mask:linear-gradient(90deg,transparent,#000 48%)}
@@ -245,22 +238,19 @@ html[data-pi=off] .art .hb{animation:none;opacity:0}
 @media (prefers-reduced-motion:reduce){.nc{transform:none}.nl img,.art g,.art path{transition:none!important}.art .hb,.art .reel{animation:none}.art .hb{stroke-dasharray:none}}
 @media (min-width:1101px){.nc{width:clamp(296px,23vw,326px)}.na{display:none}.nt small{letter-spacing:.2em}}
 @media (max-width:1100px) and (min-width:761px){.nt small{letter-spacing:.12em}.art{opacity:.2}}
-@media (max-width:760px){.node:not([data-key=glances]) .art{display:none}.node[data-key=glances] .art{height:66px;opacity:.55;-webkit-mask:linear-gradient(90deg,#000,#000);mask:linear-gradient(90deg,#000,#000)}
+@media (max-width:760px){
  .node{--my:26%}.nc:before{opacity:.62}.nl{border-color:color-mix(in srgb,var(--ac) 32%,transparent)}.node:active .nc:before,.node:active .nc:after{opacity:1}}
-@media (max-width:1100px) and (min-width:761px){.node:not([data-key=glances]) .art{display:none}.node[data-key=glances] .art{opacity:.4}.node{--mx:24%}.nc:before{opacity:.5}}
+@media (max-width:1100px) and (min-width:761px){.node{--mx:24%}.nc:before{opacity:.5}}
 /* one language for all four: a quiet drawing with a coloured light always running along it */
 .art .aux{opacity:.42;transition:opacity .4s,transform .6s cubic-bezier(.25,1.2,.35,1)}
 .node:hover .aux,.node:focus-visible .aux{opacity:.9}
 .node:hover .sun{transform:translateY(-4px)}.node:hover .up{transform:translateY(-4px)}
 .art .sun{fill:none}
-.node[data-key=immich] .hb{animation-duration:3.1s;animation-delay:-.6s}
-.node[data-key=nextcloud] .hb{animation-duration:3.4s;animation-delay:-1.7s}
-.node[data-key=jellyfin] .hb{animation-duration:3.6s;animation-delay:-2.4s}
 .node:hover .hb,.node:focus-visible .hb{animation-duration:1.4s}
 .art{opacity:.72}.art .hb0{opacity:.34}
-@media (max-width:1100px){.node:not([data-key=glances]) .art{display:block}}
-@media (max-width:1100px) and (min-width:761px){.node .art,.node[data-key=glances] .art{opacity:.45}}
-@media (max-width:760px){.node .art,.node[data-key=glances] .art{height:66px;opacity:.6;-webkit-mask:linear-gradient(90deg,#000,#000);mask:linear-gradient(90deg,#000,#000)}}
+@media (max-width:1100px){}
+@media (max-width:1100px) and (min-width:761px){}
+@media (max-width:760px){}
 .hint{gap:14px;pointer-events:none}
 .hint span,.hint button{font:500 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
 .hint button{pointer-events:auto;cursor:pointer;padding:9px 14px 9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(20,20,23,.7);color:rgba(236,233,226,.82);white-space:nowrap;transition:border-color .4s,color .4s}
@@ -279,9 +269,14 @@ html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
 .acts{display:flex;align-items:center;gap:22px}
 .btn{white-space:nowrap}.node:not([href]) .na{display:none}
 @media (max-width:480px){.acts{gap:14px}.guest .brand span{display:none}}
+/* only the box: it can take more of the room */
+[hidden]{display:none!important}
+.solo .spec .pist{font-size:12.5px;letter-spacing:.06em;text-transform:none;font-weight:500;color:rgba(240,236,226,.86)}
+@media (max-width:760px){.solo .stage{min-height:min(118vw,640px)}}
+@media (max-width:480px){.brand span{display:none}}
 </style>
 </head>
-<body>
+<body class="solo">
 <div class="gate" aria-hidden="true"><span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span></div>
 <div class="shell">
   <div class="wrap">
@@ -289,61 +284,48 @@ html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
       <a class="brand" href="./"><img src="images/brand-ss.png" alt=""><span>Sri Sankaran</span></a>
       <div class="acts">
         
-        <button class="btn gold" id="out" type="button" ><span aria-hidden="true">←</span><span class="t">Return to site</span></button>
+        <button class="btn gold" id="out" type="button" ><span aria-hidden="true">←</span><span class="t">Back to Notes</span></button>
       </div>
     </header>
     <main>
       <section class="hero">
-        <span class="k" id="eye">sricloud</span>
-        <h1><span id="hi">Welcome back</span>, <em>Sri.</em></h1>
-        <p class="date" id="today"></p>
+        <span class="k">A personal cloud</span>
+        <h1>Inside <em>sricloud.</em></h1>
+        <p class="date">The small box that keeps my photos and files safe.</p>
         
       </section>
-      <section class="stage" aria-label="sricloud: the Raspberry Pi and its apps">
+      <section class="stage" aria-label="sricloud, a Raspberry Pi in a black vented case, in 3D">
         <canvas aria-hidden="true"></canvas>
-        <a class="node" data-key="immich"><span class="nc"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H26 L46 38 L56 51 L74 24 L102 66 H120"/><circle class="aux sun" cx="50" cy="22" r="5.5"/><path class="hb" pathLength="100" d="M0 66 H26 L46 38 L56 51 L74 24 L102 66 H120"/></svg><span class="nl"><img src="images/logos/immich.svg" alt="" width="30" height="30"></span><span class="nt"><small>Photos &amp; videos</small><b>Immich</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
-        <a class="node" data-key="nextcloud"><span class="nc"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H42 C27 66 24 47 40 45 C39 28 61 22 69 34 C80 25 96 34 93 47 C107 48 106 66 92 66 H120"/><path class="aux up" d="M66 60 V45 M60.5 50 L66 44.5 L71.5 50"/><path class="hb" pathLength="100" d="M0 66 H42 C27 66 24 47 40 45 C39 28 61 22 69 34 C80 25 96 34 93 47 C107 48 106 66 92 66 H120"/></svg><span class="nl"><img src="images/logos/nextcloud.svg" alt="" width="30" height="30"></span><span class="nt"><small>Files &amp; documents</small><b>Nextcloud</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
-        <a class="node" data-key="jellyfin"><span class="nc"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 46 H46 V70 L87 46 L46 22 V46 H120"/><path class="aux tick" d="M8 41 V51 M18 43 V49 M28 43 V49 M38 41 V51 M97 43 V49 M107 41 V51 M117 43 V49"/><path class="hb" pathLength="100" d="M0 46 H46 V70 L87 46 L46 22 V46 H120"/></svg><span class="nl"><img src="images/logos/jellyfin.svg" alt="" width="30" height="30"></span><span class="nt"><small>Films &amp; shows</small><b>Jellyfin</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
-        <a class="node" data-key="glances"><span class="nc"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 50 H34 l5 -7 l5 7 h8 l4 6 l7 -38 l8 50 l5 -18 h9 l5 -8 l6 8 H120"/><path class="hb" pathLength="100" d="M0 50 H34 l5 -7 l5 7 h8 l4 6 l7 -38 l8 50 l5 -18 h9 l5 -8 l6 8 H120"/></svg><span class="nl"><img src="images/logos/glances.svg" alt="" width="30" height="30"></span><span class="nt"><small>System health</small><b>Glances</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
         <div class="hint"><span>Drag to turn</span><button type="button" id="flip">See underside</button></div>
       </section>
-      <p class="spec"><span>Raspberry Pi 5</span><span>8 GB RAM</span><span>1 TB NVMe</span><span>Geekworm X1004</span></p>
+      <p class="spec" hidden><span class="pist" id="piState" role="status" data-st="wait"></span></p>
     </main>
   </div>
 </div>
 <script type="module">
 const R=document.documentElement,$=q=>document.querySelector(q),w=ms=>new Promise(r=>setTimeout(r,ms)),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bar=$('.seal b'),go=v=>{bar.style.transform=`scaleX(${v})`};
-let carried=false,own=false;try{carried=sessionStorage.getItem('ss-carried')==='1';sessionStorage.removeItem('ss-carried');own=localStorage.getItem('ss-own')==='1'}catch(e){}
+let carried=false;try{carried=sessionStorage.getItem('ss-carried')==='1';sessionStorage.removeItem('ss-carried')}catch(e){}
 R.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);
 requestAnimationFrame(()=>go(carried?.55:.3));
-const ready=new Promise(r=>{if(R.dataset.scene)r();else addEventListener('scene-ready',r,{once:true});setTimeout(r,6000)});
-/* this page knows no addresses: they come from the owner's account, and only after signing in on the private page */
-let A=null,host='';
-const who=own?(async()=>{try{A=await import('./js/auth.js');if(!await A.currentUser())return false;host=await A.cloudHost();return !!host}catch(e){return false}})():Promise.resolve(false);
-const out=$('#out'),label=t=>document.querySelectorAll('#out .t').forEach(e=>{e.textContent=t});
-let isOwner=false;
-function owner(){isOwner=true;R.classList.remove('guest');const h=new Date().getHours();
-  $('#eye').textContent='sricloud';$('h1').innerHTML=`<span>${h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}</span>, <em>Sri.</em>`;
-  $('#today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const APPS={immich:':10000/',nextcloud:'/',jellyfin:':8443/jellyfin/',glances:':8443/glances/'};window.__cloud=host;
-  $('.spec').insertAdjacentHTML('afterbegin','<span class="pist" id="piState" role="status" data-st="wait">Checking Pi</span>');dispatchEvent(new Event('cloud-ready'));
-  document.querySelectorAll('.node').forEach(n=>{n.href='https://'+host+APPS[n.dataset.key];n.target='_blank';n.rel='noopener'});label('Back');dispatchEvent(new Event('resize'))}
-function guest(){R.classList.add('guest');window.__cloud='';dispatchEvent(new Event('cloud-ready'));$('#eye').textContent='A personal cloud';$('h1').innerHTML='Inside <em>sricloud.</em>';
-  $('#today').textContent='The small box that keeps my photos and files safe.';label('Back to Notes');dispatchEvent(new Event('resize'))}
-/* the owner returns to the private page; a reader goes back to where the note was left */
-out.addEventListener('click',async()=>{if(out.disabled)return;out.disabled=true;R.classList.add('leaving');const t=w(RM?0:520);
-  if(isOwner){await t;location.href='private.html'}
-  else{await t;let same=false;try{const u=new URL(document.referrer);same=u.origin===location.origin&&/perspectives/.test(u.pathname)}catch(x){}if(same&&history.length>1)history.back();else location.href='perspectives.html#sricloud-end'}});
-/* who is here: wait for the answer, but never keep a reader waiting on it */
-const mine=await Promise.race([who,w(8000).then(()=>false)]);mine?owner():guest();
-go(.8);await Promise.all([ready,document.fonts.ready,w(carried?450:750)]);go(1);await w(RM?0:620);
-/* the seal flies to its place in the header while the lights come up */
-const a=$('.seal img'),b=$('.brand img'),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),z=parseFloat(getComputedStyle(R).zoom)||1;
-R.classList.remove('hold');R.classList.add('up');
-if(!RM&&rb.width&&a.animate){const dx=(rb.left+rb.width/2-ra.left-ra.width/2)/z,dy=(rb.top+rb.height/2-ra.top-ra.height/2)/z,k=rb.width/ra.width;
-  await a.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:1150,easing:'cubic-bezier(.7,0,.12,1)',fill:'forwards'}).finished.catch(()=>{})}
-R.classList.add('landed');
+const ready=new Promise(r=>{if(R.dataset.scene)r();else addEventListener('scene-ready',r,{once:true});setTimeout(r,6000)}),out=$('#out');
+async function reveal(){
+  go(.8);await Promise.all([ready,document.fonts.ready,w(carried?450:750)]);go(1);await w(RM?0:620);
+  /* the seal flies to its place in the header while the lights come up */
+  const a=$('.seal img'),b=$('.brand img'),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),z=parseFloat(getComputedStyle(R).zoom)||1;
+  R.classList.remove('hold');R.classList.add('up');
+  if(!RM&&rb.width&&a.animate){const dx=(rb.left+rb.width/2-ra.left-ra.width/2)/z,dy=(rb.top+rb.height/2-ra.top-ra.height/2)/z,k=rb.width/ra.width;
+    await a.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:1150,easing:'cubic-bezier(.7,0,.12,1)',fill:'forwards'}).finished.catch(()=>{})}
+  R.classList.add('landed')}
+window.__cloud='';dispatchEvent(new Event('cloud-ready'));
+/* Is it running? The box itself sends a small "on" to a neutral message board every ten minutes; this page only reads that board.
+   Nothing here knows, or contacts, the box. If the board has no recent word at all, the page says nothing. */
+const BOARD='https://ntfy.sh/sricloud-5a4aef61bf3c6a38/json?poll=1&since=',line=$('#piState'),strip=$('.spec');
+const heard=async since=>{const r=await fetch(BOARD+since,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw 0;return (await r.text()).split('\n').some(l=>{try{const m=JSON.parse(l);return m.event==='message'&&m.message==='on'}catch(e){return false}})};
+const look=async()=>{if(document.hidden)return;try{const on=await heard('25m');if(on||await heard('12h')){line.dataset.st=on?'on':'off';line.textContent=on?'Running now':'Not running right now';strip.hidden=false;window.__box=on?'on':'off';dispatchEvent(new CustomEvent('box-state',{detail:window.__box}))}else strip.hidden=true}catch(e){/* keep what was last shown */}};
+look();setInterval(look,120000);document.addEventListener('visibilitychange',look);
+out.addEventListener('click',async()=>{if(out.disabled)return;out.disabled=true;R.classList.add('leaving');await w(RM?0:520);let same=false;try{const u=new URL(document.referrer);same=u.origin===location.origin&&/perspectives/.test(u.pathname)}catch(x){}if(same&&history.length>1)history.back();else location.href='perspectives.html#sricloud-end'});
+reveal();
 </script>
 <script>
 /* Return to site: the home button's liquid gold, running the other way */
@@ -363,11 +345,7 @@ function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=
   c.globalCompositeOperation='source-atop';c.fillStyle=s;c.fillRect(0,0,W,H);c.globalCompositeOperation='source-over'}
  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));if(L>.001||tgt)raf=requestAnimationFrame(f)}
 const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);size()})();
-/* cards lean towards the pointer and catch its light */
-document.querySelectorAll('.node').forEach(n=>{const c=n.firstElementChild,s=(k,v)=>n.style.setProperty(k,v);
- n.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;s('--mx',(x*100).toFixed(1)+'%');s('--my',(y*100).toFixed(1)+'%');s('--ry',((x-.5)*9).toFixed(2)+'deg');s('--rx',((.5-y)*8).toFixed(2)+'deg')});
- n.addEventListener('pointerleave',()=>{s('--rx','0deg');s('--ry','0deg')})});
 </script>
-<script type="module" src="js/sricloud-scene.js?v=17"></script>
+<script type="module" src="js/sricloud-scene.js?v=18"></script>
 </body>
 </html>
