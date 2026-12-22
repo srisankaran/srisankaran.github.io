@@ -12,8 +12,13 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/brand-ss.png" as="image">
 <script>
-try{if(sessionStorage.getItem('ss-from-vault')==='1')document.documentElement.classList.add('carried')}catch(e){}
-addEventListener('pagereveal',e=>{const v=e.viewTransition;if(v){v.ready.catch(()=>{});v.finished.catch(()=>{});v.skipTransition()}});
+{const D=document.documentElement;let back=false;try{if(sessionStorage.getItem('ss-from-vault')==='1')D.classList.add('carried');back=sessionStorage.getItem('ss-back')==='1';sessionStorage.removeItem('ss-back')}catch(e){}
+/* coming back from sricloud there is no seal: everything glides home */
+if(back){D.classList.remove('hold');D.classList.add('landed','home')}
+addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v){if(back)D.classList.add('soft');return}v.ready.catch(()=>{});v.finished.catch(()=>{});if(!back)v.skipTransition()});
+if(back&&!('onpagereveal' in window))D.classList.add('soft');
+/* only the way into sricloud glides */
+addEventListener('pageswap',e=>{const v=e.viewTransition,to=e.activation&&e.activation.entry&&e.activation.entry.url||'';if(v){v.finished.catch(()=>{});if(!/privateNAS/.test(to))v.skipTransition()}})}
 </script>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -99,7 +104,7 @@ main{align-items:center;justify-content:center;padding:30px 0 9vh;text-align:cen
 /* the one door */
 .door{width:min(560px,100%);margin:clamp(34px,6vh,60px) auto 0}
 .go{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:12px 30px 12px 34px;border-radius:24px;text-decoration:none;text-align:left;color:var(--ink);background:linear-gradient(160deg,#1b1b1f,#101013);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.07),0 40px 70px -40px #000;transition:box-shadow .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.go:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .7s ease;background:radial-gradient(70% 120% at 82% 50%,rgba(70,110,255,.2),transparent 70%)}
+.go:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .7s ease;background:radial-gradient(64% 120% at 80% 54%,rgba(232,202,140,.17),rgba(226,196,128,.05) 46%,transparent 74%)}
 .go b{display:block;font:400 clamp(32px,5vw,44px)/1 var(--serif);font-style:italic;color:#ecd29a}.go span span{display:block;margin-top:10px;font:400 14px/1.45 var(--sans);color:rgba(236,228,212,.68)}
 .go img{display:block;width:clamp(130px,30vw,210px);height:auto;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .go:hover,.go:focus-visible{outline:none;transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(226,196,128,.55),inset 0 1px 0 rgba(255,255,255,.1),0 48px 80px -40px #000}
@@ -122,6 +127,23 @@ html{background:radial-gradient(900px 600px at 50% 62%,rgba(190,190,210,.07),tra
 .go{background:linear-gradient(160deg,rgba(27,27,31,.95),rgba(14,14,17,.96));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .date{color:rgba(236,228,212,.72)}
 @media (prefers-reduced-motion:reduce){.satin{transition:none}}
+/* the glide between the private page and sricloud: the box, the greeting and the date are the same objects on both pages */
+@view-transition{navigation:auto}
+h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view-transition-name:hi}
+.hero .k{view-transition-name:eye}.date{width:fit-content;margin-left:auto!important;margin-right:auto!important;view-transition-name:day}
+::view-transition{background:#0a0a0c}
+::view-transition-group(*){animation-duration:1.25s;animation-timing-function:cubic-bezier(.62,.02,.14,1)}
+::view-transition-group(box){z-index:3}::view-transition-group(hi),::view-transition-group(day),::view-transition-group(eye){z-index:4}
+::view-transition-old(hi),::view-transition-new(hi),::view-transition-old(box),::view-transition-new(box),::view-transition-old(eye),::view-transition-new(eye),::view-transition-old(day),::view-transition-new(day){animation-duration:.9s;height:100%;width:100%}
+::view-transition-old(root){animation:vtOut 1s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vtIn 1s cubic-bezier(.4,0,.2,1) both}
+@keyframes vtOut{to{opacity:0}}@keyframes vtIn{from{opacity:0}}
+::view-transition-old(door){animation:doorOut .6s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(door){animation:doorIn .8s cubic-bezier(.16,1,.3,1) .55s both}
+@keyframes doorOut{to{opacity:0;transform:scale(1.05)}}@keyframes doorIn{from{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.go{view-transition-name:door}.go img{view-transition-name:box;width:clamp(118px,27vw,186px);margin:14px 6px 14px 0;filter:brightness(1.22) drop-shadow(0 16px 14px rgba(0,0,0,.55))}
+.soft .shell{animation:luFade .9s ease both}.home .satin{transition-duration:1.1s}
 </style>
 </head>
 <body>
@@ -134,8 +156,9 @@ html{background:radial-gradient(900px 600px at 50% 62%,rgba(190,190,210,.07),tra
     </header>
     <main>
       <section class="hero"><span class="k">Private</span><h1><span id="hi">Welcome</span>, <em>Sri.</em></h1><p class="date" id="today"></p></section>
+      <script>{const h=new Date().getHours();document.getElementById('hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</script>
       <section class="door">
-        <a class="go" id="go" href="privateNAS.html"><span><b>sricloud</b><span>Photos, files, films and system health</span></span><img src="images/sricloud-visit-light.webp" alt="" width="905" height="687"></a>
+        <a class="go" id="go" href="privateNAS.html"><span><b>sricloud</b><span>Photos, files, films and system health</span></span><img src="images/sricloud-box-wide.webp" alt="" width="1000" height="790" decoding="sync"></a>
         <form class="addr" id="addr" hidden novalidate><label for="host">sricloud address</label><p>Saved in your own account, never in the website.</p><div><input id="host" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name.example.ts.net"><button type="submit">Save</button></div><output for="host" role="status"></output></form>
       </section>
     </main>
@@ -157,15 +180,19 @@ else{
   f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;msg.textContent='';
     try{await A.saveCloudHost(inp.value);history.replaceState(null,'',location.pathname);f.hidden=true;door.hidden=false;door.focus()}catch(x){msg.textContent=x&&x.code==='bad-host'?'That does not look like an address. It should look like name.example.ts.net.':'Could not save it. Check your connection and try again.'}b.disabled=false});
   $('#out').addEventListener('click',async e=>{e.currentTarget.disabled=true;R.classList.add('leaving');try{await A.signOut()}catch(x){}setTimeout(()=>location.replace('./'),RM?0:520)});
+  if(!R.classList.contains('home')){
   await Promise.all([document.fonts.ready,w(fromVault?350:600)]);go(1);await w(RM?0:560);
   const a=$('.seal img'),b=$('.brand img'),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),z=parseFloat(getComputedStyle(R).zoom)||1;
   R.classList.remove('hold');R.classList.add('up');
   if(!RM&&a.animate){const dx=(rb.left+rb.width/2-ra.left-ra.width/2)/z,dy=(rb.top+rb.height/2-ra.top-ra.height/2)/z;await a.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${rb.width/ra.width})`}],{duration:1150,easing:'cubic-bezier(.7,0,.12,1)',fill:'forwards'}).finished.catch(()=>{})}
-  R.classList.add('landed')}
+  R.classList.add('landed')}}
 </script>
 <script>
+/* where the browser cannot glide between pages, leave softly instead */
+document.getElementById('go').addEventListener('click',e=>{if('onpagereveal' in window||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();const h=e.currentTarget.href;document.documentElement.classList.add('leaving');setTimeout(()=>{location.href=h},480)});
+addEventListener('pageshow',e=>{if(e.persisted)document.documentElement.classList.remove('leaving')});
 /* have sricloud ready, so it opens at once */
-(()=>{const D=document;addEventListener('load',()=>setTimeout(()=>['privateNAS.html','js/sricloud-scene.js?v=21','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}),800))})();
+(()=>{const D=document;addEventListener('load',()=>setTimeout(()=>['privateNAS.html','js/sricloud-scene.js?v=22','js/auth.js','images/sricloud-box-tall.webp','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}),800))})();
 </script>
 <script>
 /* Return to site: the home button's liquid gold, running the other way */

@@ -448,10 +448,10 @@ function init() {
     const t = (now - t0) / 1000, intro = reduce || quick ? 1 : ease(t / 2.4);
 
     // camera glides in, enclosure settles
-    const off = 1 - intro; { const u = reduce ? 1 : Math.min(1, t / (quick ? 0.35 : 2.2)); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
+    const off = 1 - intro; { const u = reduce || quick ? 1 : Math.min(1, t / 2.2); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
     camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4);
     camera.lookAt(camTarget);
-    const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(t * 0.32) * 0.16;
+    const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(Math.max(0, t - (quick ? 1.7 : 0)) * 0.32) * 0.16;
     if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 2500 && Math.abs(tPitch) < 0.35) tPitch *= 0.985; }
     lean += (leanT - lean) * (reduce ? 0 : 0.05); yaw += ((tYaw + lean + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
     rig.rotation.y = yaw; rig.rotation.x = pitch;
@@ -472,7 +472,7 @@ function init() {
     rig.updateMatrixWorld(); camera.updateMatrixWorld(); uInv.value.copy(rig.matrixWorld).invert(); uCam.value.copy(camera.position).applyMatrix4(uInv.value); vent.uBoxInv.value.copy(box.matrixWorld).invert(); vent.uCamB.value.copy(camera.position).applyMatrix4(vent.uBoxInv.value);
     homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld();
     links.forEach(l => {
-      if ((reduce || quick || t > 1.2 + l.i * 0.16) && !l.el.classList.contains('on')) l.el.classList.add('on');
+      if ((reduce || t > (quick ? 0.05 : 1.2) + l.i * 0.13) && !l.el.classList.contains('on')) l.el.classList.add('on');
       proj.set(l.anchor.x, 1.4, 0).project(homeCam); const ax = proj.x; proj.copy(l.anchor).project(homeCam); proj.x = ax; // one shared column per side
       let px = (proj.x + 1) / 2 * w; const cw = l.cw || (l.cw = l.el.firstElementChild.offsetWidth), sd = l.el.dataset.side, g = gutter;
       if (sd === 'l') px = Math.max(px, cw + 14 + g); else if (sd === 'r') px = Math.min(px, w - cw - 14 - g); else px = Math.min(Math.max(px, cw / 2 + g), w - cw / 2 - g);
