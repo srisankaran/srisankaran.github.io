@@ -7,10 +7,10 @@ const canvas = stage && stage.querySelector('canvas');
 const nodes = stage ? [...stage.querySelectorAll('.node')] : [];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- is the Pi switched on? Any answer at all from it counts; asked every 3 seconds, and only in the owner's view ---------- */
+/* ---------- is the Pi switched on? Any answer at all from it counts; only in the owner's view, and a silent Pi is noticed within five seconds ---------- */
 const pi_ = { state: 'wait' };
 {
-  let URL_ = ''; const EVERY = 3000, line_ = () => document.getElementById('piState');
+  let URL_ = ''; const EVERY = 1500, line_ = () => document.getElementById('piState');
   const say = (st, text) => { pi_.state = st; document.documentElement.dataset.pi = st; const line = line_(); if (line) { if (line.dataset.st !== st) line.dataset.st = st; if (line.textContent !== text) line.textContent = text; } };
   // on a device with Tailscale, Chrome treats the Pi as a private address and asks once for permission
   const perm = async () => { for (const name of ['local-network-access', 'local-network']) try { return (await navigator.permissions.query({ name })).state; } catch (e) { /* not in this browser */ } return ''; };
@@ -18,7 +18,7 @@ const pi_ = { state: 'wait' };
   const ask = async () => {
     clearTimeout(timer); if (!URL_ || busy || document.hidden) return; busy = true;
     const p = await perm(), waiting = p === 'prompt' && !answered;     // leave Chrome's question on screen, do not cancel it
-    const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), waiting ? 30000 : 5000);
+    const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), waiting ? 30000 : answered ? 1650 : 4500);
     const nudge = waiting ? setTimeout(() => say('wait', 'Choose Allow if your browser asks'), 4000) : 0;
     let ok = false;
     try { await fetch(URL_ + '?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl.signal }); ok = true; } catch (e) { /* no answer */ }
@@ -30,7 +30,7 @@ const pi_ = { state: 'wait' };
       else if (!answered && await perm() === 'denied') say('off', 'Status blocked by browser');
       else if (misses > 1 || !answered) say('off', 'Pi not responding');   // one lost reply is not enough to stop the fan
     }
-    timer = setTimeout(ask, EVERY);
+    timer = setTimeout(ask, !ok && misses === 1 ? 0 : EVERY);   // after one lost reply, ask again at once
   };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
   addEventListener('online', ask);
@@ -395,10 +395,12 @@ function init() {
     if (!nodes.length && want === 'tall') { const z = Math.min(19, Math.max(11, 11.6 * h / w)); camHome.set(0, z * 0.315, z); }   // on its own, the box fills the width
     // keep everything in frame on narrow-wide screens
     camera.fov = want === 'wide' ? Math.max(30, 30 * (1.75 / Math.min(1.75, w / h))) : 30;
+    if (!nodes.length && w < 1000 && want === 'wide') camera.fov *= 0.8;   // nothing beside it, so it can come closer
     homeCam.aspect = camera.aspect; gutter = 12;
-    if (want === 'wide' && nodes.length) {
+    const side = document.querySelector('.apl'), beside = side && getComputedStyle(side).position === 'absolute';
+    if (want === 'wide' && (nodes.length || beside)) {
       // page margin, card, breathing space, device: the cards line up with the header where they can, and the device yields up to 16% of its size for it
-      const cw = nodes[0].firstElementChild.offsetWidth, air = Math.min(48, w * 0.028), G = Math.max((w - 1280) / 2, w * 0.055);
+      const cw = beside ? side.offsetWidth : nodes[0].firstElementChild.offsetWidth, air = Math.min(48, w * 0.028), G = beside ? Math.max((w - 1280) / 2, 28) : Math.max((w - 1280) / 2, w * 0.055);
       const span = () => { homeCam.fov = camera.fov; homeCam.updateProjectionMatrix(); homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld(); let m = 0;
         for (const x of [-1.8, 1.8]) for (const y of [0.08, 2.05]) for (const z of [-1.25, 1.25]) { corner.set(x, y, z).applyAxisAngle(up, 0.62).project(homeCam); m = Math.max(m, Math.abs(corner.x)); } return m * w / 2; };
       const half = span(), k = Math.min(1, Math.max(0.84, (w / 2 - G - cw - air) / half));
