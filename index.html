@@ -1928,14 +1928,18 @@ html.vault-on canvas.bgm{opacity:1!important}
 @media (prefers-reduced-motion:reduce){.phl-card .phl-mark{animation:none}}
 .vlt-go:disabled{cursor:default;filter:saturate(.8) brightness(.92)}
 
-/* signed in: the card's greeting stays while everything else softly lets go; the gold sinks into onyx with a last warm glow where the card was */
-.vlt-card.quiet{opacity:0!important;filter:blur(8px)!important;transform:translateY(0) scale(.975)!important;transition:opacity .75s cubic-bezier(.65,0,.35,1),filter .75s cubic-bezier(.65,0,.35,1),transform .9s cubic-bezier(.65,0,.35,1)!important}
-.vlt-greet{position:fixed;margin:0!important;text-align:center;z-index:3;pointer-events:none;view-transition-name:greet;transition:transform .9s cubic-bezier(.65,0,.35,1),color .9s ease}
-.vlt-greet.lift{transform:translateY(-6px) scale(1.06);color:#f2dcaa}
-.vlt-dark{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(168,120,48,.55) 0%,rgba(70,48,20,.88) 16%,rgba(20,16,11,.97) 34%,#0e0d0b 52%);opacity:0;transition:opacity .9s cubic-bezier(.65,0,.35,1)}
-.vlt-dark:after{content:"";position:absolute;inset:0;background:#0e0d0b;opacity:0;transition:opacity .75s cubic-bezier(.45,0,.25,1) .4s}
-.vlt-dark.on,.vlt-dark.on:after{opacity:1}
-@media (prefers-reduced-motion:reduce){.vlt-card.quiet{transition:opacity .3s!important;filter:none!important;transform:none!important}.vlt-dark,.vlt-dark:after{transition:opacity .4s}.vlt-greet{transition:none}}
+/* signed in: the card lets go of its seal, which moves to the centre of a dark room and is handed to the next page */
+.vlt-over{position:fixed;left:0;top:0;width:calc(100vw / var(--uz,1));height:100%;display:grid;place-items:center;z-index:4;pointer-events:none}
+.vlt-over:before{content:"";position:absolute;inset:0;background:#0b0b0d;opacity:0;transition:opacity .85s cubic-bezier(.4,0,.2,1)}
+.vlt-over.on:before{opacity:1}
+.seal{position:relative;display:grid;justify-items:center;gap:calc(26px / var(--uz,1))}
+.seal img{display:block;width:calc(72px / var(--uz,1));height:calc(72px / var(--uz,1));will-change:transform}
+.seal i{position:relative;display:block;width:calc(132px / var(--uz,1));height:1px;background:rgba(226,196,128,.16);overflow:hidden}
+.seal i b{position:absolute;inset:0;background:linear-gradient(90deg,#b98c3a,#f3dfab);transform-origin:0 50%;transform:scaleX(0)}
+.seal i{opacity:0;transition:opacity .5s ease .5s}.seal i b{transition:transform 1.1s cubic-bezier(.4,0,.2,1) .5s}
+.vlt-over.on .seal i{opacity:1}.vlt-over.on .seal i b{transform:scaleX(.4)}
+.vlt-card.gone{transform:scale(.985)!important;opacity:0!important;transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1)!important}
+.vlt-card.gone>*:not(.vlt-mono){opacity:0!important;transition:opacity .35s ease!important;transition-delay:0s!important}
 /* the card arrives gently: seal first, then the heading, then the fields, each one coming into focus */
 .vlt-card>*{transform:translateY(10px);filter:blur(4px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.15s cubic-bezier(.16,1,.3,1),filter 1s cubic-bezier(.16,1,.3,1)}
 #vault.show .vlt-card>*{filter:none}
@@ -2704,7 +2708,7 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   const f=V.querySelector('form'),msg=V.querySelector('.vlt-msg'),w=ms=>new Promise(r=>setTimeout(r,ms));
   const open=async()=>{if(busy)return;busy=true;R.classList.add('vault-anim');void R.offsetWidth;R.classList.add('vault-on');await w(420);
     const d=window.__ink?window.__ink(true,P.x,P.y):0;await w(d?d-450:600);
-    V.hidden=false;V.classList.remove('out');void V.offsetWidth;V.classList.add('show');msg.textContent='';f.reset();setTimeout(()=>V.querySelector('input').focus({preventScroll:true}),300);busy=false};
+    V.hidden=false;V.classList.remove('out');void V.offsetWidth;V.classList.add('show');['sricloud.html','vendor/three/three.module.min.js'].forEach(u=>{if(!D.querySelector('link[href="'+u+'"]')){const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}});msg.textContent='';f.reset();setTimeout(()=>V.querySelector('input').focus({preventScroll:true}),300);busy=false};
   const close=async()=>{if(busy||V.hidden)return;busy=true;V.classList.add('out');V.classList.remove('show');await w(650);
     const d=window.__ink?window.__ink(false,innerWidth/2,innerHeight/2):0;await w(d?Math.max(0,d-1100):0);
     R.classList.remove('vault-on');setTimeout(()=>{V.hidden=true;V.classList.remove('out')},400);await w(1250);R.classList.remove('vault-anim');busy=false;img.focus&&img.focus({preventScroll:true})};
@@ -2722,8 +2726,8 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
   if(fromL){try{history.replaceState({spa:1},'',HOME);history.pushState({vault:1,spa:1},'',LOGIN)}catch(e){}
     const go=async()=>{await w(300);while(R.classList.contains('ssl-on'))await w(100);await w(250);open()};
     if(D.readyState==='complete')go();else addEventListener('load',go,{once:true})}
-  /* real sign-in: Firebase Authentication through js/auth.js; on success the private space opens at /private */
-  const DASH=HOME+'private.html';const toDash=()=>{try{sessionStorage.setItem('ss-from-vault','1')}catch(e){}location.href=DASH};
+  /* real sign-in: Firebase Authentication through js/auth.js; on success the private space opens at /sricloud.html */
+  const DASH=HOME+'sricloud.html';const toDash=()=>{try{sessionStorage.setItem('ss-from-vault','1')}catch(e){}location.href=DASH};
   const AUTH=()=>import(HOME+'js/auth.js');
   const go=f.querySelector('.vlt-go'),lbl=go.querySelector('.vlt-lbl'),goTxt=lbl.textContent,RM=matchMedia('(prefers-reduced-motion: reduce)');
   /* every text change crossfades: the old words drift up and soften away, the new ones settle in from below */
@@ -2747,15 +2751,15 @@ if(img&&V){let n=0,last=0,busy=false,P={x:innerWidth/2,y:innerHeight/2};
     let A=null;
     try{A=await AUTH();await A.signIn(u,p);
       go.classList.remove('busy');f.classList.add('ok');
-      swapTxt(lbl,'Welcome');await swapTxt(msg,'Welcome back, Sri.');
-      await w(RM.matches?150:560);
-      /* keep the greeting exactly where it is, let the card go, and let the gold sink into onyx around it */
-      const mr=msg.getBoundingClientRect(),cr=f.getBoundingClientRect(),gr=document.createElement('p');gr.className='vlt-msg vlt-greet';gr.textContent=msg.textContent;
-      Object.assign(gr.style,{left:mr.left+'px',top:mr.top+'px',width:mr.width+'px',minHeight:mr.height+'px'});
-      const dark=document.createElement('div');dark.className='vlt-dark';dark.style.setProperty('--x',(cr.left+cr.width/2)+'px');dark.style.setProperty('--y',(cr.top+cr.height/2)+'px');
-      V.appendChild(dark);V.appendChild(gr);msg.style.visibility='hidden';void dark.offsetWidth;
-      f.classList.add('quiet');dark.classList.add('on');gr.classList.add('lift');
-      await w(RM.matches?380:1150);toDash();return}
+      swapTxt(lbl,'Signed in');await w(RM.matches?150:520);
+      const mono=V.querySelector('.vlt-mono'),z=parseFloat(getComputedStyle(R).zoom)||1,ov=D.createElement('div');ov.className='vlt-over';ov.style.setProperty('--uz',z);
+      ov.innerHTML='<span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span>';V.appendChild(ov);
+      const im=ov.querySelector('img');try{await im.decode()}catch(x){}
+      const a=mono.getBoundingClientRect(),b=im.getBoundingClientRect();
+      mono.style.visibility='hidden';f.classList.add('gone');
+      if(!RM.matches&&im.animate)im.animate([{transform:`translate(${(a.left+a.width/2-b.left-b.width/2)/z}px,${(a.top+a.height/2-b.top-b.height/2)/z}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:1000,easing:'cubic-bezier(.65,0,.15,1)'});
+      void ov.offsetWidth;ov.classList.add('on');
+      await w(RM.matches?300:1250);toDash();return}
     catch(err){go.classList.remove('busy');f.classList.remove('busy');
       if(!RM.matches){f.classList.remove('nope');void f.offsetWidth;f.classList.add('nope')}
       swapTxt(lbl,goTxt);swapTxt(msg,A?A.friendlyError(err):'Sign-in failed. Please try again.');

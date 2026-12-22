@@ -30,13 +30,14 @@ const pi_ = { state: 'wait' };
       else if (!answered && await perm() === 'denied') say('off', 'Status blocked by browser');
       else if (misses > 1 || !answered) say('off', 'Pi not responding');   // one lost reply is not enough to stop the fan
     }
-    timer = setTimeout(ask, EVERY);
+    timer = setTimeout(ask, (document.documentElement.classList.contains('guest') ? 15000 : EVERY));
   };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
   addEventListener('online', ask); ask();
 }
 
-function flat() { stage.classList.add('flat'); nodes.forEach(n => n.classList.add('on')); }
+const tell = () => { document.documentElement.dataset.scene = '1'; dispatchEvent(new Event('scene-ready')); };
+function flat() { tell(); stage.classList.add('flat'); nodes.forEach(n => n.classList.add('on')); }
 
 function init() {
   let renderer;
@@ -427,15 +428,18 @@ function init() {
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) clock.getDelta(); });
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
+  let warm = false; const root_ = document.documentElement;
   function frame(now) {
     requestAnimationFrame(frame);
     if (!running || !visible) return;
     const dt = Math.min(0.05, clock.getDelta());
+    // while the seal is on screen, draw one hidden frame so everything is loaded, then wait
+    if (root_.classList.contains('hold')) { t0 = null; if (!warm) { warm = true; renderer.render(scene, camera); tell(); } return; }
     if (t0 === null) t0 = now;
     const t = (now - t0) / 1000, intro = reduce ? 1 : ease(t / 2.4);
 
     // camera glides in, enclosure settles
-    const off = 1 - intro;
+    const off = 1 - intro; { const u = reduce ? 1 : Math.min(1, t / 2.2); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
     camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4);
     camera.lookAt(camTarget);
     const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(t * 0.32) * 0.16;
