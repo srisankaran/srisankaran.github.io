@@ -389,6 +389,6 @@ document.querySelectorAll('.ap').forEach(n=>{const c=n.firstElementChild,p=(k,v)
  n.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=n.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;p('--mx',(x*100).toFixed(1)+'%');p('--my',(y*100).toFixed(1)+'%');p('--ry',((x-.5)*8).toFixed(2)+'deg');p('--rx',((.5-y)*7).toFixed(2)+'deg')});
  n.addEventListener('pointerleave',()=>{p('--rx','0deg');p('--ry','0deg')})});
 </script>
-<script type="module" src="js/sricloud-scene.js?v=21"></script>
+<script type="module" src="js/sricloud-scene.js?v=22"></script>
 </body>
 </html>
