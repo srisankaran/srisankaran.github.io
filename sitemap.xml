@@ -50,7 +50,14 @@
   </url>
   <url>
     <loc>https://srisankaran.com/perspectives.html</loc>
-    <lastmod>2026-12-20T16:55:00+05:30</lastmod>
+    <lastmod>2026-12-23T00:24:00+05:30</lastmod>
+  </url>
+  <url>
+    <loc>https://srisankaran.com/sricloud.html</loc>
+    <lastmod>2026-12-23T00:24:00+05:30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srisankaran.com/images/share-sricloud.jpg</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/sricloud-exploded.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srisankaran.com/files/Patent_609298.pdf</loc>
