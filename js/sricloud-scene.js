@@ -381,7 +381,7 @@ function init() {
   nodes.forEach(el => { const s = () => { leanT = el.dataset.side === 'l' ? 0.3 : el.dataset.side === 'r' ? -0.3 : 0; }, o = () => { leanT = 0; }; el.addEventListener('pointerenter', s); el.addEventListener('focus', s); el.addEventListener('pointerleave', o); el.addEventListener('blur', o); });
 
   /* ---------- size ---------- */
-  let w = 0, h = 0;
+  let w = 0, h = 0, gutter = 12; const corner = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   function resize() {
     w = Math.max(1, stage.clientWidth); h = Math.max(1, stage.clientHeight);   // layout pixels, so page zoom on large screens cannot shift the cards
     renderer.setSize(w, h, false); camera.aspect = w / h;
@@ -389,7 +389,18 @@ function init() {
     if (!layout || layout !== LAYOUTS[want]) buildLinks(want);
     // keep everything in frame on narrow-wide screens
     camera.fov = want === 'wide' ? Math.max(30, 30 * (1.75 / Math.min(1.75, w / h))) : 30;
-    camera.updateProjectionMatrix(); homeCam.fov = camera.fov; homeCam.aspect = camera.aspect; homeCam.updateProjectionMatrix();
+    homeCam.aspect = camera.aspect; gutter = 12;
+    if (want === 'wide') {
+      // page margin, card, breathing space, device: the cards line up with the header where they can, and the device yields up to 16% of its size for it
+      const cw = nodes[0].firstElementChild.offsetWidth, air = Math.min(48, w * 0.028), G = Math.max((w - 1280) / 2, w * 0.055);
+      const span = () => { homeCam.fov = camera.fov; homeCam.updateProjectionMatrix(); homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld(); let m = 0;
+        for (const x of [-1.8, 1.8]) for (const y of [0.08, 2.05]) for (const z of [-1.25, 1.25]) { corner.set(x, y, z).applyAxisAngle(up, 0.62).project(homeCam); m = Math.max(m, Math.abs(corner.x)); } return m * w / 2; };
+      const half = span(), k = Math.min(1, Math.max(0.84, (w / 2 - G - cw - air) / half));
+      camera.fov = 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) / k) * 180 / Math.PI;
+      gutter = Math.max(12, Math.min(G, w / 2 - half * k - air - cw));
+    }
+    links.forEach(l => { l.cw = 0; });
+    camera.updateProjectionMatrix(); homeCam.fov = camera.fov; homeCam.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage); resize();
 
@@ -450,7 +461,7 @@ function init() {
     links.forEach(l => {
       if ((reduce || t > 1.2 + l.i * 0.16) && !l.el.classList.contains('on')) l.el.classList.add('on');
       proj.set(l.anchor.x, 1.4, 0).project(homeCam); const ax = proj.x; proj.copy(l.anchor).project(homeCam); proj.x = ax; // one shared column per side
-      let px = (proj.x + 1) / 2 * w; const cw = l.cw || (l.cw = l.el.firstElementChild.offsetWidth), sd = l.el.dataset.side, g = 12;
+      let px = (proj.x + 1) / 2 * w; const cw = l.cw || (l.cw = l.el.firstElementChild.offsetWidth), sd = l.el.dataset.side, g = gutter;
       if (sd === 'l') px = Math.max(px, cw + 14 + g); else if (sd === 'r') px = Math.min(px, w - cw - 14 - g); else px = Math.min(Math.max(px, cw / 2 + g), w - cw / 2 - g);
       l.el.style.transform = `translate3d(${px.toFixed(1)}px,${((1 - proj.y) / 2 * h).toFixed(1)}px,0)`;
     });
