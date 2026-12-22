@@ -14,7 +14,7 @@ const pi_ = { state: 'wait' };
   const say = (st, text) => { pi_.state = st; document.documentElement.dataset.pi = st; const line = line_(); if (line) { if (line.dataset.st !== st) line.dataset.st = st; if (line.textContent !== text) line.textContent = text; } };
   // on a device with Tailscale, Chrome treats the Pi as a private address and asks once for permission
   const perm = async () => { for (const name of ['local-network-access', 'local-network']) try { return (await navigator.permissions.query({ name })).state; } catch (e) { /* not in this browser */ } return ''; };
-  let misses = 0, answered = false, timer = 0, busy = false;
+  let heard = 0, misses = 0, answered = false, timer = 0, busy = false;
   const ask = async () => {
     clearTimeout(timer); if (!URL_ || busy || document.hidden) return; busy = true;
     const p = await perm(), waiting = p === 'prompt' && !answered;     // leave Chrome's question on screen, do not cancel it
@@ -23,17 +23,19 @@ const pi_ = { state: 'wait' };
     let ok = false;
     try { await fetch(URL_ + '?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl.signal }); ok = true; } catch (e) { /* no answer */ }
     clearTimeout(stop); clearTimeout(nudge); busy = false;
-    if (ok) { misses = 0; answered = true; say('on', 'Pi running'); }
+    if (ok) { misses = 0; answered = true; heard = performance.now(); say('on', 'Pi running'); }
     else if (!document.hidden) {
       misses++;
       if (!navigator.onLine) say('off', 'You are offline');
       else if (!answered && await perm() === 'denied') say('off', 'Status blocked by browser');
       else if (misses > 1 || !answered) say('off', 'Pi not responding');   // one lost reply is not enough to stop the fan
     }
-    timer = setTimeout(ask, !ok && misses === 1 ? 0 : EVERY);   // after one lost reply, ask again at once
+    timer = setTimeout(ask, ok ? EVERY : misses === 1 ? 0 : 500);   // after a lost reply, ask again quickly
   };
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { heard = performance.now(); ask(); } });
   addEventListener('online', ask);
+  // whatever the requests are doing, five seconds of silence is the limit
+  setInterval(() => { if (answered && !document.hidden && pi_.state === 'on' && performance.now() - heard > 4200) say('off', navigator.onLine ? 'Pi not responding' : 'You are offline'); }, 150);
   // readers see the box as it looks when it is on; only the owner's view knows where to ask
   const begin = () => { const h = window.__cloud; if (h) { URL_ = 'https://' + h + '/robots.txt'; say('wait', 'Checking Pi'); ask(); } else pi_.state = window.__box || 'on'; };
   addEventListener('box-state', e => { pi_.state = e.detail; });
