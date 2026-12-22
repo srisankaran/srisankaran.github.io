@@ -432,6 +432,9 @@ function init() {
 
   /* ---------- loop ---------- */
   const proj = new THREE.Vector3(), clock = new THREE.Clock();
+  // the blades are graphite at rest and pick up a little of the drive's blue as they spin
+  const still_ = { c: blade.color.clone(), e: blade.emissive.clone(), s: new THREE.Color(0xffffff) }, moving = { c: new THREE.Color(0x222b4a), e: new THREE.Color(0x0a1026), s: new THREE.Color(0x7f98ec) };
+  const tint = v => { v = Math.min(1, v); blade.color.copy(still_.c).lerp(moving.c, v); blade.emissive.copy(still_.e).lerp(moving.e, v); blade.specularColor.copy(still_.s).lerp(moving.s, v); blade.clearcoat = 0.6 - 0.5 * v; };
   let acc = 0, cnt = 0, tier = 0, t0 = null, running = true, visible = true, spin = 0;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) clock.getDelta(); });
@@ -461,7 +464,7 @@ function init() {
     floor.material.opacity = shadow.material.opacity = stand; cast.material.opacity = 0.4 * stand; uFade.value = stand; under_.intensity = 1.1 * step(-pitch, 0.4, 1.4); mirror.visible = tier < 2 && stand > 0.01;
 
     // fan, activity light
-    const on = pi_.state === 'on'; fanV += ((on ? 14 : 0) - fanV) * (1 - Math.exp(-dt / (on ? 0.9 : 1.3))); if (!on && fanV < 0.05) fanV = 0; spin += dt * (reduce ? 0 : fanV); linkM.color.setHex(on ? 0x7fe088 : 0x0e1a10); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
+    const on = pi_.state === 'on'; fanV += ((on ? 14 : 0) - fanV) * (1 - Math.exp(-dt / (on ? 0.9 : 1.3))); if (!on && fanV < 0.05) fanV = 0; tint(fanV / 14); spin += dt * (reduce ? 0 : fanV); linkM.color.setHex(on ? 0x7fe088 : 0x0e1a10); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
     lit += ((on ? 1 : 0) - lit) * (1 - Math.exp(-dt / 0.7));
     actM.color.setHex(!on ? 0x1a1306 : Math.sin(t * 9) + Math.sin(t * 23.7) > 0.9 ? 0xffd88a : 0x6b4a14);
     const blink = 0.86 + 0.14 * (Math.sin(t * 7.3) + Math.sin(t * 19.1) > 0.7 ? 1 : -0.4);
