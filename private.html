@@ -266,6 +266,9 @@ html[data-pi=off] .art .hb{animation:none;opacity:0}
 /* large screens scale the page up, so viewport heights are divided by the same factor */
 :root{--z:1}@media (min-width:1800px){:root{--z:1.12}}@media (min-width:2200px){:root{--z:1.3}}@media (min-width:3000px){:root{--z:1.6}}
 @media (min-width:1800px){.wrap,.shell,body,html{min-height:calc(100svh / var(--z))!important}.stage{min-height:min(clamp(430px,calc(58svh / var(--z)),900px),calc(100svh / var(--z) - 330px))}}
+/* nothing a browser extension drops into the page may stretch it; labels are not selectable */
+html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
+.shell{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
