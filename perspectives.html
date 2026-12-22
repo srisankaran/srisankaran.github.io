@@ -2882,6 +2882,23 @@ html{zoom:.95}
 .pv-ex .ex-l,.pv-ex .ex-slide,.pv-ex .ex-late,.pv-ex .ex-guides,.pv-ex .ex-labs{animation:none!important}
 .ex-live .ex-track{height:calc(var(--exh,770px) + 95svh);overflow-anchor:none}
 .ex-live .ex-pin{position:sticky;top:max(84px,calc((100svh - var(--exh,770px)) / 2 + 28px))}
+
+/* ===== the way from the note to the sricloud page ===== */
+#sricloud-end{scroll-margin-top:120px}
+.sv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;margin:34px 0 8px;border-radius:22px;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#0b0b0d,#121216);color:#f4efe4;text-decoration:none!important;box-shadow:inset 0 0 0 1px rgba(226,196,128,.2),0 40px 70px -46px rgba(10,12,20,.8);transition:box-shadow .6s ease}
+.sv-t{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(26px,3.4vw,44px);position:relative;z-index:1}
+.sv-t small{font:500 10.5px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#d9b876}
+.sv-t b{margin:14px 0 10px;font:500 clamp(29px,2.9vw,40px)/1.08 var(--serif);color:#f4efe4}.sv-t b em{font-style:italic;font-weight:400;color:#e2c480}
+.sv-t>span{font:400 14.5px/1.65 var(--sans);color:rgba(236,228,212,.7);max-width:30em}
+.sv-t i{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding-bottom:7px;font:500 13px/1 var(--sans);letter-spacing:.04em;color:#ecd9ae;background:linear-gradient(90deg,#b98c3a,#f3dfab) 0 100%/34px 1px no-repeat;transition:background-size .7s cubic-bezier(.2,.8,.2,1)}
+.sv-t i svg{width:17px;height:17px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sv-i{display:block;align-self:stretch;min-height:270px;position:relative;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
+.sv-i img{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;box-shadow:none!important;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter 1s ease;filter:brightness(1.12)}
+.sv:hover,.sv:focus-visible{box-shadow:inset 0 0 0 1px rgba(226,196,128,.5),0 46px 80px -46px rgba(10,12,20,.9);outline:none}
+.sv:hover i,.sv:focus-visible i{background-size:100% 1px}.sv:hover i svg,.sv:focus-visible i svg{transform:translateX(6px)}
+.sv:hover .sv-i img,.sv:focus-visible .sv-i img{transform:scale(1.035);filter:brightness(1.28)}
+@media (max-width:720px){.sv{grid-template-columns:minmax(0,1fr)}.sv-i{order:-1;min-height:0;aspect-ratio:3/2;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}.sv-t{padding:6px 24px 30px}}
+@media (prefers-reduced-motion:reduce){.sv *{transition:none!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -3239,7 +3256,8 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
                   </article>
                 </div>
                 </section>
-                <p class="hb-end">That is sricloud: a small, silent box beside my router that keeps every photo and file of mine safe, day after day, and never once asks for my attention.</p>
+                <p class="hb-end" id="sricloud-end">That is sricloud: a small, silent box beside my router that keeps every photo and file of mine safe, day after day, and never once asks for my attention.</p>
+                <a class="sv" href="sricloud.html"><span class="sv-t"><small>See it for yourself</small><b>Step inside <em>sricloud</em></b><span>Turn the box around in 3D, look underneath, and see whether it is running right now.</span><i>Open sricloud<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span class="sv-i"><img src="images/sricloud-visit.webp" alt="The sricloud box: a black vented case with a fan on top and blue light glowing through its vents" width="960" height="643" loading="lazy" decoding="async"></span></a>
               </div>
             </details>
           </div>
