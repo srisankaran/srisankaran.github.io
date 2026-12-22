@@ -2971,6 +2971,16 @@ html{zoom:.95}
 @container (max-width:470px){.cz .cz-net{flex-direction:column;gap:3px;padding:13px 26px;border-radius:22px}}
 @container (max-width:290px){.cz .cz-a{padding-left:3px;padding-right:3px}.cz .cz-big{padding:14px}.cz-ssd{gap:12px;padding:14px 18px 14px 22px}.cz-seg i{font-size:11.5px;padding:12px 2px}.cz .cz-g5 b{font-size:14.5px}.cz-g3{gap:6px}.cz-top,.cz-dh{flex-direction:column;align-items:flex-start}.cz-spec{text-align:left}.cz-a b{font-size:15px}.cz-g3 small{font-size:11px}.cz-net em{display:none}}
 @media (prefers-reduced-motion:reduce){.cz *{transition:none!important}}
+
+/* ===== the sricloud card, light ===== */
+.sv{background:radial-gradient(60% 90% at 76% 52%,#fff 0%,rgba(255,255,255,0) 100%),linear-gradient(115deg,#fff 30%,#e9eef6);color:#13234a;box-shadow:inset 0 0 0 1px #e1e7f0,0 34px 64px -44px rgba(16,33,63,.42)}
+.sv-t small{color:#a07c3c}.sv-t b{color:#10213f}.sv-t b em{color:#a07c3c}.sv-t>span{color:#4a5974}
+.sv-t i{color:#13234a;background-image:linear-gradient(90deg,#a07c3c,#dcbc78)}.sv-t i svg{color:#a07c3c}
+.sv-i{-webkit-mask:none;mask:none}
+.sv-i img{inset:5% 3% 3% 0;width:97%!important;height:92%!important;object-fit:contain;filter:none}
+.sv:hover,.sv:focus-visible{box-shadow:inset 0 0 0 1px rgba(191,154,85,.7),0 42px 74px -44px rgba(16,33,63,.5)}
+.sv:hover .sv-i img,.sv:focus-visible .sv-i img{transform:translateY(-5px) scale(1.02);filter:none}
+@media (max-width:720px){.sv{background:linear-gradient(180deg,#e9eef6,#fff 62%)}.sv-i{-webkit-mask:none;mask:none;aspect-ratio:4/3}.sv-i img{inset:7% 5% 0 5%;width:90%!important;height:93%!important}}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -3325,7 +3335,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
                 </div>
                 </section>
                 <p class="hb-end" id="sricloud-end">That is sricloud: a small, silent box beside my router that keeps every photo and file of mine safe, day after day, and never once asks for my attention.</p>
-                <a class="sv" href="sricloud.html"><span class="sv-t"><small>See it for yourself</small><b>Step inside <em>sricloud</em></b><span>Turn the box around in 3D, look underneath, and see whether it is running right now.</span><i>Open sricloud<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span class="sv-i"><img src="images/sricloud-visit.webp" alt="The sricloud box: a black vented case with a fan on top and blue light glowing through its vents" width="960" height="643" loading="lazy" decoding="async"></span></a>
+                <a class="sv" href="sricloud.html"><span class="sv-t"><small>See it for yourself</small><b>Step inside <em>sricloud</em></b><span>Turn the box around in 3D, look underneath, and see whether it is running right now.</span><i>Open sricloud<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><span class="sv-i"><img src="images/sricloud-visit-light.webp" alt="The sricloud box: a black vented case with a fan on top and blue light glowing through its vents" width="905" height="687" loading="lazy" decoding="async"></span></a>
               </div>
             </details>
           </div>
