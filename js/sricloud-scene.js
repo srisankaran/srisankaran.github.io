@@ -437,7 +437,7 @@ function init() {
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) clock.getDelta(); });
   const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
-  let warm = false; const root_ = document.documentElement;
+  let warm = false; const root_ = document.documentElement, quick = 'quick' in root_.dataset; // quick: no entrance, the box is simply there
   function frame(now) {
     requestAnimationFrame(frame);
     if (!running || !visible) return;
@@ -445,10 +445,10 @@ function init() {
     // while the seal is on screen, draw one hidden frame so everything is loaded, then wait
     if (root_.classList.contains('hold')) { t0 = null; if (!warm) { warm = true; renderer.render(scene, camera); tell(); } return; }
     if (t0 === null) t0 = now;
-    const t = (now - t0) / 1000, intro = reduce ? 1 : ease(t / 2.4);
+    const t = (now - t0) / 1000, intro = reduce || quick ? 1 : ease(t / 2.4);
 
     // camera glides in, enclosure settles
-    const off = 1 - intro; { const u = reduce ? 1 : Math.min(1, t / 2.2); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
+    const off = 1 - intro; { const u = reduce ? 1 : Math.min(1, t / (quick ? 0.35 : 2.2)); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
     camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4);
     camera.lookAt(camTarget);
     const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(t * 0.32) * 0.16;
@@ -472,7 +472,7 @@ function init() {
     rig.updateMatrixWorld(); camera.updateMatrixWorld(); uInv.value.copy(rig.matrixWorld).invert(); uCam.value.copy(camera.position).applyMatrix4(uInv.value); vent.uBoxInv.value.copy(box.matrixWorld).invert(); vent.uCamB.value.copy(camera.position).applyMatrix4(vent.uBoxInv.value);
     homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld();
     links.forEach(l => {
-      if ((reduce || t > 1.2 + l.i * 0.16) && !l.el.classList.contains('on')) l.el.classList.add('on');
+      if ((reduce || quick || t > 1.2 + l.i * 0.16) && !l.el.classList.contains('on')) l.el.classList.add('on');
       proj.set(l.anchor.x, 1.4, 0).project(homeCam); const ax = proj.x; proj.copy(l.anchor).project(homeCam); proj.x = ax; // one shared column per side
       let px = (proj.x + 1) / 2 * w; const cw = l.cw || (l.cw = l.el.firstElementChild.offsetWidth), sd = l.el.dataset.side, g = gutter;
       if (sd === 'l') px = Math.max(px, cw + 14 + g); else if (sd === 'r') px = Math.min(px, w - cw - 14 - g); else px = Math.min(Math.max(px, cw / 2 + g), w - cw / 2 - g);
