@@ -35,7 +35,8 @@ const pi_ = { state: 'wait' };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
   addEventListener('online', ask);
   // readers see the box as it looks when it is on; only the owner's view knows where to ask
-  const begin = () => { const h = window.__cloud; if (h) { URL_ = 'https://' + h + '/robots.txt'; say('wait', 'Checking Pi'); ask(); } else pi_.state = 'on'; };
+  const begin = () => { const h = window.__cloud; if (h) { URL_ = 'https://' + h + '/robots.txt'; say('wait', 'Checking Pi'); ask(); } else pi_.state = window.__box || 'on'; };
+  addEventListener('box-state', e => { pi_.state = e.detail; });
   addEventListener('cloud-ready', begin); if (window.__cloud !== undefined) begin();
 }
 
@@ -391,10 +392,11 @@ function init() {
     renderer.setSize(w, h, false); camera.aspect = w / h;
     const want = w / h < 0.95 ? 'tall' : 'wide';
     if (!layout || layout !== LAYOUTS[want]) buildLinks(want);
+    if (!nodes.length && want === 'tall') { const z = Math.min(19, Math.max(11, 11.6 * h / w)); camHome.set(0, z * 0.315, z); }   // on its own, the box fills the width
     // keep everything in frame on narrow-wide screens
     camera.fov = want === 'wide' ? Math.max(30, 30 * (1.75 / Math.min(1.75, w / h))) : 30;
     homeCam.aspect = camera.aspect; gutter = 12;
-    if (want === 'wide') {
+    if (want === 'wide' && nodes.length) {
       // page margin, card, breathing space, device: the cards line up with the header where they can, and the device yields up to 16% of its size for it
       const cw = nodes[0].firstElementChild.offsetWidth, air = Math.min(48, w * 0.028), G = Math.max((w - 1280) / 2, w * 0.055);
       const span = () => { homeCam.fov = camera.fov; homeCam.updateProjectionMatrix(); homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld(); let m = 0;
