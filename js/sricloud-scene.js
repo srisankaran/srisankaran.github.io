@@ -325,7 +325,7 @@ function init(startTour) {
   const nameM = engrave(0.82, inkTex(1536, 360, c => {
     c.fillStyle = '#e9e4d8'; c.textBaseline = 'middle'; c.font = 'italic 400 200px "Cormorant Garamond", Georgia, serif'; c.fillText('sricloud', 12, 128);
     c.font = '600 64px Inter, system-ui, sans-serif'; c.fillStyle = '#e6e3dc'; if ('letterSpacing' in c) c.letterSpacing = '9px';
-    c.fillText('RASPBERRY PI 5  ·  1 TB', 16, 294); if ('letterSpacing' in c) c.letterSpacing = '0px';
+    c.fillText('RASPBERRY PI 5', 16, 294); if ('letterSpacing' in c) c.letterSpacing = '0px';
   }));
   const nm = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.4219), nameM);
   nm.position.set(0.17, 0.6, WD / 2 + 0.004); lid.add(nm);
@@ -364,7 +364,6 @@ function init(startTour) {
   const key = new THREE.DirectionalLight(0xf2f4ff, 2.1); key.position.set(-3, 8, 5); scene.add(key);
   key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
   Object.assign(key.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: 2, far: 16 });
-  const under_ = new THREE.DirectionalLight(0xf2f4ff, 0); under_.position.set(-2, 3.5, 9); scene.add(under_);   // only while the underside faces you
   const rim = new THREE.DirectionalLight(0xf2f4ff, 1.1); rim.position.set(-5, 3.5, -6); scene.add(rim);
   const rim2 = new THREE.DirectionalLight(0xf2f4ff, 0.8); rim2.position.set(6, 2, -4); scene.add(rim2);
   const portL = new THREE.DirectionalLight(0xf2f4ff, 1.7); portL.position.set(-7, 1.6, 6); scene.add(portL);
@@ -401,7 +400,6 @@ function init(startTour) {
     if (!nodes.length && want === 'tall') { const z = Math.min(19, Math.max(11, 11.6 * h / w)); camHome.set(0, z * 0.315, z); }   // on its own, the box fills the width
     // keep everything in frame on narrow-wide screens
     camera.fov = want === 'wide' ? Math.max(30, 30 * (1.75 / Math.min(1.75, w / h))) : 30;
-    if (!nodes.length && w < 1000 && want === 'wide') camera.fov *= 0.8;   // nothing beside it, so it can come closer
     homeCam.aspect = camera.aspect; gutter = 12;
     const side = document.querySelector('.apl'), beside = side && getComputedStyle(side).position === 'absolute';
     if (want === 'wide' && (nodes.length || beside)) {
@@ -412,6 +410,12 @@ function init(startTour) {
       const half = span(), k = Math.min(1, Math.max(0.84, (w / 2 - G - cw - air) / half));
       camera.fov = 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) / k) * 180 / Math.PI;
       gutter = Math.max(12, Math.min(G, w / 2 - half * k - air - cw));
+    } else if (want === 'wide') {
+      // nothing beside it, so it is drawn as large as the space allows
+      homeCam.fov = camera.fov; homeCam.updateProjectionMatrix(); homeCam.position.copy(camHome); homeCam.lookAt(camTarget); homeCam.updateMatrixWorld(); let mx = 0, lo = 1, hi = -1;
+      for (const x of [-1.8, 1.8]) for (const y of [0.08, 2.05]) for (const z of [-1.25, 1.25]) { corner.set(x, y, z).applyAxisAngle(up, 0.62).project(homeCam); mx = Math.max(mx, Math.abs(corner.x)); lo = Math.min(lo, corner.y); hi = Math.max(hi, corner.y); }
+      const k = Math.min(w * 0.78, 640) / (mx * w), v = h * 0.74 / ((hi - lo) / 2 * h);
+      camera.fov = 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) / Math.min(k, v)) * 180 / Math.PI;
     }
     links.forEach(l => { l.cw = 0; });
     camera.updateProjectionMatrix(); homeCam.fov = camera.fov; homeCam.updateProjectionMatrix();
@@ -429,18 +433,15 @@ function init(startTour) {
   pad.addEventListener('pointermove', e => {
     if (!drag) return; lastInput = performance.now();
     const ny = drag.yaw + (e.clientX - drag.x) * 0.0085; vel = ny - tYaw; tYaw = ny;
-    if (!tour || tour.t < 0) tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.0075, -1.95, 1.2); label();
+    if (!tour || tour.t < 0) tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.004, -0.04, 0.5);
   });
   });
-  // one press shows the underside, the next puts the case back on its feet; a double click resets the view
-  const flip = document.getElementById('flip'), under = () => tPitch < -0.8;
-  function label() { if (flip) { const t = under() ? 'Stand it up' : 'See underside'; if (flip.textContent !== t) flip.textContent = t; } }
-  flip && flip.addEventListener('click', () => { lastInput = performance.now(); vel = 0; tPitch = under() ? 0 : -1.72; label(); });
-  pads.forEach(pad => pad.addEventListener('dblclick', () => { vel = 0; tPitch = 0; tYaw = Math.round(tYaw / (Math.PI * 2)) * Math.PI * 2; label(); }));
+  // a double click resets the view
+  pads.forEach(pad => pad.addEventListener('dblclick', () => { vel = 0; tPitch = 0; tYaw = Math.round(tYaw / (Math.PI * 2)) * Math.PI * 2; }));
   const end = () => { drag = null; stage.classList.remove('grab'); pads.forEach(p => p.classList.remove('grab')); };
   pads.forEach(pad => { pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end); });
   // scrolling on into the tour brings the box back to the pose the tour expects
-  function settle(k, at) { if (drag) return; if (at > 0.12 && tPitch) { tPitch = 0; label(); } if (at > 0.12) { const turn = Math.PI * 2, near = Math.round(tYaw / turn) * turn; vel = 0; tYaw += (near - tYaw) * (k >= 1 ? 1 : Math.min(0.5, k)); } }
+  function settle(k, at) { if (drag) return; if (at > 0.12) tPitch = 0; if (at > 0.12) { const turn = Math.PI * 2, near = Math.round(tYaw / turn) * turn; vel = 0; tYaw += (near - tYaw) * (k >= 1 ? 1 : Math.min(0.5, k)); } }
 
   /* ---------- loop ---------- */
   const proj = new THREE.Vector3(), clock = new THREE.Clock();
@@ -468,13 +469,13 @@ function init(startTour) {
     const off = 1 - intro; { const u = reduce || quick ? 1 : Math.min(1, t / 2.2); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
     if (act) act.aim(off); else { camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4); camera.lookAt(camTarget); }
     const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(Math.max(0, t - (quick ? 1.7 : 0)) * 0.32) * (act ? 0.06 : 0.16);
-    if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 2500 && Math.abs(tPitch) < 0.35) tPitch *= 0.985; }
+    if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 1200) tPitch *= 0.97; }
     lean += (leanT - lean) * (reduce ? 0 : 0.05); yaw += ((tYaw + lean + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
     rig.rotation.y = yaw + (act ? act.yaw : 0); rig.rotation.x = pitch;
     const mid = H / 2 + 0.075; rig.position.set(0, mid - mid * Math.cos(pitch), -mid * Math.sin(pitch));
     // the floor only makes sense while the case stands on it
     const step = THREE.MathUtils.smoothstep, stand = (1 - step(-pitch, 0.05, 0.32)) * (1 - step(pitch, 0.4, 0.75));
-    floor.material.opacity = shadow.material.opacity = stand; cast.material.opacity = 0.4 * stand; uFade.value = stand * (act ? act.floor : 1); under_.intensity = 1.1 * step(-pitch, 0.4, 1.4); mirror.visible = tier < 2 && uFade.value > 0.01;
+    floor.material.opacity = shadow.material.opacity = stand; cast.material.opacity = 0.4 * stand; uFade.value = stand * (act ? act.floor : 1); mirror.visible = tier < 2 && uFade.value > 0.01;
 
     // fan, activity light
     const on = act ? act.power(pi_.state === 'on') : pi_.state === 'on'; fanV += ((on ? 14 : 0) - fanV) * (1 - Math.exp(-dt / (on ? 0.9 : 1.3))); if (!on && fanV < 0.05) fanV = 0; tint(fanV / 14); spin += dt * (reduce ? 0 : fanV); linkM.color.setHex(on ? 0x7fe088 : 0x0e1a10); rotor.rotation.y = -spin; rotor2.rotation.y = -spin;
@@ -505,5 +506,5 @@ function init(startTour) {
 
 if (stage && canvas) {
   const root = document.documentElement, go = m => { try { init(m && m.startTour); } catch (e) { console.warn('sricloud scene:', e); flat(); } };
-  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=2').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
+  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=3').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
 }
