@@ -34,7 +34,7 @@ export function startTour(k) {
     { a: 'F', b: 'G', t: [4.74, 5.3], w: { lid: [0.1, 0.94], plate: [0.34, 0.92], screw: [0.8, 1] }, e: land },
     { a: 'G', b: 'H', t: [5.44, 5.86], w: { fan: [0, 0.9] }, e: land }
   ];
-  const END = 6.3;
+  const END = 6.3, deck = R.classList.contains('deck');   // deck: a phone, where each swipe is one step
   // which words are up, and for how long
   const TEXT = [[head, -9, 2.12], [items[0], 2.36, 3.1], [items[1], 3.2, 3.98], [items[2], 4.08, 4.86], [items[3], 4.96, 5.52], [items[4], 5.6, 99]];
 
@@ -91,7 +91,7 @@ export function startTour(k) {
       { const b = bounds('C', all), slack = labX - 16 - x0 - (b[1] - b[0]) * frames.C.s * KEYS.C.d; if (slack > 0) { frames.C.cx += slack * 0.1; labX -= slack * 0.18; } }   // the names come a little closer to the layers
     } else {
       const a = W * 0.05, b = W * 0.95, foot = cp.t - 14; labX = W < 350 ? W * 0.685 : W < 700 ? W * 0.735 : W * 0.7;
-      frames = { B: fit('B', ['tray', 'fan'], W * 0.1, W * 0.9, hd.b + 8, HT * 0.96), C: fit('C', all, W * 0.03, labX - 8, hd.b + 10, HT * 0.975), D: fit('D', ['tray', 'plate'], a, b, HT * 0.06, foot), E: fit('E', ['tray', 'pi'], a, b, HT * 0.06, foot), F: fit('F', ['tray', 'hat'], a, b, HT * 0.06, foot), G: fit('G', ['tray', 'lid', 'plate'], W * 0.09, W * 0.91, HT * 0.14, foot), H: fit('H', ['tray', 'fan'], W * 0.09, W * 0.91, HT * 0.06, foot) };
+      frames = { B: fit('B', ['tray', 'fan'], W * 0.1, W * 0.9, hd.b + 8, deck ? HT - 74 : HT * 0.96), C: fit('C', all, W * 0.03, labX - 8, hd.b + 10, deck ? HT - 70 : HT * 0.975), D: fit('D', ['tray', 'plate'], a, b, HT * 0.06, foot), E: fit('E', ['tray', 'pi'], a, b, HT * 0.06, foot), F: fit('F', ['tray', 'hat'], a, b, HT * 0.06, foot), G: fit('G', ['tray', 'lid', 'plate'], W * 0.09, W * 0.91, HT * 0.14, foot), H: fit('H', ['tray', 'fan'], W * 0.09, W * 0.91, HT * 0.06, foot) };
     }
     for (const n in frames) Object.assign(KEYS[n], frames[n]);
     seen = -1;
@@ -153,7 +153,7 @@ export function startTour(k) {
   function step(dt) {
     const gone = stage.getBoundingClientRect().bottom < 0; if (gone !== away) { away = gone; k.resize(); }   // the box belongs to the first screen until that has gone by
     if (!away) { if (t >= 0) { t = -1; reset(); } return null; }
-    const x = where(); t = t < 0 || Math.abs(x - t) > 2.5 ? x : t + (x - t) * (1 - Math.exp(-dt * 9)); if (Math.abs(x - t) < 0.0004) t = x;
+    const x = where(); t = t < 0 || Math.abs(x - t) > 2.5 ? x : t + (x - t) * (1 - Math.exp(-dt * (deck ? 4 : 9))); if (Math.abs(x - t) < 0.0004) t = x;
     if (seen < 0) seen = t;
     { const moved = Math.abs(t - seen); if (moved > 0.002) { k.settle(Math.min(1, moved * 9), Math.max(t, seen)); seen = t; } }
     if (!hurry && x > 0.3) { hurry = true; build(); }

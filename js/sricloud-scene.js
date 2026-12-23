@@ -433,7 +433,7 @@ function init(startTour) {
   pad.addEventListener('pointermove', e => {
     if (!drag) return; lastInput = performance.now();
     const ny = drag.yaw + (e.clientX - drag.x) * 0.0085; vel = ny - tYaw; tYaw = ny;
-    if (!tour || tour.t < 0) tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.004, -0.04, 0.5);
+    if (!tour || tour.t < 0) if (!root.classList.contains('deck')) tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.004, -0.04, 0.5);
   });
   });
   // a double click resets the view
@@ -506,5 +506,5 @@ function init(startTour) {
 
 if (stage && canvas) {
   const root = document.documentElement, go = m => { try { init(m && m.startTour); } catch (e) { console.warn('sricloud scene:', e); flat(); } };
-  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=3').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
+  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=4').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
 }
