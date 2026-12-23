@@ -34,7 +34,7 @@ export function startTour(k) {
     { a: 'F', b: 'G', t: [4.74, 5.3], w: { lid: [0.1, 0.94], plate: [0.34, 0.92], screw: [0.8, 1] }, e: land },
     { a: 'G', b: 'H', t: [5.44, 5.86], w: { fan: [0, 0.9] }, e: land }
   ];
-  const END = 6.3, deck = R.classList.contains('deck');   // deck: a phone, where each swipe is one step
+  const END = 6.3, deck = R.classList.contains('deck'), U = window.__k || 1;   // deck: a phone, where each swipe is one step
   // which words are up, and for how long
   const TEXT = [[head, -9, 2.12], [items[0], 2.36, 3.1], [items[1], 3.2, 3.98], [items[2], 4.08, 4.86], [items[3], 4.96, 5.52], [items[4], 5.6, 99]];
 
@@ -82,7 +82,7 @@ export function startTour(k) {
   let labX = 0, wide = true, late = 0, frames = {};
   function arrange() {
     W = Math.max(1, film.clientWidth); HT = Math.max(1, film.clientHeight); wide = W / HT > 1.02; pin.classList.toggle('tall', !wide);
-    const m = Math.max((W - 1280) / 2, W < 700 ? 20 : 28), all = ['tray', 'plate', 'pi', 'hat', 'lid', 'fan'];
+    const m = Math.max((W - 1280) / 2, W < 700 * U ? 20 * U : 28), all = ['tray', 'plate', 'pi', 'hat', 'lid', 'fan'];
     const zoom = pin.getBoundingClientRect().width / (pin.clientWidth || 1) || 1, rel = el => { const a = el.getBoundingClientRect(), p = pin.getBoundingClientRect(); return { l: (a.left - p.left) / zoom, r: (a.right - p.left) / zoom, t: (a.top - p.top) / zoom, b: (a.bottom - p.top) / zoom }; };
     const hd = rel(head), cp = rel(caps);
     if (wide) {
@@ -90,8 +90,8 @@ export function startTour(k) {
       frames = { B: fit('B', ['tray', 'fan'], x0, x1, HT * 0.16, HT * 0.86, W * 0.082), C: fit('C', all, x0, labX - 16, HT * 0.045, HT * 0.955), D: fit('D', ['tray', 'plate'], x0, x1, HT * 0.13, HT * 0.88), E: fit('E', ['tray', 'pi'], x0, x1, HT * 0.12, HT * 0.88), F: fit('F', ['tray', 'hat'], x0, x1, HT * 0.12, HT * 0.88), G: fit('G', ['tray', 'lid', 'plate'], x0, x1, HT * 0.26, HT * 0.88, W * 0.082), H: fit('H', ['tray', 'fan'], x0, x1, HT * 0.14, HT * 0.86, W * 0.082) };
       { const b = bounds('C', all), slack = labX - 16 - x0 - (b[1] - b[0]) * frames.C.s * KEYS.C.d; if (slack > 0) { frames.C.cx += slack * 0.1; labX -= slack * 0.18; } }   // the names come a little closer to the layers
     } else {
-      const a = W * 0.05, b = W * 0.95, foot = cp.t - 14; labX = W < 350 ? W * 0.685 : W < 700 ? W * 0.735 : W * 0.7;
-      frames = { B: fit('B', ['tray', 'fan'], W * 0.1, W * 0.9, hd.b + 8, deck ? HT - 74 : HT * 0.96), C: fit('C', all, W * 0.03, labX - 8, hd.b + 10, deck ? HT - 70 : HT * 0.975), D: fit('D', ['tray', 'plate'], a, b, HT * 0.06, foot), E: fit('E', ['tray', 'pi'], a, b, HT * 0.06, foot), F: fit('F', ['tray', 'hat'], a, b, HT * 0.06, foot), G: fit('G', ['tray', 'lid', 'plate'], W * 0.09, W * 0.91, HT * 0.14, foot), H: fit('H', ['tray', 'fan'], W * 0.09, W * 0.91, HT * 0.06, foot) };
+      const a = W * 0.05, b = W * 0.95, foot = cp.t - 14; labX = W < 350 * U ? W * 0.685 : W < 700 * U ? W * 0.735 : W * 0.7;
+      frames = { B: fit('B', ['tray', 'fan'], W * 0.1, W * 0.9, hd.b + 8, deck ? HT - 74 * U : HT * 0.96), C: fit('C', all, W * 0.03, labX - 8, hd.b + 10, deck ? HT - 70 * U : HT * 0.975), D: fit('D', ['tray', 'plate'], a, b, HT * 0.06, foot), E: fit('E', ['tray', 'pi'], a, b, HT * 0.06, foot), F: fit('F', ['tray', 'hat'], a, b, HT * 0.06, foot), G: fit('G', ['tray', 'lid', 'plate'], W * 0.09, W * 0.91, HT * 0.14, foot), H: fit('H', ['tray', 'fan'], W * 0.09, W * 0.91, HT * 0.06, foot) };
     }
     for (const n in frames) Object.assign(KEYS[n], frames[n]);
     seen = -1;
@@ -132,11 +132,11 @@ export function startTour(k) {
     for (const [el, a, b] of TEXT) { const v = x >= a && x < b; if (el && el.__on !== v) { el.__on = v; el.classList.toggle('on', v); } }
     if (after) { const v = x > 5.84; if (after.__on !== v) { after.__on = v; after.classList.toggle('on', v); } }
     // the names keep the height of their layer, never closer than a line to each other
-    const ok = P && Math.abs(tv - x) < 0.05, lab = ok && x > 1.7 && x < 2.26, y = []; const gap = wide ? 40 : 34;
+    const ok = P && Math.abs(tv - x) < 0.05, lab = ok && x > 1.7 && x < 2.26, y = []; const gap = wide ? 40 : 34 * U;
     if (lab || NAMES[0].on) { const at = NAMES.map(n => spot(n.part, n.p)); at.forEach((q, i) => { y[i] = q[1]; }); for (let i = 1; i < 5; i++) y[i] = Math.min(y[i], y[i - 1] - gap);
-      NAMES.forEach((n, i) => { const [ax, ay] = at[i], ly = y[i], bend = labX - 14; n.e.style.transform = `translate3d(${labX.toFixed(1)}px,${ly.toFixed(1)}px,0) translateY(-50%)`; n.dot.setAttribute('cx', ax.toFixed(1)); n.dot.setAttribute('cy', ay.toFixed(1)); n.line.setAttribute('d', Math.abs(ly - ay) < 1 ? `M${ax.toFixed(1)} ${ay.toFixed(1)}H${bend.toFixed(1)}` : `M${ax.toFixed(1)} ${ay.toFixed(1)}L${(ax + Math.min(28, (bend - ax) * 0.5)).toFixed(1)} ${ly.toFixed(1)}H${bend.toFixed(1)}`); }); }
+      NAMES.forEach((n, i) => { const [ax, ay] = at[i], ly = y[i], bend = labX - 14 * U; n.e.style.transform = `translate3d(${labX.toFixed(1)}px,${ly.toFixed(1)}px,0) translateY(-50%)`; n.dot.setAttribute('cx', ax.toFixed(1)); n.dot.setAttribute('cy', ay.toFixed(1)); n.line.setAttribute('d', Math.abs(ly - ay) < 1 ? `M${ax.toFixed(1)} ${ay.toFixed(1)}H${bend.toFixed(1)}` : `M${ax.toFixed(1)} ${ay.toFixed(1)}L${(ax + Math.min(28, (bend - ax) * 0.5)).toFixed(1)} ${ly.toFixed(1)}H${bend.toFixed(1)}`); }); }
     NAMES.forEach((n, i) => show(n, lab && x > 1.7 + i * 0.02));
-    for (const n of NOTES) { const v = ok && x > n.from && x < n.to && (wide || n.phone) && W > 340; if (v || n.on) { const [ax, ay] = spot(n.part, n.p), u = S.s, w = n.w || (n.w = n.e.offsetWidth || 90), bx = clamp(ax + n.dx * u, w / 2 + 18, W - w / 2 - 18), by = ay + n.dy * u; n.e.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0) translate(-50%,${n.dy < 0 ? '-100%' : '0'})`; n.dot.setAttribute('cx', ax.toFixed(1)); n.dot.setAttribute('cy', ay.toFixed(1)); n.line.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}L${bx.toFixed(1)} ${(by + (n.dy < 0 ? 5 : -5)).toFixed(1)}`); } show(n, v); }
+    for (const n of NOTES) { const v = ok && x > n.from && x < n.to && (wide || n.phone) && W > 340 * U; if (v || n.on) { const [ax, ay] = spot(n.part, n.p), u = S.s, w = n.w || (n.w = n.e.offsetWidth || 90), bx = clamp(ax + n.dx * u, w / 2 + 18 * U, W - w / 2 - 18 * U), by = ay + n.dy * u; n.e.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0) translate(-50%,${n.dy < 0 ? '-100%' : '0'})`; n.dot.setAttribute('cx', ax.toFixed(1)); n.dot.setAttribute('cy', ay.toFixed(1)); n.line.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}L${bx.toFixed(1)} ${(by + (n.dy < 0 ? 5 : -5)).toFixed(1)}`); } show(n, v); }
   }
 
   /* ---------- every frame ---------- */
