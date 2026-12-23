@@ -1,7 +1,7 @@
 /* How the box is built, on the sricloud page. The box leaves with the first screen and comes back here, where it stays on screen while the page scrolls:
    it comes apart, then goes back together from the tray up. Everything follows the scroll position; nothing takes the scroll over. */
 import * as THREE from 'three';
-import { buildParts } from './sricloud-parts.js?v=1';
+import { buildParts } from './sricloud-parts.js?v=2';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const smooth = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); }, land = x => 1 - Math.pow(1 - clamp(x), 3), lift = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -122,8 +122,8 @@ export function startTour(k) {
   note(3.44, 3.9, 'pi', [0.74, 0.33, 0.22], -0.5, -1.05, 'Processor', true);
   note(3.48, 3.9, 'pi', [-0.2, 0.28, 0.27], 0.62, -1.42, '8 GB of memory', true);
   note(3.52, 3.9, 'pi', [-1.79, 0.44, -0.7], 0.75, 0.75, 'Ethernet to the router', false);
-  note(4.32, 4.78, 'hat', [0.3, 1.24, -0.88], -1.15, 1.75, '1 TB drive', true);
-  note(4.36, 4.78, 'hat', [-1.48, 1.22, 0.42], 0.5, -1.1, 'Free slot for another', true);
+  note(4.32, 4.78, 'hat', [0.3, 1.24, -0.88], -1.15, 1.75, 'NVMe drive', true);
+  note(4.36, 4.78, 'hat', [-1.48, 1.22, 0.42], 0.5, -1.1, 'Free second slot', true);
   note(4.4, 4.78, 'hat', [-0.74, 0.62, -0.98], -0.35, 1.0, 'Brass posts', false);
 
   const q3 = new THREE.Vector3();
@@ -136,7 +136,7 @@ export function startTour(k) {
     if (lab || NAMES[0].on) { const at = NAMES.map(n => spot(n.part, n.p)); at.forEach((q, i) => { y[i] = q[1]; }); for (let i = 1; i < 5; i++) y[i] = Math.min(y[i], y[i - 1] - gap);
       NAMES.forEach((n, i) => { const [ax, ay] = at[i], ly = y[i], bend = labX - 14; n.e.style.transform = `translate3d(${labX.toFixed(1)}px,${ly.toFixed(1)}px,0) translateY(-50%)`; n.dot.setAttribute('cx', ax.toFixed(1)); n.dot.setAttribute('cy', ay.toFixed(1)); n.line.setAttribute('d', Math.abs(ly - ay) < 1 ? `M${ax.toFixed(1)} ${ay.toFixed(1)}H${bend.toFixed(1)}` : `M${ax.toFixed(1)} ${ay.toFixed(1)}L${(ax + Math.min(28, (bend - ax) * 0.5)).toFixed(1)} ${ly.toFixed(1)}H${bend.toFixed(1)}`); }); }
     NAMES.forEach((n, i) => show(n, lab && x > 1.7 + i * 0.02));
-    for (const n of NOTES) { const v = ok && x > n.from && x < n.to && (wide || n.phone) && W > 340; if (v || n.on) { const [ax, ay] = spot(n.part, n.p), u = S.s, w = n.w || (n.w = n.e.offsetWidth || 90), bx = clamp(ax + n.dx * u, w / 2 + 6, W - w / 2 - 6), by = ay + n.dy * u; n.e.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0) translate(-50%,${n.dy < 0 ? '-100%' : '0'})`; n.dot.setAttribute('cx', ax.toFixed(1)); n.dot.setAttribute('cy', ay.toFixed(1)); n.line.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}L${bx.toFixed(1)} ${(by + (n.dy < 0 ? 5 : -5)).toFixed(1)}`); } show(n, v); }
+    for (const n of NOTES) { const v = ok && x > n.from && x < n.to && (wide || n.phone) && W > 340; if (v || n.on) { const [ax, ay] = spot(n.part, n.p), u = S.s, w = n.w || (n.w = n.e.offsetWidth || 90), bx = clamp(ax + n.dx * u, w / 2 + 18, W - w / 2 - 18), by = ay + n.dy * u; n.e.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0) translate(-50%,${n.dy < 0 ? '-100%' : '0'})`; n.dot.setAttribute('cx', ax.toFixed(1)); n.dot.setAttribute('cy', ay.toFixed(1)); n.line.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}L${bx.toFixed(1)} ${(by + (n.dy < 0 ? 5 : -5)).toFixed(1)}`); } show(n, v); }
   }
 
   /* ---------- every frame ---------- */

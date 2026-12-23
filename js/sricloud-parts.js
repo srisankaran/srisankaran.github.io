@@ -204,8 +204,8 @@ export async function buildParts(k, idle) {
       const q = g.createLinearGradient(0, 0, w, h); q.addColorStop(0, '#1c1e25'); q.addColorStop(1, '#101116'); g.fillStyle = q; g.fillRect(0, 0, w, h);
       g.fillStyle = '#d8d0be'; g.fillRect(w * 0.63, 0, w * 0.37, h); g.fillStyle = '#c9a45d'; g.fillRect(w * 0.622, 0, w * 0.008, h);
       g.textBaseline = 'alphabetic'; g.fillStyle = '#f5f2ea'; g.font = '600 250px Inter, system-ui, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '-4px'; g.fillText('NVMe', 96, 330);
-      g.fillStyle = '#d9b463'; g.font = '500 92px Inter, system-ui, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '5px'; g.fillText('M.2 2280 SSD', 102, 480);
-      g.fillStyle = '#15171d'; g.font = '600 260px Inter, system-ui, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '-4px'; g.fillText('1 TB', w * 0.672, 320);
+      g.fillStyle = '#d9b463'; g.font = '500 92px Inter, system-ui, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '5px'; g.fillText('M.2 2280  ·  PCIe', 102, 480);
+      g.fillStyle = '#15171d'; g.font = '600 260px Inter, system-ui, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '-4px'; g.fillText('SSD', w * 0.672, 320);
       let x = w * 0.676; while (x < w * 0.955) { const b = 4 + rnd() * 12; g.fillRect(x, 392, b, 120); x += b + 5 + rnd() * 11; }
     });
     const lab = mesh(drive, new THREE.BoxGeometry(66 * U, 0.012, 20 * U), [chipM, chipM, new THREE.MeshPhysicalMaterial({ map: label, metalness: 0.05, roughness: 0.6, clearcoat: 0.12, clearcoatRoughness: 0.45, emissive: 0xffffff, emissiveMap: label, emissiveIntensity: 0.07 }), chipM, chipM, chipM], X(34.5), DT + 0.006, Z(16.4)); lab.rotation.y = Math.PI;
