@@ -50,7 +50,7 @@ function init(startTour) {
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch (e) { flat(); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2) / (window.__k || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -498,7 +498,7 @@ function init(startTour) {
     });
     renderer.render(scene, camera);
     // slower devices: soften the resolution first, then drop the reflection
-    if (t > 4 && !document.hidden) { acc += dt; if (++cnt === 50) { if (acc / cnt > 0.03 && tier < 2) { tier++; if (tier === 1) { renderer.setPixelRatio(1); resize(); if (act) act.aim(off); renderer.render(scene, camera); } } acc = cnt = 0; } }
+    if (t > 4 && !document.hidden) { acc += dt; if (++cnt === 50) { if (acc / cnt > 0.03 && tier < 2) { tier++; if (tier === 1) { renderer.setPixelRatio(1 / (window.__k || 1)); resize(); if (act) act.aim(off); renderer.render(scene, camera); } } acc = cnt = 0; } }
   }
   requestAnimationFrame(frame);
   stage.classList.add('live'); film && film.classList.add('live');
@@ -506,5 +506,5 @@ function init(startTour) {
 
 if (stage && canvas) {
   const root = document.documentElement, go = m => { try { init(m && m.startTour); } catch (e) { console.warn('sricloud scene:', e); flat(); } };
-  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=4').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
+  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=5').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
 }
