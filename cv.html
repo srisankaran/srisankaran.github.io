@@ -1395,7 +1395,7 @@ html.navdark nav .menu a.here,html.navdark nav .menu a[aria-current],html.navdar
 /* nav brand mark: gold hand-lettered SS (replaces the IIT Bombay emblem) */
 .brand-logo,nav .brand .brand-logo,html.navdark .brand-logo{background:url(/images/brand-ss.png?v=1) center/contain no-repeat!important;-webkit-mask:none!important;mask:none!important;color:transparent!important}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://srisankaran.com/cv.html#webpage","url":"https://srisankaran.com/cv.html","name":"Sri Sankaran CV | Curriculum Vitae, IIT Bombay","description":"Curriculum vitae of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: education, Indian Patent No. 609298, research experience, projects and technical skills. Download the PDF.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/cv.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-25T01:28:59+05:30","mainEntity":{"@id":"https://srisankaran.com/#cv"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/cv.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"CV","item":"https://srisankaran.com/cv.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630},{"@type":"DigitalDocument","@id":"https://srisankaran.com/#cv","name":"Sri Sankaran, Curriculum Vitae","url":"https://srisankaran.com/files/Sri_Sankaran_CV.pdf","encodingFormat":"application/pdf","author":{"@id":"https://srisankaran.com/#person"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://srisankaran.com/cv.html#webpage","url":"https://srisankaran.com/cv.html","name":"Sri Sankaran CV | Curriculum Vitae, IIT Bombay","description":"Curriculum vitae of Sri Sankaran, PhD Research Scholar in Electrical Engineering at IIT Bombay: education, Indian Patent No. 609298, research experience, projects and technical skills. Download the PDF.","inLanguage":"en","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#person"},"breadcrumb":{"@id":"https://srisankaran.com/cv.html#breadcrumb"},"primaryImageOfPage":{"@id":"https://srisankaran.com/#preview"},"dateModified":"2026-12-25T01:39:44+05:30","mainEntity":{"@id":"https://srisankaran.com/#cv"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/cv.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"CV","item":"https://srisankaran.com/cv.html"}]},{"@type":"ImageObject","@id":"https://srisankaran.com/#preview","url":"https://srisankaran.com/images/share-card-3.jpg","width":1200,"height":630},{"@type":"DigitalDocument","@id":"https://srisankaran.com/#cv","name":"Sri Sankaran, Curriculum Vitae","url":"https://srisankaran.com/files/Sri_Sankaran_CV.pdf","encodingFormat":"application/pdf","author":{"@id":"https://srisankaran.com/#person"}}]}</script>
 
 <meta name="theme-color" content="#13234a">
 <link rel="manifest" href="/site.webmanifest">
@@ -1484,6 +1484,49 @@ a.cvbtn .lq-top svg,a.cvfab .lq-top svg{color:#13234a}
 a.cvbtn:hover{background:#13234a!important;box-shadow:inset 0 0 0 1px rgba(236,213,154,.95),0 18px 34px -16px rgba(120,86,24,.55)}
 a.cvbtn:hover svg{transform:translateY(2px)}a.cvbtn .lq-top svg{transform:none}
 @media (max-width:720px){a.cvbtn{padding:0 20px;justify-content:center}}
+.cband{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-top:36px}
+.cgo{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:15px;letter-spacing:.01em;transition:background .35s,border-color .35s,color .35s}
+.cgo svg{width:18px;height:18px;transition:transform .45s cubic-bezier(.3,1.5,.4,1)}
+.cgo:hover{background:#fff;border-color:#fff;color:#0f1b2d}
+.cgo:hover svg{transform:translateX(3px)}
+.cmail{color:rgba(255,255,255,.72);font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);padding:10px 0 2px;transition:color .3s,border-color .3s}
+.cmail:hover{color:#fff;border-color:#fff}
+@media (max-width:720px){.cband{flex-direction:column;align-items:stretch}.cgo{justify-content:space-between}.cmail{align-self:flex-start}}
+@media (hover:none){.cgo:hover{background:none;border-color:rgba(255,255,255,.22);color:#fff}}
+.cmails{display:flex;flex-wrap:wrap;gap:10px 28px}
+section.contact a.cgo{--lv:0;position:relative;isolation:isolate;overflow:hidden;background:transparent!important;color:#fff!important;
+  border-color:rgba(216,184,110,.6)!important;transition:border-color .8s,box-shadow .8s!important;outline:0}
+section.contact a.cgo:hover,section.contact a.cgo:focus-visible{background:transparent!important;color:#fff!important;border-color:rgba(236,213,154,.95)!important;box-shadow:0 18px 34px -16px rgba(0,0,0,.45),0 0 0 1px rgba(236,213,154,.25)}
+section.contact a.cgo canvas.lq{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+section.contact a.cgo>span,section.contact a.cgo>svg{position:relative;z-index:1}
+section.contact a.cgo svg{color:#e2c480}
+section.contact a.cgo:hover svg{transform:translateX(4px)}
+section.contact a.cgo .lq-top{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:inherit;gap:inherit;padding:inherit;pointer-events:none;color:#13234a;
+  clip-path:inset(0 calc((1 - var(--lv))*100%) 0 0)}
+section.contact a.cgo .lq-top svg{color:#13234a}
+section.contact a.cgo:hover .lq-top svg{transform:translateX(4px)}
+section.contact a.cgo,section.contact a.cgo>span,section.contact a.cgo .lq-top span{font-weight:500!important;letter-spacing:.6px!important;-webkit-text-stroke:0!important}
+/* the CV as a web page, in the same sections as the other pages */
+.cvx .list .item h3{font-size:21px}
+.cvx .org{margin:4px 0 0;font:italic 400 16.5px/1.45 var(--serif);color:#5b6880}
+.cvx .item p:not(.org){margin-top:8px}
+.cvx ul.pts{margin:12px 0 0;padding:0;list-style:none}
+.cvx ul.pts li{position:relative;padding-left:20px;margin:7px 0;font-size:15px;line-height:1.7;color:var(--body2,#4a5974)}
+.cvx ul.pts li:before{content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;background:#bf9a55;transform:rotate(45deg)}
+.cvx .item a{color:#1f5fae;text-decoration:none;border-bottom:1px solid rgba(31,95,174,.25)}.cvx .item a:hover{border-color:#1f5fae}
+.cvint{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0;padding:0;list-style:none}
+.cvint li{position:relative;padding:16px 0 16px 22px;border-bottom:1px solid #e6ebf2;font:400 19px/1.35 var(--serif);color:#10213f}
+.cvint li:before{content:"";position:absolute;left:3px;top:1.35em;width:6px;height:6px;background:#bf9a55;transform:rotate(45deg)}
+.cvsk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.skc{padding:22px 24px 20px;border:1px solid #e3e9f2;border-radius:18px;background:rgba(255,255,255,.72);box-shadow:0 18px 40px -30px rgba(16,33,63,.35)}
+.skc h3{margin:0 0 12px;font:500 20px/1.25 var(--serif);color:#10213f}
+.skc ul{margin:0;padding:0;list-style:none}
+.skc li{padding:7px 0;border-top:1px solid #eef2f7;font-size:14.5px;line-height:1.5;color:#4a5974}.skc li:first-child{border-top:0}
+.cvmeta{display:flex;gap:10px;margin-top:16px;font:400 12.5px/1 var(--sans);color:#7c879a}.cvmeta span+span:before{content:"·";margin-right:10px}
+main.cvweb{padding:0}
+@media (max-width:720px){.cvint,.cvsk{grid-template-columns:minmax(0,1fr)}.cvint li{font-size:18px;padding:13px 0 13px 22px}.skc{padding:18px 18px 16px}}
+@media print{main.cvweb section{break-inside:avoid-page}}
+
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1531,35 +1574,127 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
   <div class="wrap reveal">
     <a class="back" href="/"><span aria-hidden="true">←</span> Home</a>
     <h1>Curriculum <em>vitae.</em></h1>
-    <p class="intro">Research, patents, experience and education, all on one page. Read it here or take a copy with you.</p>
+    <p class="intro">Education, research experience, patents and skills, all on one page. Read it here or take a PDF copy with you.</p>
     <div class="cvact">
       <a class="cvbtn" id="cvdl" href="files/Sri_Sankaran_CV.pdf?v=6" download="Sri_Sankaran_CV.pdf"><span>Download CV</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></a>
       <a class="cvico" href="files/Sri_Sankaran_CV.pdf?v=6" target="_blank" rel="noopener" aria-label="Open the PDF in a new tab" data-tip="Open in new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>
       <button type="button" class="cvico" id="cvprint" aria-label="Print the CV" data-tip="Print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-5A1.5 1.5 0 0 1 5.5 9h13a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17M7 14h10v6H7z"/></svg></button>
       <button type="button" class="cvico" id="cvshare" aria-label="Share a link to this CV" data-tip="Share link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></button>
     </div>
-    <div class="cvmeta" id="cvmeta" aria-live="polite"></div>
+    <div class="cvmeta" id="cvmeta"><span>PDF</span><span>2 pages</span><span>727 KB</span></div>
   </div>
 </header>
 
-<main class="cvpage" id="cv">
+<main class="cvweb" id="cv">
+<section class="row cvx" id="education">
   <div class="wrap">
-    <section class="cvstage reveal" id="cvstage" aria-label="CV viewer">
-      <div class="cvbar">
-        <div class="cvbar-in"><button type="button" class="cvz" id="pprev" aria-label="Previous page" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><span class="cvpg" id="cvpg" aria-live="polite">Page <b>1</b> of <span>–</span></span><button type="button" class="cvz" id="pnext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
-        <div class="cvbar-in z" role="group" aria-label="Zoom">
-          <button type="button" class="cvz" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-          <button type="button" class="cvz cvzv" id="zfit" aria-label="Fit to width">100%</button>
-          <button type="button" class="cvz" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
-        </div>
-      </div>
-      <div class="cvdoc" id="cvdoc"><div class="cvpages" id="cvpages"><div class="sheet ld cur pre" data-n="1" role="img" aria-label="CV page 1" style="width:min(100%,1000px);aspect-ratio:595.32/841.92"><img class="pv" src="files/cv-p1.webp?v=6" width="1400" height="1980" alt="" fetchpriority="high" decoding="async" onload="this.parentNode.classList.remove('ld')"><span class="pno" aria-hidden="true">1 / 2</span></div><div class="sheet ld pre" data-n="2" role="img" aria-label="CV page 2" aria-hidden="true" style="width:min(100%,1000px);aspect-ratio:595.32/841.92"><img class="pv" src="files/cv-p2.webp?v=6" width="1400" height="1980" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.remove('ld')"><span class="pno" aria-hidden="true">2 / 2</span></div></div></div>
-      <div class="cvpager"><button type="button" class="cvside prev" id="sprev" aria-label="Previous page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>Previous</span></button><span class="cvpn" id="cvpn">1 / 2</span><button type="button" class="cvside next" id="snext" aria-label="Next page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg><span>Next page</span></button></div>
-      <p class="cvhint">Pinch or tap + to zoom · swipe for the next page</p>
-      <div class="cvfall"><p>The preview couldn’t load here. You can still read it below, or download it.</p><iframe src="files/Sri_Sankaran_CV.pdf?v=6" title="Sri Sankaran CV (PDF)" loading="lazy"></iframe></div>
-    </section>
+    <div class="label"><span class="lk">Qualifications</span><b>Education</b></div>
+    <div class="list reveal">
+      <div class="item"><div class="k">2026 – Present</div><div><h3>Doctor of Philosophy, Electrical Engineering</h3><p class="org">Indian Institute of Technology Bombay, Mumbai</p></div></div>
+      <div class="item"><div class="k">2020 – 2025</div><div><h3>Integrated M.Sc., Physics</h3><p class="org">Sardar Vallabhbhai National Institute of Technology, Surat</p><p>CGPA 8.07</p></div></div>
+      <div class="item"><div class="k">2020</div><div><h3>Higher Secondary, Class XII (Computer Science)</h3><p class="org">Kuriakose Elias English Medium School, Mannanam · DHSE Kerala</p><p>91.33%</p></div></div>
+      <div class="item"><div class="k">2018</div><div><h3>Secondary School, Class X</h3><p class="org">Rajagiri Higher Secondary School, Kalamassery · Kerala State Board</p><p>98.79%</p></div></div>
+    </div>
   </div>
+</section>
+<section class="row cvx" id="focus">
+  <div class="wrap">
+    <div class="label"><span class="lk">Focus</span><b>Research interests</b></div>
+    <div class="cvwrap reveal">
+      <ul class="cvint"><li>MEMS/NEMS &amp; sensor instrumentation</li><li>Scientific instrumentation &amp; automated measurement systems</li><li>Sensor fusion &amp; signal processing</li><li>Real-time measurement &amp; data acquisition</li><li>Embedded systems &amp; edge computing</li><li>Wearable &amp; distributed sensing</li><li>Cyber-physical systems</li></ul>
+    </div>
+  </div>
+</section>
+<section class="row cvx" id="achievements">
+  <div class="wrap">
+    <div class="label"><span class="lk">Patent &amp; awards</span><b>Achievements</b></div>
+    <div class="list reveal">
+      <div class="item"><div class="k">Nov 2026</div><div><h3>Indian Patent No. 609298 granted</h3><p class="org">The Patent Office, Government of India</p><p><i>A Standalone Automatic System for Comprehensive Electrical Characterization of Thin Films and Bulk Materials and Methods Thereof</i>. Application No. 202521099022, granted 12 November 2026, with SVNIT Surat as patentee.</p></div></div>
+      <div class="item"><div class="k">Apr 2025</div><div><h3>Best Project Recognition, Research &amp; Innovation Conclave 2025</h3><p class="org">Research &amp; Innovation Affairs Council with the Research &amp; Consultancy Section, SVNIT Surat</p><p>Presented during a panel discussion with industry leaders including Dr. Sukhdeep Singh (Samsung R&amp;D), Mr. Tanmay Bunkar (BotLab Dynamics) and Mr. Abhay Salot (J.P. Morgan Chase).</p></div></div>
+      <div class="item"><div class="k">Oct 2023</div><div><h3>₹1.3 lakh research grant</h3><p class="org">ASHINE, SVNIT Surat · SSIP 2.0, IGNITION 3.0, Government of Gujarat</p><p>Awarded to develop the standalone system for combined Van der Pauw resistivity and Hall-effect measurements.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="row cvx" id="positions">
+  <div class="wrap">
+    <div class="label"><span class="lk">Positions</span><b>Research experience</b></div>
+    <div class="list reveal">
+      <div class="item"><div class="k">Dec 2025 – Jul 2026</div><div><h3>Project Staff, BayLab</h3><p class="org">Department of Electrical Engineering, IIT Bombay · with Prof. Anupama Kowli</p><ul class="pts"><li>Built the distributed sensing and control infrastructure for thermal-comfort, indoor-air-quality and energy experiments in university classrooms and laboratories.</li><li>Integrated industry-grade sensors for temperature, humidity, CO₂ and particulate matter, and owned firmware-level integration and telemetry for the sensor nodes.</li><li>Implemented secure over-the-air firmware updates and remote diagnostics for in-field maintenance, with real-time transmission to a central server and live dashboards.</li><li>Designed a self-supervising network that tells device, link and controller faults apart and tags every sample with its integrity, analysed against ISO 7726.</li></ul></div></div>
+      <div class="item"><div class="k">Sep – Nov 2025</div><div><h3>Research Associate</h3><p class="org">Indian Institute of Technology Kharagpur</p><ul class="pts"><li>Deployed neural-network inference on resource-constrained embedded platforms for real-time sensing and autonomous decisions.</li><li>Compressed TinyML models through quantization and pruning; fused multimodal sensor data and ran edge computer-vision pipelines on a real-time operating system.</li></ul></div></div>
+      <div class="item"><div class="k">Jun – Aug 2025</div><div><h3>Research Assistant</h3><p class="org">Ultracold Atoms and Molecules Laboratory, HBCSE, TIFR</p><ul class="pts"><li>Built and integrated custom instrumentation for precision atomic, molecular and optical physics experiments: lock-in detection, low-noise analog front-ends, PID control loops, precision sources and data acquisition.</li><li>Worked from PCB design and mixed-signal integration through LabVIEW automation and signal processing to calibration and validation on the experiment.</li></ul></div></div>
+      <div class="item"><div class="k">Jun 2022 – May 2025</div><div><h3>Undergraduate Research Assistant</h3><p class="org">Optoelectronic Materials and Devices Laboratory, SVNIT Surat · with Prof. Vipul Kheraj</p><ul class="pts"><li>Fabricated and tested lead-based and lead-free (Bi, Sb) perovskite solar cells: annealing, spin and slot-die coating, UV–Vis and photoluminescence spectroscopy, photodetectivity and I–V measurements.</li><li>Built ESP32-based systems that automated the laboratory’s measurements, and helped doctoral scholars set up automated measurement systems and maintain instruments.</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="row cvx" id="projects">
+  <div class="wrap">
+    <div class="label"><span class="lk">Projects</span><b>Selected projects</b></div>
+    <div class="list reveal">
+      <div class="item"><div class="k">Oct 2023 – Jun 2025</div><div><h3>Standalone Van der Pauw &amp; Hall Measurement System</h3><p class="org">M.Sc. dissertation · with Prof. Vipul Kheraj · Department of Physics, SVNIT Surat</p><ul class="pts"><li>Designed a fully automated instrument for Van der Pauw resistivity and Hall-effect measurements, integrating linear actuators, permanent magnets and embedded electronics.</li><li>Automated the magnet positioning sequence, removing all manual reconfiguration between measurements.</li><li>Wrote embedded software that computes the electrical parameters and exports them as .txt and .csv, with a Nextion touchscreen interface and a SoftAP Wi-Fi page for download by QR code.</li><li>Achieved a coefficient of variation of 0.19% (Shapiro–Wilk p = 0.973); protected by Indian Patent No. 609298.</li></ul></div></div>
+      <div class="item"><div class="k">Sep 2024</div><div><h3>In-Situ Optical Monitoring of Nucleation</h3><p class="org">With Prof. Vipul Kheraj · Department of Physics, SVNIT Surat</p><ul class="pts"><li>Built a non-invasive, real-time laser-transmission method to follow nucleation kinetics in saturated NaCl–ethanol solutions.</li><li>Used a dual-photodiode arrangement for transmitted intensity and laser-stability referencing, read through a custom LabVIEW virtual instrument on NI VirtualBench with synchronized acquisition and logging.</li></ul></div></div>
+      <div class="item"><div class="k">Dec 2025 – Jul 2026</div><div><h3>Sense Series: A Self-Supervising Sensor Network</h3><p class="org">BayLab, Department of Electrical Engineering, IIT Bombay · with Prof. Anupama Kowli</p><ul class="pts"><li>Designed modular sensing devices for temperature and humidity, air quality, energy, and air-conditioner energy with control, using SHT40, BME280, SCD40, MPM10 and PZEM modules on ESP32 and ESP8266.</li><li>Built the data path from MQTT through a Raspberry Pi 5 broker to InfluxDB and Grafana, with secure over-the-air updates and automated device-health monitoring for round-the-clock operation.</li></ul></div></div>
+      <div class="item"><div class="k">Mar 2024</div><div><h3>Private Communication with Synchronized Chaos</h3><p class="org">SVNIT Surat</p><p>A hardware realization of chaotic masking with synchronized Lorenz circuits (<i>Physical Review Letters</i>, 1993): speech hidden in analog chaos is recovered by a receiver that synchronizes to the same chaos.</p></div></div>
+      <div class="item"><div class="k">Dec 2023</div><div><h3>Vision-in-the-Loop Lane Following</h3><p class="org">SVNIT Surat</p><p>Real-time lane detection with OpenCV, using edge detection and perspective transformation to compute steering angles, sent to ESP32 firmware that drives the vehicle: a low-cost proof of concept for driver-assistance systems.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="row cvx" id="skills">
+  <div class="wrap">
+    <div class="label"><span class="lk">Methods &amp; tools</span><b>Technical skills</b></div>
+    <div class="cvwrap reveal">
+      <div class="cvsk"><div class="skc"><h3>Embedded systems &amp; networks</h3><ul><li>ESP32, ESP8266, M5Stack, Arduino</li><li>MQTT, HTTP/REST, LoRa, TCP/IP</li><li>Over-the-air updates, Wi-Fi provisioning</li><li>Multi-node sensor networks, telemetry pipelines</li><li>Raspberry Pi automation hub</li></ul></div><div class="skc"><h3>Electronics &amp; hardware</h3><ul><li>24- and 32-bit ADC front-ends</li><li>Sensor interfacing: SHT, BME280, SCD40/41, SPS30, PZEM</li><li>Nextion touch displays</li><li>SMD and through-hole soldering, PCB assembly</li></ul></div><div class="skc"><h3>Measurement &amp; test instruments</h3><ul><li>SR830 lock-in amplifier</li><li>Keithley SourceMeter</li><li>NI VirtualBench</li><li>Van der Pauw and Hall measurement</li></ul></div><div class="skc"><h3>Fabrication &amp; characterization</h3><ul><li>Glove box, slot-die and spin coating</li><li>Probe sonicator</li><li>UV–Vis and photoluminescence spectroscopy</li><li>Solar simulator and I–V tracing</li><li>X-ray diffraction</li></ul></div><div class="skc"><h3>Data &amp; servers</h3><ul><li>Linux (Ubuntu) server administration</li><li>Apache, MySQL, InfluxDB</li><li>Grafana dashboards and alerts</li><li>Time-series ingestion and long-term logging</li></ul></div><div class="skc"><h3>Software &amp; tools</h3><ul><li>Python, C/C++</li><li>NI LabVIEW, SCAPS-1D, OceanView</li><li>Origin, Mathematica</li><li>Git, LaTeX</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="row cvx" id="training">
+  <div class="wrap">
+    <div class="label"><span class="lk">Workshops &amp; courses</span><b>Training</b></div>
+    <div class="list reveal">
+      <div class="item"><div class="k">Dec 2024</div><div><h3>CeNSE Winter School on Semiconductor Technology</h3><p class="org">Centre for Nanoscience &amp; Engineering, IISc Bangalore · online · 9–20 December</p></div></div>
+      <div class="item"><div class="k">Jan 2024</div><div><h3>Advances in Physics &amp; Technology of Laser-Assisted Materials Processing</h3><p class="org">GIAN course, Ministry of Education · 8–12 January</p></div></div>
+      <div class="item"><div class="k">Sep 2023</div><div><h3>Control of Power Electronic Converters in Renewable &amp; Transportation Applications</h3><p class="org">Short-term course, NaMPET Phase-III, Department of Electrical Engineering, SVNIT Surat · 28 September – 2 October</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="row cvx" id="coursework">
+  <div class="wrap">
+    <div class="label"><span class="lk">Coursework</span><b>Relevant courses</b></div>
+    <div class="list reveal">
+      <div class="item"><div class="k">IIT Bombay</div><div><h3>Graduate coursework</h3><ul class="pts"><li>VLSI Technologies (EE669)</li><li>Solid State Devices (EE733)</li><li>Introduction to MEMS (EE701)</li><li>Sensors in Instrumentation (EE617)</li><li>Reliability and Failure Analysis of Electronic Devices (EE765)</li></ul></div></div>
+      <div class="item"><div class="k">SVNIT Surat</div><div><h3>Undergraduate coursework</h3><ul class="pts"><li>Digital Electronics (PH306)</li><li>Microprocessors (PH432)</li><li>Thin Films &amp; Vacuum Technology (PH424)</li></ul></div></div>
+    </div>
+  </div>
+</section>
+<section class="row cvx" id="languages">
+  <div class="wrap">
+    <div class="label"><span class="lk">Languages &amp; mobility</span><b>Personal</b></div>
+    <div class="list reveal">
+      <div class="item"><div class="k">Languages</div><div><h3>English, fluent · Malayalam, native · Hindi, proficient</h3></div></div>
+      <div class="item"><div class="k">Mobility</div><div><h3>Open to relocation and to international research environments</h3></div></div>
+    </div>
+  </div>
+</section>
+<section class="row cvx" id="references">
+  <div class="wrap">
+    <div class="label"><span class="lk">References</span><b>Referees</b></div>
+    <div class="list reveal">
+      <div class="item"><div class="k">Referee</div><div><h3>Prof. Vipul Kheraj</h3><p class="org">Department of Physics, SVNIT Surat</p><p><a href="mailto:vk@phy.svnit.ac.in">vk@phy.svnit.ac.in</a></p></div></div>
+      <div class="item"><div class="k">Referee</div><div><h3>Prof. Debesh R. Roy</h3><p class="org">Head, Department of Physics, SVNIT Surat</p><p><a href="mailto:drr@phy.svnit.ac.in">drr@phy.svnit.ac.in</a></p></div></div>
+    </div>
+  </div>
+</section>
 </main>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <h2>Let’s <em>connect.</em></h2>
+    <p class="prose">Open to research discussions, collaborations and opportunities in instrumentation, sensing and experimental systems, in India and internationally.</p>
+    <div class="cband">
+      <a class="cgo" href="contact.html"><span>Get in touch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="cmails"><a class="cmail" href="mailto:srisankaran@iitb.ac.in">srisankaran@iitb.ac.in</a><a class="cmail" href="mailto:srisankaran24@gmail.com">srisankaran24@gmail.com</a></span>
+    </div>
+  </div>
+</section>
 <a class="cvfab" id="cvfab" href="files/Sri_Sankaran_CV.pdf?v=6" download="Sri_Sankaran_CV.pdf" aria-hidden="true" tabindex="-1"><span>Download CV</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></a>
 <div class="cvtoast" id="cvtoast" role="status"></div>
 
@@ -1709,90 +1844,19 @@ b.addEventListener('pointerleave',()=>{b.style.setProperty('--mx','30%');b.style
  document.querySelectorAll('.mv').forEach(e=>io.observe(e));
 })();
 </script>
-<script type="module">
-/* CV viewer: crisp pages with selectable text and working links; zoom, page count, print, share */
-const PDF='files/Sri_Sankaran_CV.pdf?v=6';
-const $=id=>document.getElementById(id),stage=$('cvstage'),doc=$('cvdoc'),pages=$('cvpages'),pg=$('cvpg'),meta=$('cvmeta'),toast=$('cvtoast');
+<script>
+/* share a link to the CV, print the PDF, and the floating download button on phones */
+(()=>{const $=id=>document.getElementById(id),toast=$('cvtoast'),PDF='files/Sri_Sankaran_CV.pdf?v=6';
 const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2200)};
-/* share / copy link */
 $('cvshare').addEventListener('click',async()=>{const url=new URL('cv.html',location.href).href;
   if(navigator.share&&matchMedia('(hover:none)').matches){try{await navigator.share({title:'Sri Sankaran · Curriculum Vitae',url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);say('Link copied')}catch(_){prompt('Copy this link',url)}});
-/* print the PDF itself (falls back to opening it) */
 $('cvprint').addEventListener('click',()=>{const safari=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
   if(safari||matchMedia('(hover:none)').matches){window.open(PDF,'_blank','noopener');return}
-  let f=document.getElementById('cvpf');if(f)f.remove();f=document.createElement('iframe');f.id='cvpf';f.src=PDF;
-  f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+  let f=$('cvpf');if(f)f.remove();f=document.createElement('iframe');f.id='cvpf';f.src=PDF;f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
   f.onload=()=>{setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){window.open(PDF,'_blank','noopener')}},250)};document.body.appendChild(f)});
-/* floating download button on phones once the header buttons scroll away */
 {const fab=$('cvfab'),dl=$('cvdl');new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.top<0;fab.classList.toggle('on',on);fab.setAttribute('aria-hidden',!on);fab.tabIndex=on?0:-1}).observe(dl)}
-
-/* pager works straight away on the preview images */
-let cur0=0;{const S=()=>[...pages.querySelectorAll('.sheet')];const pre=n=>{const s=S();n=Math.max(0,Math.min(s.length-1,n));if(n===cur0)return;pages.classList.toggle('back',n<cur0);
-  s.forEach((x,i)=>{x.classList.toggle('cur',i===n);x.setAttribute('aria-hidden',i!==n)});cur0=n;pg.innerHTML='Page <b>'+(n+1)+'</b> of '+s.length;$('cvpn').textContent=(n+1)+' / '+s.length;
-  $('pprev').disabled=n===0;$('pnext').disabled=n===s.length-1;$('sprev').hidden=n===0;$('snext').hidden=n===s.length-1};
- pg.innerHTML='Page <b>1</b> of '+S().length;$('snext').hidden=S().length<2;
- $('pprev').onclick=$('sprev').onclick=()=>pre(cur0-1);$('pnext').onclick=$('snext').onclick=()=>pre(cur0+1)}
-/* load the PDF engine only after the page (and first preview) has loaded */
-await new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
-let pdfjs;
-try{pdfjs=await import('./vendor/pdfjs/pdf.min.js');pdfjs.GlobalWorkerOptions.workerSrc=new URL('vendor/pdfjs/pdf.worker.min.js',location.href).href}catch(e){stage.classList.add('fail');throw e}
-try{
-  const buf=await fetch(PDF).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()});
-  const task=pdfjs.getDocument({data:buf,isEvalSupported:false});
-  const pdf=await task.promise,N=pdf.numPages;
-  pg.innerHTML='Page <b>1</b> of '+N;
-  /* details line: pages · size · last updated (read from the PDF, so it stays right when the CV is replaced) */
-  Promise.all([pdf.getMetadata().catch(()=>({})),pdf.getDownloadInfo().catch(()=>({}))]).then(([m,d])=>{const bits=[N+' page'+(N>1?'s':'')];
-    if(d&&d.length)bits.push('PDF · '+(d.length>1048576?(d.length/1048576).toFixed(1)+' MB':Math.round(d.length/1024)+' KB'));
-    const raw=m&&m.info&&(m.info.ModDate||m.info.CreationDate),dt=raw&&pdfjs.PDFDateString?pdfjs.PDFDateString.toDateObject(raw):null;
-    if(dt)bits.push('Updated '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
-    meta.innerHTML=bits.map(b=>'<span>'+b+'</span>').join('<i aria-hidden="true"></i>')});
-  const P=[];[...pages.querySelectorAll('.sheet')].forEach(s=>{if(+s.dataset.n>N)s.remove()});
-  for(let n=1;n<=N;n++){const page=await pdf.getPage(n),vp=page.getViewport({scale:1});
-    let s=pages.querySelector('.sheet[data-n="'+n+'"]');if(!s){s=document.createElement('div');s.className='sheet ld';s.dataset.n=n;s.setAttribute('role','img');pages.appendChild(s)}
-    s.setAttribute('aria-label','CV page '+n+' of '+N);s.style.aspectRatio=vp.width+'/'+vp.height;
-    s.querySelectorAll('canvas,.pno').forEach(x=>x.remove());s.insertAdjacentHTML('beforeend','<canvas aria-hidden="true"></canvas><span class="pno" aria-hidden="true">'+n+' / '+N+'</span>');
-    const it={page,vp,s,c:s.querySelector('canvas'),done:0,text:null};P.push(it);
-    /* links inside the PDF stay clickable */
-    page.getAnnotations().then(as=>as.filter(a=>a.subtype==='Link'&&a.url).forEach(a=>{const[x1,y1,x2,y2]=a.rect,l=document.createElement('a');
-      l.className='lnk';l.href=a.url;l.target='_blank';l.rel='noopener';l.setAttribute('aria-label',a.url.replace(/^mailto:/,''));
-      Object.assign(l.style,{left:(Math.min(x1,x2)/vp.width*100)+'%',top:((vp.height-Math.max(y1,y2))/vp.height*100)+'%',width:(Math.abs(x2-x1)/vp.width*100)+'%',height:(Math.abs(y2-y1)/vp.height*100)+'%'});s.appendChild(l)}));
-  }
-  let zoom=1,gen=0,cur=0;const Z=[.75,1,1.25,1.5,2,2.5,3,4];
-  const base=()=>Math.min(doc.clientWidth-8,1000);
-  const lay=()=>{if(!doc.isConnected)return 0;const w=Math.round(base()*zoom);P.forEach(p=>{p.s.style.width=w+'px'});$('zfit').textContent=Math.round(zoom*100)+'%';
-    $('zout').disabled=zoom<=Z[0];$('zin').disabled=zoom>=Z[Z.length-1];return w};
-  /* sharp text: draw at least 2x (3x on phones) of the on-screen size, so it stays crisp when zoomed or pinched */
-  const qual=()=>{const dpr=window.devicePixelRatio||1,phone=matchMedia('(max-width:720px)').matches;return Math.max(dpr,phone?3:2)};
-  const draw=async(p,w,g)=>{if(p.w===w&&p.q===qual())return;const scale=w/p.vp.width,q=Math.min(qual(),5200/w),v=p.page.getViewport({scale:scale*q});
-    const cv=document.createElement('canvas');cv.width=Math.floor(v.width);cv.height=Math.floor(v.height);cv.setAttribute('aria-hidden','true');
-    const ctx=cv.getContext('2d',{alpha:false});ctx.imageSmoothingQuality='high';
-    await p.page.render({canvas:cv,canvasContext:ctx,viewport:v,intent:'display'}).promise;if(g!==gen)return;
-    p.c.replaceWith(cv);p.c=cv;p.s.classList.remove('ld');p.w=w;p.q=qual();
-    p.s.style.setProperty('--scale-factor',scale);p.s.style.setProperty('--total-scale-factor',scale);
-    if(p.text)p.text.remove();const tl=document.createElement('div');tl.className='textLayer';p.s.appendChild(tl);p.text=tl;
-    try{await new pdfjs.TextLayer({textContentSource:p.page.streamTextContent(),container:tl,viewport:p.page.getViewport({scale})}).render()}catch(_){}};
-  /* current page first, then the others in the background so "next" is instant */
-  const render=()=>{if(!doc.isConnected)return;const w=lay(),g=++gen;[P[cur],...P.filter((_,i)=>i!==cur)].reduce((q,p)=>q.then(()=>g===gen&&draw(p,w,g)),Promise.resolve())};
-  const show=(n,dir)=>{n=Math.max(0,Math.min(N-1,n));if(n===cur&&dir)return;pages.classList.toggle('back',dir<0);
-    P.forEach((p,i)=>{p.s.classList.toggle('cur',i===n);p.s.setAttribute('aria-hidden',i!==n)});cur=n;
-    pg.innerHTML='Page <b>'+(n+1)+'</b> of '+N;$('cvpn').textContent=(n+1)+' / '+N;$('pprev').disabled=n===0;$('pnext').disabled=n===N-1;
-    $('sprev').hidden=n===0;$('snext').hidden=n===N-1;
-    if(dir){const r=stage.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-(matchMedia('(max-width:720px)').matches?70:84),behavior:'smooth'});doc.scrollLeft=0}
-    render()};
-  cur=cur0;show(cur0,0);
-  $('pprev').onclick=$('sprev').onclick=()=>show(cur-1,-1);$('pnext').onclick=$('snext').onclick=()=>show(cur+1,1);
-  addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
-    if(e.key==='ArrowRight'||e.key==='PageDown'){show(cur+1,1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1,-1)}});
-  /* swipe left / right to turn the page (only when not zoomed in) */
-  {let x0=null,y0=0;doc.addEventListener('touchstart',e=>{if(e.touches.length!==1||zoom>1||(visualViewport&&visualViewport.scale>1.05)){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-   doc.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-     if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(cur+(dx<0?1:-1),dx<0?1:-1)},{passive:true})}
-  let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{P.forEach(p=>p.w=0);render()},180)}).observe(doc);
-  const setZ=z=>{const keep=doc.scrollLeft/(doc.scrollWidth||1);zoom=z;lay();doc.scrollLeft=keep*doc.scrollWidth;clearTimeout(rt);rt=setTimeout(render,120)};
-  $('zin').onclick=()=>setZ(Z.find(z=>z>zoom+1e-3)||zoom);$('zout').onclick=()=>setZ([...Z].reverse().find(z=>z<zoom-1e-3)||zoom);$('zfit').onclick=()=>setZ(1);
-}catch(e){console.error(e);stage.classList.add('fail')}
+})();
 </script>
 <script>
 /* menu bar turns to dark glass over dark areas; while only partly over one, it frosts up so edges never smear through */
@@ -1964,7 +2028,7 @@ document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)kick
 size();kick();
 })();
 </script>
-<script>{const f=document.getElementById('cvfab'),ft=document.querySelector('footer');if(f&&ft)new IntersectionObserver(([e])=>f.classList.toggle('off',e.isIntersecting)).observe(ft)}</script>
+<script>{const f=document.getElementById('cvfab'),ft=document.querySelector('section.contact')||document.querySelector('footer');if(f&&ft)new IntersectionObserver(([e])=>f.classList.toggle('off',e.isIntersecting)).observe(ft)}</script>
 <script>(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('a.cvbtn,a.cvfab').forEach(b=>{
 const cv=document.createElement('canvas');cv.className='lq';cv.setAttribute('aria-hidden','true');b.prepend(cv);
@@ -1988,6 +2052,36 @@ function f(now){raf=0;if(!W)size();const dt=Math.min(.05,(now-(last||now))/1000)
  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));if(L>.001||tgt)raf=requestAnimationFrame(f)}
 const kick=()=>{size();if(!raf){last=0;raf=requestAnimationFrame(f)}};
 ['pointerenter','pointerleave','focus','blur'].forEach(ev=>b.addEventListener(ev,kick));addEventListener('resize',size);size()})})();</script>
+<script>(()=>{const b=document.querySelector('section.contact a.cgo');if(!b||b.querySelector('canvas.lq'))return;
+const cv=document.createElement('canvas');cv.className='lq';cv.setAttribute('aria-hidden','true');b.prepend(cv);
+const top=document.createElement('span');top.className='lq-top';top.setAttribute('aria-hidden','true');
+b.querySelectorAll(':scope>span,:scope>svg').forEach(n=>top.appendChild(n.cloneNode(true)));b.appendChild(top);
+const ctx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,d=1,L=0,T=0,raf=0,agit=0,last=0;
+const size=()=>{const r=b.getBoundingClientRect();d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d)};
+function edge(x0,amp,k,ph,y){return x0+Math.sin(y*k+ph)*amp+Math.sin(y*k*2.1-ph*1.3)*amp*.4}
+function wave(x0,amp,k,ph,fill){ctx.beginPath();ctx.moveTo(0,0);for(let y=0;y<=H+3;y+=3)ctx.lineTo(edge(x0,amp,k,ph,y),y);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+function crest(x0,amp,k,ph){ctx.beginPath();for(let y=0;y<=H+3;y+=3){const x=edge(x0,amp,k,ph,y);y?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='rgba(255,246,220,.9)';ctx.lineWidth=1.2;ctx.stroke()}
+function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=dt;
+  const tgt=b.matches(':hover')||b===document.activeElement?1:0;const rate=tgt>L?.8:1.1;
+  const prev=L;L+=Math.sign(tgt-L)*Math.min(Math.abs(tgt-L),rate*dt);if(RM)L=tgt;
+  if(dt>0)agit=Math.max(agit*.97,Math.min(1,Math.abs(L-prev)/dt*.9));
+  if(!W)size();ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+  const e=L*L*(3-2*L),x0=-14+e*(W+28),amp=(3+agit*4)*(L<.999?1:.3),k=6.283/(H*1.25);
+  if(L>0.001){
+    const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#a97b2f');g.addColorStop(.45,'#d8b464');g.addColorStop(.7,'#f0d899');g.addColorStop(1,'#c49a4a');
+    wave(x0+5,amp*.9,k*.85,T*1.5+2.2,'rgba(201,158,72,.9)');wave(x0,amp,k,-T*1.9,g);
+    if(L<.995)crest(x0,amp,k,-T*1.9);
+    const sh=ctx.createLinearGradient(0,0,W,0),p=(T*.16)%1.6-.3,C=v=>Math.max(0,Math.min(1,v));
+    sh.addColorStop(C(p-.12),'rgba(255,255,255,0)');sh.addColorStop(C(p),'rgba(255,250,232,.3)');sh.addColorStop(C(p+.12),'rgba(255,255,255,0)');
+    ctx.globalCompositeOperation='source-atop';ctx.fillStyle=sh;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
+  }
+  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));
+  if(L>0.001||tgt)raf=requestAnimationFrame(f)}
+const kick=()=>{if(!raf){last=0;size();raf=requestAnimationFrame(f)}};
+['pointerenter','pointerleave','focus','blur'].forEach(ev=>b.addEventListener(ev,kick));
+addEventListener('resize',size);size();
+})();</script>
 </body>
 
 </html>
