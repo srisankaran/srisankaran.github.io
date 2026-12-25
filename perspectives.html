@@ -2536,7 +2536,7 @@ D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[dat
  v=D.createElement('div');v.className='veil';v.setAttribute('aria-hidden','true');v.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);v.innerHTML='<span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span>';D.body.appendChild(v);void v.offsetWidth;v.classList.add('on');
  setTimeout(()=>{try{sessionStorage.setItem('ss-carried','1')}catch(x){}location.href=a.href},RM?120:1500)},true);
 addEventListener('pageshow',e=>{if(e.persisted&&v){v.remove();v=null}});
-const warm=()=>['sricloud.html','vendor/three/three.module.min.js','js/sricloud-scene.js?v=28','js/sricloud-tour.js?v=5','js/sricloud-parts.js?v=2'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
+const warm=()=>['sricloud.html','vendor/three/three.module.min.js','js/sricloud-scene.js?v=29','js/sricloud-tour.js?v=5','js/sricloud-parts.js?v=2'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
 const t=D.querySelector('a[data-veil]');if(t)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();warm()}},{rootMargin:'600px'}).observe(t)})();
 </script>
 </body>

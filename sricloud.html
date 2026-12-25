@@ -42,7 +42,7 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 <link rel="modulepreload" href="vendor/three/RoundedBoxGeometry.js">
-<link rel="modulepreload" href="js/sricloud-scene.js?v=28">
+<link rel="modulepreload" href="js/sricloud-scene.js?v=29">
 <link rel="modulepreload" href="js/sricloud-tour.js?v=5">
 <link rel="modulepreload" href="js/sricloud-parts.js?v=2">
 <noscript><style>.gate{display:none}.hold header>*,.hold .hero>*,.hold .hint,.hold .spec,.hold .ap,.hold .brand img{opacity:1!important}</style></noscript>
@@ -1617,6 +1617,6 @@ b.addEventListener('click',()=>{user=true;v.muted=false;go()});
 v.addEventListener('ended',()=>{f.classList.remove('on');v.controls=false;user=true});
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6){if(!RM&&!user&&v.paused)go()}else if(!v.paused&&e.intersectionRatio<.25)v.pause()},{threshold:[0,.25,.6,1]}).observe(f)})();
 </script>
-<script type="module" src="js/sricloud-scene.js?v=28"></script>
+<script type="module" src="js/sricloud-scene.js?v=29"></script>
 </body>
 </html>
