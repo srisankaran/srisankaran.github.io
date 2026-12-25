@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="How a small Raspberry Pi 5 in a hostel room took over from Google Photos and Google Drive: the story, an ordinary day with it, and how it is built, in 3D.">
 <meta name="twitter:image" content="https://srisankaran.com/images/share-sricloud.jpg?v=2">
 <meta name="twitter:image:alt" content="sricloud taken apart: the tray, the Raspberry Pi 5, the drive board, the slotted cover and the fan, floating one above the other">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://srisankaran.com/sricloud.html#webpage","url":"https://srisankaran.com/sricloud.html","name":"A Self-Hosted Personal Cloud: sricloud | Sri Sankaran","description":"How a small Raspberry Pi 5 in a hostel room took over from Google Photos and Google Drive: the story, an ordinary day with it, and how it is built, in 3D.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"author":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-23T10:40:33+05:30","primaryImageOfPage":{"@type":"ImageObject","url":"https://srisankaran.com/images/share-sricloud.jpg?v=2","width":1200,"height":630},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"},{"@type":"ListItem","position":3,"name":"sricloud","item":"https://srisankaran.com/sricloud.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/sricloud.html#article","headline":"A Self-Hosted Personal Cloud","description":"How a small Raspberry Pi 5 in a hostel room took over from Google Photos and Google Drive: the story, an ordinary day with it, and how it is built, in 3D.","url":"https://srisankaran.com/sricloud.html","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-23T10:40:33+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"mainEntityOfPage":{"@id":"https://srisankaran.com/sricloud.html#webpage"},"image":"https://srisankaran.com/images/share-sricloud.jpg?v=2","keywords":["Raspberry Pi 5","home NAS","self-hosting","personal cloud","Google Photos alternative","NVMe","Docker","Immich","Nextcloud","Tailscale"],"articleSection":"Self-hosting","timeRequired":"PT6M"},{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://srisankaran.com/sricloud.html#webpage","url":"https://srisankaran.com/sricloud.html","name":"A Self-Hosted Personal Cloud: sricloud | Sri Sankaran","description":"How a small Raspberry Pi 5 in a hostel room took over from Google Photos and Google Drive: the story, an ordinary day with it, and how it is built, in 3D.","inLanguage":"en-IN","isPartOf":{"@id":"https://srisankaran.com/#website"},"author":{"@id":"https://srisankaran.com/#person"},"dateModified":"2026-12-25T20:55:51+05:30","primaryImageOfPage":{"@type":"ImageObject","url":"https://srisankaran.com/images/share-sricloud.jpg?v=2","width":1200,"height":630},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Perspectives","item":"https://srisankaran.com/perspectives.html"},{"@type":"ListItem","position":3,"name":"sricloud","item":"https://srisankaran.com/sricloud.html"}]}},{"@type":"BlogPosting","@id":"https://srisankaran.com/sricloud.html#article","headline":"A Self-Hosted Personal Cloud","description":"How a small Raspberry Pi 5 in a hostel room took over from Google Photos and Google Drive: the story, an ordinary day with it, and how it is built, in 3D.","url":"https://srisankaran.com/sricloud.html","datePublished":"2026-12-19T18:30:00+05:30","dateModified":"2026-12-25T20:55:51+05:30","inLanguage":"en-IN","author":{"@id":"https://srisankaran.com/#person"},"publisher":{"@id":"https://srisankaran.com/#person"},"mainEntityOfPage":{"@id":"https://srisankaran.com/sricloud.html#webpage"},"image":"https://srisankaran.com/images/share-sricloud.jpg?v=2","keywords":["Raspberry Pi 5","home NAS","self-hosting","personal cloud","Google Photos alternative","NVMe","Docker","Immich","Nextcloud","Tailscale"],"articleSection":"Self-hosting","timeRequired":"PT6M"},{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"}]}</script>
 <meta name="theme-color" content="#0e0d0b">
 <link rel="icon" href="images/favicon-32.png?v=6" sizes="32x32" type="image/png">
 <link rel="icon" href="images/favicon-192.png?v=6" sizes="192x192" type="image/png">
@@ -878,6 +878,19 @@ h1 em{white-space:nowrap}.date{text-wrap:balance}
 .jf-src{padding:9px 10px;font-size:9px;white-space:nowrap}.jf-ctl{gap:18px;margin-top:11px}.jf-pp{width:36px;height:36px}
 .kv-tx{font-size:10.6px;text-align:left}.kv-pg{margin:12px 0 10px}.kv-pg b{font-size:23px;margin-bottom:8px}
 .aw-card{gap:8px;padding:10px}.aw-card b{font-size:10.5px}.aw-card small{font-size:9px}.up-done{gap:6px;padding:9px;font-size:9.5px}.up-done img{width:15px;height:15px}}
+
+/* the film, first thing after the opening screen */
+.reel .in{text-align:center}
+.reel h2{margin-left:auto;margin-right:auto}
+.fm{position:relative;margin:clamp(30px,5vh,52px) auto 0;max-width:1120px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#060607;box-shadow:0 0 0 1px rgba(201,162,79,.3),0 60px 120px -60px #000}
+.fm video{display:block;width:100%;height:100%;object-fit:cover;background:#060607}
+.fm-p{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:0;padding:0;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);color:#f0ebe0;cursor:pointer;transition:opacity .5s}
+.fm-p svg{width:92px;height:92px;padding:26px 24px 26px 30px;border-radius:50%;fill:#e2c480;background:rgba(10,10,12,.55);box-shadow:inset 0 0 0 1px rgba(226,196,128,.75),0 18px 40px -16px #000;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .5s}
+.fm-p span{font:500 12px/1 var(--sans,Inter,sans-serif);letter-spacing:.28em;text-transform:uppercase;color:rgba(240,235,224,.82)}
+.fm-p:hover svg,.fm-p:focus-visible svg{transform:scale(1.07);background:rgba(201,162,79,.16)}
+.fm.on .fm-p{opacity:0;pointer-events:none}
+.fm-n{margin:20px auto 0;font:italic 400 19px/1.5 var(--serif,serif);color:rgba(240,235,224,.55)}
+@media (max-width:760px){.fm{border-radius:16px;margin-top:26px}.fm-p svg{width:70px;height:70px;padding:19px 17px 19px 22px}.fm-p span{font-size:10.5px}.fm-n{font-size:16px}}
 /* ===== phones: one screen at a time ===== */
 .dk-b,.dk-x{display:none}
 html.deck{--vh:100vh;height:100%;overflow:hidden}
@@ -976,6 +989,7 @@ html.deck{--vh:100vh;height:100%;overflow:hidden}
 .deck .sw h3 em{grid-column:2;display:block;margin-top:2px}
 .deck .sw-lg{grid-row:1/span 2;display:grid;place-items:center;width:54px;height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,#2b2b30,#161619);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 26px -8px var(--ac)}
 .deck .sw-lg img{display:block;width:31px;height:31px;object-fit:contain}
+.deck .reel .pn{padding-left:16px;padding-right:16px}.deck .fm{margin-top:22px}.deck .fm-n{margin-top:16px}
 
 /* ===== the software: one sealed container per app ===== */
 .sec{position:relative;z-index:1;width:min(1180px,100% - 56px);margin:0 auto;padding:clamp(84px,13vh,150px) 0 0}
@@ -1172,6 +1186,14 @@ const mm=window.matchMedia.bind(window);window.matchMedia=q=>mm(up(q))})();
       <p class="spec"><span class="pist" id="piState" role="status" data-st="wait">Checking Pi</span><span>Raspberry Pi 5</span><span>Geekworm X1004</span><span style="text-transform:none">NVMe SSD</span><span>8 GB RAM</span></p>
     </main>
   </div>
+  <section class="tale reel" id="watch" aria-labelledby="film-h">
+    <div class="in">
+      <p class="k rv">The short version</p>
+      <h2 id="film-h" class="rv">The whole story, <em>in a minute and a half.</em></h2>
+      <figure class="fm rv"><video id="fmv" muted playsinline preload="none" poster="images/sricloud-film-poster.jpg?v=1" aria-label="A 100-second captioned film about sricloud: the storage-full notification, the choice to build my own cloud, what the box does, how it is reached privately, what is inside it, how its apps run, how it looks after itself, and what it costs"><source src="video/sricloud-film.mp4?v=1" type="video/mp4"></video><button type="button" class="fm-p" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L9.9 6.3a.6.6 0 0 0-.9.5z"/></svg><span>Play the film</span></button></figure>
+      <p class="fm-n rv">No sound needed: every step is captioned. Or scroll on for the full story.</p>
+    </div>
+  </section>
   <section class="tale tl-top" id="story" aria-labelledby="story-h">
     <div class="in">
       <p class="k rv">The story</p>
@@ -1480,6 +1502,7 @@ const add=(el,ch,o)=>S.push(Object.assign({el,ch},o));
 const pn=(host,kids,ch,before)=>{const p=mk('div','pn'),i=mk('div','pi'),m=mk('div','pw');m.append(i);p.append(m);host.insertBefore(p,before||null);i.append(...kids.filter(Boolean));add(p,ch,{fit:i,box:m});return p};
 R.classList.add('deck');
 const w=$('.shell>.wrap');w.classList.add('pn0');add(w,-1);
+{const s=$('#watch');if(s){const k=[...s.querySelector('.in').children];pn(s,k,0).classList.add('mid');s.querySelector(':scope>.in').remove()}}
 {const s=$('#story'),n=s.querySelector('.nb'),k=[...s.querySelector('.in').children].filter(e=>e!==n);pn(s,k,0).classList.add('mid');pn(s,[n],1);s.querySelector(':scope>.in').remove()}
 {const s=$('#the-ritual'),a=s.querySelector('.again');pn(s,[s.querySelector('.sec-h'),s.querySelector('.bat')],1);pn(s,[a],1);s.querySelector(':scope>.in').remove()}
 {const s=$('#the-choice');pn(s,[s.querySelector('.sec-h'),s.querySelector('.hall')],2);s.querySelector(':scope>.in').remove()}
@@ -1585,6 +1608,14 @@ if(IO&&!RM){R.classList.add('rise');
   if(!d){d=D.createElement('div');d.className='dip';d.setAttribute('aria-hidden','true');D.body.appendChild(d);void d.offsetWidth}
   busy=true;d.classList.add('on');setTimeout(()=>{land(t);setTimeout(()=>{d.classList.remove('on');busy=false},320)},430)})})();
 })();
+
+/* the film: plays silently once it is mostly in view, pauses when it leaves; tap to play at any time */
+(()=>{const f=document.querySelector('.fm'),v=f&&f.querySelector('video'),b=f&&f.querySelector('.fm-p');if(!v)return;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let user=false;
+const go=()=>{v.controls=true;f.classList.add('on');const p=v.play();p&&p.catch(()=>{f.classList.remove('on');v.controls=false})};
+b.addEventListener('click',()=>{user=true;v.muted=false;go()});
+v.addEventListener('ended',()=>{f.classList.remove('on');v.controls=false;user=true});
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6){if(!RM&&!user&&v.paused)go()}else if(!v.paused&&e.intersectionRatio<.25)v.pause()},{threshold:[0,.25,.6,1]}).observe(f)})();
 </script>
 <script type="module" src="js/sricloud-scene.js?v=28"></script>
 </body>
