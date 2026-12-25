@@ -425,23 +425,36 @@ function init(startTour) {
   const film = document.querySelector('.film'), tour = startTour ? startTour({ ...kit, floor, stage, canvas, renderer, scene, camera, box, lid, fan, socks, faces, seams, vent, ventM, L, WD, H, CAP, capsule, rr, at, run, face, screwAt, M: { alu, plateM, holeM, lipM }, resize, settle }) : null;
   new ResizeObserver(resize).observe(stage); resize();
 
-  /* ---------- drag to turn ---------- */
-  let fanV = 0, vel = 0, yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, drag = null, lastInput = -1e9;
+  /* ---------- hold it and turn it any way: round, over, and upside down ----------
+     Sideways turns it about the upright, up and down tips it towards or away from you, from whatever pose it is in.
+     It stays as you leave it; only a slight tilt sits back down on the floor. */
+  const AY = new THREE.Vector3(0, 1, 0), AX = new THREE.Vector3(1, 0, 0), HOME = new THREE.Quaternion(), qT = new THREE.Quaternion(), qC = new THREE.Quaternion(), dq = new THREE.Quaternion(), dv = new THREE.Vector3(), upV = new THREE.Vector3();
+  const tiltOf = q => AY.angleTo(upV.copy(AY).applyQuaternion(q));
+  const roll = (y, x) => { if (y) qT.premultiply(dq.setFromAxisAngle(AY, y)); if (x) qT.premultiply(dq.setFromAxisAngle(AX, x)); qT.normalize(); };
+  const TURN = 0.0085, SLACK = 12, free = () => !tour || tour.t < 0;
+  let fanV = 0, base = 0, vy = 0, vx = 0, drag = null, homing = false, inTour = false, lastInput = -1e9;
   const pads = tour ? [stage, film] : [canvas];
   pads.forEach(pad => {
-  pad.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; drag = { x: e.clientX, y: e.clientY, yaw: tYaw, pitch: tPitch }; pad.setPointerCapture(e.pointerId); pads.forEach(p => p.classList.add('grab')); stage.classList.add('grab'); });
+  pad.addEventListener('pointerdown', e => { if (e.target.closest('button,a') || drag || e.button) return; vy = vx = 0; homing = false; drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, at: 0, on: e.pointerType !== 'touch', tip: false }; pad.setPointerCapture(e.pointerId); if (drag.on) { pads.forEach(p => p.classList.add('grab')); stage.classList.add('grab'); } });
   pad.addEventListener('pointermove', e => {
-    if (!drag) return; lastInput = performance.now();
-    const ny = drag.yaw + (e.clientX - drag.x) * 0.0085; vel = ny - tYaw; tYaw = ny;
-    if (!tour || tour.t < 0) if (!root.classList.contains('deck')) tPitch = THREE.MathUtils.clamp(drag.pitch + (e.clientY - drag.y) * 0.004, -0.04, 0.5);
+    if (!drag || e.pointerId !== drag.id) return;
+    // a finger that sets off sideways takes hold of the box; one that sets off up or down is moving the page
+    if (!drag.on) { const x = Math.abs(e.clientX - drag.x0), y = Math.abs(e.clientY - drag.y0); if (Math.hypot(x, y) < 8) return; if (x <= y * 1.1) { drag = null; return; } drag.on = true; drag.x = e.clientX; drag.y0 = drag.y = e.clientY; }
+    lastInput = performance.now();
+    const dx = e.clientX - drag.x; let dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+    // a hand never moves perfectly level, so the box starts to tip only once that is clearly meant
+    if (!drag.tip) { const over = e.clientY - drag.y0; if (free() && (Math.abs(over) > SLACK || tiltOf(qT) > 0.4)) { drag.tip = true; dy = Math.abs(over) > SLACK ? over - Math.sign(over) * SLACK : dy; } else dy = 0; }
+    if (!free()) dy = 0;
+    const k = Math.min(0.05, Math.max(0.004, (lastInput - drag.at) / 1000)) * 60; drag.at = lastInput;
+    roll(dx * TURN, dy * TURN); const lim = v => THREE.MathUtils.clamp(v * TURN / k, -0.2, 0.2); vy += (lim(dx) - vy) * 0.5; vx += (lim(dy) - vx) * 0.5;
   });
   });
-  // a double click resets the view
-  pads.forEach(pad => pad.addEventListener('dblclick', () => { vel = 0; tPitch = 0; tYaw = Math.round(tYaw / (Math.PI * 2)) * Math.PI * 2; }));
-  const end = () => { drag = null; stage.classList.remove('grab'); pads.forEach(p => p.classList.remove('grab')); };
+  // a double click brings it home
+  pads.forEach(pad => pad.addEventListener('dblclick', () => { vy = vx = 0; homing = true; }));
+  const end = e => { if (drag && e && e.pointerId !== drag.id) return; if (!drag || performance.now() - lastInput > 70 || reduce) vy = vx = 0; drag = null; stage.classList.remove('grab'); pads.forEach(p => p.classList.remove('grab')); };
   pads.forEach(pad => { pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end); });
   // scrolling on into the tour brings the box back to the pose the tour expects
-  function settle(k, at) { if (drag) return; if (at > 0.12) tPitch = 0; if (at > 0.12) { const turn = Math.PI * 2, near = Math.round(tYaw / turn) * turn; vel = 0; tYaw += (near - tYaw) * (k >= 1 ? 1 : Math.min(0.5, k)); } }
+  function settle(k, at) { if (drag || at <= 0.12) return; vy = vx = 0; homing = false; qT.slerp(HOME, k >= 1 ? 1 : Math.min(0.5, k)); }
 
   /* ---------- loop ---------- */
   const proj = new THREE.Vector3(), clock = new THREE.Clock();
@@ -469,12 +482,21 @@ function init(startTour) {
     const off = 1 - intro; { const u = reduce || quick ? 1 : Math.min(1, t / 2.2); renderer.toneMappingExposure = 1.05 * u * u * (3 - 2 * u); }
     if (act) act.aim(off); else { camera.position.set(camHome.x + off * 2.2, camHome.y + off * 1.6, camHome.z + off * 4); camera.lookAt(camTarget); }
     const idle = reduce || drag || now - lastInput < 2500 ? 0 : Math.sin(Math.max(0, t - (quick ? 1.7 : 0)) * 0.32) * (act ? 0.06 : 0.16);
-    if (!drag) { tYaw += vel; vel *= 0.94; if (now - lastInput > 1200) tPitch *= 0.97; }
-    lean += (leanT - lean) * (reduce ? 0 : 0.05); yaw += ((tYaw + lean + idle - off * 0.7) - yaw) * 0.12; pitch += (tPitch - pitch) * 0.07;
-    rig.rotation.y = yaw + (act ? act.yaw : 0); rig.rotation.x = pitch;
-    const mid = H / 2 + 0.075; rig.position.set(0, mid - mid * Math.cos(pitch), -mid * Math.sin(pitch));
+    const f = dt * 60;
+    if (!drag) {
+      if (Math.abs(vy) + Math.abs(vx) > 1e-5) { roll(vy * f, vx * f); const q = Math.pow(0.94, f); vy *= q; vx *= q; }
+      if (free()) inTour = false; else if (!inTour) { inTour = true; vy = vx = 0; homing = true; }   // it straightens up before it comes apart
+      if (homing) { qT.slerp(HOME, 1 - Math.pow(0.9, f)); if (qT.angleTo(HOME) < 0.002) { qT.copy(HOME); homing = false; } }
+      else if (Math.abs(vx) < 0.004 && now - lastInput > 350) { const a = tiltOf(qT); if (a > 1e-4 && (a < 0.4 || !free())) { dq.setFromUnitVectors(dv.copy(AY).applyQuaternion(qT), AY); dq.slerp(HOME, Math.pow(0.93, f)); qT.premultiply(dq).normalize(); } }
+    }
+    lean += (leanT - lean) * (reduce ? 0 : 0.05); base += ((lean + idle - off * 0.7) - base) * (1 - Math.pow(0.88, f));
+    qC.slerp(qT, reduce ? 1 : 1 - Math.pow(drag ? 0.74 : 0.86, f));
+    rig.quaternion.copy(qC).multiply(dq.setFromAxisAngle(AY, base + (act ? act.yaw : 0)));
     // the floor only makes sense while the case stands on it
-    const step = THREE.MathUtils.smoothstep, stand = (1 - step(-pitch, 0.05, 0.32)) * (1 - step(pitch, 0.4, 0.75));
+    const step = THREE.MathUtils.smoothstep, tilt = tiltOf(qC), stand = 1 - step(tilt, 0.05, 0.38);
+    // it turns about its own middle, and leans back a little as it tips, so that no corner reaches the words around it
+    const mid = H / 2 + 0.075, size = 1 - 0.15 * step(tilt, 0.15, 1.1) * (1 - 0.7 * step(tilt, 2.3, 3)); rig.scale.setScalar(size);
+    rig.position.set(0, mid, 0).sub(dv.set(0, mid * size, 0).applyQuaternion(rig.quaternion));
     floor.material.opacity = shadow.material.opacity = stand; cast.material.opacity = 0.4 * stand; uFade.value = stand * (act ? act.floor : 1); mirror.visible = tier < 2 && uFade.value > 0.01;
 
     // fan, activity light
