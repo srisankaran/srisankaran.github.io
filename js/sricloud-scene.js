@@ -432,14 +432,15 @@ function init(startTour) {
   const tiltOf = q => AY.angleTo(upV.copy(AY).applyQuaternion(q));
   const roll = (y, x) => { if (y) qT.premultiply(dq.setFromAxisAngle(AY, y)); if (x) qT.premultiply(dq.setFromAxisAngle(AX, x)); qT.normalize(); };
   const TURN = 0.0085, SLACK = 12, free = () => !tour || tour.t < 0;
-  let fanV = 0, base = 0, vy = 0, vx = 0, drag = null, homing = false, inTour = false, lastInput = -1e9;
+  let fanV = 0, base = 0, vy = 0, vx = 0, drag = null, homing = false, inTour = false, lastInput = -1e9, letGo = Infinity, back = 0;
+  const REST = 5000;   // left alone this long, the box turns itself back to the front
   const pads = tour ? [stage, film] : [canvas];
   pads.forEach(pad => {
-  pad.addEventListener('pointerdown', e => { if (e.target.closest('button,a') || drag || e.button) return; vy = vx = 0; homing = false; drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, at: 0, on: e.pointerType !== 'touch', tip: false }; pad.setPointerCapture(e.pointerId); if (drag.on) { pads.forEach(p => p.classList.add('grab')); stage.classList.add('grab'); } });
+  pad.addEventListener('pointerdown', e => { if (e.target.closest('button,a') || drag || e.button) return; vy = vx = 0; homing = false; back = 0; letGo = Infinity; drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, at: 0, on: e.pointerType !== 'touch', tip: false }; pad.setPointerCapture(e.pointerId); if (drag.on) { pads.forEach(p => p.classList.add('grab')); stage.classList.add('grab'); } });
   pad.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
     // a finger that sets off sideways takes hold of the box; one that sets off up or down is moving the page
-    if (!drag.on) { const x = Math.abs(e.clientX - drag.x0), y = Math.abs(e.clientY - drag.y0); if (Math.hypot(x, y) < 8) return; if (x <= y * 1.1) { drag = null; return; } drag.on = true; drag.x = e.clientX; drag.y0 = drag.y = e.clientY; }
+    if (!drag.on) { const x = Math.abs(e.clientX - drag.x0), y = Math.abs(e.clientY - drag.y0); if (Math.hypot(x, y) < 8) return; if (x <= y * 1.1) { drag = null; letGo = performance.now(); return; } drag.on = true; drag.x = e.clientX; drag.y0 = drag.y = e.clientY; }
     lastInput = performance.now();
     const dx = e.clientX - drag.x; let dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
     // a hand never moves perfectly level, so the box starts to tip only once that is clearly meant
@@ -450,8 +451,8 @@ function init(startTour) {
   });
   });
   // a double click brings it home
-  pads.forEach(pad => pad.addEventListener('dblclick', () => { vy = vx = 0; homing = true; }));
-  const end = e => { if (drag && e && e.pointerId !== drag.id) return; if (!drag || performance.now() - lastInput > 70 || reduce) vy = vx = 0; drag = null; stage.classList.remove('grab'); pads.forEach(p => p.classList.remove('grab')); };
+  pads.forEach(pad => pad.addEventListener('dblclick', () => { vy = vx = 0; back = 0; homing = true; }));
+  const end = e => { if (drag && e && e.pointerId !== drag.id) return; if (!drag || performance.now() - lastInput > 70 || reduce) vy = vx = 0; if (drag) letGo = performance.now(); drag = null; stage.classList.remove('grab'); pads.forEach(p => p.classList.remove('grab')); };
   pads.forEach(pad => { pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end); });
   // scrolling on into the tour brings the box back to the pose the tour expects
   function settle(k, at) { if (drag || at <= 0.12) return; vy = vx = 0; homing = false; qT.slerp(HOME, k >= 1 ? 1 : Math.min(0.5, k)); }
@@ -485,8 +486,10 @@ function init(startTour) {
     const f = dt * 60;
     if (!drag) {
       if (Math.abs(vy) + Math.abs(vx) > 1e-5) { roll(vy * f, vx * f); const q = Math.pow(0.94, f); vy *= q; vx *= q; }
-      if (free()) inTour = false; else if (!inTour) { inTour = true; vy = vx = 0; homing = true; }   // it straightens up before it comes apart
-      if (homing) { qT.slerp(HOME, 1 - Math.pow(0.9, f)); if (qT.angleTo(HOME) < 0.002) { qT.copy(HOME); homing = false; } }
+      if (free()) inTour = false; else if (!inTour) { inTour = true; vy = vx = 0; back = 0; homing = true; }   // it straightens up before it comes apart
+      if (!homing && now - letGo > REST) { letGo = Infinity; vy = vx = 0; if (qT.angleTo(HOME) > 0.002) { homing = true; back = 0.001; } }
+      if (back) back = Math.min(1, back + dt / 1.1);   // on its own it sets off slowly; asked by a double click it goes at once
+      if (homing) { qT.slerp(HOME, reduce ? 1 : 1 - Math.pow(back ? 1 - 0.055 * back * back : 0.9, f)); if (qT.angleTo(HOME) < 0.002) { qT.copy(HOME); homing = false; back = 0; } }
       else if (Math.abs(vx) < 0.004 && now - lastInput > 350) { const a = tiltOf(qT); if (a > 1e-4 && (a < 0.4 || !free())) { dq.setFromUnitVectors(dv.copy(AY).applyQuaternion(qT), AY); dq.slerp(HOME, Math.pow(0.93, f)); qT.premultiply(dq).normalize(); } }
     }
     lean += (leanT - lean) * (reduce ? 0 : 0.05); base += ((lean + idle - off * 0.7) - base) * (1 - Math.pow(0.88, f));
