@@ -1169,6 +1169,14 @@ html.deck{--vh:100vh;height:100%;overflow:hidden}
 .kp{grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(220px,38%) minmax(0,1fr);column-gap:22px;align-items:start}.kp-v{grid-row:1/span 5;height:100%;min-height:190px;margin:0}.kp>.sw-k{margin-top:12px}}
 @media (max-width:680px){.kp{display:block}.kp-v{height:164px;min-height:0;margin-bottom:22px}.kp>.sw-k{margin-top:0}.ft{width:calc(100% - 40px);flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.kv .run{display:none}.kv *{animation:none!important}}
+/* the name leads: Nila in gold serif capitals, the line below it a step quieter */
+.shell .hero .k,.hero .k#eye{display:flex;justify-content:center;align-items:center;gap:clamp(14px,1.8vw,26px);font:500 clamp(38px,min(6vw,7.4vh),62px)/1 var(--serif);letter-spacing:.24em;background:linear-gradient(135deg,#f8e8bd,#dfb96f 48%,#b88a43);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin:0 auto}
+.hero .k:before,.hero .k:after{width:clamp(30px,5vw,76px)!important;height:1px}
+.hero .k:before{background:linear-gradient(90deg,transparent,rgba(226,196,128,.75))!important}
+.hero .k:after{background:linear-gradient(270deg,transparent,rgba(226,196,128,.75))!important;margin-left:-.24em}
+.hero h1{font-size:clamp(28px,min(4.6vw,5.8vh),46px);margin-top:clamp(6px,1vh,12px)!important}
+@media (max-width:350px){.hero .k,.hero .k#eye{font-size:34px}.hero h1{font-size:26px}}
+@media (max-height:480px){.shell .hero .k,.hero .k#eye{font-size:32px}.hero h1{font-size:25px;margin-top:4px!important}}
 </style>
 <script>
 /* A phone can report a page far wider than its screen: a browser set to a small page zoom, or to "desktop site".

@@ -298,6 +298,14 @@ h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view
 /* the light on the floor fades out before the picture ends */
 .stage canvas{--f:42px;-webkit-mask:linear-gradient(#000 calc(100% - var(--f)),rgba(0,0,0,.52) calc(100% - var(--f)*.5),transparent);mask:linear-gradient(#000 calc(100% - var(--f)),rgba(0,0,0,.52) calc(100% - var(--f)*.5),transparent)}
 @media (min-width:1000px){.stage canvas{--f:104px}}
+/* the name leads: Nila in gold serif capitals, the line below it a step quieter */
+.shell .hero .k,.hero .k#eye{display:flex;justify-content:center;align-items:center;gap:clamp(14px,1.8vw,26px);font:500 clamp(38px,min(6vw,7.4vh),62px)/1 var(--serif);letter-spacing:.24em;background:linear-gradient(135deg,#f8e8bd,#dfb96f 48%,#b88a43);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin:0 auto}
+.hero .k:before,.hero .k:after{width:clamp(30px,5vw,76px)!important;height:1px}
+.hero .k:before{background:linear-gradient(90deg,transparent,rgba(226,196,128,.75))!important}
+.hero .k:after{background:linear-gradient(270deg,transparent,rgba(226,196,128,.75))!important;margin-left:-.24em}
+.hero h1{font-size:clamp(28px,min(4.6vw,5.8vh),46px);margin-top:clamp(6px,1vh,12px)!important}
+@media (max-width:350px){.hero .k,.hero .k#eye{font-size:34px}.hero h1{font-size:26px}}
+@media (max-height:480px){.shell .hero .k,.hero .k#eye{font-size:32px}.hero h1{font-size:25px;margin-top:4px!important}}
 </style>
 </head>
 <body>
