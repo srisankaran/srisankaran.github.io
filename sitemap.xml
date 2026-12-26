@@ -2,15 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://srisankaran.com/</loc>
-    <lastmod>2026-12-25T00:28:00+05:30</lastmod>
+    <lastmod>2026-12-27T04:57:00+05:30</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://srisankaran.com/images/hero-portrait.webp</image:loc></image:image>
     <image:image><image:loc>https://srisankaran.com/images/patent-certificate.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srisankaran.com/research.html</loc>
-    <lastmod>2026-12-25T00:28:00+05:30</lastmod>
+    <lastmod>2026-12-27T04:57:00+05:30</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://srisankaran.com/van-der-pauw.html</loc>
+    <lastmod>2026-12-27T04:57:00+05:30</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/instrument.webp</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/carriage.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srisankaran.com/interests.html</loc>
@@ -18,8 +25,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://srisankaran.com/experience.html</loc>
-    <lastmod>2026-12-25T00:28:00+05:30</lastmod>
+    <loc>https://srisankaran.com/background.html</loc>
+    <lastmod>2026-12-27T04:57:00+05:30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -45,12 +52,12 @@
   </url>
   <url>
     <loc>https://srisankaran.com/contact.html</loc>
-    <lastmod>2026-12-22T00:50:00+05:30</lastmod>
+    <lastmod>2026-12-27T04:57:00+05:30</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://srisankaran.com/perspectives.html</loc>
-    <lastmod>2026-12-27T04:41:45+05:30</lastmod>
+    <loc>https://srisankaran.com/notes.html</loc>
+    <lastmod>2026-12-27T04:57:00+05:30</lastmod>
     <image:image><image:loc>https://srisankaran.com/images/nila-nas.webp</image:loc></image:image>
   </url>
   <url>
