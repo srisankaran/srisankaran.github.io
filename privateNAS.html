@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/brand-ss.png" as="image">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
-<link rel="preload" href="images/sricloud-box-wide.webp?v=2" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="images/nila-box-wide.webp?v=2" as="image" media="(min-aspect-ratio: 1/1)">
 <script>
 /* from the private page the box and the greeting glide into place; opened any other way, the page rises gently out of the dark */
 try{sessionStorage.removeItem('ss-carried')}catch(e){}
@@ -265,7 +265,7 @@ html{overflow-x:hidden;overflow-y:auto}body{position:relative;overflow:clip}
 .acts{display:flex;align-items:center;gap:22px}
 .btn{white-space:nowrap}.node:not([href]) .na{display:none}
 @media (max-width:480px){.acts{gap:14px}.guest .brand span{display:none}}
-/* the glide between the private page and sricloud: the box, the greeting and the date are the same objects on both pages */
+/* the glide between the private page and Nila: the box, the greeting and the date are the same objects on both pages */
 @view-transition{navigation:auto}
 h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view-transition-name:hi}
 .hero .k{view-transition-name:eye}.date{width:fit-content;margin-left:auto!important;margin-right:auto!important;view-transition-name:day}
@@ -312,13 +312,13 @@ h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view
     </header>
     <main>
       <section class="hero">
-        <span class="k" id="eye">sricloud</span>
+        <span class="k" id="eye">Nila</span>
         <h1><span id="hi">Welcome back</span>, <em>Sri.</em></h1>
         <p class="date" id="today"></p>
         
       </section>
       <script>{const h=new Date().getHours();document.getElementById('hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</script>
-      <section class="stage" aria-label="sricloud: the Raspberry Pi and its apps">
+      <section class="stage" aria-label="Nila: the Raspberry Pi and its apps">
         <canvas aria-hidden="true"></canvas>
         <img class="poster" alt="" decoding="sync">
         <a class="node" data-key="immich"><span class="nc"><svg class="art" viewBox="0 0 120 92" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="grid"><path d="M0 23 H120 M0 46 H120 M0 69 H120 M30 0 V92 M60 0 V92 M90 0 V92"/></g><path class="hb0" d="M0 66 H26 L46 38 L56 51 L74 24 L102 66 H120"/><circle class="aux sun" cx="50" cy="22" r="5.5"/><path class="hb" pathLength="100" d="M0 66 H26 L46 38 L56 51 L74 24 L102 66 H120"/></svg><span class="nl"><img src="images/logos/immich.svg" alt="" width="30" height="30"></span><span class="nt"><small>Photos &amp; videos</small><b>Immich</b></span><svg class="na" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></a>
@@ -336,7 +336,7 @@ h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view
         TALL={cam:[5.6,19.5],look:1.05,box:[-0.11201,-0.07903,0.2236,0.15802],immich:[-1.32,3.75,0,'t'],nextcloud:[1.32,3.75,0,'t'],jellyfin:[-1.32,-.95,1.8,'b'],glances:[1.32,-.95,1.8,'b']};
       const put=()=>{const w=st.clientWidth,h=st.clientHeight,wide=w/h>=.95,L=wide?WIDE:TALL,cw=N[0].firstElementChild.offsetWidth;let T=.267949,g=12;
         if(wide){T=Math.tan(Math.max(30,30*1.75/Math.min(1.75,w/h))*Math.PI/360);const half=.210289*h/(2*T),air=Math.min(48,w*.028),G=Math.max((w-1280)/2,w*.055),k=Math.min(1,Math.max(.84,(w/2-G-cw-air)/half));T/=k;g=Math.max(12,Math.min(G,w/2-half*k-air-cw))}
-        const u=h/(2*T),b=L.box,src='images/sricloud-box-'+(wide?'wide':'tall')+'.webp';if(im.getAttribute('src')!==src)im.src=src;
+        const u=h/(2*T),b=L.box,src='images/nila-box-'+(wide?'wide':'tall')+'.webp';if(im.getAttribute('src')!==src)im.src=src;
         im.style.cssText=`width:${b[2]*u}px;height:${b[3]*u}px;left:${w/2+b[0]*u}px;top:${h/2+b[1]*u}px`;
         const [cy,cz]=L.cam,fy=L.look-cy,n=Math.hypot(fy,cz),Fy=fy/n,Fz=-cz/n,see=(x,y,z)=>{const dy=y-cy,dz=z-cz,d=dy*Fy+dz*Fz;return[x/d,(dy*-Fz+dz*Fy)/d]};
         N.forEach(e=>{const [x,y,z,sd]=L[e.dataset.key];let X=w/2+see(x,1.4,0)[0]*u;e.dataset.side=sd;const c2=e.firstElementChild.offsetWidth;
@@ -391,7 +391,7 @@ document.querySelectorAll('.node').forEach(n=>{const c=n.firstElementChild,s=(k,
 </script>
 <script type="module">
 /* the 3D starts once the glide has finished, so nothing can make it stutter */
-await window.__glide;import('./js/sricloud-scene.js?v=30');
+await window.__glide;import('./js/nila-scene.js?v=31');
 </script>
 </body>
 </html>

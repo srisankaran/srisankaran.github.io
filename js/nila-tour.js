@@ -1,7 +1,7 @@
-/* How the box is built, on the sricloud page. The box leaves with the first screen and comes back here, where it stays on screen while the page scrolls:
+/* How the box is built, on the Nila page. The box leaves with the first screen and comes back here, where it stays on screen while the page scrolls:
    it comes apart, then goes back together from the tray up. Everything follows the scroll position; nothing takes the scroll over. */
 import * as THREE from 'three';
-import { buildParts } from './sricloud-parts.js?v=2';
+import { buildParts } from './nila-parts.js?v=2';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const smooth = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); }, land = x => 1 - Math.pow(1 - clamp(x), 3), lift = x => { x = clamp(x); return x * x * (3 - 2 * x); };

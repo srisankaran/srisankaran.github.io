@@ -1,4 +1,4 @@
-/* sricloud: the Raspberry Pi 5 in its black Geekworm enclosure, with four apps around it */
+/* Nila: the Raspberry Pi 5 in its black Geekworm enclosure, with four apps around it */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from '../vendor/three/RoundedBoxGeometry.js';
 
@@ -323,7 +323,7 @@ function init(startTour) {
   const emb = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.52), goldInk);
   emb.position.set(-1.05, 0.62, WD / 2 + 0.004); lid.add(emb);
   const nameM = engrave(0.82, inkTex(1536, 360, c => {
-    c.fillStyle = '#e9e4d8'; c.textBaseline = 'middle'; c.font = 'italic 400 200px "Cormorant Garamond", Georgia, serif'; c.fillText('sricloud', 12, 128);
+    c.fillStyle = '#e9e4d8'; c.textBaseline = 'middle'; c.font = 'italic 400 200px "Cormorant Garamond", Georgia, serif'; c.fillText('Nila', 12, 128);
     c.font = '600 64px Inter, system-ui, sans-serif'; c.fillStyle = '#e6e3dc'; if ('letterSpacing' in c) c.letterSpacing = '9px';
     c.fillText('RASPBERRY PI 5', 16, 294); if ('letterSpacing' in c) c.letterSpacing = '0px';
   }));
@@ -530,6 +530,6 @@ function init(startTour) {
 }
 
 if (stage && canvas) {
-  const root = document.documentElement, go = m => { try { init(m && m.startTour); } catch (e) { console.warn('sricloud scene:', e); flat(); } };
-  if (root.classList.contains('film-on')) import('./sricloud-tour.js?v=5').then(go, e => { console.warn('sricloud tour:', e); root.classList.remove('film-on'); go(); }); else go();
+  const root = document.documentElement, go = m => { try { init(m && m.startTour); } catch (e) { console.warn('Nila scene:', e); flat(); } };
+  if (root.classList.contains('film-on')) import('./nila-tour.js?v=5').then(go, e => { console.warn('Nila tour:', e); root.classList.remove('film-on'); go(); }); else go();
 }

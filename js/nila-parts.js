@@ -1,4 +1,4 @@
-/* What is inside the box, drawn only on the sricloud page: the tray, the Raspberry Pi 5, the X1004 board with its drive, and the cover as a real shell.
+/* What is inside the box, drawn only on the Nila page: the tray, the Raspberry Pi 5, the X1004 board with its drive, and the cover as a real shell.
    On the boards u runs in millimetres from the card end (0) to the sockets (85), v from the HDMI edge (0) to the pin header (56). One millimetre is 0.04 units, as on the case. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from '../vendor/three/RoundedBoxGeometry.js';
