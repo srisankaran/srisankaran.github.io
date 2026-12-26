@@ -298,14 +298,14 @@ h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view
 /* the light on the floor fades out before the picture ends */
 .stage canvas{--f:42px;-webkit-mask:linear-gradient(#000 calc(100% - var(--f)),rgba(0,0,0,.52) calc(100% - var(--f)*.5),transparent);mask:linear-gradient(#000 calc(100% - var(--f)),rgba(0,0,0,.52) calc(100% - var(--f)*.5),transparent)}
 @media (min-width:1000px){.stage canvas{--f:104px}}
-/* the name leads: Nila in gold serif capitals, the line below it a step quieter */
-.shell .hero .k,.hero .k#eye{display:flex;justify-content:center;align-items:center;gap:clamp(14px,1.8vw,26px);font:500 clamp(38px,min(6vw,7.4vh),62px)/1 var(--serif);letter-spacing:.24em;background:linear-gradient(135deg,#f8e8bd,#dfb96f 48%,#b88a43);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin:0 auto}
-.hero .k:before,.hero .k:after{width:clamp(30px,5vw,76px)!important;height:1px}
-.hero .k:before{background:linear-gradient(90deg,transparent,rgba(226,196,128,.75))!important}
-.hero .k:after{background:linear-gradient(270deg,transparent,rgba(226,196,128,.75))!important;margin-left:-.24em}
-.hero h1{font-size:clamp(28px,min(4.6vw,5.8vh),46px);margin-top:clamp(6px,1vh,12px)!important}
-@media (max-width:350px){.hero .k,.hero .k#eye{font-size:34px}.hero h1{font-size:26px}}
-@media (max-height:480px){.shell .hero .k,.hero .k#eye{font-size:32px}.hero h1{font-size:25px;margin-top:4px!important}}
+/* one clear order: the name (large, the only gold), the line (small, cream), the detail (smallest, grey) */
+.shell .hero .k,.hero .k#eye{display:block;width:fit-content;margin:0 auto;padding-left:.2em;font:500 clamp(62px,min(9.4vw,12.4vh),112px)/.92 var(--serif);letter-spacing:.2em;background:linear-gradient(135deg,#f8e8bd,#dfb96f 48%,#b88a43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shell .hero .k:before,.shell .hero .k:after{display:none}
+.hero h1{font-size:clamp(22px,min(2.5vw,3.7vh),31px);line-height:1.2;letter-spacing:.005em;margin-top:clamp(8px,1.3vh,14px)!important;margin-bottom:0;padding-bottom:0;background:none;color:#ece6d9}
+.hero h1 em{background:none;color:inherit;padding-right:0}
+.hero .date{font-size:clamp(14.5px,min(1.3vw,2vh),17px);margin-top:4px;color:rgba(235,233,228,.5)}
+@media (max-width:350px){.shell .hero .k,.hero .k#eye{font-size:54px}.hero h1{font-size:20px}}
+@media (max-height:480px){.shell .hero .k,.hero .k#eye{font-size:46px}.hero h1{font-size:20px;margin-top:4px!important}}
 </style>
 </head>
 <body>
