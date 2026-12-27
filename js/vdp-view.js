@@ -8,7 +8,7 @@ export default async function(box,{RM,small,place,progress}){
   const cv=box.querySelector('canvas'),bt=[...document.querySelectorAll('.v3-b button')];
   const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});R.setClearColor(0,0);R.toneMapping=T.NoToneMapping;R.sortObjects=true;
   const tl=new T.TextureLoader(),tx=(n,s)=>tl.loadAsync(new URL(n+V,B).href).then(t=>{t.colorSpace=s;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());return t});
-  let got=0;const part=(p,w)=>p.then(v=>{got+=w;progress&&progress(got);return v}),mesh=PACK?import('./vdp-mesh.js').then(m=>fetch('data:application/octet-stream;base64,'+m.default)):fetch(new URL('vdp.mesh'+V,B));
+  let got=0;const part=(p,w)=>p.then(v=>{got+=w;progress&&progress(got);return v}),mesh=PACK?import('./vdp-mesh.js').then(m=>new Response(Uint8Array.from(atob(m.default),c=>c.charCodeAt(0)))):fetch(new URL('vdp.mesh'+V,B));
   const[raw,light,ui,stop,shadow]=await Promise.all([part(mesh.then(r=>{if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}),.55),part(tx('vdp-light.webp',T.NoColorSpace),.3),part(tx('vdp-screen.webp',T.SRGBColorSpace),.05),part(tx('vdp-stop.webp',T.SRGBColorSpace),.05),part(tx('vdp-shadow.webp',T.SRGBColorSpace),.05)]);
   light.channel=1;
   const hl=new Uint32Array(raw,0,1)[0],H=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,hl))),o=4+hl,ST=20,vb=new T.InterleavedBuffer(new Int16Array(raw,o,H.nv*ST/2),ST/2);
