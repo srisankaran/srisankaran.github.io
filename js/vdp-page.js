@@ -6,11 +6,14 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=
 const small=Math.min(innerWidth,innerHeight)<700||innerWidth<900,DIR='images/vdp/'+(small?'s':'l')+'/',VER='?v=1';
 const save=navigator.connection&&navigator.connection.saveData;
 
+/* the private preview copy of the site holds each set of frames in one file, js/vdp-frames-*.js; the public site loads them one by one */
+const PACK=!/(^|\.)srisankaran\.com$|github\.io$|^localhost$/.test(location.hostname);
+
 /* ---------- a set of rendered frames ---------- */
 class Reel{
   constructor(name,n){this.name=name;this.n=n;this.im=Array(n).fill(null);this.ok=new Uint8Array(n);this.q=[];this.live=0;this.done=0}
   src(i){return `${DIR}${this.name}/${String(i).padStart(3,'0')}.webp${VER}`}
-  get(i){if(this.ok[i]||this.im[i])return this.im[i]&&this.im[i].p;const m=new Image();m.decoding='async';this.im[i]=m;m.src=this.src(i);
+  get(i){if(this.ok[i]||this.im[i])return this.im[i]&&this.im[i].p;const m=new Image();m.decoding='async';this.im[i]=m;if(PACK)return m.p=(this.pk=this.pk||import(`./vdp-frames-${small?'s':'l'}-${this.name}.js`)).then(k=>{m.src='data:image/webp;base64,'+k.default[i];return m.decode()}).then(()=>{this.ok[i]=1;this.done++;this.onload&&this.onload(i)}).catch(()=>{this.im[i]=null});m.src=this.src(i);
     return m.p=(m.decode?m.decode():new Promise((r,j)=>{m.onload=r;m.onerror=j})).then(()=>{this.ok[i]=1;this.done++;this.onload&&this.onload(i)}).catch(()=>{this.im[i]=null})}
   /* coarse first, so any position has something close to show, then the gaps */
   all(first=0){if(this.started)return;this.started=1;const s=new Set(),add=i=>{if(i>=0&&i<this.n&&!s.has(i)){s.add(i);this.q.push(i)}};add(first);for(const st of[16,8,4,2,1])for(let i=0;i<this.n;i+=st)add(i);const go=()=>{const i=this.q.shift();if(i==null)return;Promise.resolve(this.get(i)).then(go)};for(let k=0;k<(small?4:6);k++)go()}
