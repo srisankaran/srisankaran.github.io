@@ -1312,6 +1312,32 @@ html.deck{--vh:100vh;height:100%;overflow:hidden}
 .deck .end .bgp img{object-position:46% 50%}
 .deck .end .end-l{font-size:min(6.8vw,36px)}
 @media (max-width:760px) and (max-height:620px){.deck .rup .bgp{height:20svh;margin-bottom:6px}.deck .rup .rup-a{font-size:84px}.deck .brg{padding-top:14px}.deck .end .bgp{height:31svh;margin-bottom:0}.deck .end .end-l{margin-bottom:8px}.deck .end .end-p{font-size:13px;line-height:1.42;margin-bottom:10px}.deck .end .btn{height:40px}.deck .end .pn{padding-bottom:112px!important}}
+
+/* monthly bill in place of the bulb picture */
+.rup .bill{grid-column:2;grid-row:1/-1;align-self:center;justify-self:center}
+.bill{position:relative;width:min(470px,100%);margin:0;padding:34px 38px 30px;border-radius:18px;background:linear-gradient(165deg,#1b1a1f,#121115 70%);box-shadow:inset 0 0 0 1px rgba(226,196,128,.26),0 40px 90px -40px rgba(0,0,0,.9);rotate:-1.2deg;text-align:left;font-family:var(--sans)}
+.bill-h{display:flex;justify-content:space-between;margin:0 0 18px;padding-bottom:16px;border-bottom:1px dashed rgba(226,196,128,.3);font:500 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#e2c480}
+.bill-h span:last-child{font:italic 400 19px/1 var(--serif);letter-spacing:0;text-transform:none;color:#f1ebdf}
+.bill ul{list-style:none;margin:0;padding:0}
+.bill li{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:15px;color:rgba(240,235,224,.78)}
+.bill li i{flex:1;border-bottom:1px dotted rgba(240,235,224,.22);translate:0 -4px}
+.bill li b{font:500 19px/1 var(--serif);color:#f1ebdf;font-variant-numeric:lining-nums}
+.bill li b.w{font:italic 400 17px/1.1 var(--serif);color:rgba(240,235,224,.72)}
+.bill-t{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(226,196,128,.38);font:500 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#e2c480}
+.bill-t b{font:500 44px/1 var(--serif);letter-spacing:0;background:linear-gradient(170deg,#fff3d2 8%,#e2bd70 46%,#a97c34 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bill-s{position:absolute;right:112px;bottom:10px;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(226,196,128,.62),inset 0 0 0 5px rgba(18,17,21,1),inset 0 0 0 6px rgba(226,196,128,.34);font:600 9.5px/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-align:center;color:rgba(226,196,128,.86);rotate:-14deg;opacity:.85;pointer-events:none}
+.deck .rup .bill{margin:0 auto 18px;padding:22px 24px 20px;rotate:0deg;width:min(360px,100%)}
+.deck .bill li{padding:6px 0;font-size:13.5px}.deck .bill li b{font-size:17px}.deck .bill li b.w{font-size:15px}.deck .bill-t b{font-size:34px}.deck .bill-s{width:64px;height:64px;font-size:7.5px;right:84px;bottom:8px}
+@media (max-width:980px){html:not(.deck) .rup{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;text-align:center!important}html:not(.deck) .rup .k,html:not(.deck) .rup .rup-a,html:not(.deck) .rup .rup-t{grid-column:1!important;grid-row:auto!important;justify-self:center!important;justify-content:center!important;padding-left:0!important;margin-left:auto;margin-right:auto}html:not(.deck) .rup .bill{grid-column:1;grid-row:auto;order:5;margin:48px auto 0}}
+/* the ending: the real moon, as at the start */
+.end.mo2{min-height:0!important;padding-top:clamp(100px,17vh,190px)!important;justify-content:flex-start}
+.end.mo2 .end-l{min-height:0!important;margin:34px 0 34px!important}
+.end.mo2 .end-m{width:clamp(110px,11vw,150px)!important;height:auto!important;aspect-ratio:1;filter:drop-shadow(0 0 70px rgba(196,212,245,.34));animation:mglow 9s ease-in-out infinite}
+@keyframes mglow{50%{filter:drop-shadow(0 0 100px rgba(196,212,245,.5))}}
+@media (prefers-reduced-motion:reduce){.end.mo2 .end-m{animation:none}}
+.deck .end.mo2 .end-m{width:96px!important;margin-bottom:8px}
+.deck .end.mo2{padding:0!important}.deck .end.mo2 .pn{justify-content:center}.deck .end.mo2 .end-l{margin:18px 0 16px!important}
+.bill b span{font-size:1.32em;line-height:0;margin-right:.02em}
 </style>
 <script>
 /* A phone can report a page far wider than its screen: a browser set to a small page zoom, or to "desktop site".
@@ -1521,7 +1547,18 @@ const mm=window.matchMedia.bind(window);window.matchMedia=q=>mm(up(q))})();
               <button type="button" class="sd-st" data-i="7" aria-pressed="false"><i></i><b>4:00 AM</b><span>Updates</span></button>
             </div>
     </div>
-    <div class="in rup"><span class="bgp" aria-hidden="true"><img src="images/nila/bulb.webp?v=3" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span><p class="k rv">1st of every month</p><p class="rup-a rv"><span>&#8377;</span>0</p><p class="rup-t rv">Just a few watts of electricity, about as much as an LED bulb. And a quick dusting every six months.</p></div>
+    <div class="in rup"><div class="bill rv" role="img" aria-label="Nila's monthly bill: photo storage, file storage and subscriptions all zero rupees; electricity a few watts; upkeep a dusting twice a year; total due zero rupees">
+      <p class="bill-h"><span>Monthly bill</span><span>Nila</span></p>
+      <ul>
+        <li><span>Photo storage</span><i></i><b><span style="font-family:'Rupee',var(--serif)">&#8377;</span>0</b></li>
+        <li><span>File storage</span><i></i><b><span style="font-family:'Rupee',var(--serif)">&#8377;</span>0</b></li>
+        <li><span>Subscriptions</span><i></i><b><span style="font-family:'Rupee',var(--serif)">&#8377;</span>0</b></li>
+        <li><span>Electricity</span><i></i><b class="w">a few watts</b></li>
+        <li><span>Upkeep</span><i></i><b class="w">a dusting, twice a year</b></li>
+      </ul>
+      <p class="bill-t"><span>Total due</span><b><span style="font-family:'Rupee',var(--serif)">&#8377;</span>0</b></p>
+      <span class="bill-s" aria-hidden="true">Nothing<br>due</span>
+    </div><p class="k rv">1st of every month</p><p class="rup-a rv"><span>&#8377;</span>0</p><p class="rup-t rv">Just a few watts of electricity, about as much as an LED bulb. And a quick dusting every six months.</p></div>
     <div class="in brg"><p class="t-lead rv">Behind all of that is one small computer in my room, doing the job of Google Photos and Google Drive. You never have to know how it works to use it.</p><p class="tl-lead rv">But if you like to see what is inside, <em>keep scrolling.</em></p><i class="brg-l" aria-hidden="true"></i></div>
   </section>
   <section class="tour" id="build" aria-labelledby="build-h">
@@ -1595,7 +1632,7 @@ const mm=window.matchMedia.bind(window);window.matchMedia=q=>mm(up(q))})();
       </div>
     </div>
   </section>
-  <section class="end" id="end" aria-label="The end"><span class="bgp" aria-hidden="true"><img src="images/nila/window.webp?v=3" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span>
+  <section class="end mo2" id="end" aria-label="The end"><img class="end-m rv" src="images/nila/moon.webp" alt="" width="1100" height="1100" loading="lazy" decoding="async">
     <blockquote class="end-l rv"><p>Some projects are built for applause.<br><em>This one was built for everyday life.</em></p></blockquote>
     <p class="t-lead end-p rv">That is Nila: a small, silent box beside my router that keeps every photo and file of mine safe, day after day, and never once asks for my attention. Quietly there every night, like the moon it is named after.</p>
     <button class="btn gold back" type="button"><span aria-hidden="true">&larr;</span><span class="t">Back to Notes</span></button>
