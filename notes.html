@@ -2116,7 +2116,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
           </span>
         </a>
         <a class="pvc" data-veil="light" href="van-der-pauw.html">
-          <span class="pvc-img"><img src="images/vdp/instrument-card.webp?v=5" alt="The Van der Pauw device: an off-white case with a glowing red window, a touchscreen, an emergency stop and a black sample holder on top" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          <span class="pvc-img"><img src="images/vdp/instrument-card.webp?v=9" alt="The Van der Pauw device: an off-white case with a glowing red window, a touchscreen, an emergency stop and a black sample holder on top" width="1600" height="1000" loading="lazy" decoding="async"></span>
           <span class="pvc-body">
             <span class="pvc-meta"><em>02</em>Instrumentation<i></i>5&nbsp;min read</span>
             <b class="pvc-t">One Button, Four&nbsp;Answers</b>
@@ -2561,7 +2561,7 @@ D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[dat
  setTimeout(()=>{try{sessionStorage.setItem('ss-carried','1')}catch(x){}location.href=a.href},RM?120:1500)},true);
 addEventListener('pageshow',e=>{if(e.persisted&&v){v.remove();v=null}});
 const warm=()=>['nila.html','vendor/three/three.module.min.js','js/nila-scene.js?v=31','js/nila-tour.js?v=5','js/nila-parts.js?v=2'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
-const wl=()=>['van-der-pauw.html','js/vdp-page.js?v=7','js/vdp-view.js?v=6','vendor/three/three.module.min.js','models/vdp.mesh?v=6','models/vdp-light.webp?v=6'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
+const wl=()=>['van-der-pauw.html','js/vdp-page.js?v=8','js/vdp-view.js?v=7','vendor/three/three.module.min.js','models/vdp.mesh?v=7','models/vdp-light.webp?v=7'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
 const t2=D.querySelector('a[data-veil="light"]');if(t2)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();wl()}},{rootMargin:'300px'}).observe(t2);
 const t=D.querySelector('a[data-veil]');if(t)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();warm()}},{rootMargin:'600px'}).observe(t)})();
 </script>

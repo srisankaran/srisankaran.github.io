@@ -3,7 +3,7 @@ const D=document,R=D.documentElement,$=(q,o=D)=>o.querySelector(q),$$=(q,o=D)=>[
 const LIVE=[];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>x*x*(3-2*x);
-const small=Math.min(innerWidth,innerHeight)<700||innerWidth<900,VER='?v=6',DIR='images/vdp/'+(small?'s':'l')+'/';
+const small=Math.min(innerWidth,innerHeight)<700||innerWidth<900,VER='?v=7',DIR='images/vdp/'+(small?'s':'l')+'/';
 const save=navigator.connection&&navigator.connection.saveData;
 const Z=()=>parseFloat(getComputedStyle(R).zoom)||1;
 /* the exact height of the screen in page pixels; phones keep it steady while their toolbars slide */
@@ -40,7 +40,7 @@ const prog=el=>{const r=el.getBoundingClientRect(),t=r.height-innerHeight;return
 
 /* ---------- 1: the instrument, turned by hand (js/vdp-view.js draws it) ---------- */
 /* the still picture's own size: the widest and tallest the instrument gets in a full turn, in centimetres, and its scale */
-const PW=60.00,PH=42.00,PS=21.428;
+const PW=59.99,PH=42.00,PS=21.428;
 const stv=$('#v3'),poster=$('.vt-p0',stv);let view=null;
 /* where it stands: in the middle, between the words and the buttons. In page pixels */
 function place(){const z=Z(),b=stv.getBoundingClientRect(),W=b.width/z,H=b.height/z,l=[...$('.vt-x').children].filter(e=>e.getBoundingClientRect().height).pop().getBoundingClientRect(),top=(l.bottom-b.top)/z+clamp(H*.018,8,18),k=$('.vt-b').getBoundingClientRect(),foot=(k.height?(k.top-b.top)/z:H*.985)-clamp(H*.016,6,16);
@@ -258,7 +258,7 @@ function frame(t){const dt=clamp((t-last)/1000,.001,.05);last=t;for(const f of f
 /* ---------- start: the line shows what has really loaded ---------- */
 const b0=$('.gate .seal b'),go=v=>{b0.style.transform=`scaleX(${v})`},t0_=performance.now();go(.4);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const load=import('./vdp-view.js?v=6').then(m=>m.default(stv,{RM,small,place,progress:k=>go(.4+.56*k)})).then(v=>{view=v;if(!R.classList.contains('g-on'))v.enter(1)}).catch(()=>{$('.vt-b').hidden=true;stv.classList.add('still');setPoster()});
+const load=import('./vdp-view.js?v=7').then(m=>m.default(stv,{RM,small,place,progress:k=>go(.4+.56*k)})).then(v=>{view=v;if(!R.classList.contains('g-on'))v.enter(1)}).catch(()=>{$('.vt-b').hidden=true;stv.classList.add('still');setPoster()});
 Promise.race([Promise.all([load,D.fonts.ready]),wait(7000).then(()=>Promise.race([poster.decode().catch(()=>{}),wait(4000)]))]).then(()=>{go(1);requestAnimationFrame(frame);setTimeout(()=>{open();setTimeout(()=>{if(!save)reels.film.all(0)},small?2600:1200)},RM?0:Math.max(420,700-(performance.now()-t0_)))});
 addEventListener('resize',setPoster);
 $$('.back').forEach(b=>b.addEventListener('click',e=>{let same=false;try{const u=new URL(D.referrer);same=u.origin===location.origin&&/notes/.test(u.pathname)}catch(x){}if(same&&history.length>1){e.preventDefault();history.back()}}));

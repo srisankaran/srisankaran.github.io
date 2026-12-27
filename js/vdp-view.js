@@ -1,7 +1,7 @@
 /* The instrument as a model that turns sideways, all the way round, always seen from the same height. Shape, colours and light come from the same model as the pictures:
    the studio light on every surface is computed once, stored, and only the reflections are worked out live. */
 import * as T from '../vendor/three/three.module.min.js';
-const B=new URL('../models/',import.meta.url),V='?v=6',PACK=!/(^|\.)srisankaran\.com$|github\.io$|^localhost$/.test(location.hostname);
+const B=new URL('../models/',import.meta.url),V='?v=7',PACK=!/(^|\.)srisankaran\.com$|github\.io$|^localhost$/.test(location.hostname);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),D2R=Math.PI/180,wrap=a=>((a%360)+540)%360-180;
 const VIEW={front:0,left:90,back:180,right:-90},HOME=26,EL=15;
 export default async function(box,{RM,small,place,progress}){
