@@ -3,11 +3,11 @@ const D=document,R=D.documentElement,$=(q,o=D)=>o.querySelector(q),$$=(q,o=D)=>[
 const LIVE=[];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>x*x*(3-2*x);
-const small=Math.min(innerWidth,innerHeight)<700||innerWidth<900,VER='?v=5',DIR='images/vdp/'+(small?'s':'l')+'/';
+const small=Math.min(innerWidth,innerHeight)<700||innerWidth<900,VER='?v=6',DIR='images/vdp/'+(small?'s':'l')+'/';
 const save=navigator.connection&&navigator.connection.saveData;
 const Z=()=>parseFloat(getComputedStyle(R).zoom)||1;
 /* the exact height of the screen in page pixels; phones keep it steady while their toolbars slide */
-{let w=0,h=0;const set=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<130)return;w=innerWidth;h=innerHeight;const z=Z();R.style.setProperty('--vh',h/z+'px');R.style.setProperty('--uz',z);R.style.setProperty('--nt',$('nav').offsetHeight+'px')};set();addEventListener('resize',set)}
+{let w=0,h=0;const set=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<130)return;w=innerWidth;h=innerHeight;const z=Z();R.style.setProperty('--vh',h/z+'px');R.style.setProperty('--uz',z)};set();addEventListener('resize',set)}
 
 /* the private preview copy of the site holds each set of frames in one file, js/vdp-frames-*.js; the public site loads them one by one */
 const PACK=!/(^|\.)srisankaran\.com$|github\.io$|^localhost$/.test(location.hostname);
@@ -37,15 +37,15 @@ const track=(K,f)=>{let a=K[0];for(const b of K){if(f<=b[0]){const k=b[0]===a[0]
 const prog=el=>{const r=el.getBoundingClientRect(),t=r.height-innerHeight;return clamp(-r.top/Math.max(1,t))};
 
 /* ---------- 1: the instrument, turned by hand (js/vdp-view.js draws it) ---------- */
+/* the still picture's own size: the widest and tallest the instrument gets in a full turn, in centimetres, and its scale */
+const PW=60.00,PH=42.00,PS=21.428;
 const stv=$('#v3'),poster=$('.vt-p0',stv);let view=null;
-/* where it stands: beside the words on wide screens, below them on tall ones. In page pixels */
-function place(){const z=Z(),b=stv.getBoundingClientRect(),W=b.width/z,H=b.height/z,wide=innerWidth/innerHeight>=10/9;let right=0,bottom=0;const r=D.createRange();for(const e of $$('.vt h1,.vt .intro,.vt-p')){r.selectNodeContents(e);const q=r.getBoundingClientRect();if(!q.width)continue;right=Math.max(right,(q.right-b.left)/z);bottom=Math.max(bottom,(q.bottom-b.top)/z)}
-  const foot=($('.vt-b').getBoundingClientRect().height)/z+clamp(H*.034,16,34);let q;
-  if(wide){const a=right+W*.012,t=78;q={cx:a+(W*.972-a)/2,cy:(t+H-foot)/2,w:W*.972-a,h:H-foot-t-6}}else{const t=bottom+10;q={cx:W/2,cy:(t+H-foot)/2,w:W*.985,h:Math.max(150,H-foot-t-4)}}
-  R.style.setProperty('--cx',q.cx/W*100+'%');return q}
-const setPoster=()=>{const q=place(),s=Math.min(q.w/62,q.h/50.4);poster.style.width=1600*s/19.84+'px';poster.style.left=q.cx+'px';poster.style.top=q.cy+'px'};
+/* where it stands: in the middle, between the words and the buttons. In page pixels */
+function place(){const z=Z(),b=stv.getBoundingClientRect(),W=b.width/z,H=b.height/z,l=[...$('.vt-x').children].filter(e=>e.getBoundingClientRect().height).pop().getBoundingClientRect(),top=(l.bottom-b.top)/z+clamp(H*.018,8,18),k=$('.vt-b').getBoundingClientRect(),foot=(k.height?(k.top-b.top)/z:H*.985)-clamp(H*.016,6,16);
+  return{cx:W/2,cy:(top+foot)/2,w:Math.min(W*.95,980),h:Math.max(140,foot-top)}}
+const setPoster=()=>{const q=place(),s=Math.min(q.w/PW,q.h/PH);poster.style.width=1600*s/PS+'px';poster.style.left=q.cx+'px';poster.style.top=q.cy+'px'};
 /* it turns into place as the light comes up */
-function open(){R.classList.remove('g-on');R.classList.add('g-up');const g=$('.gate'),im=$('img',g),lg=$('nav .brand-logo'),z=Z();
+function open(){R.classList.remove('g-on');R.classList.add('g-up');const g=$('.gate'),im=$('img',g),lg=$('.nh-b img'),z=Z();
   if(!view){setPoster();stv.classList.add('still')}
   if(RM){g.remove();if(view)view.enter(1);return}
   const a=im.getBoundingClientRect(),b=lg.getBoundingClientRect();g.style.setProperty('--tx_',(b.left+b.width/2-a.left-a.width/2)/z+'px');g.style.setProperty('--ty_',(b.top+b.height/2-a.top-a.height/2)/z+'px');g.style.setProperty('--sc_',Math.min(b.width/a.width,b.height/a.height)||.5);
@@ -60,7 +60,7 @@ class Film{
     const q=this.el.getBoundingClientRect(),h=innerHeight,on=q.top<h*.45&&q.bottom>h*.7;for(const c of this.caps)c.e.classList.toggle('on',on&&this.cur>=c.a&&this.cur<=c.b);this.bar.style.transform=`scaleX(${p})`}}
 const reels={film:new Reel('film',141),relay:new Reel('relay',32),inside:new Reel('inside',55)};
 const films=[
- new Film('#show',reels.film,[[0,0],[.09,2],[.145,17],[.185,20],[.265,34],[.315,40],[.375,50],[.41,53],[.48,63],[.51,66],[.66,82],[.72,92],[.815,106],[.87,118],[.91,122],[.945,128],[1,140]],
+ new Film('#show',reels.film,[[0,0],[.09,2],[.145,17],[.185,20],[.265,34],[.315,40],[.365,49],[.425,53],[.485,63],[.51,66],[.66,82],[.72,92],[.815,106],[.87,118],[.91,122],[.945,128],[1,140]],
   [[0,.5,1.44],[16,.635,1.62],[21,.635,1.62],[29,.34,2.2],[36,.30,2.2],[40,.34,2.2],[49,.63,1.7],[53,.63,1.7],[63,.45,1.5],[83,.44,1.5],[92,.47,1.75],[104,.47,1.75],[112,.45,1.55],[127,.45,1.55],[140,.5,1.36]],f=>Math.min((f-10)/12,(138-f)/9)),
  new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],[[0,.5,1.7],[11,.5,1.7],[31,.5,1.12]],f=>1-(f-14)/12),
  new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],[[0,.5,1.42],[14,.5,1.22],[22,.5,1.22],[38,.5,1.22],[47,.44,1.7],[54,.44,1.7]],f=>(f-36)/9)];
@@ -223,18 +223,27 @@ const cache=new Map(),getS=v=>{const k=Math.round(v*50)/50;if(!cache.has(k)){con
   new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.12}).observe($('.rx-g',el));new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'2200px'}).observe(el);
   LIVE.push((t,dt)=>{board(dt);if(!seen||!run||D.hidden)return;c+=dt;ol.children[n].firstChild.style.setProperty('--k',clamp(c/HOLD));if(c>=HOLD)set(n+1)})})();
 
-/* ---------- 7: beside commercial systems. Every entry is from the maker's or distributor's own pages ---------- */
-(()=>{const el=$('#compare');if(!el)return;const RW=['Data','Magnet','Sample','Temperature','Stated range'];
-  const ME={u:[['The instrument',['Current source','Voltage reader','Relay switching','Magnets and motor','Touchscreen','Wi-Fi data page']]],r:['.txt and .csv, sent to a phone or laptop','Four permanent magnet blocks, 0.71 T, reversed by a motor','Up to 15 × 15 mm, 100 nm to 5 mm thick','Room temperature','Resistance 1 Ω to 2 MΩ']};
-  const S=[
-   {n:'Lake Shore FastHall Station',c:'Controller, magnet and computer',u:[['M91 controller',['Source','Measurement','Switching','5-inch touch display']],['Sample space',['1 T permanent magnet','Plug-in sample cards']],['Computer',['Supplied with it','Reports and export']]],r:['Reports and export from its software','1 T permanent magnet; its FastHall method needs no field reversal','Cards for samples up to 10 × 10 mm; Hall bars too','Room temperature, with a liquid-nitrogen option','Resistance 10 mΩ to 1 GΩ in its standard form']},
-   {n:'NanoMagnetics ezHEMS',c:'Measurement system and computer',u:[['System',['Electronics','Magnets moved automatically','Heated and cooled sample stage']],['Computer',['Control over USB','Analysis']]],r:['Through its computer software','Permanent magnet, 0.6 or 1 T, moved by its software','5 × 5 to 15 × 15 mm, under 2 mm thick','80 to 750 K, depending on version','Resistivity 10<sup>−4</sup> to 10<sup>9</sup> Ω·cm']},
-   {n:'Linseis HCS 1',c:'Measurement system and computer',u:[['System',['Electronics','Two magnets on a movable sledge','Heated sample stage']],['Computer',['Windows software','Control and analysis']]],r:['Through its Windows software','Two permanent magnets, up to ±0.7 T; motorised sledge optional','Boards for samples up to 50 × 50 mm','From liquid nitrogen to 600 °C, depending on version','Resistivity 10<sup>−4</sup> to 10<sup>7</sup> Ω·cm']},
-   {n:'Ecopia HMS-3000',c:'Main unit, magnet set and computer',u:[['Main unit',['Current source','Voltmeter','Switching']],['Magnet set',['Separate module','Turned by hand']],['Computer',['Windows software','Control and analysis']]],r:['.csv, from its Windows software','Permanent magnet, about 0.25 to 0.9 T by model','5 × 5 to 25 × 25 mm','Room temperature, with a 77 K option','Resistivity 10<sup>−4</sup> to 10<sup>7</sup> Ω·cm']}];
-  const tb=$('.cm-t',el),un=u=>u.map(([t,l])=>`<div><b>${t}</b><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');$('.me .cm-u',el).innerHTML=un(ME.u);
-  const set=i=>{const s=S[i];$$('button',tb).forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});$('.ot h3',el).textContent=s.n;$('.ot .cm-c',el).textContent=s.c;$('.ot .cm-u',el).innerHTML=un(s.u);
-    $('.cm-r',el).innerHTML=`<div role="row" class="hd_"><span class="rh" role="columnheader"></span><span role="columnheader" class="rh">This instrument</span><span role="columnheader" class="rh">${s.n}</span></div>`+RW.map((r,k)=>`<div role="row"><span class="rh" role="rowheader">${r}</span><span class="mi" role="cell">${ME.r[k]}</span><span class="oi" role="cell">${s.r[k]}</span></div>`).join('')};
-  tb.innerHTML=S.map(s=>`<button type="button" role="tab">${s.n}</button>`).join('');$$('button',tb).forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const k=(i+d+S.length)%S.length;set(k);tb.children[k].focus()}})});set(0)})();
+/* ---------- why one number is not enough: two films, one resistivity ---------- */
+(()=>{const el=$('.pr-c');if(!el)return;const pad=new Pad($('canvas',el)),bt=$$('.pr-t button',el),sl=$$('input',el),out=$('.pr-o b',el),Q=1.602e-19,PRE=[[18,1.7],[16,3.7]],N=96,E=[];let n=18,m=1.7,gn=18,gm=1.7,seen=false,auto=!RM,w8=0,seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<N;i++)E.push({x:rnd(),y:rnd(),vx:0,vy:0,k:rnd()});
+  const mark=()=>bt.forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(gn-PRE[i][0])<.02&&Math.abs(gm-PRE[i][1])<.02)),pre=i=>{[gn,gm]=PRE[i];mark()};
+  bt.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;pre(i)}));sl.forEach((s,i)=>s.addEventListener('input',()=>{auto=false;if(i)gm=m=+s.value;else gn=n=+s.value;mark()}));
+  const show=v=>v>=100?v.toFixed(0):v>=10?v.toFixed(1):v>=1?v.toFixed(2):v.toFixed(3);
+  const step=(t,dt)=>{if(!seen)return;if(auto){w8+=dt;if(w8>5.2){w8=0;pre(gn>17?1:0)}}
+    const f=RM?1:1-Math.pow(.02,dt);n=Math.abs(gn-n)<.004?gn:lerp(n,gn,f);m=Math.abs(gm-m)<.004?gm:lerp(m,gm,f);if(D.activeElement!==sl[0])sl[0].value=n;if(D.activeElement!==sl[1])sl[1].value=m;
+    const rho=1/(Q*Math.pow(10,n)*Math.pow(10,m));out.innerHTML=show(rho)+' Ω·cm';
+    const g=pad.begin(),W=pad.w,H=pad.h,x0=W*.11,x1=W*.89,y0=H*.17,y1=H*.83,h=y1-y0,w=x1-x0;
+    g.save();g.shadowColor='rgba(110,84,36,.24)';g.shadowBlur=30;g.shadowOffsetY=14;const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,FILM[0]);q.addColorStop(1,FILM[1]);g.fillStyle=q;g.fillRect(x0,y0,w,h);g.restore();
+    /* the atoms, which knock the electrons off course */
+    const cl=Math.max(8,Math.round(w/38)),rw=Math.max(4,Math.round(h/34));g.fillStyle='rgba(140,112,58,.2)';for(let i=0;i<cl;i++)for(let j=0;j<rw;j++){g.beginPath();g.arc(x0+(i+.5)*w/cl,y0+(j+.5)*h/rw,2.6,0,TAU);g.fill()}
+    /* a freer electron goes further between two collisions, and so gains more speed along the field */
+    const fr=(m-1.7)/2,free=lerp(.07,.62,fr),drift=lerp(.035,.34,fr),shown=lerp(9,N,Math.pow((n-16)/2,1.15));
+    g.save();g.beginPath();g.rect(x0,y0,w,h);g.clip();E.forEach((e,i)=>{if(!RM){e.k-=dt/free;if(e.k<=0){e.k=.5+rnd();const a=rnd()*TAU,s=lerp(.10,.05,fr);e.vx=Math.cos(a)*s;e.vy=Math.sin(a)*s*w/h}e.x+=(e.vx+drift)*dt;e.y+=e.vy*dt;if(e.x>1.02)e.x-=1.04;if(e.x<-.02)e.x+=1.04;if(e.y<.05){e.y=.05;e.vy=Math.abs(e.vy)}if(e.y>.95){e.y=.95;e.vy=-Math.abs(e.vy)}}
+      const al=clamp(shown-i);if(al<=0)return;const x=x0+e.x*w,y=y0+e.y*h,rd=clamp(W/105,3.6,5);if(fr>.02){const tl=drift*w*.11;const z=g.createLinearGradient(x-tl,0,x,0);z.addColorStop(0,'rgba(58,52,43,0)');z.addColorStop(1,`rgba(58,52,43,${.34*fr*al})`);g.strokeStyle=z;g.lineWidth=rd*1.1;g.beginPath();g.moveTo(x-tl,y-e.vy*.1*h);g.lineTo(x,y);g.stroke()}
+      g.globalAlpha=al;g.beginPath();g.arc(x,y,rd,0,TAU);g.fillStyle=VOL;g.fill();g.strokeStyle='#fff';g.lineWidth=1.1;g.beginPath();g.moveTo(x-rd*.5,y);g.lineTo(x+rd*.5,y);g.stroke();g.globalAlpha=1});g.restore();
+    g.strokeStyle='rgba(70,56,28,.45)';g.lineWidth=1.2;g.strokeRect(x0,y0,w,h);
+    for(const[x,ch]of[[x0-W*.055,'−'],[x1+W*.055,'+']]){g.fillStyle='#c9a45c';g.fillRect(ch==='−'?x0-7:x1,y0,7,h);g.fillStyle=CUR;g.font='500 20px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,x,y0+h/2)}};
+  mark();new IntersectionObserver(e=>{seen=e[0].isIntersecting},{rootMargin:'80px'}).observe(el);LIVE.push(step)})();
 
 /* ---------- text and pictures arrive as they are reached ---------- */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -9% 0px'});$$('.rv').forEach(e=>io.observe(e))}
@@ -247,7 +256,7 @@ function frame(t){const dt=clamp((t-last)/1000,.001,.05);last=t;for(const f of f
 /* ---------- start: the line shows what has really loaded ---------- */
 const b0=$('.gate .seal b'),go=v=>{b0.style.transform=`scaleX(${v})`},t0_=performance.now();go(.4);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const load=import('./vdp-view.js?v=5').then(m=>m.default(stv,{RM,small,place,progress:k=>go(.4+.56*k)})).then(v=>{view=v;if(!R.classList.contains('g-on'))v.enter(1)}).catch(()=>{$('.vt-b').hidden=true;stv.classList.add('still');setPoster()});
+const load=import('./vdp-view.js?v=6').then(m=>m.default(stv,{RM,small,place,progress:k=>go(.4+.56*k)})).then(v=>{view=v;if(!R.classList.contains('g-on'))v.enter(1)}).catch(()=>{$('.vt-b').hidden=true;stv.classList.add('still');setPoster()});
 Promise.race([Promise.all([load,D.fonts.ready]),wait(7000).then(()=>Promise.race([poster.decode().catch(()=>{}),wait(4000)]))]).then(()=>{go(1);requestAnimationFrame(frame);setTimeout(()=>{open();setTimeout(()=>{if(!save)reels.film.all(0)},small?2600:1200)},RM?0:Math.max(420,700-(performance.now()-t0_)))});
 addEventListener('resize',setPoster);
 $$('.back').forEach(b=>b.addEventListener('click',e=>{let same=false;try{const u=new URL(D.referrer);same=u.origin===location.origin&&/notes/.test(u.pathname)}catch(x){}if(same&&history.length>1){e.preventDefault();history.back()}}));

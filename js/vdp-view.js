@@ -1,9 +1,9 @@
-/* The instrument as a model that can be turned every way. Shape, colours and light come from the same model as the pictures:
+/* The instrument as a model that turns sideways, all the way round, always seen from the same height. Shape, colours and light come from the same model as the pictures:
    the studio light on every surface is computed once, stored, and only the reflections are worked out live. */
 import * as T from '../vendor/three/three.module.min.js';
-const B=new URL('../models/',import.meta.url),V='?v=5',PACK=!/(^|\.)srisankaran\.com$|github\.io$|^localhost$/.test(location.hostname);
+const B=new URL('../models/',import.meta.url),V='?v=6',PACK=!/(^|\.)srisankaran\.com$|github\.io$|^localhost$/.test(location.hostname);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),D2R=Math.PI/180,wrap=a=>((a%360)+540)%360-180;
-const VIEW={front:[0,7],left:[90,9],back:[180,9],right:[-90,9],top:[0,86],under:[0,-60]},HOME=[26,15];
+const VIEW={front:0,left:90,back:180,right:-90},HOME=26,EL=15;
 export default async function(box,{RM,small,place,progress}){
   const cv=box.querySelector('canvas'),bt=[...document.querySelectorAll('.v3-b button')];
   const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});R.setClearColor(0,0);R.toneMapping=T.NoToneMapping;R.sortObjects=true;
@@ -35,31 +35,29 @@ export default async function(box,{RM,small,place,progress}){
     const b=new T.MeshStandardMaterial({color:0,roughness:.04,metalness:0,transparent:true,blending:T.AdditiveBlending,depthWrite:false});b.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>','radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*.3;')};const c=new T.Mesh(pg,b);c.renderOrder=3;S.add(c)}
   const sm=new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false,color:0x9a8f82}),fg=new T.PlaneGeometry(140,120);const F=new T.Mesh(fg,sm);F.position.z=-.93;F.renderOrder=-1;S.add(F);
 
-  const C=new T.PerspectiveCamera(20,1,60,600),DIST=238;let az=HOME[0],el=HOME[1],zm=1,goal=null,va=0,ve=0,dirty=1,seen=true,W_=1,H_=1,Q=null,sc=0,live=false,ent=0;
+  const C=new T.PerspectiveCamera(20,1,60,600),DIST=238,TZ=10.2,e0=EL*D2R,ce=Math.cos(e0),se=Math.sin(e0);let az=HOME,goal=null,va=0,dirty=1,seen=true,W_=1,H_=1,Q=null,live=false,ent=0;
+  /* what the instrument covers from every side, in centimetres at the distance of its centre: it keeps one size through the whole turn, and its middle stays in the middle */
+  const NA=72,mid=new Float32Array(NA+1);let mw=0,y0=1e9,y1=-1e9;{const P=new Int16Array(raw,o,H.nv*ST/2),K=H.scale/32767,c=H.centre;const V3=[];for(let i=0;i<H.nv;i+=7){const b=i*ST/2;V3.push(P[b]*K+c[0],P[b+1]*K+c[1],P[b+2]*K+c[2]-TZ)}
+    for(let a=0;a<NA;a++){const t=a/NA*2*Math.PI,ca=Math.cos(t),sa=Math.sin(t);let l=1e9,r=-1e9;for(let i=0;i<V3.length;i+=3){const x=V3[i],y=V3[i+1],z=V3[i+2],f=-(x*sa+y*ca),d=DIST/(DIST-(f*ce+z*se)),u=(x*ca-y*sa)*d,v=(z*ce-f*se)*d;if(u<l)l=u;if(u>r)r=u;if(v<y0)y0=v;if(v>y1)y1=v}mid[a]=(l+r)/2;mw=Math.max(mw,r-l)}
+    const s=mid.slice();for(let a=0;a<NA;a++)mid[a]=(s[(a+NA-1)%NA]+2*s[a]+s[(a+1)%NA])/4;mid[NA]=mid[0]}
   const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;W_=w;H_=h;const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;R.setPixelRatio(Math.min((devicePixelRatio||1)*z,2,2600/w));R.setSize(w,h,false);Q=place();dirty=1;if(live)draw()};
-  /* how tall the case looks from here decides how large it may be drawn */
-  const need=(a,e)=>(50*Math.abs(Math.sin(a))+27*Math.abs(Math.cos(a)))*Math.abs(Math.sin(e))*.94+30*Math.cos(e)+10;
-  const draw=()=>{const a=az*D2R,e=clamp(el,-88,89.4)*D2R,s=Math.min(Q.w/62,Q.h/need(a,e))*zm,t=11.6-1.4*Math.cos(e);C.fov=2*Math.atan(H_/(2*DIST*s))/D2R;C.aspect=W_/H_;C.setViewOffset(W_,H_,W_/2-Q.cx,H_/2-Q.cy,W_,H_);
-    C.position.set(-Math.sin(a)*Math.cos(e)*DIST,-Math.cos(a)*Math.cos(e)*DIST,t+Math.sin(e)*DIST);C.up.set(Math.sin(a)*Math.sin(e),Math.cos(a)*Math.sin(e),Math.cos(e));C.lookAt(0,0,t);C.updateProjectionMatrix();
-    const k=clamp((el+1)/9,0,1);sm.opacity=k*k*(3-2*k)*.62;F.visible=k>0;R.render(S,C)};
-  size();new ResizeObserver(size).observe(cv);
-  const mark=n=>bt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===n));
-  const near=()=>{const c=Object.entries(VIEW).find(([n,[a,e]])=>Math.abs(e-el)<11&&(Math.abs(e)>50||Math.abs(wrap(a-az))<11));return c?c[0]:null};
-  const pts=new Map();let pin=0,tl_=0;
-  cv.addEventListener('pointerdown',e=>{if(e.button)return;pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);goal=null;va=ve=0;ent=0;tl_=performance.now();pin=0;box.classList.add('grab')});
-  cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
-    if(pts.size===2){const[a,b]=[...pts.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin)zm=clamp(zm*l/pin,.8,2.4);pin=l;dirty=1;return}
-    const k=180/clamp(cv.getBoundingClientRect().width*.6,280,900),t=performance.now(),dt=Math.max(.004,(t-tl_)/1000);tl_=t;az+=dx*k;el=clamp(el+dy*k*.8,-80,88);va+=(clamp(dx*k/dt,-520,520)-va)*.35;ve+=(clamp(dy*k*.8/dt,-300,300)-ve)*.35;dirty=1;mark(near())});
-  const up=e=>{pts.delete(e.pointerId);pin=0;if(!pts.size)box.classList.remove('grab');if(performance.now()-tl_>90||RM)va=ve=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zm=clamp(zm*Math.exp(-e.deltaY*.01),.8,2.4);dirty=1},{passive:false});
-  cv.tabIndex=0;cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(!d)return;e.preventDefault();const b=goal||[az,el];goal=[b[0]+d[0],clamp(b[1]+d[1],-80,88)];va=ve=0;ent=0});
-  bt.forEach(b=>b.addEventListener('click',()=>{const v=VIEW[b.dataset.v];goal=[az+wrap(v[0]-az),v[1]];zm=zm>1.05?1:zm;va=ve=0;ent=0;mark(b.dataset.v)}));mark(null);
+  const draw=()=>{const a=az*D2R,s=Math.min(Q.w/mw,Q.h/(y1-y0)),t=(((az%360)+360)%360)/360*NA,i=Math.floor(t),m=mid[i]+(mid[i+1]-mid[i])*(t-i);C.fov=2*Math.atan(H_/(2*DIST*s))/D2R;C.aspect=W_/H_;C.setViewOffset(W_,H_,W_/2-Q.cx+m*s,H_/2-Q.cy-(y0+y1)/2*s,W_,H_);
+    C.position.set(-Math.sin(a)*ce*DIST,-Math.cos(a)*ce*DIST,TZ+se*DIST);C.up.set(0,0,1);C.lookAt(0,0,TZ);C.updateProjectionMatrix();sm.opacity=.62;api_s=s;R.render(S,C)};let api_s=0;
+  size();new ResizeObserver(size).observe(cv);document.fonts&&document.fonts.ready.then(size);
+  const mark=n=>bt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===n)),near=()=>{const c=Object.entries(VIEW).find(([n,a])=>Math.abs(wrap(a-az))<11);return c?c[0]:null};
+  /* one finger or the mouse, sideways. Moving up or down does nothing here, so a phone keeps scrolling the page */
+  let id=null,px=0,tl_=0;
+  cv.addEventListener('pointerdown',e=>{if(e.button||id!==null)return;id=e.pointerId;px=e.clientX;cv.setPointerCapture(id);goal=null;va=0;ent=0;tl_=performance.now();box.classList.add('grab')});
+  cv.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-px,k=180/clamp(cv.getBoundingClientRect().width*.6,280,900),t=performance.now(),dt=Math.max(.004,(t-tl_)/1000);px=e.clientX;tl_=t;az+=dx*k;va+=(clamp(dx*k/dt,-520,520)-va)*.35;dirty=1;mark(near())});
+  const up=e=>{if(e.pointerId!==id)return;id=null;box.classList.remove('grab');if(performance.now()-tl_>90||RM)va=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('keydown',e=>{const d={ArrowLeft:-15,ArrowRight:15}[e.key];if(!d)return;e.preventDefault();goal=(goal===null?az:goal)+d;va=0;ent=0});
+  bt.forEach(b=>b.addEventListener('click',()=>{goal=az+wrap(VIEW[b.dataset.v]-az);va=0;ent=0;mark(b.dataset.v)}));mark(null);
   new IntersectionObserver(e=>{seen=e[0].isIntersecting},{rootMargin:'80px'}).observe(cv);
   let last=performance.now();const loop=t=>{const dt=clamp((t-last)/1000,.001,.05);last=t;if(seen&&live){
-      if(ent){const k=clamp((t-ent)/2700,0,1);az=HOME[0]-64*Math.pow(1-k,3.2);el=HOME[1];dirty=1;if(k>=1)ent=0}
-      else if(goal){const k=RM?1:1-Math.pow(.0035,dt),a=goal[0]-az,b=goal[1]-el;az+=a*k;el+=b*k;dirty=1;if(Math.abs(a)+Math.abs(b)<.05){az=goal[0];el=goal[1];goal=null}}
-      else if(!pts.size&&(va||ve)){az+=va*dt;el+=ve*dt;const f=Math.pow(.05,dt);va*=f;ve*=f;if(el>88||el<-80){el=clamp(el,-80,88);ve=0}if(Math.abs(va)+Math.abs(ve)<3)va=ve=0;dirty=1;mark(near())}
+      if(ent){const k=clamp((t-ent)/2700,0,1);az=HOME-64*Math.pow(1-k,3.2);dirty=1;if(k>=1)ent=0}
+      else if(goal!==null){const a=goal-az;az+=a*(RM?1:1-Math.pow(.0035,dt));dirty=1;if(Math.abs(a)<.05){az=goal;goal=null}}
+      else if(id===null&&va){az+=va*dt;va*=Math.pow(.05,dt);if(Math.abs(va)<3)va=0;dirty=1;mark(near())}
       if(dirty){dirty=0;draw()}}requestAnimationFrame(loop)};
   /* everything is compiled and drawn once behind the loading screen, so nothing stutters or flashes when it lifts */
   draw();
-  const api={enter(q){live=true;last=performance.now();if(!RM&&!q){ent=last;az=HOME[0]-64}draw();box.classList.add('on')},set(a,e,z){ent=0;live=true;az=a;el=e;zm=z||1;goal=null;va=ve=0;draw()},get at(){return[az,el]},still(w,h){R.setPixelRatio(1);R.setSize(w,h,false);W_=w;H_=h;Q={cx:w/2,cy:h/2,w,h};[az,el]=HOME;zm=1;draw();const u=cv.toDataURL('image/png');size();return u}};box._view=api;requestAnimationFrame(loop);return api}
+const api={enter(q){live=true;last=performance.now();if(!RM&&!q){ent=last;az=HOME-64}draw();box.classList.add('on')},set(a){ent=0;live=true;az=a;goal=null;va=0;draw()},get at(){return az},get ext(){return[mw,y1-y0,api_s]},still(w,h){R.setPixelRatio(1);R.setSize(w,h,false);W_=w;H_=h;Q={cx:w/2,cy:h/2,w:w*.94,h:h*.9};az=HOME;draw();const u=cv.toDataURL('image/png');size();return u}};box._view=api;requestAnimationFrame(loop);return api}
