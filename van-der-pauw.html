@@ -2229,6 +2229,31 @@ body.vdp .pj-lk{color:var(--gd)}
 @media(max-aspect-ratio:9/10) and (max-height:740px){.pin canvas{inset:0 0 auto;height:47%}.cap,.cap.l,.cap.r,.cap.s,.cap.t{left:14px;right:14px;bottom:calc(22px + env(safe-area-inset-bottom));padding:21px 22px 22px}.cap p{font-size:23px}.cap i{margin:8px 0 9px}.cap span{font-size:14px;line-height:1.5}}
 @media(max-height:480px) and (orientation:landscape){.pin canvas{width:64%;right:auto;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}.cap,.cap.l,.cap.r,.cap.s,.cap.t{left:auto;right:max(18px,env(safe-area-inset-right));top:0;bottom:0;width:34%;height:max-content;max-height:calc(100% - 20px);margin:auto 0;transform:translateX(14px)}.cap.on,.cap.t.on{transform:none}}
 
+
+/* ending, in the manner of the Nila page, in white and gold */
+.vend{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(110px,17vh,190px) 24px clamp(80px,12vh,120px)}
+.ve-m{width:clamp(110px,10vw,140px);height:auto;filter:drop-shadow(0 18px 34px rgba(15,27,45,.12)) drop-shadow(0 0 40px rgba(217,176,98,.18))}
+.ve-p path{stroke-dasharray:1;stroke-dashoffset:1;animation:vep 8s cubic-bezier(.6,0,.3,1) infinite}
+.ve-p path:nth-child(2){animation-delay:2s}.ve-p path:nth-child(3){animation-delay:4s}.ve-p path:nth-child(4){animation-delay:6s}
+@keyframes vep{0%{stroke-dashoffset:1;opacity:1}12%{stroke-dashoffset:0;opacity:1}22%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+.ve-c circle{transform-box:fill-box;transform-origin:center;animation:vec 8s ease-in-out infinite}
+.ve-c circle:nth-child(2){animation-delay:2s}.ve-c circle:nth-child(3){animation-delay:4s}.ve-c circle:nth-child(4){animation-delay:6s}
+@keyframes vec{0%,100%{filter:none}6%{filter:drop-shadow(0 0 5px rgba(232,196,110,.95))}20%{filter:none}}
+@media (prefers-reduced-motion:reduce){.ve-p path,.ve-c circle{animation:none}.ve-p path{stroke-dashoffset:0;opacity:.5}}
+.ve-l{margin:34px 0 30px;font:500 clamp(32px,4.2vw,56px)/1.14 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.ve-l p{margin:0;text-wrap:balance}
+.ve-l em{font-weight:400;padding-right:.05em;background:linear-gradient(135deg,#c99a46,#a77b33 55%,#d6ae62);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ve-p2{max-width:40em;margin:0 auto 38px;font:400 17px/1.75 var(--sans);color:var(--muted);text-wrap:pretty}
+.vend .ve-b{margin:0}
+.vft{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;width:min(1180px,100% - 48px);margin:0 auto;padding:26px 0 34px;border-top:1px solid rgba(191,154,85,.28);font:400 12.5px/1.6 var(--sans);color:var(--muted)}
+@media (max-width:640px){.ve-l{font-size:30px}.ve-p2{font-size:15.5px}.vft{flex-direction:column;align-items:center;text-align:center;gap:4px}}
+
+footer.vft{background:none!important;color:var(--muted)!important;border-top:1px solid rgba(191,154,85,.28)!important}
+footer.vft span{color:var(--muted)}
+.vend .back.ve-b{display:inline-flex!important;align-items:center;gap:10px;height:48px!important;padding:0 26px!important;margin:0!important;border-radius:999px!important;border:1px solid rgba(191,154,85,.6)!important;background:rgba(255,255,255,.72)!important;box-shadow:0 10px 28px -14px rgba(15,27,45,.25);font:500 13.5px/1 var(--sans)!important;letter-spacing:.06em;color:var(--ink)!important;text-decoration:none;transition:background .35s,box-shadow .35s,border-color .35s}
+.vend .back.ve-b span:first-child{color:#b98c3a;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vend .back.ve-b:hover,.vend .back.ve-b:focus-visible{background:linear-gradient(135deg,#f6e6bd,#e4c27c)!important;border-color:#c99a46!important;box-shadow:0 14px 30px -14px rgba(185,140,58,.55)}
+.vend .back.ve-b:hover span:first-child{transform:translateX(-3px)!important}
 </style>
 </head>
 <body class="vdp">
@@ -2453,25 +2478,27 @@ body.vdp .pj-lk{color:var(--gd)}
     <p class="ptt rv">A Standalone Automatic System for Comprehensive Electrical Characterization of Thin Films and Bulk Materials and Methods Thereof</p>
     <dl class="sp rv"><div><dt>Patent No.</dt><dd>609298</dd></div><div><dt>Inventors</dt><dd>Sri Sankaran, Dr. Vipulkumar A. Kheraj</dd></div><div><dt>Patentee</dt><dd>SVNIT Surat</dd></div><div><dt>Filed</dt><dd>14 October 2025</dd></div><div><dt>Granted</dt><dd>12 November 2026</dd></div></dl>
     <p class="rv">Supported by a ₹1.3&nbsp;lakh grant through ASHINE, SVNIT Surat, under the Government of Gujarat’s SSIP&nbsp;2.0, and awarded first prize at the SVNIT Research &amp; Innovation Conclave 2025.</p>
-    <div class="pj-acts rv"><a class="pj-go" href="files/Patent_609298.pdf" target="_blank" rel="noopener"><span>View the certificate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="pj-lk" href="notes.html">All notes</a></div>
+    <div class="pj-acts rv"><a class="pj-go" href="files/Patent_609298.pdf" target="_blank" rel="noopener"><span>View the certificate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <p class="fine rv" style="margin-top:30px">Pictures of the instrument and its parts are computer renderings made from measurements, drawings and photographs of the real one. Small details inside the relays are simplified.</p></div>
 </div></section>
 </main>
 
-<section class="contact" id="contact">
-  <div class="wrap reveal">
-    <h2>Let’s <em>connect.</em></h2>
-    <p class="prose">Open to research discussions, collaborations and opportunities in instrumentation, sensing and experimental systems, in India and internationally.</p>
-    <div class="cband">
-      <a class="cgo" href="contact.html"><span>Get in touch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <span class="cmails"><a class="cmail" href="mailto:srisankaran@iitb.ac.in">srisankaran@iitb.ac.in</a><a class="cmail" href="mailto:srisankaran24@gmail.com">srisankaran24@gmail.com</a></span>
-    </div>
-  </div>
+<section class="vend" id="end" aria-label="The end">
+  <svg class="ve-m rv" viewBox="0 0 140 140" aria-hidden="true">
+    <defs><linearGradient id="vf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf9f4"/><stop offset="1" stop-color="#ebe5d8"/></linearGradient>
+    <radialGradient id="vg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1c8"/><stop offset=".55" stop-color="#d9b062"/><stop offset="1" stop-color="#a77b33"/></radialGradient></defs>
+    <rect x="22" y="22" width="96" height="96" rx="7" fill="url(#vf)" stroke="rgba(191,154,85,.45)" stroke-width="1"/>
+    <rect x="30" y="30" width="80" height="80" rx="4" fill="none" stroke="rgba(15,27,45,.06)"/>
+    <g class="ve-p" fill="none" stroke="#c99a46" stroke-width="1.6" stroke-linecap="round">
+      <path d="M36 36H104" pathLength="1"/><path d="M104 36V104" pathLength="1"/><path d="M104 104H36" pathLength="1"/><path d="M36 104V36" pathLength="1"/>
+    </g>
+    <g class="ve-c"><circle cx="36" cy="36" r="7" fill="url(#vg)"/><circle cx="104" cy="36" r="7" fill="url(#vg)"/><circle cx="104" cy="104" r="7" fill="url(#vg)"/><circle cx="36" cy="104" r="7" fill="url(#vg)"/></g>
+  </svg>
+  <blockquote class="ve-l rv"><p>Usually, it takes a bench of instruments.<br><em>Here, it takes one case.</em></p></blockquote>
+  <p class="ve-p2 rv">That is the instrument: a current source, a voltage reader, relays and magnets, built together, so a thin film can be measured in the lab where it is made, with one touch and no computer. It began as my M.Sc. dissertation at SVNIT Surat, and is now Indian Patent No.&nbsp;609298.</p>
+  <a class="back ve-b rv" href="notes.html"><span aria-hidden="true">←</span><span>Back to Notes</span></a>
 </section>
-
-<footer>
-  <div class="wrap"><span>© 2026 Sri Sankaran&nbsp;· Indian Institute of Technology Bombay</span><span>Last updated December 2026</span></div>
-</footer>
+<footer class="vft"><span>© 2026 Sri Sankaran&nbsp;· Indian Institute of Technology Bombay</span><span>Last updated December 2026</span></footer>
 <script>
 /* ===== Motion: reveal sections as they scroll into view, with a gentle stagger ===== */
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
