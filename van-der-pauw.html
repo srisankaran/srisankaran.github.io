@@ -2254,6 +2254,17 @@ footer.vft span{color:var(--muted)}
 .vend .back.ve-b span:first-child{color:#b98c3a;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .vend .back.ve-b:hover,.vend .back.ve-b:focus-visible{background:linear-gradient(135deg,#f6e6bd,#e4c27c)!important;border-color:#c99a46!important;box-shadow:0 14px 30px -14px rgba(185,140,58,.55)}
 .vend .back.ve-b:hover span:first-child{transform:translateX(-3px)!important}
+
+.ve-j{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,34px);margin:0 0 6px}
+.ve-f{margin:0;display:grid;gap:12px;justify-items:center}
+.ve-f img{display:block;width:clamp(150px,20vw,290px);aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:6px solid #fff;box-shadow:0 0 0 1px rgba(191,154,85,.3),0 22px 46px -22px rgba(15,27,45,.35)}
+.ve-f1 img{rotate:-2.5deg;filter:saturate(.9)}.ve-f2 img{rotate:2deg}
+.ve-f figcaption{font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#a77b33}
+.ve-a{display:flex;align-items:center;color:#c99a46;margin-bottom:24px}
+.ve-a i{display:block;width:clamp(16px,3vw,46px);height:1px;background:linear-gradient(90deg,transparent,#c99a46)}
+.ve-a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;margin-left:-6px}
+@media (max-width:640px){.ve-f img{width:38vw;border-width:4px}.ve-a i{width:10px}.ve-f figcaption{font-size:9px;letter-spacing:.18em}}
+.ve-f img{height:auto!important}
 </style>
 </head>
 <body class="vdp">
@@ -2484,18 +2495,13 @@ footer.vft span{color:var(--muted)}
 </main>
 
 <section class="vend" id="end" aria-label="The end">
-  <svg class="ve-m rv" viewBox="0 0 140 140" aria-hidden="true">
-    <defs><linearGradient id="vf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf9f4"/><stop offset="1" stop-color="#ebe5d8"/></linearGradient>
-    <radialGradient id="vg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1c8"/><stop offset=".55" stop-color="#d9b062"/><stop offset="1" stop-color="#a77b33"/></radialGradient></defs>
-    <rect x="22" y="22" width="96" height="96" rx="7" fill="url(#vf)" stroke="rgba(191,154,85,.45)" stroke-width="1"/>
-    <rect x="30" y="30" width="80" height="80" rx="4" fill="none" stroke="rgba(15,27,45,.06)"/>
-    <g class="ve-p" fill="none" stroke="#c99a46" stroke-width="1.6" stroke-linecap="round">
-      <path d="M36 36H104" pathLength="1"/><path d="M104 36V104" pathLength="1"/><path d="M104 104H36" pathLength="1"/><path d="M36 104V36" pathLength="1"/>
-    </g>
-    <g class="ve-c"><circle cx="36" cy="36" r="7" fill="url(#vg)"/><circle cx="104" cy="36" r="7" fill="url(#vg)"/><circle cx="104" cy="104" r="7" fill="url(#vg)"/><circle cx="36" cy="104" r="7" fill="url(#vg)"/></g>
-  </svg>
-  <blockquote class="ve-l rv"><p>Usually, it takes a bench of instruments.<br><em>Here, it takes one case.</em></p></blockquote>
-  <p class="ve-p2 rv">That is the instrument: a current source, a voltage reader, relays and magnets, built together, so a thin film can be measured in the lab where it is made, with one touch and no computer. It began as my M.Sc. dissertation at SVNIT Surat, and is now Indian Patent No.&nbsp;609298.</p>
+  <div class="ve-j rv" aria-label="From an early build on the lab bench to the finished, patented instrument">
+    <figure class="ve-f ve-f1"><img src="images/vdp/part-all.webp" alt="The electronics, laid out on the bench before there was a case" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Where it began</figcaption></figure>
+    <span class="ve-a" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <figure class="ve-f ve-f2"><img src="images/vdp/instrument-card.webp?v=5" alt="The finished instrument, with its red-lit sample chamber and touchscreen" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Where it is now</figcaption></figure>
+  </div>
+  <blockquote class="ve-l rv"><p>Built to save time in our lab.<br><em>Now, a patented instrument.</em></p></blockquote>
+  <p class="ve-p2 rv">It started at SVNIT Surat, where Prof. Vipul Kheraj and I wanted a faster way to take electrical measurements in our lab. What began as a device to save us time grew, one version at a time, into a complete instrument of its own, and in November 2026 it was granted Indian Patent No.&nbsp;609298.</p>
   <a class="back ve-b rv" href="notes.html"><span aria-hidden="true">←</span><span>Back to Notes</span></a>
 </section>
 <footer class="vft"><span>© 2026 Sri Sankaran&nbsp;· Indian Institute of Technology Bombay</span><span>Last updated December 2026</span></footer>
