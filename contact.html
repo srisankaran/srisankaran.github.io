@@ -1981,6 +1981,7 @@ const Letter=(()=>{
   const VW=o.offsetWidth,VH=o.offsetHeight,z=o.getBoundingClientRect().width/VW||1,r=f.getBoundingClientRect(),W=f.offsetWidth,H=f.offsetHeight,t3=H/3;
   const x0=(r.left+r.width/2)/z-VW/2,y0=(r.top+r.height/2)/z-VH/2;
   const EW=Math.min(VW*.86,Math.max(560,Math.min(760,VW*.37)),VH*.92),sx=EW*.935/W,EH=Math.min(EW*.76,Math.max(EW*.6,t3*sx/.88)),sy=Math.min(sx,EH*.88/t3),sB=Math.min(1,VH*.82/H,VW*.94/W);
+  const low=Math.max(0,Math.min(VH/2-EH/2-12,1.34*EH+16-VH/2));/* room above for the open flap */
   const wd=o.querySelector('.wd');
   /* paper: a still middle, and two panels made of narrow strips so that they bend as they turn */
   const pp=el('pp');wd.append(pp);
@@ -2016,20 +2017,20 @@ const Letter=(()=>{
   m.draw=(t=m.t)=>{m.t=t;
    const a=io(at(t,0,.8)),g=io(at(t,1.62,2.24)),n=io(at(t,2.22,2.98)),fl=io(at(t,3,3.58)),e=out(at(t,1.55,2.4)),tw=io(at(t,4.95,5.72)),go=at(t,6.18,7.3),fp=go*go*(1.9-.9*go);
    veil.style.opacity=a.toFixed(3);
-   const idle=m.idle*Math.sin(performance.now()/620);
+   const oy=low*(1-fl),idle=m.idle*Math.sin(performance.now()/620);
    /* paper */
-   const s=mix(mix(1,sB,a),sx,g),v=mix(s,sy,g),py=mix(mix(y0*(1-a),-EH*.86,g),EH*.035,n)-m.drop*(VH*.5+t3);
+   const s=mix(mix(1,sB,a),sx,g),v=mix(s,sy,g),py=mix(mix(y0*(1-a),-EH*.86,g),EH*.035,n)+oy*g-m.drop*(VH*.5+t3);
    pp.style.visibility=t>3.6?'hidden':'';pp.style.transform=`translate3d(${x0*(1-a)}px,${py}px,${mix(0,2,g)+36*Math.sin(Math.PI*at(t,0,1.7))}px) scale(${s},${v})`;
    mid.firstChild.firstChild.style.visibility=t>1.29?'hidden':'';bend(dn,io(at(t,.62,1.3)),1);bend(up,io(at(t,1.02,1.7)),-1);
    /* envelope */
    const b=bz(fp),b2=bz(Math.min(1,fp+.01)),dir=Math.atan2(b2[1]-b[1],b2[0]-b[0])*57.3,press=Math.exp(-Math.pow((t-4.26)/.07,2));
    en.style.visibility=t<1.55?'hidden':'';lin.style.visibility=t>3.6?'hidden':'';
-   en.style.transform=`translate3d(${go?b[0]:0}px,${(go?b[1]:0)+(1-e)*(VH*.5+EH*1.3)+idle*3}px,${70*Math.sin(Math.PI*tw)-press*16}px) rotateZ(${go?(mix(0,cl((dir+60)/90)*-16+6,Math.sin(Math.PI*Math.min(1,go*1.15))*.9)).toFixed(2):0}deg) rotateY(${180*tw}deg) scale(${mix(1,.3,go*go)})`;
+   en.style.transform=`translate3d(${go?b[0]:0}px,${(go?b[1]:0)+(1-e)*(VH*.5+EH*1.3)+oy+idle*3}px,${70*Math.sin(Math.PI*tw)-press*16}px) rotateZ(${go?(mix(0,cl((dir+60)/90)*-16+6,Math.sin(Math.PI*Math.min(1,go*1.15))*.9)).toFixed(2):0}deg) rotateY(${180*tw}deg) scale(${mix(1,.3,go*go)})`;
    flap.style.visibility=tw>.5?'hidden':'';flap.style.transform=`translateZ(${mix(0,9.5,fl)}px) rotateX(${mix(180,0,fl)}deg)`;fo.style.opacity=(.42*Math.sin(Math.PI*cl(fl))).toFixed(3);
    /* tilt of the whole scene: a little depth while it works, square on for the address */
    wd.style.transform=`rotateX(${(mix(0,17,a)*(1-.45*g)*(1-tw)).toFixed(2)}deg) rotateZ(${(-1.6*a*(1-g)).toFixed(2)}deg)`;
    /* ground shadow */
-   const w=t<1.62?W*s:EW,hh=t<1.62?mix(H*s,t3*s,io(at(t,.62,1.7))):EH;gr.style.width=w*1.08+'px';gr.style.height=hh*.9+'px';gr.style.transform=`translate(-50%,-50%) translate(${go?b[0]:x0*(1-a)}px,${(go?b[1]:mix(y0*(1-a),0,g))+hh*.2+26*a}px) scale(${mix(1,.3,go)})`;gr.style.opacity=(a*.85*(1-go)*(t<1.62?1:mix(1,e,.9))*(1-m.drop)).toFixed(3);
+   const w=t<1.62?W*s:EW,hh=t<1.62?mix(H*s,t3*s,io(at(t,.62,1.7))):EH;gr.style.width=w*1.08+'px';gr.style.height=hh*.9+'px';gr.style.transform=`translate(-50%,-50%) translate(${go?b[0]:x0*(1-a)}px,${(go?b[1]:mix(y0*(1-a),oy,g))+hh*.2+26*a}px) scale(${mix(1,.3,go)})`;gr.style.opacity=(a*.85*(1-go)*(t<1.62?1:mix(1,e,.9))*(1-m.drop)).toFixed(3);
    /* wax, then the brass stamp */
    const wp=at(t,3.66,4.12),ws=out(wp)*(1+.07*Math.sin(wp*Math.PI));wax.style.visibility=t<3.66?'hidden':'';wax.style.transform=`translateZ(11px) rotate(${mix(-40,-7,out(wp))}deg) scale(${(ws*(1+press*.05)).toFixed(4)})`;
    wm.style.opacity=t>=4.24?1:0;gl.style.transform=`translateX(${mix(-130,130,io(at(t,4.62,5.1)))}%) rotate(20deg)`;
