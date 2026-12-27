@@ -1,68 +1,69 @@
-/* The Van der Pauw page: rendered frames that follow the scroll, and two live physics drawings. */
+/* The Van der Pauw page: rendered frames that follow the scroll or the hand, the relay sequence, and live physics drawings. */
 const D=document,R=D.documentElement,$=(q,o=D)=>o.querySelector(q),$$=(q,o=D)=>[...o.querySelectorAll(q)];
 const LIVE=[];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>x*x*(3-2*x);
-const small=Math.min(innerWidth,innerHeight)<700||innerWidth<900,DIR='images/vdp/'+(small?'s':'l')+'/',VER='?v=1';
+const small=Math.min(innerWidth,innerHeight)<700||innerWidth<900,VER='?v=5',DIR='images/vdp/'+(small?'s':'l')+'/';
 const save=navigator.connection&&navigator.connection.saveData;
+const Z=()=>parseFloat(getComputedStyle(R).zoom)||1;
+/* the exact height of the screen in page pixels; phones keep it steady while their toolbars slide */
+{let w=0,h=0;const set=()=>{if(innerWidth===w&&Math.abs(innerHeight-h)<130)return;w=innerWidth;h=innerHeight;const z=Z();R.style.setProperty('--vh',h/z+'px');R.style.setProperty('--uz',z);R.style.setProperty('--nt',$('nav').offsetHeight+'px')};set();addEventListener('resize',set)}
 
 /* the private preview copy of the site holds each set of frames in one file, js/vdp-frames-*.js; the public site loads them one by one */
 const PACK=!/(^|\.)srisankaran\.com$|github\.io$|^localhost$/.test(location.hostname);
 
 /* ---------- a set of rendered frames ---------- */
 class Reel{
-  constructor(name,n){this.name=name;this.n=n;this.im=Array(n).fill(null);this.ok=new Uint8Array(n);this.q=[];this.live=0;this.done=0}
+  constructor(name,n,loop){this.name=name;this.n=n;this.loop=loop;this.im=Array(n).fill(null);this.ok=new Uint8Array(n);this.q=[];this.done=0}
   src(i){return `${DIR}${this.name}/${String(i).padStart(3,'0')}.webp${VER}`}
-  get(i){if(this.ok[i]||this.im[i])return this.im[i]&&this.im[i].p;const m=new Image();m.decoding='async';this.im[i]=m;if(PACK)return m.p=(this.pk=this.pk||import(`./vdp-frames-${small?'s':'l'}-${this.name}.js`)).then(k=>{m.src='data:image/webp;base64,'+k.default[i];return m.decode()}).then(()=>{this.ok[i]=1;this.done++;this.onload&&this.onload(i)}).catch(()=>{this.im[i]=null});m.src=this.src(i);
-    return m.p=(m.decode?m.decode():new Promise((r,j)=>{m.onload=r;m.onerror=j})).then(()=>{this.ok[i]=1;this.done++;this.onload&&this.onload(i)}).catch(()=>{this.im[i]=null})}
+  get(i){if(this.ok[i]||this.im[i])return this.im[i]&&this.im[i].p;const m=new Image();m.decoding='async';this.im[i]=m;const ok=()=>{this.ok[i]=1;this.done++;this.onload&&this.onload(i)},no=()=>{this.im[i]=null};
+    if(PACK)return m.p=(this.pk=this.pk||import(`./vdp-frames-${small?'s':'l'}-${this.name}.js`)).then(k=>{m.src='data:image/webp;base64,'+k.default[i];return m.decode()}).then(ok).catch(no);
+    m.src=this.src(i);return m.p=m.decode().then(ok).catch(no)}
   /* coarse first, so any position has something close to show, then the gaps */
   all(first=0){if(this.started)return;this.started=1;const s=new Set(),add=i=>{if(i>=0&&i<this.n&&!s.has(i)){s.add(i);this.q.push(i)}};add(first);for(const st of[16,8,4,2,1])for(let i=0;i<this.n;i+=st)add(i);const go=()=>{const i=this.q.shift();if(i==null)return;Promise.resolve(this.get(i)).then(go)};for(let k=0;k<(small?4:6);k++)go()}
-  near(f){f=clamp(Math.round(f),0,this.n-1);for(let d=0;d<this.n;d++){if(f-d>=0&&this.ok[f-d])return this.im[f-d];if(f+d<this.n&&this.ok[f+d])return this.im[f+d]}return null}
+  near(f){const n=this.n;f=Math.round(f);f=this.loop?((f%n)+n)%n:clamp(f,0,n-1);for(let d=0;d<n;d++)for(const s of d?[-d,d]:[0]){let k=f+s;if(this.loop)k=((k%n)+n)%n;if(k>=0&&k<n&&this.ok[k])return this.im[k]}return null}
 }
-/* draw a frame so it fills the space. On a tall phone it is scaled by z and the studio backdrop continues above and below */
-/* the outermost column of a frame, smoothed, so the studio backdrop can continue past it */
-function Edge(){const c=D.createElement('canvas');c.width=2;c.height=120;const g=c.getContext('2d',{alpha:false});g.imageSmoothingQuality='high';this.col=(m,x)=>{g.drawImage(m,x,0,6,m.naturalHeight,0,0,2,120);return c}}
+/* the frames have no background: the instrument and its own shadow are laid over the page */
 class Screen{
-  constructor(c){this.c=c;this.g=c.getContext('2d',{alpha:false});this.size();new ResizeObserver(()=>{this.size();this.last=null}).observe(c)}
-  size(){const r=this.c.getBoundingClientRect(),z=parseFloat(getComputedStyle(R).zoom)||1,w=r.width/z,h=r.height/z,d=Math.min(devicePixelRatio||1,2,(small?1400:2000)/Math.max(w,1));this.w=Math.max(1,Math.round(w*d));this.h=Math.max(1,Math.round(h*d));this.c.width=this.w;this.c.height=this.h;this.g.fillStyle='#eff0f1';this.g.fillRect(0,0,this.w,this.h);this.t=this.t||new Edge()}
-  draw(m,fx=.5,z=1.3,cov=0,fy=.5){if(!m)return;const k=m.src+fx.toFixed(3)+z.toFixed(3)+cov.toFixed(2);if(k===this.last)return;this.last=k;const{g,w,h}=this,iw=m.naturalWidth,ih=m.naturalHeight;
-    const ar=iw/ih;let dw=Math.max(w,h*ar);if(w/h>ar)dw=lerp(h*ar,w,ease(clamp(cov)));if(w/h<1.25)dw=Math.min(dw,Math.max(w,w*z));const dh=dw*ih/iw,x=dw<w?(w-dw)/2:clamp(w/2-dw*fx,w-dw,0),y=dh>=h?clamp(h/2-dh*fy,h-dh,0):(h-dh)*.5;
-    
-    if(dw<w-1){const sw=(w-dw)/2+2;g.drawImage(this.t.col(m,0),0,y,sw,dh);g.drawImage(this.t.col(m,iw-6),w-sw,y,sw,dh)}
-    g.imageSmoothingQuality='high';if(dh<h){g.fillStyle='#eff0f1';g.fillRect(0,0,w,h)}g.drawImage(m,x,y,dw,dh);
-    if(dh<h){const q=dh*.15;for(const[a,b]of[[y-1,y+q],[y+dh+1,y+dh-q]]){const l=g.createLinearGradient(0,a,0,b);l.addColorStop(0,'rgba(239,240,241,1)');l.addColorStop(.5,'rgba(239,240,241,.55)');l.addColorStop(1,'rgba(239,240,241,0)');g.fillStyle=l;g.fillRect(0,Math.min(a,b),w,Math.abs(a-b))}}}
+  constructor(c,max=2000){this.c=c;this.max=max;this.g=c.getContext('2d');this.size();new ResizeObserver(()=>{this.size();this.last=null;this.again&&this.again()}).observe(c)}
+  size(){const w=this.c.clientWidth,h=this.c.clientHeight,d=Math.min((devicePixelRatio||1)*Z(),2,(small?1400:this.max)/Math.max(w,1));this.w=Math.max(1,Math.round(w*d));this.h=Math.max(1,Math.round(h*d));this.c.width=this.w;this.c.height=this.h}
+  /* fx, fy: the point of the frame to keep in view; z: how far a narrow screen may enlarge it; cov: 1 where the picture must reach the sides */
+  draw(m,fx=.5,z=1.3,cov=0,fy=.5,dy=0){if(!m)return;const k=m.src.slice(-60)+fx.toFixed(3)+z.toFixed(3)+cov.toFixed(2)+dy.toFixed(3);if(k===this.last)return;this.last=k;
+    const{g,w,h}=this,iw=m.naturalWidth,ih=m.naturalHeight,ar=iw/ih;let dw=Math.max(w,h*ar);if(w/h>ar)dw=lerp(h*ar,w,ease(clamp(cov)));if(w/h<1.25)dw=Math.min(dw,Math.max(w,w*z));
+    const dh=dw/ar,x=dw<w?(w-dw)/2:clamp(w/2-dw*fx,w-dw,0),y=(dh>=h?clamp(h/2-dh*fy,h-dh,0):(h-dh)*.5)+dy*h;
+    g.clearRect(0,0,w,h);g.imageSmoothingQuality='high';g.drawImage(m,x,y,dw,dh)}
 }
 const track=(K,f)=>{let a=K[0];for(const b of K){if(f<=b[0]){const k=b[0]===a[0]?1:ease(clamp((f-a[0])/(b[0]-a[0])));return a.map((v,i)=>lerp(v,b[i],k))}a=b}return a};
-
-/* ---------- 1 and 2: the opening turntable runs into the film ---------- */
-const orbit=new Reel('orbit',43),film=new Reel('film',141),REST=34;
-const stage=$('#show'),scr=new Screen($('#show canvas'));
-const FOCUS=[[0,.5,1.44],[16,.635,1.62],[21,.635,1.62],[29,.34,2.2],[36,.30,2.2],[40,.34,2.2],[49,.63,1.7],[53,.63,1.7],[63,.45,1.5],[83,.44,1.5],[92,.47,1.75],[104,.47,1.75],[112,.45,1.55],[127,.45,1.55],[140,.5,1.36]];
-/* scroll position to frame, with a pause wherever there is something to read */
-const PACE=[[0,0],[.045,0],[.135,17],[.175,20],[.255,34],[.305,40],[.37,50],[.405,53],[.475,63],[.505,66],[.655,82],[.715,92],[.81,106],[.865,118],[.905,122],[.94,128],[1,140]];
-let turn=16,vel=0,drag=null,opened=false,cur=0;
 const prog=el=>{const r=el.getBoundingClientRect(),t=r.height-innerHeight;return clamp(-r.top/Math.max(1,t))};
-const caps=$$('#show .cap').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b})),bar=$('#show .pg i'),hero=$('#show .hero');
-function showTick(){
-  const p=prog(stage),f=track(PACE.map(a=>a),p)[1];cur=RM?f:Math.abs(f-cur)<.02?f:lerp(cur,f,.16);
-  if(p<=.004&&cur<.5){turn+=vel;if(!drag){vel*=.94;if(Math.abs(vel)<.004)vel=0}if(turn<0){turn=lerp(turn,0,.25);vel=0}if(turn>42){turn=lerp(turn,42,.25);vel=0}scr.draw(orbit.near(turn),.5,1.44)}
-  else if(Math.abs(turn-REST)>.6&&cur<3){turn=lerp(turn,REST,.22);vel=0;scr.draw(orbit.near(turn),.5,1.44)}
-  else{turn=REST;const[,fx,z]=track(FOCUS,cur);scr.draw(film.near(cur)||orbit.near(REST),fx,z,Math.min((cur-10)/12,(138-cur)/9))}
-  hero.style.setProperty('--o',(1-clamp(p/.05)).toFixed(3));hero.classList.toggle('off',p>.05);
-  for(const c of caps)c.e.classList.toggle('on',cur>=c.a&&cur<=c.b&&p>.05);
-  bar.style.transform=`scaleX(${clamp((p-.05)/.95)})`;stage.classList.toggle('rolling',p>.05&&p<.995)}
-{const c=scr.c;c.addEventListener('pointerdown',e=>{if(prog(stage)>.004)return;drag={x:e.clientX,t:turn};vel=0;c.setPointerCapture(e.pointerId);stage.classList.add('grab')});
- c.addEventListener('pointermove',e=>{if(!drag)return;const n=drag.t-(e.clientX-drag.x)/Math.min(innerWidth,1100)*46;vel=(n-turn)*.35;turn=clamp(n,-1.5,43.5)});
- const up=()=>{drag=null;stage.classList.remove('grab')};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
- c.tabIndex=0;c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){turn=clamp(turn+(e.key==='ArrowLeft'?-2:2),0,42);e.preventDefault()}})}
-/* the opening: the instrument turns into place as the light comes up */
-function open(){R.classList.remove('hold');R.classList.add('up');if(RM){turn=REST;opened=true;return}const t0=performance.now(),A=8;turn=A;const st=t=>{if(drag||prog(stage)>.004){opened=true;return}const k=clamp((t-t0)/2900),e=1-Math.pow(1-k,3.2);turn=lerp(A,REST,e);if(k<1)requestAnimationFrame(st);else opened=true};requestAnimationFrame(st)}
 
-/* ---------- the cutaway ---------- */
-const inside=new Reel('inside',55),cut=$('#stage'),scr2=new Screen($('#stage canvas')),caps2=$$('#stage .cap').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b})),bar2=$('#stage .pg i');let cur2=0;
-const PACE2=[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],FOC2=[[0,.5,1.42],[14,.5,1.22],[22,.5,1.22],[38,.5,1.22],[47,.44,1.7],[54,.44,1.7]];
-function cutTick(){const p=prog(cut),f=track(PACE2,p)[1];cur2=RM?f:Math.abs(f-cur2)<.02?f:lerp(cur2,f,.16);const[,fx,z]=track(FOC2,cur2);scr2.draw(inside.near(cur2),fx,z,(cur2-36)/9);for(const c of caps2)c.e.classList.toggle('on',cur2>=c.a&&cur2<=c.b&&p>.02);bar2.style.transform=`scaleX(${p})`}
+/* ---------- 1: the instrument, turned by hand (js/vdp-view.js draws it) ---------- */
+const stv=$('#v3'),poster=$('.vt-p0',stv);let view=null;
+/* where it stands: beside the words on wide screens, below them on tall ones. In page pixels */
+function place(){const z=Z(),b=stv.getBoundingClientRect(),W=b.width/z,H=b.height/z,wide=innerWidth/innerHeight>=10/9;let right=0,bottom=0;const r=D.createRange();for(const e of $$('.vt h1,.vt .intro,.vt-p')){r.selectNodeContents(e);const q=r.getBoundingClientRect();if(!q.width)continue;right=Math.max(right,(q.right-b.left)/z);bottom=Math.max(bottom,(q.bottom-b.top)/z)}
+  const foot=($('.vt-b').getBoundingClientRect().height)/z+clamp(H*.034,16,34);let q;
+  if(wide){const a=right+W*.012,t=78;q={cx:a+(W*.972-a)/2,cy:(t+H-foot)/2,w:W*.972-a,h:H-foot-t-6}}else{const t=bottom+10;q={cx:W/2,cy:(t+H-foot)/2,w:W*.985,h:Math.max(150,H-foot-t-4)}}
+  R.style.setProperty('--cx',q.cx/W*100+'%');return q}
+const setPoster=()=>{const q=place(),s=Math.min(q.w/62,q.h/50.4);poster.style.width=1600*s/19.84+'px';poster.style.left=q.cx+'px';poster.style.top=q.cy+'px'};
+/* it turns into place as the light comes up */
+function open(){R.classList.remove('g-on');R.classList.add('g-up');const g=$('.gate'),im=$('img',g),lg=$('nav .brand-logo'),z=Z();
+  if(!view){setPoster();stv.classList.add('still')}
+  if(RM){g.remove();if(view)view.enter(1);return}
+  const a=im.getBoundingClientRect(),b=lg.getBoundingClientRect();g.style.setProperty('--tx_',(b.left+b.width/2-a.left-a.width/2)/z+'px');g.style.setProperty('--ty_',(b.top+b.height/2-a.top-a.height/2)/z+'px');g.style.setProperty('--sc_',Math.min(b.width/a.width,b.height/a.height)||.5);
+  lg.style.opacity=0;g.classList.add('out');setTimeout(()=>{lg.style.transition='opacity .3s';lg.style.opacity='';im.style.transition='opacity .3s';im.style.opacity=0},840);setTimeout(()=>{g.remove();lg.style.transition=''},1250);
+  if(view)view.enter()}
 
+/* ---------- 2: pictures that follow the scroll ---------- */
+class Film{
+  constructor(sel,reel,pace,focus,cov){this.el=$(sel);this.r=reel;this.pace=pace;this.focus=focus;this.cov=cov;this.s=new Screen($('canvas',this.el));this.s.again=()=>this.paint();this.caps=$$('.cap',this.el).map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));this.bar=$('.pg i',this.el);this.cur=0;this.a=0}
+  paint(){const[,fx,z]=track(this.focus,this.cur);this.s.draw(this.r.near(this.cur),fx,z,this.cov(this.cur))}
+  tick(t,dt){const p=prog(this.el),f=track(this.pace,p)[1];this.cur=RM||Math.abs(f-this.cur)<.02?f:lerp(this.cur,f,1-Math.pow(.00003,dt));this.paint();
+    const q=this.el.getBoundingClientRect(),h=innerHeight,on=q.top<h*.45&&q.bottom>h*.7;for(const c of this.caps)c.e.classList.toggle('on',on&&this.cur>=c.a&&this.cur<=c.b);this.bar.style.transform=`scaleX(${p})`}}
+const reels={film:new Reel('film',141),relay:new Reel('relay',32),inside:new Reel('inside',55)};
+const films=[
+ new Film('#show',reels.film,[[0,0],[.09,2],[.145,17],[.185,20],[.265,34],[.315,40],[.375,50],[.41,53],[.48,63],[.51,66],[.66,82],[.72,92],[.815,106],[.87,118],[.91,122],[.945,128],[1,140]],
+  [[0,.5,1.44],[16,.635,1.62],[21,.635,1.62],[29,.34,2.2],[36,.30,2.2],[40,.34,2.2],[49,.63,1.7],[53,.63,1.7],[63,.45,1.5],[83,.44,1.5],[92,.47,1.75],[104,.47,1.75],[112,.45,1.55],[127,.45,1.55],[140,.5,1.36]],f=>Math.min((f-10)/12,(138-f)/9)),
+ new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],[[0,.5,1.7],[11,.5,1.7],[31,.5,1.12]],f=>1-(f-14)/12),
+ new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],[[0,.5,1.42],[14,.5,1.22],[22,.5,1.22],[38,.5,1.22],[47,.44,1.7],[54,.44,1.7]],f=>(f-36)/9)];
 /* ---------- exact fields in a flat sample, by conformal mapping ---------- */
 const TAU=Math.PI*2,PI=Math.PI,NC=110,D2R=PI/180;
 const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},ex=a=>[Math.cos(a),Math.sin(a)];
@@ -83,19 +84,19 @@ class Sample{
   R(i,j,m,n){const d=(a,b)=>Math.hypot(this.w[a][0]-this.w[b][0],this.w[a][1]-this.w[b][1]);return Math.abs(Math.log(d(m,i)*d(n,j)/(d(m,j)*d(n,i))))/PI} /* in units of the sheet resistance */
 }
 const along=(P,d)=>{d*=P.L;let a=0,b=P.S.length-1;while(b-a>1){const m=a+b>>1;P.S[m]<=d?a=m:b=m}const k=(d-P.S[a])/(P.S[b]-P.S[a]||1);return[lerp(P[a][0],P[b][0],k),lerp(P[a][1],P[b][1],k)]};
-const CUR='#b1602a',VOL='#2b5f92',INK='#1b1e22',FILM=['#eef2f5','#dbe3ea'];
+const CUR='#a87a2b',VOL='#3a342b',INK='#201d19',FILM=['#fffefb','#efe6d4'];
 class Pad{ /* a crisp canvas in css pixels */
   constructor(c){this.c=c;this.g=c.getContext('2d');this.fit();new ResizeObserver(()=>{this.fit();this.dirty=1}).observe(c)}
   fit(){const r=this.c,d=Math.min(devicePixelRatio||1,2);this.w=r.clientWidth;this.h=r.clientHeight;r.width=Math.round(this.w*d);r.height=Math.round(this.h*d);this.d=d}
   begin(){const g=this.g;g.setTransform(this.d,0,0,this.d,0,0);g.clearRect(0,0,this.w,this.h);g.lineCap=g.lineJoin='round';return g}
 }
 const poly=(g,P,cx,cy,s)=>{g.beginPath();P.forEach((p,i)=>i?g.lineTo(cx+p[0]*s,cy+p[1]*s):g.moveTo(cx+p[0]*s,cy+p[1]*s))};
-function drawFilm(g,S,cx,cy,s){g.save();g.shadowColor='rgba(28,36,46,.20)';g.shadowBlur=34;g.shadowOffsetY=16;poly(g,S.edge,cx,cy,s);g.closePath();const q=g.createLinearGradient(cx-s,cy-s,cx+s,cy+s);q.addColorStop(0,FILM[0]);q.addColorStop(1,FILM[1]);g.fillStyle=q;g.fill();g.restore();poly(g,S.edge,cx,cy,s);g.closePath();g.strokeStyle='rgba(27,30,34,.55)';g.lineWidth=1.2;g.stroke()}
+function drawFilm(g,S,cx,cy,s){g.save();g.shadowColor='rgba(110,84,36,.26)';g.shadowBlur=34;g.shadowOffsetY=16;poly(g,S.edge,cx,cy,s);g.closePath();const q=g.createLinearGradient(cx-s,cy-s,cx+s,cy+s);q.addColorStop(0,FILM[0]);q.addColorStop(1,FILM[1]);g.fillStyle=q;g.fill();g.restore();poly(g,S.edge,cx,cy,s);g.closePath();g.strokeStyle='rgba(70,56,28,.5)';g.lineWidth=1.2;g.stroke()}
 function drawField(g,S,i,j,cx,cy,s,t,a=1,eq=1){const F=S.field(i,j);g.save();poly(g,S.edge,cx,cy,s);g.closePath();g.clip();
   if(eq){g.strokeStyle=VOL;g.globalAlpha=.2*a;g.lineWidth=1;for(const P of F.E){poly(g,P,cx,cy,s);g.stroke()}}
   g.strokeStyle=CUR;g.globalAlpha=.55*a;g.lineWidth=1.25;for(const P of F.L){poly(g,P,cx,cy,s);g.stroke()}
   g.globalAlpha=a;g.fillStyle=CUR;const n=5;F.L.forEach((P,v)=>{for(let q=0;q<n;q++){const u=((q/n+(v*.377)%1/n+t*.11)%1+1)%1,x=along(P,u),y=along(P,Math.min(1,u+.012)),an=Math.atan2(y[1]-x[1],y[0]-x[0]);g.globalAlpha=a*Math.min(1,Math.sin(PI*u)*3.4);g.save();g.translate(cx+x[0]*s,cy+x[1]*s);g.rotate(an);const k=clamp(s/170,.6,1.15);g.scale(k,k);g.beginPath();g.moveTo(5.5,0);g.lineTo(-3.6,-3.7);g.lineTo(-1.6,0);g.lineTo(-3.6,3.7);g.closePath();g.fill();g.restore()}});g.restore()}
-function contact(g,x,y,n,on,col,r=12){g.save();g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=on?col:'#fff';g.shadowColor='rgba(20,28,38,.22)';g.shadowBlur=8;g.shadowOffsetY=2;g.fill();g.restore();g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle=on?col:'rgba(27,30,34,.55)';g.lineWidth=1.3;g.stroke();g.fillStyle=on?'#fff':INK;g.font=`500 ${r*1.05}px Inter,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y+.5)}
+function contact(g,x,y,n,on,col,r=12){g.save();g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=on?col:'#fff';g.shadowColor='rgba(96,72,28,.3)';g.shadowBlur=8;g.shadowOffsetY=2;g.fill();g.restore();g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle=on?col:'rgba(70,56,28,.5)';g.lineWidth=1.3;g.stroke();g.fillStyle=on?'#fff':INK;g.font=`500 ${r*1.05}px Inter,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y+.5)}
 function meter(g,x,y,l,col,r=17){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle='#fff';g.fill();g.strokeStyle=col;g.lineWidth=1.6;g.stroke();g.fillStyle=col;g.font=`italic 400 ${r*1.35}px "Cormorant Garamond",serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(l,x,y+r*.02)}
 /* a wire from contact a round the outside to contact b, with an instrument in the middle */
 function wire(g,A,B,cx,cy,out,l,col,r,plus){/* each lead leaves its contact outwards, then follows a circle outside the sample to the meter */
@@ -114,7 +115,7 @@ const cache=new Map(),getS=v=>{const k=Math.round(v*50)/50;if(!cache.has(k)){con
   sl.addEventListener('input',()=>{auto=false;goal=+sl.value;if(RM)v=goal});bt.forEach((b,i)=>b.addEventListener('click',()=>{mode=i;auto=false;bt.forEach(x=>x.setAttribute('aria-pressed',x===b))}));
   const step=(t,dt)=>{if(!seen)return;if(auto){wait+=dt;if(wait>3.4){wait=0;if(mode===0){mode=1}else{mode=0;goal=(Math.round(goal)+1)%SHAPES.length;if(goal===0)v=v}bt.forEach((x,i)=>x.setAttribute('aria-pressed',i===mode))}sl.value=v}
     v=Math.abs(goal-v)<.012?goal:lerp(v,goal,1-Math.pow(.02,dt));f=lerp(f,mode,1-Math.pow(.004,dt));
-    const S=getS(v),g=pad.begin(),w=pad.w,h=pad.h,cx=w/2,cy=h/2,s=Math.min(w,h)*.31,P=S.p.map(p=>[cx+p[0]*s,cy+p[1]*s]),o=s*1.34;
+    const S=getS(v),g=pad.begin(),w=pad.w,h=pad.h,cx=w/2,cy=h/2,s=Math.min(w,h)*.335,P=S.p.map(p=>[cx+p[0]*s,cy+p[1]*s]),o=s*1.34;
     drawFilm(g,S,cx,cy,s);const still=Math.abs(goal-v)<.05?1:.0;const a0=clamp(1-f*2),a1=clamp(f*2-1);
     if(a0>0){g.globalAlpha=a0;wire(g,P[0],P[1],cx,cy,o,'I',CUR,17);wire(g,P[2],P[3],cx,cy,o,'V',VOL,17);g.globalAlpha=1;drawField(g,S,0,1,cx,cy,s,t,a0)}
     if(a1>0){g.globalAlpha=a1;wire(g,P[1],P[2],cx,cy,o,'I',CUR,17);wire(g,P[3],P[0],cx,cy,o,'V',VOL,17);g.globalAlpha=1;drawField(g,S,1,2,cx,cy,s,t,a1)}
@@ -123,47 +124,131 @@ const cache=new Map(),getS=v=>{const k=Math.round(v*50)/50;if(!cache.has(k)){con
     out.a.textContent=ra.toFixed(1);out.b.textContent=rb.toFixed(1);out.ab.style.transform=`scaleX(${clamp(ra/75)})`;out.bb.style.transform=`scaleX(${clamp(rb/75)})`;out.s.textContent=rs.toFixed(1);out.e1.textContent=Math.exp(-PI*ra/rs).toFixed(3);out.e2.textContent=Math.exp(-PI*rb/rs).toFixed(3);nm.textContent=NAMES[Math.round(v)]};
   new IntersectionObserver(e=>{seen=e[0].isIntersecting},{rootMargin:'80px'}).observe(el);LIVE.push(step)})();
 
-/* ---------- eight arrangements, as the firmware runs them ---------- */
-var CFG=['2134','1234','3241','2341','4312','3412','1423','4123'],BIT=['0101','0001','0010','0110','1111','1011','1000','1100'];
-(()=>{const el=$('#eight');if(!el)return;const ol=$('ol',el),sw=$$('.rl i',el),nx=$('.rl-n',el),NS='http://www.w3.org/2000/svg';
-  const p=[[-30,-30],[30,-30],[30,30],[-30,30]];
-  ol.innerHTML=CFG.map((c,k)=>{const[a,b,m,n]=[...c].map(x=>x-1);const arc=(i,j,cls,l)=>{const mx=(p[i][0]+p[j][0])/2,my=(p[i][1]+p[j][1])/2,d=Math.hypot(mx,my),ux=mx/d,uy=my/d,q=[ux*66,uy*66];return[i,j].map(z=>`<path class="${cls}" d="M${p[z]}Q${p[z][0]+ux*36} ${p[z][1]+uy*36} ${q}"/>`).join('')+`<circle class="${cls} mt" cx="${q[0]}" cy="${q[1]}" r="12"/><text class="${cls}" x="${q[0]}" y="${q[1]+5.5}">${l}</text>`};
-    const mx=(p[a][0]+p[b][0])/2,my=(p[a][1]+p[b][1])/2,cv=`M${p[a]}Q${mx*.1} ${my*.1} ${p[b]}`,cv2=`M${p[a]}Q${mx*.62} ${my*.62} ${p[b]}`;
-    return `<li><svg viewBox="-84 -84 168 168" role="img" aria-label="Reading ${k+1}: current from contact ${a+1} to contact ${b+1}, voltage between contacts ${m+1} and ${n+1}"><rect x="-30" y="-30" width="60" height="60" class="fm"/><path class="fl" d="${cv}"/><path class="fl" d="${cv2}"/>${arc(a,b,'ci','I')}${arc(m,n,'cv','V')}${p.map((q,i)=>`<circle class="ct" cx="${q[0]}" cy="${q[1]}" r="6.4"/><text class="cn" x="${q[0]}" y="${q[1]+3}">${i+1}</text>`).join('')}</svg><span><i>R</i><sub>${c.slice(0,2)},${c.slice(2)}</sub></span></li>`}).join('');
-  const li=$$('li',ol);let n=-1,seen=false,hold=0;const set=k=>{n=k;li.forEach((x,i)=>x.classList.toggle('on',i===k));sw.forEach((x,i)=>x.classList.toggle('on',BIT[k][i]==='1'));nx.textContent=`Reading ${k+1} of 8`};set(0);
-  li.forEach((x,i)=>x.addEventListener('pointerenter',()=>{hold=performance.now()+4000;set(i)}));
-  new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.25}).observe(el);if(!RM)setInterval(()=>{if(seen&&performance.now()>hold&&!D.hidden)set((n+1)%8)},1500)})();
-
 /* ---------- 4: the Hall effect, seen face-on ---------- */
 (()=>{const el=$('#hall');if(!el)return;const pad=new Pad($('canvas',el)),S=new Sample(SQ,SQc),fb=$$('.hb button',el),tb=$$('.ht button',el),say=$('.hs',el);let B=1,type=-1,b=0,ty=-1,seen=false,auto=!RM,w8=0;
-  const mark=()=>{fb.forEach((x,i)=>x.setAttribute('aria-pressed',(i?-1:1)===B));tb.forEach((x,i)=>x.setAttribute('aria-pressed',(i?1:-1)===type));const neg=type<0?4:2,sign=-type*B;say.innerHTML=`${type<0?'Electrons':'Holes'} are pushed towards contact ${B>0?4:2}. <span class="nw"><i>V</i><sub>24</sub> is <b>${sign>0?'positive':'negative'}</b>.</span>`};
+  const mark=()=>{fb.forEach((x,i)=>x.setAttribute('aria-pressed',(i?-1:1)===B));tb.forEach((x,i)=>x.setAttribute('aria-pressed',(i?1:-1)===type));const sign=type*B;say.innerHTML=`${type<0?'Electrons':'Holes'} are pushed towards contact ${B>0?4:2}. <span class="nw"><i>V</i><sub>42</sub> is <b>${sign>0?'positive':'negative'}</b>.</span>`};
   fb.forEach((x,i)=>x.addEventListener('click',()=>{B=i?-1:1;auto=false;mark()}));tb.forEach((x,i)=>x.addEventListener('click',()=>{type=i?1:-1;auto=false;mark()}));mark();
   LIVE.push((t,dt)=>{if(!seen)return;if(auto){w8+=dt;if(w8>4.2){w8=0;B=-B;mark()}}b=lerp(b,B,1-Math.pow(.01,dt));ty=lerp(ty,type,1-Math.pow(.004,dt));
     const g=pad.begin(),W=pad.w,H=pad.h,cx=W/2,cy=H*.46,s=Math.min(W,H)*.40,P=S.p.map(p=>[cx+p[0]*s,cy+p[1]*s]);drawFilm(g,S,cx,cy,s);
     /* the field: dots point towards you, crosses away */
-    const q=s*.707,k=Math.abs(b);g.globalAlpha=.85*k;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const x=cx+i*q*.58,y=cy+j*q*.58,r=clamp(s*.052,7,11);g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle='rgba(27,30,34,.42)';g.lineWidth=1.1;g.stroke();if(b>0){g.beginPath();g.arc(x,y,r*.26,0,TAU);g.fillStyle='rgba(27,30,34,.62)';g.fill()}else{const c=r*.7;g.beginPath();g.moveTo(x-c,y-c);g.lineTo(x+c,y+c);g.moveTo(x+c,y-c);g.lineTo(x-c,y+c);g.stroke()}}g.globalAlpha=1;
+    const q=s*.707,k=Math.abs(b);g.globalAlpha=.85*k;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const x=cx+i*q*.58,y=cy+j*q*.58,r=clamp(s*.052,7,11);g.beginPath();g.arc(x,y,r,0,TAU);g.strokeStyle='rgba(70,56,28,.38)';g.lineWidth=1.1;g.stroke();if(b>0){g.beginPath();g.arc(x,y,r*.26,0,TAU);g.fillStyle='rgba(70,56,28,.6)';g.fill()}else{const c=r*.7;g.beginPath();g.moveTo(x-c,y-c);g.lineTo(x+c,y+c);g.moveTo(x+c,y-c);g.lineTo(x-c,y+c);g.stroke()}}g.globalAlpha=1;
     /* carriers drift along the current lines and are pushed to one side. electrons run against the current */
     const F=S.field(0,2),NQ=6;g.save();poly(g,S.edge,cx,cy,s);g.closePath();g.clip();g.strokeStyle=CUR;g.globalAlpha=.26;g.lineWidth=1.1;for(const L of F.L){poly(g,L,cx,cy,s);g.stroke()}
     const push=[-.707*b,.707*b];F.L.forEach((L,v)=>{for(let n=0;n<NQ;n++){let u=((n/NQ+v*.139+t*.055)%1);const a=Math.min(1,Math.sin(PI*u)*3.2),m=Math.sin(PI*u)*.09;const x=along(L,ty<0?1-u:u),px=cx+(x[0]+push[0]*m)*s,py=cy+(x[1]+push[1]*m)*s;g.globalAlpha=a;chg(g,px,py,ty<0?-1:1,clamp(s*.03,4,5.6))}});g.restore();
     /* the charge that has gathered at contacts 2 and 4 */
     const at4=type*(b>0?1:-1);for(const[c,sg]of[[3,at4],[1,-at4]]){for(let n=0;n<7;n++){const an=(c===3?-90:90)+n*15,a2=an*D2R,r=s*(.17+(n%2)*.075),x=P[c][0]+Math.cos(a2)*r,y=P[c][1]+Math.sin(a2)*r;g.globalAlpha=.92*k;chg(g,x,y,sg,clamp(s*.034,4.6,6.4))}}g.globalAlpha=1;
     /* wires: current through 1 and 3, voltage across 2 and 4 */
-    const o=s*1.14,lx=cx-o,rx=cx+o,y1=cy+s*1.0,y2=cy+s*1.17,run=(pts,col,halo)=>{const d=()=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()};if(halo){g.strokeStyle='#fff';g.lineWidth=8;d()}g.strokeStyle=col;g.lineWidth=1.6;d()};
+    const o=s*1.14,lx=cx-o,rx=cx+o,y1=cy+s*1.0,y2=cy+s*1.17,run=(pts,col,halo)=>{const d=()=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()};if(halo){g.strokeStyle='#fffdf9';g.lineWidth=8;d()}g.strokeStyle=col;g.lineWidth=1.6;d()};
     run([P[0],[lx,P[0][1]],[lx,y1],[P[2][0],y1],P[2]],CUR);run([[P[3][0],y1-9],[P[3][0],y1+9]],VOL,1);run([P[3],[P[3][0],y2],[rx,y2],[rx,P[1][1]],P[1]],VOL);meter(g,lx,cy,'I',CUR,17);meter(g,rx,cy,'V',VOL,17);
     P.forEach((p,i)=>contact(g,p[0],p[1],i+1,true,i%2?VOL:CUR))});
-  function chg(g,x,y,s,r){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=s<0?'#2b5f92':'#b1602a';g.fill();g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.moveTo(x-r*.5,y);g.lineTo(x+r*.5,y);if(s>0){g.moveTo(x,y-r*.5);g.lineTo(x,y+r*.5)}g.stroke()}
+  function chg(g,x,y,s,r){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=s<0?'#3a342b':'#b8862f';g.fill();g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.moveTo(x-r*.5,y);g.lineTo(x+r*.5,y);if(s>0){g.moveTo(x,y-r*.5);g.lineTo(x,y+r*.5)}g.stroke()}
   new IntersectionObserver(e=>{seen=e[0].isIntersecting},{rootMargin:'80px'}).observe(el)})();
+
+/* ---------- 5: the relays, exactly as the firmware sets them and as the patent's circuit joins them ---------- */
+(()=>{const el=$('#relays');if(!el)return;const NS='http://www.w3.org/2000/svg';
+  const SEQ={R:['01010','00010','00100','01100','11110','10110','10000','11000'],H:['01001','00001','11111','10111','00001','01001','10111','11111']};
+  /* Fig. 5. Each relay carries two arms, a (upper) and b (lower). Switched on, each arm meets its own outer contact; switched off, it meets the other arm's */
+  const route=st=>{const k=st.split('').map(Number),pick=(on,a,b)=>on?[a,b]:[b,a];
+    const[c3,c4]=pick(k[1],'I+','I-'),[c8,c7]=pick(k[3],'V-','V+');            /* relays 2 and 4 face the source and the reader */
+    const[no2,no1]=pick(k[0],c3,c8),[no5,no6]=pick(k[2],c4,c7),[p3,p2]=pick(k[4],no1,no5);
+    return{c3,c4,c7,c8,no1,no2,no5,no6,P1:no6,P2:p2,P3:p3,P4:no2}};
+  const at=(q,s)=>[1,2,3,4].find(i=>q['P'+i]===s),code=q=>['I+','I-','V+','V-'].map(s=>at(q,s)).join('');
+  el._route=st=>code(route(st));
+
+  /* the board: one photograph-like render with every relay at rest, and one strip for each relay switched on */
+  const cv=$('.rx-b canvas',el),g=cv.getContext('2d'),W=small?1100:1600,base=new Image(),st5=[0,1,2,3,4].map(()=>new Image()),lit=[0,0,0,0,0];let box=null,ready=0;
+  const src=n=>`images/vdp/${small?'s':'l'}/board/${n}.webp${VER}`;let want=null,shown='';const tops=[];
+  const load=()=>{if(box)return;box=[];Promise.resolve({"ar": 0.58391, "strips": [[0.17315, 0.05109, 0.17155, 0.5], [0.30954, 0.09307, 0.17155, 0.50639], [0.44646, 0.13412, 0.17155, 0.51277], [0.58657, 0.17792, 0.17155, 0.51916], [0.72563, 0.27099, 0.17155, 0.47536]], "tops": [[0.2728, 0.0675], [0.4124, 0.1099], [0.5519, 0.1524], [0.6915, 0.1948], [0.8311, 0.2372]]}).then(j=>{box=j.strips;j.tops.forEach((q,i)=>{const e=D.createElement('span');e.className='rx-l';e.textContent=i+1;e.style.left=q[0]*100+'%';e.style.top=q[1]*100+'%';cv.parentNode.appendChild(e);tops.push(e)});cv.width=W;cv.height=Math.round(W*j.ar);cv.parentNode.style.aspectRatio=1/j.ar;const all=[base,...st5];base.src=src('off');st5.forEach((m,i)=>m.src=src('on'+(i+1)));return Promise.all(all.map(m=>m.decode()))}).then(()=>{ready=1;shown=''}).catch(()=>{box=null})};
+  const board=dt=>{if(!ready||!want)return;let k='';for(let i=0;i<5;i++){lit[i]=RM?want[i]:lerp(lit[i],want[i],1-Math.pow(1e-7,dt));if(Math.abs(lit[i]-want[i])<.01)lit[i]=want[i];k+=lit[i].toFixed(2);tops[i].classList.toggle('on',!!want[i])}if(k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.globalAlpha=1;g.drawImage(base,0,0,cv.width,cv.height);for(let i=0;i<5;i++)if(lit[i]>0){const b=box[i];g.globalAlpha=lit[i];g.drawImage(st5[i],b[0]*cv.width,b[1]*cv.height,b[2]*cv.width,b[3]*cv.height)}g.globalAlpha=1};
+
+  /* the circuit */
+  const sv=$('.rx-w svg',el),BX={2:[196,14],4:[196,182],1:[446,14],3:[446,182],5:[690,98]},BW=112,BH=126,Y=[30,52,82,104];let h='';
+  const px=(r,side)=>BX[r][0]+(side?BW:0),left=r=>r===2||r===4;            /* contacts on the left for relays 2 and 4 */
+  const pole=(r,ab)=>{const x=BX[r][0]+(left(r)?BW-22:22),y=BX[r][1]+(ab?93:41);return[x,y]},con=(r,i)=>[BX[r][0]+(left(r)?26:BW-26),BX[r][1]+Y[i]];
+  const w=(id,d)=>`<path class="w" data-w="${id}" d="${d}"/>`,S=(a,b,m)=>{const x=m==null?(a[0]+b[0])/2:m;return`M${a}C${x} ${a[1]} ${x} ${b[1]} ${b}`};
+  const edge=(r,i)=>{const c=con(r,i);return[px(r,!left(r))+(left(r)?0:0),c[1]]},pe=(r,ab)=>{const p=pole(r,ab);return[px(r,left(r)),p[1]]};
+  /* leads between the boxes */
+  const TG=[['I+',18,44,'i'],['I−',18,118,'i'],['V−',18,212,'v'],['V+',18,286,'v']];
+  for(const r of[2,4,1,3,5])h+=`<g class="rl" data-r="${r}"><rect class="bx" x="${BX[r][0]}" y="${BX[r][1]}" width="${BW}" height="${BH}" rx="12"/></g>`;
+  h+=w('I+',`M66 ${BX[2][1]+Y[0]}H${con(2,0)[0]}`)+w('I-',`M66 ${BX[2][1]+Y[3]}H${con(2,3)[0]}`)+w('V-',`M66 ${BX[4][1]+Y[0]}H${con(4,0)[0]}`)+w('V+',`M66 ${BX[4][1]+Y[3]}H${con(4,3)[0]}`);
+  const lead=(id,r,a,s,b)=>w(id,`M${pole(r,a)}H${pe(r,a)[0]}`+S(pe(r,a),pe(s,b)).slice(('M'+pe(r,a)).length)+`H${pole(s,b)[0]}`);
+  h+=lead('c3',2,0,1,0)+lead('c4',2,1,3,0)+lead('c8',4,0,1,1)+lead('c7',4,1,3,1);
+  const out=(id,r,i,s,b)=>w(id,`M${con(r,i)}H${px(r,1)}`+S([px(r,1),con(r,i)[1]],pe(s,b)).slice(('M'+[px(r,1),con(r,i)[1]]).length)+`H${pole(s,b)[0]}`);
+  h+=out('no1',1,3,5,0)+out('no5',3,0,5,1);
+  const PY={4:con(1,0)[1],3:con(5,0)[1],2:con(5,3)[1],1:con(3,3)[1]};
+  h+=w('no2',`M${con(1,0)}H928`)+w('no6',`M${con(3,3)}H928`)+w('P3',`M${con(5,0)}H928`)+w('P2',`M${con(5,3)}H928`);
+  for(const r of[2,4,1,3,5]){const[x,y]=BX[r],o=left(r)?-1:1,c=i=>con(r,i),k=c(0)[0]+o*12;h+=`<g class="rl" data-r="${r}">`;
+    /* the cross links: each inner contact is joined to the far outer one */
+    h+=`<path class="w x" data-x="${r}b" d="M${c(1)}H${k}V${c(3)[1]}H${c(3)[0]}"/><path class="w x" data-x="${r}a" d="M${c(2)}H${k-o*5}V${c(0)[1]}H${c(0)[0]}"/>`;
+    for(const ab of[0,1]){const p=pole(r,ab);h+=`<line class="w arm" data-arm="${r}${ab}" x1="${p[0]}" y1="${p[1]}" x2="${c(0)[0]-o*3}" y2="${p[1]}"/>`}
+    h+=[0,1,2,3].map(i=>`<circle class="t" cx="${c(i)[0]}" cy="${c(i)[1]}" r="3.6"/>`).join('')+[0,1].map(ab=>`<circle class="c" cx="${pole(r,ab)[0]}" cy="${pole(r,ab)[1]}" r="4"/>`).join('')+`<text class="rn" x="${x+BW/2-(o>0?6:-6)}" y="${y+72}">${r}</text><circle class="lm" cx="${x+BW/2-(o>0?6:-6)+(o>0?-14:14)}" cy="${y+67}" r="4"/></g>`}
+  const tag=(x,y,t,c,ww=48)=>`<g class="tg ${c}"><rect x="${x}" y="${y-14}" width="${ww}" height="28" rx="8"/><text x="${x+ww/2}" y="${y+4.6}">${t}</text></g>`;
+  h+=tag(18,BX[2][1]+Y[0],'I +','i')+tag(18,BX[2][1]+Y[3],'I −','i')+tag(18,BX[4][1]+Y[0],'V −','v')+tag(18,BX[4][1]+Y[3],'V +','v');
+  h+=`<text x="42" y="${BX[2][1]+Y[0]+41}">Source</text><text x="42" y="${BX[4][1]+Y[0]+41}">Reader</text><text x="954" y="${(PY[4]+PY[3])/2+5}">Contacts</text>`;
+  h+=[1,2,3,4].map(i=>`<g class="tg pt" data-p="${i}"><circle cx="942" cy="${PY[i]}" r="14"/><text x="942" y="${PY[i]+4.6}">${i}</text><text class="sg" x="976" y="${PY[i]+5}"></text></g>`).join('');
+  sv.innerHTML=h;
+  const wires=(st,q)=>{const on=st.split('').map(Number),cl=s=>s[0]==='I'?'i':'v',set=(e,s)=>{e.classList.remove('i','v');if(s)e.classList.add(cl(s))};
+    $$('[data-w]',sv).forEach(e=>{const id=e.dataset.w;set(e,/^[IV]/.test(id)?id:q[id])});
+    const A={2:[q.c3,q.c4,'I+','I-'],4:[q.c8,q.c7,'V-','V+'],1:[q.c3,q.c8,q.no2,q.no1],3:[q.c4,q.c7,q.no5,q.no6],5:[q.no1,q.no5,q.P3,q.P2]};
+    for(const r of[1,2,3,4,5]){const k=on[r-1],a=A[r];$$(`.rl[data-r="${r}"]`,sv).forEach(e=>e.classList.toggle('on',!!k));
+      for(const ab of[0,1]){const e=$(`[data-arm="${r}${ab}"]`,sv),p=pole(r,ab),c=con(r,k?(ab?3:0):(ab?2:1));set(e,a[ab]);const an=Math.atan2(c[1]-p[1],Math.abs(c[0]-p[0]))*180/PI*(left(r)?-1:1);e.style.transformOrigin=`${p[0]}px ${p[1]}px`;e.style.transform=`rotate(${an}deg)`}
+      set($(`[data-x="${r}b"]`,sv),k?null:a[3]);set($(`[data-x="${r}a"]`,sv),k?null:a[2])}
+    $$('.pt',sv).forEach(e=>{const s=q['P'+e.dataset.p];e.classList.remove('i','v');e.classList.add(cl(s));$('.sg',e).textContent=s.replace('-','\u2009−').replace('+','\u2009+')})};
+
+  /* the sample beside it */
+  const sm=$('.rx-s svg',el),PT=[[-42,-42],[42,-42],[42,42],[-42,42]];
+  const pic=(q,hall,field)=>{const[a,b,m,n]=['I+','I-','V+','V-'].map(s=>at(q,s)-1),diag=Math.abs(a-b)===2;let o='<rect x="-42" y="-42" width="84" height="84" rx="1.5" fill="#fffdf8" stroke="rgba(70,56,28,.4)"/>';
+    if(hall)for(const x of[-21,0,21])for(const y of[-21,0,21])o+=`<g stroke="rgba(70,56,28,.34)" fill="none"><circle cx="${x}" cy="${y}" r="4.4"/>${field>0?`<circle cx="${x}" cy="${y}" r=".8" fill="rgba(70,56,28,.6)"/>`:`<path d="M${x-2.6} ${y-2.6}l5.2 5.2M${x+2.6} ${y-2.6}l-5.2 5.2"/>`}</g>`;
+    const A=PT[a],B=PT[b],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;const bow=diag?[-.46,0,.46]:[1,.62,.2];
+    for(const k of bow){const c=diag?[-(B[1]-A[1])*k,(B[0]-A[0])*k]:[mx*k,my*k],t=.54,x=(1-t)*(1-t)*A[0]+2*(1-t)*t*c[0]+t*t*B[0],y=(1-t)*(1-t)*A[1]+2*(1-t)*t*c[1]+t*t*B[1],an=Math.atan2(2*(1-t)*(c[1]-A[1])+2*t*(B[1]-c[1]),2*(1-t)*(c[0]-A[0])+2*t*(B[0]-c[0]))*180/PI;
+      o+=`<path d="M${A}Q${c} ${B}" fill="none" stroke="#a87a2b" stroke-width="1.4"/><path d="M4.4 0L-3 -3.2V3.2Z" fill="#a87a2b" transform="translate(${x} ${y}) rotate(${an})"/>`}
+    /* the leads: the same instruments, joined to other contacts */
+    const arc=(i,j,col,l)=>{const p=PT[i],r=PT[j];if(diag){const s=l==='I'?[-88,0]:[88,0],yy=l==='I'?78:92;const u=[p,r].sort((f,k)=>Math.abs(f[0]-s[0])-Math.abs(k[0]-s[0]));return`<path d="M${u[0]}H${s[0]}V0M${u[1]}V${Math.sign(u[1][1])*yy}H${s[0]}V0" fill="none" stroke="${col}" stroke-width="1.5"/>`+mt(s,col,l)}
+      const x=(p[0]+r[0])/2,y=(p[1]+r[1])/2,d=Math.hypot(x,y),ux=x/d,uy=y/d,s=[ux*88,uy*88];return[p,r].map(f=>`<path d="M${f}Q${f[0]+ux*46} ${f[1]+uy*46} ${s}" fill="none" stroke="${col}" stroke-width="1.5"/>`).join('')+mt(s,col,l)},
+     mt=(s,col,l)=>`<circle cx="${s[0]}" cy="${s[1]}" r="14" fill="#fff" stroke="${col}" stroke-width="1.5"/><text x="${s[0]}" y="${s[1]+6}" text-anchor="middle" fill="${col}" font-family="Cormorant Garamond,serif" font-style="italic" font-size="19">${l}</text>`;
+    o+=arc(m,n,'#3a342b','V')+arc(a,b,'#a87a2b','I');
+    PT.forEach((p,i)=>{const c=i===a||i===b?'#a87a2b':'#3a342b';o+=`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${c}"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="500" font-family="Inter,sans-serif">${i+1}</text>`});sm.innerHTML=o};
+
+  /* the player */
+  const ol=$('.rx-n',el),pl=$('.rx-pl',el),tb=$$('.rx-t button',el),cy=$('.rx-i',el),rm=$('.rx-m',el),say=$('.rx-y',el);let mode='R',n=0,run=!RM,seen=false,c=0;const HOLD=2.6;
+  const words=a=>a.length?(a.length>1?`Relays ${a.slice(0,-1).join(', ')} and ${a[a.length-1]} on`:`Relay ${a[0]} on`):'All relays at rest';
+  const set=k=>{n=(k+8)%8;c=0;const st=SEQ[mode][n],q=route(st),hall=mode==='H',f=hall&&n>3?-1:1;want=st.split('').map(Number);[...ol.children].forEach((x,i)=>{const b=x.firstChild;b.setAttribute('aria-current',i===n);b.style.setProperty('--k',0)});
+    cy.textContent=`Reading ${n+1} of 8`;rm.textContent=words(want.map((v,i)=>v?i+1:0).filter(Boolean));wires(st,q);pic(q,hall,f);
+    const cd=SEQ[mode].map(s=>code(route(s))),me=cd[n];let rel='';if(!hall){const i=cd.findIndex((x,i)=>i<n&&x[0]===me[1]&&x[1]===me[0]);if(i>=0)rel=`The same pair as reading ${i+1}, with the current reversed.`}else rel=f>0?'The field points one way.':'The magnets have moved: the field is reversed.';
+    say.innerHTML=`<p>Current from <b class="g">${me[0]}</b> to <b class="g">${me[1]}</b></p><p>Voltage between <b>${me[2]}</b> and <b>${me[3]}</b></p>${rel?`<p>${rel}</p>`:''}`};
+  ol.innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<li><button type="button" aria-label="Reading ${i}">${i}</button></li>`).join('');
+  const state=()=>{pl.classList.toggle('off',!run);pl.setAttribute('aria-label',run?'Pause the sequence':'Play the sequence')};
+  $$('button',ol).forEach((b,i)=>{b.addEventListener('click',()=>{run=false;state();set(i)});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){run=false;state();set(n+d);ol.children[n].firstChild.focus();e.preventDefault()}})});
+  pl.addEventListener('click',()=>{run=!run;state()});tb.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;tb.forEach(x=>x.setAttribute('aria-pressed',x===b));set(0)}));set(0);state();
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.12}).observe($('.rx-g',el));new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:'2200px'}).observe(el);
+  LIVE.push((t,dt)=>{board(dt);if(!seen||!run||D.hidden)return;c+=dt;ol.children[n].firstChild.style.setProperty('--k',clamp(c/HOLD));if(c>=HOLD)set(n+1)})})();
+
+/* ---------- 7: beside commercial systems. Every entry is from the maker's or distributor's own pages ---------- */
+(()=>{const el=$('#compare');if(!el)return;const RW=['Data','Magnet','Sample','Temperature','Stated range'];
+  const ME={u:[['The instrument',['Current source','Voltage reader','Relay switching','Magnets and motor','Touchscreen','Wi-Fi data page']]],r:['.txt and .csv, sent to a phone or laptop','Four permanent magnet blocks, 0.71 T, reversed by a motor','Up to 15 × 15 mm, 100 nm to 5 mm thick','Room temperature','Resistance 1 Ω to 2 MΩ']};
+  const S=[
+   {n:'Lake Shore FastHall Station',c:'Controller, magnet and computer',u:[['M91 controller',['Source','Measurement','Switching','5-inch touch display']],['Sample space',['1 T permanent magnet','Plug-in sample cards']],['Computer',['Supplied with it','Reports and export']]],r:['Reports and export from its software','1 T permanent magnet; its FastHall method needs no field reversal','Cards for samples up to 10 × 10 mm; Hall bars too','Room temperature, with a liquid-nitrogen option','Resistance 10 mΩ to 1 GΩ in its standard form']},
+   {n:'NanoMagnetics ezHEMS',c:'Measurement system and computer',u:[['System',['Electronics','Magnets moved automatically','Heated and cooled sample stage']],['Computer',['Control over USB','Analysis']]],r:['Through its computer software','Permanent magnet, 0.6 or 1 T, moved by its software','5 × 5 to 15 × 15 mm, under 2 mm thick','80 to 750 K, depending on version','Resistivity 10<sup>−4</sup> to 10<sup>9</sup> Ω·cm']},
+   {n:'Linseis HCS 1',c:'Measurement system and computer',u:[['System',['Electronics','Two magnets on a movable sledge','Heated sample stage']],['Computer',['Windows software','Control and analysis']]],r:['Through its Windows software','Two permanent magnets, up to ±0.7 T; motorised sledge optional','Boards for samples up to 50 × 50 mm','From liquid nitrogen to 600 °C, depending on version','Resistivity 10<sup>−4</sup> to 10<sup>7</sup> Ω·cm']},
+   {n:'Ecopia HMS-3000',c:'Main unit, magnet set and computer',u:[['Main unit',['Current source','Voltmeter','Switching']],['Magnet set',['Separate module','Turned by hand']],['Computer',['Windows software','Control and analysis']]],r:['.csv, from its Windows software','Permanent magnet, about 0.25 to 0.9 T by model','5 × 5 to 25 × 25 mm','Room temperature, with a 77 K option','Resistivity 10<sup>−4</sup> to 10<sup>7</sup> Ω·cm']}];
+  const tb=$('.cm-t',el),un=u=>u.map(([t,l])=>`<div><b>${t}</b><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');$('.me .cm-u',el).innerHTML=un(ME.u);
+  const set=i=>{const s=S[i];$$('button',tb).forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});$('.ot h3',el).textContent=s.n;$('.ot .cm-c',el).textContent=s.c;$('.ot .cm-u',el).innerHTML=un(s.u);
+    $('.cm-r',el).innerHTML=`<div role="row" class="hd_"><span class="rh" role="columnheader"></span><span role="columnheader" class="rh">This instrument</span><span role="columnheader" class="rh">${s.n}</span></div>`+RW.map((r,k)=>`<div role="row"><span class="rh" role="rowheader">${r}</span><span class="mi" role="cell">${ME.r[k]}</span><span class="oi" role="cell">${s.r[k]}</span></div>`).join('')};
+  tb.innerHTML=S.map(s=>`<button type="button" role="tab">${s.n}</button>`).join('');$$('button',tb).forEach((b,i)=>{b.addEventListener('click',()=>set(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const k=(i+d+S.length)%S.length;set(k);tb.children[k].focus()}})});set(0)})();
 
 /* ---------- text and pictures arrive as they are reached ---------- */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -9% 0px'});$$('.rv').forEach(e=>io.observe(e))}
 {const n=$('.cv b');if(n&&!RM)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now(),st=t=>{const k=clamp((t-t0)/1500);n.firstChild.data=(.19*(1-Math.pow(1-k,3))).toFixed(2);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)},{threshold:.6}).observe(n)}
-{const d=$('dialog.ph');$$('.mk button').forEach(b=>b.addEventListener('click',()=>{const i=$('img',b);$('img',d).src=i.src;$('img',d).alt=i.alt;$('p',d).textContent=i.alt;d.showModal()}));d.addEventListener('click',e=>{if(e.target===d||e.target.closest('button'))d.close()})}
 
 /* ---------- one clock for everything ---------- */
 let last=performance.now();const near=(el,m=200)=>{const r=el.getBoundingClientRect();return r.bottom>-m&&r.top<innerHeight+m};
-function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(near(stage))showTick();if(near(cut)){inside.all();cutTick()}else if(near(cut,innerHeight*3))inside.all();for(const f of LIVE)f(RM?0:t/1000,dt);requestAnimationFrame(frame)}
-/* ---------- start ---------- */
-const b0=$('.seal b'),go=v=>{b0.style.transform=`scaleX(${v})`};let got=0;go(.08);
-const first=[34,8,12,16,20,24,28,31,36,40];const load=Promise.all(first.map(i=>Promise.resolve(orbit.get(i)).then(()=>{got++;go(.08+.84*got/first.length)})));
-Promise.race([load,new Promise(r=>setTimeout(r,5000))]).then(()=>Promise.all([orbit.get(34),D.fonts.ready])).then(()=>{go(1);requestAnimationFrame(frame);setTimeout(()=>{open();orbit.all(34);setTimeout(()=>{if(!save||scrollY>10)film.all(0)},small?900:300);addEventListener('scroll',()=>film.all(0),{once:true,passive:true})},RM?0:380)});
+function frame(t){const dt=clamp((t-last)/1000,.001,.05);last=t;for(const f of films){if(near(f.el))f.r.all(0),f.tick(t,dt);else if(near(f.el,innerHeight*3))f.r.all(0)}
+  for(const f of LIVE)f(RM?0:t/1000,dt);requestAnimationFrame(frame)}
+/* ---------- start: the line shows what has really loaded ---------- */
+const b0=$('.gate .seal b'),go=v=>{b0.style.transform=`scaleX(${v})`},t0_=performance.now();go(.4);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const load=import('./vdp-view.js?v=5').then(m=>m.default(stv,{RM,small,place,progress:k=>go(.4+.56*k)})).then(v=>{view=v;if(!R.classList.contains('g-on'))v.enter(1)}).catch(()=>{$('.vt-b').hidden=true;stv.classList.add('still');setPoster()});
+Promise.race([Promise.all([load,D.fonts.ready]),wait(7000).then(()=>Promise.race([poster.decode().catch(()=>{}),wait(4000)]))]).then(()=>{go(1);requestAnimationFrame(frame);setTimeout(()=>{open();setTimeout(()=>{if(!save)reels.film.all(0)},small?2600:1200)},RM?0:Math.max(420,700-(performance.now()-t0_)))});
+addEventListener('resize',setPoster);
 $$('.back').forEach(b=>b.addEventListener('click',e=>{let same=false;try{const u=new URL(D.referrer);same=u.origin===location.origin&&/notes/.test(u.pathname)}catch(x){}if(same&&history.length>1){e.preventDefault();history.back()}}));
+addEventListener('pageshow',e=>{if(e.persisted){const g=$('.gate');g&&g.remove();R.classList.remove('g-on')}});
