@@ -1798,6 +1798,9 @@ form.compose.letter.folding{visibility:hidden}
 .lx-o{position:fixed;inset:0;z-index:2147482000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;cursor:default}
 .lx-o .veil{position:absolute;inset:0;opacity:0;background:radial-gradient(95% 90% at 34% 22%,#faf9f6,#f1efea 45%,#dfdbd3)}
 .lx-o canvas{position:absolute;left:0;top:0;display:block}
+/* a new letter: the clean sheet simply appears */
+form.compose.letter.fresh{animation:ltfresh 1.1s cubic-bezier(.22,.8,.3,1) both!important}
+@keyframes ltfresh{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* sent: the paper has gone, only the word remains */
 form.compose.letter.sent{display:flex!important;align-items:center;justify-content:center;background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 form.compose.letter.sent:before,form.compose.letter.sent:after{display:none!important}
@@ -1938,14 +1941,14 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 /* ===== the letter: the scene itself is in js/letter-scene.js, fetched when someone starts to write ===== */
 const Letter=(()=>{
  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let mod=null;
- const load=()=>mod||(mod=import('./js/letter-scene.js?v=2').then(async m=>{await m.prepare();m.warm(document.querySelector('#compose'));return m}).catch(e=>{mod=null;throw e}));
+ const load=()=>mod||(mod=import('./js/letter-scene.js?v=3').then(async m=>{await m.prepare();m.warm(document.querySelector('#compose'));return m}).catch(e=>{mod=null;throw e}));
  const plain={sent:()=>Promise.resolve(),back:()=>Promise.resolve()};
- if(!RM)document.addEventListener('focusin',function w(e){if(!e.target.closest('#compose'))return;document.removeEventListener('focusin',w);load().catch(()=>{})});
+ if(!RM)['focusin','pointerover'].forEach(k=>document.addEventListener(k,function w(e){if(!e.target.closest||!e.target.closest('#compose'))return;document.removeEventListener(k,w);load().catch(()=>{})},{passive:true}));
  return{load,
   fold(f){if(RM)return plain;if(document.activeElement&&f.contains(document.activeElement))document.activeElement.blur();
    let m=null,ease=null;const there=(async()=>{try{const s=await Promise.race([load(),new Promise((_,n)=>setTimeout(()=>n(new Error('slow')),4000))]);m=await s.build(f);await m.to(s.HOLD,1.08);ease=m.rest();m.END=s.END}catch(e){console.warn('Letter scene skipped:',e);if(m)m.end();m=null}})();
    return{async sent(){await there;if(!m)return;ease();await m.to(m.END,1.08);m.end(650)},async back(){await there;if(!m)return;ease();await m.to(0,1.5);m.end()}}},
-  async open(f){if(RM)return;let m=null;try{const s=await load();m=await s.build(f);await m.enter();await m.to(0,1.15);m.end()}catch(e){if(m)m.end()}}}
+  open(f){if(RM)return;f.classList.remove('fresh');void f.offsetWidth;f.classList.add('fresh');setTimeout(()=>f.classList.remove('fresh'),1300)}}
 })();
 </script>
 <script>
