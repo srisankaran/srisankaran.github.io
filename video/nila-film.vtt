@@ -1,257 +1,263 @@
 WEBVTT
 
-00:01.600 --> 00:05.396
+00:02.600 --> 00:06.396
 Hi. This is Nila: my very own cloud, living right here at home.
 
-00:05.946 --> 00:08.884
+00:06.946 --> 00:09.884
 In Tamil, Nila means the moon. In Malayalam,
 
-00:08.884 --> 00:10.219
+00:09.884 --> 00:11.219
 nilavu is moonlight.
 
-00:10.719 --> 00:12.625
+00:11.719 --> 00:13.625
 The moon makes no light of its own.
 
-00:12.625 --> 00:15.512
+00:13.625 --> 00:16.512
 It takes in what the sun gives it, and gives it back,
 
-00:15.512 --> 00:16.329
+00:16.512 --> 00:17.329
 all night long.
 
-00:16.729 --> 00:20.735
-That is exactly what this little box does with my photos and files.
+00:17.729 --> 00:20.306
+That is exactly what this little box does.
 
-00:22.867 --> 00:25.329
+00:20.306 --> 00:23.620
+My phone and my laptop send it their photos and files,
+
+00:23.620 --> 00:26.259
+and it gives them back on any device I own.
+
+00:28.467 --> 00:30.929
 It started the way it starts for most of us:
 
-00:25.329 --> 00:26.449
+00:30.929 --> 00:32.049
 with a notification.
 
-00:26.799 --> 00:30.720
+00:32.399 --> 00:36.320
 Every photo I took went quietly up to the cloud, until one day,
 
-00:30.720 --> 00:32.152
+00:36.320 --> 00:37.752
 the free space ran out.
 
-00:33.967 --> 00:37.484
+00:39.567 --> 00:43.084
 So I did what everyone does. Delete, sort, keep only the best.
 
-00:37.834 --> 00:41.367
+00:43.434 --> 00:46.967
 But cameras get better, photos get bigger, and every few weeks,
 
-00:41.367 --> 00:42.882
+00:46.967 --> 00:48.482
 the same message came back.
 
-00:44.700 --> 00:45.984
+00:50.300 --> 00:51.584
 That leaves two choices.
 
-00:46.284 --> 00:47.778
+00:51.884 --> 00:53.378
 Delete the memories you love.
 
-00:48.328 --> 00:51.618
+00:53.928 --> 00:57.218
 Or pay every month, just to rent space for your own photos.
 
-00:52.167 --> 00:54.323
+00:57.767 --> 00:59.923
 Neither felt right. So I built my own.
 
-00:56.833 --> 00:58.775
+01:02.433 --> 01:04.375
 Meet Nila. A Raspberry Pi 5,
 
-00:58.775 --> 01:02.936
+01:04.375 --> 01:08.536
 a computer about the size of a credit card, with a fast SSD,
 
-01:02.936 --> 01:05.086
+01:08.536 --> 01:10.686
 sitting right beside my router.
 
-01:05.536 --> 01:07.209
+01:11.136 --> 01:12.809
 It holds one terabyte today.
 
-01:07.209 --> 01:09.958
+01:12.809 --> 01:15.558
 That's two hundred times the free space I had.
 
-01:11.967 --> 01:13.867
+01:17.567 --> 01:19.467
 First, photos. That's Immich.
 
-01:13.867 --> 01:16.357
+01:19.467 --> 01:21.957
 It looks and feels like Google Photos,
 
-01:16.357 --> 01:19.503
+01:21.957 --> 01:25.103
 and every picture I take travels home by itself.
 
-01:20.003 --> 01:21.789
+01:25.603 --> 01:27.389
 Then, quietly in the background,
 
-01:21.789 --> 01:24.300
+01:27.389 --> 01:29.900
 machine learning on the Pi looks at each one,
 
-01:24.300 --> 01:27.537
+01:29.900 --> 01:33.137
 and works out the faces, the places, and the things in it.
 
-01:28.037 --> 01:30.166
+01:33.637 --> 01:35.766
 So when I type beach... there they are.
 
-01:32.467 --> 01:36.440
+01:38.067 --> 01:42.040
 For files, there's Nextcloud. Think OneDrive or Google Drive,
 
-01:36.440 --> 01:37.027
+01:42.040 --> 01:42.627
 but mine.
 
-01:37.477 --> 01:39.191
+01:43.077 --> 01:44.791
 I save a file on my laptop,
 
-01:39.191 --> 01:43.190
+01:44.791 --> 01:48.790
 and a moment later it's on my phone. Same folder, same version,
 
-01:43.190 --> 01:43.889
+01:48.790 --> 01:49.489
 everywhere.
 
-01:45.900 --> 01:48.783
+01:51.500 --> 01:54.383
 And for movie night, Jellyfin. I drop in a film,
 
-01:48.783 --> 01:52.326
+01:54.383 --> 01:57.926
 and it finds the poster, the cast and the story on its own.
 
-01:52.826 --> 01:55.652
+01:58.426 --> 02:01.252
 It feels like having my own Netflix. No ads,
 
-01:55.652 --> 01:56.936
+02:01.252 --> 02:02.536
 and no monthly bill.
 
-01:59.467 --> 02:02.747
+02:05.067 --> 02:08.347
 And when I'm not at home? With Tailscale, my phone,
 
-02:02.747 --> 02:04.998
+02:08.347 --> 02:10.598
 my laptop and Nila share a private,
 
-02:04.998 --> 02:07.957
+02:10.598 --> 02:13.557
 encrypted tunnel that only my devices can use.
 
-02:08.407 --> 02:11.991
+02:14.007 --> 02:17.591
 Hostel Wi-Fi, mobile data, a cafe... it just works.
 
-02:11.991 --> 02:15.224
+02:17.591 --> 02:20.824
 And not a single port is opened on the router.
 
-02:16.933 --> 02:18.065
+02:22.533 --> 02:23.665
 Let's look inside.
 
-02:19.765 --> 02:22.072
+02:25.365 --> 02:27.672
 At the bottom, the tray, with all the ports.
 
-02:22.422 --> 02:24.669
+02:28.022 --> 02:30.269
 Then the Raspberry Pi 5. The brain.
 
-02:25.019 --> 02:28.171
+02:30.619 --> 02:33.771
 A board that connects the SSD straight to the Pi,
 
-02:28.171 --> 02:29.972
+02:33.771 --> 02:35.572
 much faster than an SD card.
 
-02:30.322 --> 02:32.357
+02:35.922 --> 02:37.957
 A slotted cover, to let the heat out.
 
-02:32.707 --> 02:36.026
+02:38.307 --> 02:41.626
 And a small fan on top. The Pi doesn't strictly need it,
 
-02:36.026 --> 02:38.218
+02:41.626 --> 02:43.818
 but it runs up to ten degrees cooler.
 
-02:40.333 --> 02:42.844
+02:45.933 --> 02:48.444
 Every app lives in its own sealed container,
 
-02:42.844 --> 02:44.726
+02:48.444 --> 02:50.326
 like separate rooms in one house.
 
-02:45.126 --> 02:47.801
+02:50.726 --> 02:53.401
 If one ever stops, the others don't even notice.
 
-02:49.933 --> 02:51.516
+02:55.533 --> 02:57.116
 And Nila looks after itself.
 
-02:51.516 --> 02:53.664
+02:57.116 --> 02:59.264
 Every app is checked around the clock.
 
-02:54.014 --> 02:57.653
+02:59.614 --> 03:03.253
 The moment one stops, a Telegram message reaches my phone.
 
-02:57.653 --> 02:59.409
+03:03.253 --> 03:05.009
 And another, when it's back.
 
-03:00.009 --> 03:03.720
+03:05.609 --> 03:09.320
 If I'm curious, Glances shows me everything, live: processor,
 
-03:03.720 --> 03:05.484
+03:09.320 --> 03:11.084
 memory, temperature and disk.
 
-03:07.700 --> 03:08.479
+03:13.300 --> 03:14.079
 Is it private?
 
-03:08.479 --> 03:11.537
+03:14.079 --> 03:17.137
 My photos aren't sitting on a company's server anymore.
 
-03:11.937 --> 03:15.352
+03:17.537 --> 03:20.952
 They stay as ordinary files, on a drive in my own room.
 
-03:15.802 --> 03:18.847
+03:21.402 --> 03:24.447
 And before any big upgrade, a full backup comes first.
 
-03:20.967 --> 03:22.314
+03:26.567 --> 03:27.914
 But what if something fails?
 
-03:23.014 --> 03:26.515
+03:28.614 --> 03:32.115
 The drive keeps a record of its own health. Nila reads it,
 
-03:26.515 --> 03:29.593
+03:32.115 --> 03:35.193
 day and night, and warns me when it starts to wear,
 
-03:29.593 --> 03:31.284
+03:35.193 --> 03:36.884
 usually long before it dies.
 
-03:31.884 --> 03:34.089
+03:37.484 --> 03:39.689
 There's room for a second SSD, too.
 
-03:34.089 --> 03:37.429
+03:39.689 --> 03:43.029
 Then every file lives on both, and if one drive goes,
 
-03:37.429 --> 03:39.383
+03:43.029 --> 03:44.983
 the other still has everything.
 
-03:41.100 --> 03:43.748
+03:46.700 --> 03:49.348
 If the internet drops, syncing simply pauses,
 
-03:43.748 --> 03:46.573
+03:49.348 --> 03:52.173
 and picks up from the same spot when it returns.
 
-03:47.273 --> 03:50.133
+03:52.873 --> 03:55.733
 If the power goes, Nila switches itself back on,
 
-03:50.133 --> 03:52.397
+03:55.733 --> 03:57.997
 and carries on from where it left off.
 
-03:52.897 --> 03:55.886
+03:58.497 --> 04:01.486
 Add a power bank that can charge and supply at once,
 
-03:55.886 --> 03:57.610
+04:01.486 --> 04:03.210
 and it may not go down at all.
 
-03:58.110 --> 04:00.571
+04:03.710 --> 04:06.171
 And every time, my phone gets the message.
 
-04:02.700 --> 04:05.079
+04:08.300 --> 04:10.679
 So, what does it cost every month? Zero.
 
-04:05.579 --> 04:09.324
+04:11.179 --> 04:14.924
 Just a few watts of electricity, about as much as an LED bulb.
 
-04:09.774 --> 04:12.958
+04:15.374 --> 04:18.558
 And the maintenance? A quick dusting, every six months.
 
-04:15.367 --> 04:17.529
+04:20.967 --> 04:23.129
 Some projects are built for applause.
 
-04:17.529 --> 04:19.691
+04:23.129 --> 04:25.291
 This one was built for everyday life.
 
-04:20.241 --> 04:22.720
+04:25.841 --> 04:28.320
 Quietly there, every night. Just like the moon.
 
