@@ -1177,6 +1177,9 @@ html.deck{--vh:100vh;height:100%;overflow:hidden}
 .hero .date{font-size:clamp(14.5px,min(1.3vw,2vh),17px);margin-top:4px;color:rgba(235,233,228,.5)}
 @media (max-width:350px){.shell .hero .k,.hero .k#eye{font-size:54px}.hero h1{font-size:20px}}
 @media (max-height:480px){.shell .hero .k,.hero .k#eye{font-size:46px}.hero h1{font-size:20px;margin-top:4px!important}}
+
+/* numbers at full height in every font, even where a heading sets its own font */
+:root *:not(#lnum-a#lnum-b),:root *:not(#lnum-a#lnum-b)::before,:root *:not(#lnum-a#lnum-b)::after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
 </style>
 <script>
 /* A phone can report a page far wider than its screen: a browser set to a small page zoom, or to "desktop site".

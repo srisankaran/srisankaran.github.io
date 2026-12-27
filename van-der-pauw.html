@@ -2211,6 +2211,9 @@ html{zoom:.95}
  .vp-step{align-items:flex-end}.vp-tk{margin-left:-8px}.vp-gal{gap:30px 16px}.vp-gal b{font-size:18.5px;margin-top:12px}.vp-gal span{font-size:13.2px;line-height:1.5}.vp-tg .vp-flip{padding:0 18px}.vp-tg button{padding:0 16px}}
 @media (max-width:420px){.vp-pat dl{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.flow,.pl{animation:none}.pl{stroke:none}#vp4 .car4{animation:none;transform:translateX(124px)}#vp1 .rot,#vp1 .met{transition:none}}
+
+/* numbers at full height in every font, even where a heading sets its own font */
+:root *:not(#lnum-a#lnum-b),:root *:not(#lnum-a#lnum-b)::before,:root *:not(#lnum-a#lnum-b)::after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');

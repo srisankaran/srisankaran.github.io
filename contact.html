@@ -1815,6 +1815,9 @@ form.compose.letter.sent .cs-again{height:auto;margin-top:34px;padding:0 0 5px;b
 form.compose.letter.sent .cs-again:hover{color:#7a5a20!important;border-color:#a07c3c!important}
 @keyframes csup{from{opacity:0;transform:translateY(14px)}}@keyframes csln{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){form.compose.letter.sent .csent *,form.compose.letter.sent .csent b:after{animation:none!important}}
+
+/* numbers at full height in every font, even where a heading sets its own font */
+:root *:not(#lnum-a#lnum-b),:root *:not(#lnum-a#lnum-b)::before,:root *:not(#lnum-a#lnum-b)::after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');

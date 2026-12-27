@@ -144,6 +144,9 @@ h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 .go{view-transition-name:door}.go img{view-transition-name:box;width:clamp(118px,27vw,186px);margin:14px 6px 14px 0;filter:brightness(1.22) drop-shadow(0 16px 14px rgba(0,0,0,.55))}
 .soft .shell{animation:luFade .9s ease both}.home .satin{transition-duration:1.1s}
+
+/* numbers at full height in every font, even where a heading sets its own font */
+:root *:not(#lnum-a#lnum-b),:root *:not(#lnum-a#lnum-b)::before,:root *:not(#lnum-a#lnum-b)::after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
 </style>
 </head>
 <body>
