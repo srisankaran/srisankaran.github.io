@@ -29,9 +29,11 @@ class Screen{
   size(){const w=this.c.clientWidth,h=this.c.clientHeight,d=Math.min((devicePixelRatio||1)*Z(),2,(small?1400:this.max)/Math.max(w,1));this.w=Math.max(1,Math.round(w*d));this.h=Math.max(1,Math.round(h*d));this.c.width=this.w;this.c.height=this.h}
   /* fx, fy: the point of the frame to keep in view; z: how far a narrow screen may enlarge it; cov: 1 where the picture must reach the sides */
   draw(m,fx=.5,z=1.3,cov=0,fy=.5,dy=0){if(!m)return;const k=m.src.slice(-60)+fx.toFixed(3)+z.toFixed(3)+cov.toFixed(2)+dy.toFixed(3);if(k===this.last)return;this.last=k;
-    const{g,w,h}=this,iw=m.naturalWidth,ih=m.naturalHeight,ar=iw/ih;let dw=Math.max(w,h*ar);if(w/h>ar)dw=lerp(h*ar,w,ease(clamp(cov)));if(w/h<1.25)dw=Math.min(dw,Math.max(w,w*z));
+    const{g,w,h}=this,iw=m.naturalWidth,ih=m.naturalHeight,ar=iw/ih;let dw=Math.max(w,h*ar);if(w/h>ar)dw=lerp(h*ar,w,ease(clamp(cov)));if(w/h<1.5)dw=Math.min(dw,Math.max(w,w*z));
     const dh=dw/ar,x=dw<w?(w-dw)/2:clamp(w/2-dw*fx,w-dw,0),y=(dh>=h?clamp(h/2-dh*fy,h-dh,0):(h-dh)*.5)+dy*h;
-    g.clearRect(0,0,w,h);g.imageSmoothingQuality='high';g.drawImage(m,x,y,dw,dh)}
+    g.clearRect(0,0,w,h);g.imageSmoothingQuality='high';g.drawImage(m,x,y,dw,dh);
+    /* where the picture is shorter than its place, its top and bottom melt into the page */
+    if(w/h<1.5&&dh<h-2&&dw>w+2){const f=dh*.13;g.globalCompositeOperation='destination-out';for(const[p,q]of[[y,y+f],[y+dh,y+dh-f]]){const s=g.createLinearGradient(0,p,0,q);s.addColorStop(0,'#000');s.addColorStop(.5,'rgba(0,0,0,.42)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(0,Math.min(p,q)-1,w,f+2)}g.globalCompositeOperation='source-over'}}
 }
 const track=(K,f)=>{let a=K[0];for(const b of K){if(f<=b[0]){const k=b[0]===a[0]?1:ease(clamp((f-a[0])/(b[0]-a[0])));return a.map((v,i)=>lerp(v,b[i],k))}a=b}return a};
 const prog=el=>{const r=el.getBoundingClientRect(),t=r.height-innerHeight;return clamp(-r.top/Math.max(1,t))};
@@ -61,9 +63,9 @@ class Film{
 const reels={film:new Reel('film',141),relay:new Reel('relay',32),inside:new Reel('inside',55)};
 const films=[
  new Film('#show',reels.film,[[0,0],[.09,2],[.145,17],[.185,20],[.265,34],[.315,40],[.365,49],[.425,53],[.485,63],[.51,66],[.66,82],[.72,92],[.815,106],[.87,118],[.91,122],[.945,128],[1,140]],
-  [[0,.5,1.44],[16,.635,1.62],[21,.635,1.62],[29,.34,2.2],[36,.30,2.2],[40,.34,2.2],[49,.63,1.7],[53,.63,1.7],[63,.45,1.5],[83,.44,1.5],[92,.47,1.75],[104,.47,1.75],[112,.45,1.55],[127,.45,1.55],[140,.5,1.36]],f=>Math.min((f-10)/12,(138-f)/9)),
- new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],[[0,.5,1.7],[11,.5,1.7],[31,.5,1.12]],f=>1-(f-14)/12),
- new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],[[0,.5,1.42],[14,.5,1.22],[22,.5,1.22],[38,.5,1.22],[47,.44,1.7],[54,.44,1.7]],f=>(f-36)/9)];
+  [[0,.5,1.44],[16,.635,1.62],[21,.635,1.62],[29,.34,2.2],[36,.30,2.2],[40,.34,2.2],[49,.63,1.7],[53,.63,1.7],[63,.5,1.42],[83,.5,1.42],[92,.47,1.75],[104,.47,1.75],[112,.45,1.55],[127,.45,1.55],[140,.5,1.36]],f=>Math.min((f-10)/12,(138-f)/9)),
+ new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],innerWidth<innerHeight?[[0,.5,1.7],[11,.5,1.7],[31,.5,.98]]:[[0,.565,1.7],[11,.565,1.7],[31,.40,.95]],f=>1-(f-14)/12),
+ new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],[[0,.5,1.42],[14,.5,1.22],[22,.43,1.12],[38,.43,1.12],[47,.38,1.6],[54,.38,1.6]],f=>(f-36)/9)];
 /* ---------- exact fields in a flat sample, by conformal mapping ---------- */
 const TAU=Math.PI*2,PI=Math.PI,NC=110,D2R=PI/180;
 const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},ex=a=>[Math.cos(a),Math.sin(a)];
