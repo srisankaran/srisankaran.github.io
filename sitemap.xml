@@ -14,10 +14,16 @@
   </url>
   <url>
     <loc>https://srisankaran.com/van-der-pauw.html</loc>
-    <lastmod>2026-12-27T04:57:00+05:30</lastmod>
+    <lastmod>2026-12-27T19:50:00+05:30</lastmod>
     <priority>0.8</priority>
-    <image:image><image:loc>https://srisankaran.com/images/vdp/instrument.webp</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/share.jpg</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/end.webp</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/results.webp</image:loc></image:image>
     <image:image><image:loc>https://srisankaran.com/images/vdp/carriage.webp</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/holder.webp</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/reading.webp</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/relays.webp</image:loc></image:image>
+    <image:image><image:loc>https://srisankaran.com/images/vdp/board.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srisankaran.com/interests.html</loc>
