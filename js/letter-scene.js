@@ -1,7 +1,7 @@
 /* The letter: a small lit scene. Cotton paper that really bends, an envelope, one gold medallion.
    Units are page pixels, so the sheet starts exactly where the letter lies on the page. One clock runs it, forwards or back. */
 import * as THREE from '../vendor/three/three.module.min.js';
-export const HOLD = 4.1, END = 7.7;
+export const HOLD = 4.1, END = 8.6;
 const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, mix = (a, b, k) => a + (b - a) * k, at = (t, a, b) => cl((t - a) / (b - a));
 const io = x => x * x * x * (x * (6 * x - 15) + 10), out = x => 1 - Math.pow(1 - x, 4), bell = x => Math.sin(Math.PI * x);
 const GOLD = '#c9983f', PAPER = '#ffffff';
@@ -46,15 +46,11 @@ function sheet(K, w, h, k, draw, more = {}) {
   const map = pic(false), orm = pic(true), bump = K.grain.clone(); bump.repeat.set(w / 190, h / 190); bump.needsUpdate = true;
   return new THREE.MeshStandardMaterial({ map, metalnessMap: orm, roughnessMap: orm, metalness: 1, roughness: 1, bumpMap: bump, bumpScale: .32, envMapIntensity: .72, ...more });
 }
-/* the front: foil pressed into heavy card, so it needs its own height map */
-function engraved(K, w, h, k, draw, ss) {
-  const pic = mode => { const c = canvas(w * k, h * k), x = c.getContext('2d'); x.scale(c.width / w, c.height / h); x.imageSmoothingQuality = 'high'; const col = mode === 0, orm = mode === 1; x.fillStyle = col ? '#fffdf8' : orm ? 'rgb(0,226,0)' : '#5a5a5a'; x.fillRect(0, 0, w, h);
-    let foil = orm ? 'rgb(0,58,255)' : '#d2d2d2'; if (col) { foil = x.createLinearGradient(0, 0, w, h); [['#a8772a', 0], ['#d9ae58', .16], ['#b5822f', .3], ['#e6c477', .44], ['#b27e2b', .56], ['#dcb25e', .72], ['#a06f25', .86], ['#cf9f49', 1]].forEach(([q, a]) => foil.addColorStop(a, q)); }
-    draw(x, { foil, mark: tint(ss, col ? '#bd8a35' : foil, 440), fine: col ? 'rgba(186,140,62,.36)' : orm ? 'rgba(0,0,0,0)' : 'rgba(160,160,160,.35)', paper: col ? '#fffdf8' : orm ? 'rgb(0,226,0)' : '#5a5a5a', clear: col ? 'rgba(255,253,248,' : orm ? '' : 'rgba(90,90,90,', ink: q => col ? q : orm ? 'rgb(0,220,0)' : '#5a5a5a' });
-    const t = new THREE.CanvasTexture(c); t.anisotropy = 16; if (col) t.colorSpace = THREE.SRGBColorSpace; return t; };
-  const map = pic(0), orm = pic(1), bump = pic(2);
-  return new THREE.MeshStandardMaterial({ map, metalnessMap: orm, roughnessMap: orm, metalness: 1, roughness: 1, bumpMap: bump, bumpScale: w < 520 ? .5 : .9, envMapIntensity: .95 });
-}
+/* the front of the envelope: one of five, a different one each time. Each is a picture, a map of what is metal, and its relief */
+const FRONTS = ['resonator', 'lorenz', 'wafer', 'vanderpauw', 'silicon'], ART = new Map(); let pick = null;
+function choose() { let last = pick; try { last = last || localStorage.getItem('lx-front'); } catch (e) {} const l = FRONTS.filter(f => f !== last); pick = l[Math.random() * l.length | 0]; return pick; }
+function art(name, tall) { const k = `${name}-${tall ? 'tall' : 'wide'}`; if (!ART.has(k)) ART.set(k, Promise.all(['c', 'm', 'n'].map(q => image(`images/letter/${k}-${q}.webp?v=1`))).catch(e => { ART.delete(k); throw e; })); return ART.get(k); }
+const soon = (p, ms) => Promise.race([p, new Promise((_, n) => setTimeout(() => n(new Error('slow')), ms))]);
 const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
 /* a sheet as a grid of points; f(u, v) gives each its place */
 function grid(nu, nv, uv) { const g = new THREE.BufferGeometry(), n = (nu + 1) * (nv + 1), U = new Float32Array(n * 2), I = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const k = j * (nu + 1) + i, q = uv(i / nu, j / nv); U[k * 2] = q[0]; U[k * 2 + 1] = q[1]; if (i < nu && j < nv) I.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1); } g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); g.setIndex(I); return g; }
@@ -62,7 +58,7 @@ function shape(g, nu, nv, f) { const p = g.attributes.position.array; let k = 0;
 /* paper turning about a crease: the turn is spread over a length, long while it moves and short once pressed flat */
 function roll(len, angle, spread, n = 72) { const Y = new Float32Array(n + 1), Z = new Float32Array(n + 1), d = len / n; for (let i = 1; i <= n; i++) { const s = (i - .5) * d, a = angle * io(cl(s / spread)) ; Y[i] = Y[i - 1] + Math.cos(a) * d; Z[i] = Z[i - 1] + Math.sin(a) * d; } return s => { const q = Math.min(n - 1e-4, s / d), i = q | 0, k = q - i; return [mix(Y[i], Y[i + 1], k), mix(Z[i], Z[i + 1], k)]; }; }
 
-const scrap = q => { ['map', 'metalnessMap', 'bumpMap'].forEach(k => q[k] && q[k].dispose()); q.dispose && q.dispose(); };
+const scrap = q => { ['map', 'metalnessMap', 'bumpMap', 'normalMap'].forEach(k => q[k] && q[k].dispose()); q.dispose && q.dispose(); };
 export async function build(f, quiet = false) {
   if (!quiet) { hurry = true; await warming; }
   const K = await prepare(), { R, cv, scene, ss, mono } = K, o = document.createElement('div'); o.className = 'lx-o'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = '<div class="veil"></div>'; o.append(cv); if (quiet) o.style.cssText = 'visibility:hidden;pointer-events:none'; document.body.append(o);
@@ -72,7 +68,7 @@ export async function build(f, quiet = false) {
   R.setPixelRatio(dpr); R.setSize(VW, VH, false); cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
   const D = Math.max(VW, VH) * 1.9, cam = new THREE.PerspectiveCamera(2 * Math.atan(VH / 2 / D) * 180 / Math.PI, VW / VH, D * .2, D * 3); cam.position.z = D;
   const r = f.getBoundingClientRect(), W = f.offsetWidth, H = f.offsetHeight, T = H / 3, x0 = (r.left + r.width / 2) / zm - VW / 2, y0 = -((r.top + r.height / 2) / zm - VH / 2);
-  const EW = Math.min(VW * .84, Math.max(560, Math.min(880, VW * .45)), VH * .9), sx = EW * .9 / W, EH = Math.min(EW * .76, Math.max(EW * .62, T * sx / .88)), sy = Math.min(sx, EH * .88 / T), sB = Math.min(1, VH * .8 / H, VW * .92 / W);
+  const EW = Math.min(VW * .84, Math.max(560, Math.min(880, VW * .45)), VH * .9), sx = EW * .9 / W, tall = EW < 520, EH = EW * (tall ? 654 : 540) / 860, sy = Math.min(sx, EH * .88 / T), sB = Math.min(1, VH * .8 / H, VW * .92 / W);
   const desk = new THREE.Group(); scene.add(desk); const bin = [];
   const mesh = (g, m, p, cast = true) => { const q = new THREE.Mesh(g, m); q.castShadow = cast; q.receiveShadow = true; q.frustumCulled = false; p.add(q); bin.push(g, m); return q; };
   /* light: one window, made of three lamps close together, so shadows soften as things lift */
@@ -126,30 +122,12 @@ export async function build(f, quiet = false) {
   /* the addressed side */
   const nm = f.elements.name.value.trim(), serif = '"Cormorant Garamond",Georgia,serif';
   if (quiet) await breathe();
-  const addr = keep('front', size, () => engraved(K, EW, EH, Math.min(3.2, Math.max(q, 2500 / EW)), (x, c) => {
-    const u = EW / 860, sm = EW < 520, cy = EH * (sm ? .305 : .3), ring = (sm ? 78 : 70) * u, line = (w, col) => { x.lineWidth = w; x.strokeStyle = col; x.stroke(); };
-    // a frame with scooped corners, a heavy line and a fine one
-    const frame = (d, k) => { const a = d, b = d, A = EW - d, B = EH - d; x.beginPath(); x.moveTo(a + k, b); x.lineTo(A - k, b); x.arc(A, b, k, Math.PI, Math.PI / 2, true); x.lineTo(A, B - k); x.arc(A, B, k, -Math.PI / 2, Math.PI, true); x.lineTo(a + k, B); x.arc(a, B, k, 0, -Math.PI / 2, true); x.lineTo(a, b + k); x.arc(a, b, k, Math.PI / 2, 0, true); x.closePath(); };
-    // engine turning: fine woven rings behind the crest, as on an old certificate
-    x.save(); frame(33 * u, 30 * u); x.clip(); x.translate(hw, cy); const R0 = EW * .47;
-    for (let i = 0; i < 48; i++) { x.save(); x.rotate(i * Math.PI / 24); x.beginPath(); x.ellipse(R0 * .5, 0, R0 * .5, R0 * .19, 0, 0, 7); line(Math.max(.55, .8 * u), c.fine); x.restore(); } x.restore();
-    if (c.clear) { const g = x.createRadialGradient(hw, EH * .66, EH * .08, hw, EH * .66, EH * .62); g.addColorStop(0, c.clear + '1)'); g.addColorStop(.45, c.clear + '.86)'); g.addColorStop(1, c.clear + '0)'); x.fillStyle = g; x.save(); frame(33 * u, 30 * u); x.clip(); x.fillRect(0, 0, EW, EH); x.restore(); }
-    x.lineJoin = 'round'; x.beginPath(); x.rect(0, 0, EW, EH); line(7 * u, c.foil); frame(22 * u, 30 * u); line(4.6 * u, c.foil); frame(32 * u, 30 * u); line(1.5 * u, c.foil);
-    const gem = (a, b, z) => { x.beginPath(); x.moveTo(a, b - z); x.lineTo(a + z, b); x.lineTo(a, b + z); x.lineTo(a - z, b); x.closePath(); x.fillStyle = c.foil; x.fill(); };
-    [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => gem(hw + a * (hw - 27 * u), hh + b * (hh - 27 * u), 6.5 * u));
-    // the crest
-    x.beginPath(); x.arc(hw, cy, ring + 9 * u, 0, 7); x.fillStyle = c.paper; x.fill(); x.beginPath(); x.arc(hw, cy, ring, 0, 7); line(2.8 * u, c.foil); x.beginPath(); x.arc(hw, cy, ring - 13 * u, 0, 7); line(1.2 * u, c.foil);
-    x.fillStyle = c.foil; for (let i = 0; i < 64; i++) { const a = i * Math.PI / 32; x.beginPath(); x.arc(hw + Math.cos(a) * (ring - 6.5 * u), cy + Math.sin(a) * (ring - 6.5 * u), 1.75 * u, 0, 7); x.fill(); }
-    const mk = c.mark, mw = (ring - 13 * u) * 1.24, mh = mw * mk.height / mk.width; x.drawImage(mk, hw - mw / 2, cy - mh / 2, mw, mh);
-    // the name
-    x.textAlign = 'center'; const sp = v => { if ('letterSpacing' in x) x.letterSpacing = v + 'px'; }, ny = EH * (sm ? .64 : .652); x.fillStyle = c.foil; sp(.6 * u); x.font = `600 ${(sm ? 86 : 80) * u}px ${serif}`; x.fillText('Sri Sankaran', hw, ny);
-    const dy = ny + 29 * u; [-1, 1].forEach(k => { x.beginPath(); x.moveTo(hw + k * 16 * u, dy - 1.1 * u); x.lineTo(hw + k * 128 * u, dy); x.lineTo(hw + k * 16 * u, dy + 1.1 * u); x.closePath(); x.fillStyle = c.foil; x.fill(); }); gem(hw, dy, 5.5 * u);
-    x.fillStyle = c.ink('#54472f'); const L = ['Department of Electrical Engineering', 'Indian Institute of Technology Bombay']; if (sm) { sp(.2); x.font = `600 ${31 * u}px ${serif}`; L.forEach((s, i) => x.fillText(s, hw, dy + (43 + i * 38) * u)); } else { sp(3 * u); x.font = `600 ${17 * u}px ${serif}`; L.forEach((s, i) => x.fillText(s.toUpperCase(), hw + 1.5 * u, dy + (35 + i * 27) * u)); }
-  }, ss));
+  const face1 = pick || choose(), pics1 = await soon(art(face1, tall), quiet ? 20000 : 3500);
+  const addr = keep('front', size + face1, () => { const t = pics1.map((im, i) => { const x = new THREE.Texture(im); x.anisotropy = 16; if (!i) x.colorSpace = THREE.SRGBColorSpace; x.needsUpdate = true; return x; }); return new THREE.MeshStandardMaterial({ color: '#f8f8fb', map: t[0], metalnessMap: t[1], roughnessMap: t[1], normalMap: t[2], metalness: 1, roughness: 1, envMapIntensity: .78 }); });
   const fr = mesh(new THREE.PlaneGeometry(EW, EH), addr, en); fr.rotation.y = Math.PI; fr.position.z = -.4; fr.receiveShadow = false;
   { // who it is from, on its own, so the rest can be made ready beforehand
-    const w = EW * .7, h = EH * .09, c = canvas(w * 3, h * 3), x = c.getContext('2d'); x.scale(c.width / w, c.height / h); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#6f5a34'; x.font = `italic 500 ${EW < 520 ? 11.5 : EW * .0215}px ${serif}`; if (nm) { let s = 'From ' + nm; while (x.measureText(s).width > w * .96 && s.length > 8) s = s.slice(0, -2).trimEnd() + '…'; x.fillText(s, w / 2, h / 2); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const k = mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }), en, false); k.rotation.y = Math.PI; k.position.set(0, -hh + EH * .108, -.9); }
+    const u = EW / 860, w = 430 * u, h = 50 * u, c = canvas(w * 3, h * 3), x = c.getContext('2d'); x.scale(c.width / w, c.height / h); x.fillStyle = '#432f0c'; x.font = `italic 500 ${(tall ? 34 : 23) * u}px ${serif}`; if (nm) { let s = 'From ' + nm; while (x.measureText(s).width > w * .97 && s.length > 8) s = s.slice(0, -2).trimEnd() + '…'; x.fillText(s, 1, h * .68); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const k = mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }), en, false); k.rotation.y = Math.PI; k.position.set(-((tall ? 60 : 63) * u + w / 2 - hw), hh - ((tall ? 628 : 515) * u - h * .18), -.9); }
   if (quiet) await breathe();
   /* the medallion: solid, turned metal with the monogram in relief */
   const md = new THREE.Group(); en.add(md); const MR = EW * .068, gold = (n, m) => keep(n, size, () => new THREE.MeshStandardMaterial({ color: '#dcb468', metalness: 1, roughness: .27, envMapIntensity: 1.5, ...m }));
@@ -160,18 +138,18 @@ export async function build(f, quiet = false) {
   const m = { o, t: 0, idle: 0, rate: 1 }, Rm = 13;
   let b0 = -1, b1 = -1; const top = Math.max(0, Math.min(VH * .5 - hh * .9 - 10, hh + FL - VH * .47));
   m.draw = (t = m.t) => {
-    m.t = t; const a = io(at(t, 0, .95)), g = io(at(t, 1.95, 2.65)), n = io(at(t, 2.62, 3.36)), fl = io(at(t, 3.38, 4.04)), e = out(at(t, 1.85, 2.75)), tw = io(at(t, 4.98, 6.02)), up = io(at(t, 4.86, 5.4)) * (1 - io(at(t, 5.62, 6.22))), lift = hw * 1.02 * up, go = at(t, 6.7, 7.6), gp = go * go * go * (1.6 - .6 * go), idle = m.idle * Math.sin(performance.now() / 900);
+    m.t = t; const a = io(at(t, 0, .95)), g = io(at(t, 1.95, 2.65)), n = io(at(t, 2.62, 3.36)), fl = io(at(t, 3.38, 4.04)), e = out(at(t, 1.85, 2.75)), tw = io(at(t, 4.98, 6.02)), up = io(at(t, 4.86, 5.4)) * (1 - io(at(t, 5.62, 6.22))), lift = hw * 1.02 * up, go = at(t, 7.6, 8.5), gp = go * go * go * (1.6 - .6 * go), idle = m.idle * Math.sin(performance.now() / 900);
     f.classList.toggle('folding', t > .16); cv.style.opacity = at(t, 0, .16); veil.style.opacity = a.toFixed(3); window.__calm = a > .995;
     const p1 = io(at(t, .78, 1.5)), p2 = io(at(t, 1.28, 2.02)); if (p1 !== b0 || p2 !== b1) { bend(p1, p2); b0 = p1; b1 = p2; }
     const s = mix(mix(1, sB, a), sx, g), v = mix(s, sy, g), oy = -top * (1 - fl);
     pp.visible = t < 4.06; pp.scale.set(s, v, mix(1, .054 * ph, g)); pp.position.set(x0 * (1 - a), mix(mix(y0 * (1 - a), hh + T * sy * .56 + oy, g), -EH * .03 + oy, n), mix(0, 1.2, g) + 46 * bell(at(t, 0, .95)) + 30 * bell(at(t, 1.9, 3.05)) * (1 - n)); pp.rotation.x = -.1 * bell(at(t, 1.95, 2.95));
-    en.visible = t > 1.86; en.position.set(0, -(1 - e) * (VH * .62 + EH * 1.4) + oy + gp * (VH * .95 + EH) - lift * .46, lift + mix(0, MR * .17 + 9, tw) + 130 * io(at(t, 6.55, 7.3)) + idle * 2); en.rotation.set(-.16 * io(at(t, 6.6, 7.4)) + (.52 - .16 * tw) * up, Math.PI * tw, 0); turn(fl);
+    en.visible = t > 1.86; en.position.set(0, -(1 - e) * (VH * .62 + EH * 1.4) + oy + gp * (VH * .95 + EH) - lift * .46, lift + mix(0, MR * .17 + 9, tw) + 130 * io(at(t, 7.45, 8.2)) + idle * 2); en.rotation.set(-.16 * io(at(t, 7.5, 8.3)) + (.52 - .16 * tw) * up, Math.PI * tw, 0); turn(fl);
     fA.visible = fB.visible = tw < .56; const d = io(at(t, 4.16, 4.86)); under.visible = t > 4.15 && tw < .5; under.material.opacity = d * d; under.position.set(MR * (.07 + .5 * (1 - d)), hh - FL * .985 - MR * (.1 + .8 * (1 - d)), ph + 6.4); under.scale.setScalar(1 + .5 * (1 - d)); md.visible = t > 4.15; md.position.set(0, hh - FL * .985, ph + 6 + (1 - d) * EW * .3); md.rotation.set((1 - d) * .5, (1 - d) * -.35, (1 - d) * -.9); md.scale.setScalar(mix(.72, 1, io(at(t, 4.15, 4.5))));
-    const w = at(t, 4.1, 6.9); desk.rotation.set(-mix(0, .52, a) + .16 * tw, (.05 * Math.sin(w * 5.2) + .035 * idle) * a, (-.035 * (1 - g) + .012 * Math.sin(w * 4)) * a); floorM.opacity = .3 * a * (1 - .35 * bell(tw)) * (1 - .7 * io(at(t, 6.55, 7.4))); R.render(scene, cam); };
+    const w = at(t, 4.1, 7.8); desk.rotation.set(-mix(0, .52, a) + .16 * tw, (.05 * Math.sin(w * 5.2) + .035 * idle) * a, (-.035 * (1 - g) + .012 * Math.sin(w * 4)) * a); floorM.opacity = .3 * a * (1 - .35 * bell(tw)) * (1 - .7 * io(at(t, 7.45, 8.3))); R.render(scene, cam); };
   o.addEventListener('click', () => { m.rate = 3; }); const stop = e => e.preventDefault(); o.addEventListener('wheel', stop, { passive: false }); o.addEventListener('touchmove', stop, { passive: false });
   m.to = (T1, rate = 1) => new Promise(res => { let last = 0; const dir = Math.sign(T1 - m.t) || 1, step = n => { const dt = Math.min(.045, (n - (last || n)) / 1000); last = n; m.t += dir * dt * rate * m.rate; const fin = dir > 0 ? m.t >= T1 : m.t <= T1; if (fin) m.t = T1; m.draw(); fin ? res() : requestAnimationFrame(step); }; requestAnimationFrame(step); });
   m.rest = () => { let on = true; const s = performance.now(), step = () => { if (!on) return; m.idle = cl((performance.now() - s) / 900); m.draw(); requestAnimationFrame(step); }; requestAnimationFrame(step); return () => { on = false; m.idle = 0; }; };
-  m.end = (ms = 0) => { window.__calm = false; if (!quiet) dispatchEvent(new Event('calm-off')); f.classList.remove('folding'); cv.remove(); scene.remove(desk); bin.forEach(q => { if (!(q.userData && q.userData.keep)) scrap(q); }); if (!ms) { o.remove(); return; } o.style.pointerEvents = 'none'; veil.style.transition = `opacity ${ms}ms ease`; requestAnimationFrame(() => { veil.style.opacity = 0; }); setTimeout(() => o.remove(), ms + 60); };
+  m.end = (ms = 0) => { if (ms) { try { localStorage.setItem('lx-front', face1); } catch (e) {} pick = null; const nx = choose(); setTimeout(() => art(nx, tall).catch(() => {}), 1500); } window.__calm = false; if (!quiet) dispatchEvent(new Event('calm-off')); f.classList.remove('folding'); cv.remove(); scene.remove(desk); bin.forEach(q => { if (!(q.userData && q.userData.keep)) scrap(q); }); if (!ms) { o.remove(); return; } o.style.pointerEvents = 'none'; veil.style.transition = `opacity ${ms}ms ease`; requestAnimationFrame(() => { veil.style.opacity = 0; }); setTimeout(() => o.remove(), ms + 60); };
   const pics = new Set(); scene.traverse(q => { const k = q.material; if (k) ['map', 'metalnessMap', 'bumpMap', 'normalMap'].forEach(n => k[n] && pics.add(k[n])); });
   if (quiet) { await breathe(); await R.compileAsync(scene, cam); }
   for (const p of pics) { R.initTexture(p); if (quiet) await breathe(); }
