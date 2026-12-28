@@ -31,7 +31,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/brand-ss.png" as="image">
-<link rel="modulepreload" href="js/vdp-page.js?v=9">
+<link rel="modulepreload" href="js/vdp-page.js?v=10">
 <noscript><style>.gate,.vt-b,.rx-c,.pr-c{display:none!important}.vt-p0{opacity:1!important}html.g-on *{opacity:1!important}html.g-on{overflow:auto!important}.rv{opacity:1!important;transform:none!important}.show,.cutx{height:auto!important}.pin{display:none}</style></noscript>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -2683,6 +2683,6 @@ function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=
  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));if(L>.001||tgt)raf=requestAnimationFrame(f)}
 const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);new ResizeObserver(size).observe(b);size()});
 </script>
-<script type="module" src="js/vdp-page.js?v=9"></script>
+<script type="module" src="js/vdp-page.js?v=10"></script>
 </body>
 </html>
