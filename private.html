@@ -18,7 +18,7 @@ if(back){D.classList.remove('hold');D.classList.add('landed','home')}
 addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v){if(back)D.classList.add('soft');return}v.ready.catch(()=>{});v.finished.catch(()=>{});if(!back)v.skipTransition()});
 if(back&&!('onpagereveal' in window))D.classList.add('soft');
 /* only the way into Nila glides */
-addEventListener('pageswap',e=>{const v=e.viewTransition,to=e.activation&&e.activation.entry&&e.activation.entry.url||'';if(v){v.finished.catch(()=>{});if(!/privateNAS/.test(to))v.skipTransition()}})}
+addEventListener('pageswap',e=>{const v=e.viewTransition,to=e.activation&&e.activation.entry&&e.activation.entry.url||'';if(v){v.finished.catch(()=>{});if(!/privateNila/.test(to))v.skipTransition()}})}
 </script>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -161,7 +161,7 @@ h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view
       <section class="hero"><span class="k">Private</span><h1><span id="hi">Welcome</span>, <em>Sri.</em></h1><p class="date" id="today"></p></section>
       <script>{const h=new Date().getHours();document.getElementById('hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</script>
       <section class="door">
-        <a class="go" id="go" href="privateNAS.html"><span><b>Nila</b><span>Photos, files, films and system health</span></span><img src="images/nila-box-wide.webp?v=2" alt="" width="1000" height="790" decoding="sync"></a>
+        <a class="go" id="go" href="privateNila.html"><span><b>Nila</b><span>Photos, files, films and system health</span></span><img src="images/nila-box-wide.webp?v=2" alt="" width="1000" height="790" decoding="sync"></a>
         <form class="addr" id="addr" hidden novalidate><label for="host">Nila address</label><p>Saved in your own account, never in the website.</p><div><input id="host" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name.example.ts.net"><button type="submit">Save</button></div><output for="host" role="status"></output></form>
       </section>
     </main>
@@ -195,7 +195,7 @@ else{
 document.getElementById('go').addEventListener('click',e=>{if('onpagereveal' in window||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();const h=e.currentTarget.href;document.documentElement.classList.add('leaving');setTimeout(()=>{location.href=h},480)});
 addEventListener('pageshow',e=>{if(e.persisted)document.documentElement.classList.remove('leaving')});
 /* have Nila ready, so it opens at once */
-(()=>{const D=document;addEventListener('load',()=>setTimeout(()=>['privateNAS.html','js/nila-scene.js?v=31','js/auth.js','images/nila-box-tall.webp?v=2','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}),800))})();
+(()=>{const D=document;addEventListener('load',()=>setTimeout(()=>['privateNila.html','js/nila-scene.js?v=31','js/auth.js','images/nila-box-tall.webp?v=2','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}),800))})();
 </script>
 <script>
 /* Return to site: the home button's liquid gold, running the other way */
