@@ -56,16 +56,16 @@ function open(){R.classList.remove('g-on');R.classList.add('g-up');const g=$('.g
 
 /* ---------- 2: pictures that follow the scroll ---------- */
 class Film{
-  constructor(sel,reel,pace,focus,cov){this.el=$(sel);this.r=reel;this.pace=pace;this.focus=focus;this.cov=cov;this.s=new Screen($('canvas',this.el));this.s.again=()=>this.paint();this.caps=$$('.cap',this.el).map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));this.bar=$('.pg i',this.el);this.cur=0;this.a=0}
-  paint(){const[,fx,z]=track(this.focus,this.cur);this.s.draw(this.r.near(this.cur),fx,z,this.cov(this.cur))}
+  constructor(sel,reel,pace,focus,cov){this.el=$(sel);this.r=reel;this.pace=pace;this.focus=focus;this.cov=cov;this.s=new Screen($('canvas',this.el));this.s.again=()=>this.paint();this.caps=$$('.cap',this.el).map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));this.caps.forEach((c,i,l)=>{if(l[i+1])c.b=l[i+1].a-.35});this.bar=$('.pg i',this.el);this.cur=0;this.a=0}
+  paint(){const[,fx,z]=track(this.focus,this.cur),wide=innerWidth/innerHeight>.9;this.s.draw(this.r.near(this.cur),wide?fx-.05*clamp((1.6-z)/.15):fx,wide&&z>1.5?z*.87:z,this.cov(this.cur))}
   tick(t,dt){const p=prog(this.el),f=track(this.pace,p)[1];this.cur=RM||Math.abs(f-this.cur)<.02?f:lerp(this.cur,f,1-Math.pow(.00003,dt));this.paint();
     const q=this.el.getBoundingClientRect(),h=innerHeight,on=q.top<h*.45&&q.bottom>h*.7;for(const c of this.caps)c.e.classList.toggle('on',on&&this.cur>=c.a&&this.cur<=c.b);this.bar.style.transform=`scaleX(${p})`}}
 const reels={film:new Reel('film',141),relay:new Reel('relay',32),inside:new Reel('inside',55)};
 const films=[
  new Film('#show',reels.film,[[0,0],[.09,2],[.145,17],[.185,20],[.265,34],[.315,40],[.365,49],[.425,53],[.485,63],[.51,66],[.66,82],[.72,92],[.815,106],[.87,118],[.91,122],[.945,128],[1,140]],
-  [[0,.5,1.44],[16,.635,1.62],[21,.635,1.62],[29,.34,2.2],[36,.30,2.2],[40,.34,2.2],[49,.63,1.7],[53,.63,1.7],[63,.5,1.42],[83,.5,1.42],[92,.47,1.75],[104,.47,1.75],[112,.45,1.55],[127,.45,1.55],[140,.5,1.36]],f=>Math.min((f-10)/12,(138-f)/9)),
+  [[0,.5,1.44],[16,.635,1.62],[21,.635,1.62],[29,.34,2.2],[36,.30,2.2],[40,.34,2.2],[49,.63,1.7],[53,.63,1.7],...(innerWidth/innerHeight>.9?[[63,.6,1.4],[83,.6,1.4]]:[[63,.5,1.42],[83,.5,1.42]]),[92,.47,1.75],[104,.47,1.75],[112,.45,1.55],[127,.45,1.55],[140,.5,1.36]],f=>Math.min((f-10)/12,(138-f)/9)),
  new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],innerWidth<innerHeight?[[0,.5,1.7],[11,.5,1.7],[31,.5,.98]]:[[0,.565,1.7],[11,.565,1.7],[31,.40,.95]],f=>1-(f-14)/12),
- new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],[[0,.5,1.42],[14,.5,1.22],[22,.43,1.12],[38,.43,1.12],[47,.38,1.6],[54,.38,1.6]],f=>(f-36)/9)];
+ new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],innerWidth/innerHeight>.9?[[0,.5,1.42],[14,.5,1.22],[22,.49,1.12],[38,.49,1.12],[47,.54,1.6],[54,.54,1.6]]:[[0,.5,1.42],[14,.5,1.22],[22,.43,1.12],[38,.43,1.12],[47,.38,1.6],[54,.38,1.6]],f=>(f-36)/9)];
 /* ---------- exact fields in a flat sample, by conformal mapping ---------- */
 const TAU=Math.PI*2,PI=Math.PI,NC=110,D2R=PI/180;
 const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},ex=a=>[Math.cos(a),Math.sin(a)];
