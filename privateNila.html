@@ -314,11 +314,12 @@ h1{width:fit-content;margin-left:auto!important;margin-right:auto!important;view
 .stage .stg-m,.stage:before{z-index:0}
 .stage canvas{z-index:1!important}
 .stage.flat .stg-m,.stage.flat:before{display:none}
-.stg-m{position:absolute;left:50%;top:5%;width:min(44%,60vh,350px);height:auto;aspect-ratio:1;translate:-50% 0;pointer-events:none;opacity:.7;-webkit-mask:linear-gradient(#000 45%,transparent 86%);mask:linear-gradient(#000 45%,transparent 86%);animation:stgM 2.6s cubic-bezier(.16,1,.3,1) both .5s}
+.stg-m{position:absolute;left:50%;top:5%;width:min(44%,60vh,350px);height:auto;aspect-ratio:1;translate:-49.5% 0;scale:1.093;pointer-events:none;opacity:.7;-webkit-mask:linear-gradient(#000 45.4%,transparent 83%);mask:linear-gradient(#000 45.4%,transparent 83%);animation:stgM 2.6s cubic-bezier(.16,1,.3,1) both .5s}
 .stage:before{content:"";position:absolute;left:50%;top:5%;width:min(44%,60vh,350px);aspect-ratio:1;translate:-50% 0;scale:2;pointer-events:none;background:radial-gradient(closest-side,rgba(120,160,240,.16) 44%,rgba(120,160,240,.05) 68%,transparent)}
 @keyframes stgM{from{opacity:0;transform:translateY(34%)}}
-@media (max-width:760px){.stg-m,.stage:before{width:min(58%,250px);top:9%}}
+@media (max-width:760px){.stg-m,.stage:before{width:min(56%,250px);top:27%}}
 @media (prefers-reduced-motion:reduce){.stg-m{animation:none!important}}
+@media (min-width:761px) and (max-aspect-ratio:1/1){.stg-m,.stage:before{width:min(29%,300px);top:30%}}
 </style>
 </head>
 <body>
