@@ -33,7 +33,9 @@ class Screen{
     const dh=dw/ar,x=dw<w?(w-dw)/2:clamp(w/2-dw*fx,w-dw,0),y=(dh>=h?clamp(h/2-dh*fy,h-dh,0):(h-dh)*.5)+dy*h;
     g.clearRect(0,0,w,h);g.imageSmoothingQuality='high';g.drawImage(m,x,y,dw,dh);
     /* where the picture is shorter than its place, its top and bottom melt into the page */
-    if(w/h<1.5&&dh<h-2&&dw>w+2){const f=dh*.13;g.globalCompositeOperation='destination-out';for(const[p,q]of[[y,y+f],[y+dh,y+dh-f]]){const s=g.createLinearGradient(0,p,0,q);s.addColorStop(0,'#000');s.addColorStop(.5,'rgba(0,0,0,.42)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(0,Math.min(p,q)-1,w,f+2)}g.globalCompositeOperation='source-over'}}
+    if(w/h<1.5&&dh<h-2&&dw>w+2){const f=dh*.13;g.globalCompositeOperation='destination-out';for(const[p,q]of[[y,y+f],[y+dh,y+dh-f]]){const s=g.createLinearGradient(0,p,0,q);s.addColorStop(0,'#000');s.addColorStop(.5,'rgba(0,0,0,.42)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(0,Math.min(p,q)-1,w,f+2)}g.globalCompositeOperation='source-over'}
+    /* the edges of a scroll scene melt into the marble; drawn here because a CSS mask is slow to repaint */
+    if(this.soft){const W=innerWidth/innerHeight>.9,v=(W?.09:.12)*h,E=[[0,0,0,v,0,0,w,v],[0,h,0,h-v,0,h-v,w,v]];if(W)E.push([0,0,w*.15,0,0,0,w*.15,h]);g.globalCompositeOperation='destination-out';for(const[a,b,c,d,X,Y,A,B]of E){const s=g.createLinearGradient(a,b,c,d);s.addColorStop(0,'#000');s.addColorStop(.33,'rgba(0,0,0,.65)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(X,Y,A,B)}g.globalCompositeOperation='source-over'}}
 }
 const track=(K,f)=>{let a=K[0];for(const b of K){if(f<=b[0]){const k=b[0]===a[0]?1:ease(clamp((f-a[0])/(b[0]-a[0])));return a.map((v,i)=>lerp(v,b[i],k))}a=b}return a};
 const prog=el=>{const r=el.getBoundingClientRect(),t=r.height-innerHeight;return clamp(-r.top/Math.max(1,t))};
@@ -56,7 +58,7 @@ function open(){R.classList.remove('g-on');R.classList.add('g-up');const g=$('.g
 
 /* ---------- 2: pictures that follow the scroll ---------- */
 class Film{
-  constructor(sel,reel,pace,focus,cov){this.el=$(sel);this.r=reel;this.pace=pace;this.focus=focus;this.cov=cov;this.s=new Screen($('canvas',this.el));this.s.again=()=>this.paint();this.caps=$$('.cap',this.el).map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));this.caps.forEach((c,i,l)=>{if(l[i+1])c.b=l[i+1].a-.001});this.bar=$('.pg i',this.el);this.cur=0;this.a=0}
+  constructor(sel,reel,pace,focus,cov){this.el=$(sel);this.r=reel;this.pace=pace;this.focus=focus;this.cov=cov;this.s=new Screen($('canvas',this.el));this.s.soft=true;this.s.again=()=>this.paint();this.caps=$$('.cap',this.el).map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));this.caps.forEach((c,i,l)=>{if(l[i+1])c.b=l[i+1].a-.001});this.bar=$('.pg i',this.el);this.cur=0;this.a=0}
   paint(){const[,fx,z]=track(this.focus,this.cur),wide=innerWidth/innerHeight>.9;this.s.draw(this.r.near(this.cur),wide?fx-.05*clamp((1.6-z)/.15):fx,wide&&z>1.5?z*.87:z,this.cov(this.cur))}
   tick(t,dt){const p=prog(this.el),f=track(this.pace,p)[1];this.cur=RM||Math.abs(f-this.cur)<.02?f:lerp(this.cur,f,1-Math.pow(.00003,dt));this.paint();
     const q=this.el.getBoundingClientRect(),h=innerHeight,on=q.top<h*.45&&q.bottom>h*.7;for(const c of this.caps)c.e.classList.toggle('on',on&&this.cur>=c.a&&this.cur<=c.b);this.bar.style.transform=`scaleX(${p})`}}

@@ -31,7 +31,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/brand-ss.png" as="image">
-<link rel="modulepreload" href="js/vdp-page.js?v=10">
+<link rel="modulepreload" href="js/vdp-page.js?v=11">
 <noscript><style>.gate,.vt-b,.rx-c,.pr-c{display:none!important}.vt-p0{opacity:1!important}html.g-on *{opacity:1!important}html.g-on{overflow:auto!important}.rv{opacity:1!important;transform:none!important}.show,.cutx{height:auto!important}.pin{display:none}</style></noscript>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -2171,7 +2171,7 @@ html.g-up .nh span,html.g-up .nh-k{animation:vfade .9s ease both .6s}html.g-on .
 .show,.cutx{position:relative}.show{height:980vh}.show.rly{height:420vh}.cutx{height:460vh}
 .pin{position:sticky;top:0;height:var(--vh);overflow:hidden}.pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* the words stand on the marble, as they do on the rest of the page; the scene fills the other side and melts into it */
-.pin{--cl:clamp(40px,8.6vw,190px);--cw:clamp(270px,27vw,470px)}.pin canvas{left:auto;right:0;width:calc(100% - var(--cl) - var(--cw) - 2.2vw);-webkit-mask:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 5%,#000 15%),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 5%,#000 15%),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.pin{--cl:clamp(40px,8.6vw,190px);--cw:clamp(270px,27vw,470px)}.pin canvas{left:auto;right:0;width:calc(100% - var(--cl) - var(--cw) - 2.2vw)}
 .cap{position:absolute;z-index:3;left:var(--cl);top:0;bottom:0;margin:auto 0;height:max-content;width:var(--cw);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s ease,transform .5s var(--e),visibility 0s .5s}.cap.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease .22s,transform .95s var(--e) .22s}
 .cap .vk{margin-bottom:18px}.cap .vk:before{transform-origin:0 50%;transform:scaleX(0);transition:transform .9s var(--e) .3s}.cap.on .vk:before{transform:none}
 .cap h3{margin:0;font:500 clamp(33px,3.25vw,54px)/1.07 var(--serif);letter-spacing:-.012em;color:var(--ch);text-wrap:balance}.cap h3 em{font-style:italic;color:var(--gd)}
@@ -2221,7 +2221,7 @@ body.vdp .pj-lk{color:var(--gd)}
 @media(max-width:360px){.sh-c,.ha-c{padding-left:12px;padding-right:12px}.ha-k button{padding:0 5px;font-size:13.5px}.hb>span,.ht>span{min-width:54px}}
 @media(max-width:480px){.rx-l{width:19px;height:19px;margin:-24px 0 0 -9px;font-size:11px;line-height:19px}}
 /* tall screens: the picture sits in the upper part and the words below it */
-@media(max-aspect-ratio:9/10){.pin canvas{height:auto;inset:7% 0 auto;width:100%;height:50%;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}.cap{left:24px;right:24px;width:auto;max-width:600px;top:59%;bottom:auto;margin:0 auto}.cap .vk{margin-bottom:12px}.cap h3{font-size:clamp(28px,7.6vw,44px)}.cap p{margin-top:12px;font-size:clamp(15px,4.05vw,18px);line-height:1.6}.pg{left:50%;margin-left:-66px;bottom:calc(16px + env(safe-area-inset-bottom))}.show{height:840vh}.show.rly{height:380vh}.cutx{height:400vh}
+@media(max-aspect-ratio:9/10){.pin canvas{height:auto;inset:7% 0 auto;width:100%;height:50%}.cap{left:24px;right:24px;width:auto;max-width:600px;top:59%;bottom:auto;margin:0 auto}.cap .vk{margin-bottom:12px}.cap h3{font-size:clamp(28px,7.6vw,44px)}.cap p{margin-top:12px;font-size:clamp(15px,4.05vw,18px);line-height:1.6}.pg{left:50%;margin-left:-66px;bottom:calc(16px + env(safe-area-inset-bottom))}.show{height:840vh}.show.rly{height:380vh}.cutx{height:400vh}
  .vt h1{font-size:clamp(35px,10vw,62px)}.vt .intro{font-size:19px;max-width:24em}}
 @media(max-aspect-ratio:9/10) and (max-height:700px){.vt h1{font-size:31px}.vt .intro{font-size:17px}.vt-x{padding-top:84px!important}}
 @media(max-height:480px) and (orientation:landscape){.vt{min-height:0}.nh{padding:10px 0}.vt-x{padding-top:70px!important}.vt h1{font-size:25px}.vt .intro,.vt-p,.vt-h{display:none}.v3-b button{height:30px}.pg{bottom:6px}}
@@ -2683,6 +2683,6 @@ function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=
  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));if(L>.001||tgt)raf=requestAnimationFrame(f)}
 const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);new ResizeObserver(size).observe(b);size()});
 </script>
-<script type="module" src="js/vdp-page.js?v=10"></script>
+<script type="module" src="js/vdp-page.js?v=11"></script>
 </body>
 </html>
