@@ -2038,8 +2038,9 @@ html{zoom:.95}
 .seal i{position:relative;display:block;width:calc(132px / var(--uz,1));height:1px;background:rgba(226,196,128,.16);overflow:hidden}
 .seal i b{position:absolute;inset:0;background:linear-gradient(90deg,#b98c3a,#f3dfab);transform-origin:0 50%;transform:scaleX(0)}
 .veil.lt .seal i{background:rgba(191,154,85,.26)}.veil.lt .seal i b{background:linear-gradient(90deg,#b98c3a,#e8cd8c 60%,#c79c4c)}
-.veil .seal img{opacity:0;transform:scale(.94);filter:blur(5px);transition:opacity .75s ease .3s,transform 1s cubic-bezier(.16,1,.3,1) .3s,filter .75s ease .3s}.veil.on .seal img{opacity:1;transform:none;filter:none}
-.veil .seal i{opacity:0;transition:opacity .5s ease .65s}.veil.on .seal i{opacity:1}.veil .seal i b{transition:transform .8s cubic-bezier(.4,0,.2,1) .7s}.veil.on .seal i b{transform:scaleX(.4)}
+.veil .seal img{opacity:0;transform:scale(.94);filter:blur(5px);transition:opacity .6s ease .15s,transform .8s cubic-bezier(.16,1,.3,1) .15s,filter .6s ease .15s}.veil.on .seal img{opacity:1;transform:none;filter:none}
+/* the gold line belongs to the next page alone, so it runs once without a break; here it only keeps its place */
+.veil .seal i{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.veil,.veil *{transition-duration:.01s!important;transition-delay:0s!important}}
 
 /* parts list: 1, 2, 3 down the left, 4, 5 down the right */
@@ -2561,11 +2562,14 @@ addEventListener('resize',size);size();
 /* into a story: the page gives way to the seal, dark for Nila and ivory for the Van der Pauw system, then go */
 (()=>{const D=document,R=D.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let v=null;
 D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-veil]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();e.stopImmediatePropagation();if(v)return;
- v=D.createElement('div');v.className='veil'+(a.dataset.veil==='light'?' lt':'');v.setAttribute('aria-hidden','true');v.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);v.innerHTML='<span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span>';D.body.appendChild(v);void v.offsetWidth;v.classList.add('on');
- setTimeout(()=>{try{sessionStorage.setItem('ss-carried','1')}catch(x){}location.href=a.href},RM?120:1500)},true);
+ v=D.createElement('div');v.className='veil'+(a.dataset.veil==='light'?' lt':'');v.setAttribute('aria-hidden','true');const uz=parseFloat(getComputedStyle(R).zoom)||1;v.style.setProperty('--uz',uz);v.innerHTML='<span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span>';D.body.appendChild(v);
+ /* a phone set to a small page zoom: the Nila page enlarges itself to match, so the seal starts at that size */
+ if(!a.dataset.veil){const sm=Math.min(screen.width,screen.height),W=innerWidth;if(navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse)').matches&&(sm<=500||/iPhone|Android.+Mobile/.test(navigator.userAgent)||W/innerHeight<.64)&&W>500&&W/innerHeight<.8){const k=W/(sm<=500?sm:400);if(k>=1.15)v.firstChild.style.setProperty('--uz',uz/k)}}
+ void v.offsetWidth;v.classList.add('on');
+ setTimeout(()=>{try{sessionStorage.setItem('ss-carried','1')}catch(x){}location.href=a.href},RM?120:950)},true);
 addEventListener('pageshow',e=>{if(e.persisted&&v){v.remove();v=null}});
 const warm=()=>['nila.html','vendor/three/three.module.min.js','js/nila-scene.js?v=31','js/nila-tour.js?v=5','js/nila-parts.js?v=2'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
-const wl=()=>['van-der-pauw.html','js/vdp-page.js?v=8','js/vdp-view.js?v=7','vendor/three/three.module.min.js','models/vdp.mesh?v=7','models/vdp-light.webp?v=7'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
+const wl=()=>['van-der-pauw.html','js/vdp-page.js?v=13','js/vdp-view.js?v=7','vendor/three/three.module.min.js','models/vdp.mesh?v=7','models/vdp-light.webp?v=7'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)});
 const t2=D.querySelector('a[data-veil="light"]');if(t2)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();wl()}},{rootMargin:'300px'}).observe(t2);
 const t=D.querySelector('a[data-veil]');if(t)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();warm()}},{rootMargin:'600px'}).observe(t)})();
 </script>

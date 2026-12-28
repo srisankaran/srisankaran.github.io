@@ -68,8 +68,9 @@ a{color:inherit}
 .seal{opacity:0;animation:sealIn .7s cubic-bezier(.22,.61,.36,1) .1s forwards}
 .carried .seal{opacity:1;animation:none}
 @keyframes sealIn{to{opacity:1}}
-.seal i{transition:opacity .45s ease}.seal i b{transition:transform .7s cubic-bezier(.4,0,.2,1)}
-.carried .seal i b{transform:scaleX(.4)}
+.seal i{transition:opacity .45s ease}.carried .seal i{animation:sealBar .45s ease both}@keyframes sealBar{from{opacity:0}}
+.seal i b{will-change:transform;animation:sealRun 1.8s linear .1s both}@keyframes sealRun{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.seal i,.seal i b{animation:none!important}}
 html:not(.hold) .gate:before,html:not(.hold) .seal i{opacity:0}
 .landed .gate{display:none}
 .shell{position:relative;z-index:1;min-height:100vh;opacity:1;transition:opacity .9s cubic-bezier(.22,.61,.36,1) .1s}
@@ -1383,6 +1384,7 @@ const mm=window.matchMedia.bind(window);window.matchMedia=q=>mm(up(q))})();
 </script>
 </head>
 <body class="solo">
+<script>document.documentElement.style.setProperty('--uz',parseFloat(getComputedStyle(document.documentElement).zoom)||1)</script>
 <div class="gate" aria-hidden="true"><span class="seal"><img src="images/brand-ss.png" alt="" decoding="sync"><i><b></b></i></span></div>
 <div class="shell">
   <div class="wrap">
@@ -1673,13 +1675,16 @@ const mm=window.matchMedia.bind(window);window.matchMedia=q=>mm(up(q))})();
 </div>
 <script type="module">
 const R=document.documentElement,$=q=>document.querySelector(q),w=ms=>new Promise(r=>setTimeout(r,ms)),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const bar=$('.seal b'),go=v=>{bar.style.transform=`scaleX(${v})`};
-let carried=false;try{carried=sessionStorage.getItem('ss-carried')==='1';sessionStorage.removeItem('ss-carried')}catch(e){}
+/* one gold line, one steady run: it only eases off near the end if something is still loading, and never stops or jumps */
+const run=(b,done)=>new Promise(res=>{const a=b.getAnimations&&b.getAnimations()[0];if(!a){b.style.transform='none';done.then(res);return}
+  const T=a.effect.getComputedTiming().endTime;let ok=false,rate=1;done.then(()=>{ok=true});
+  const f=()=>{const p=(a.currentTime||0)/T;if(p>=1||a.playState==='finished')return res();const r=ok||p<.7?1:Math.max(.03,(.97-p)/.27);
+    if(Math.abs(r-rate)>.01){rate+=(r-rate)*.3;a.updatePlaybackRate(rate)}setTimeout(f,50)};f()});
+try{sessionStorage.removeItem('ss-carried')}catch(e){}
 R.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);
-requestAnimationFrame(()=>go(carried?.55:.3));
 const ready=new Promise(r=>{if(R.dataset.scene)r();else addEventListener('scene-ready',r,{once:true});setTimeout(r,6000)});
 async function reveal(){
-  go(.8);await Promise.all([ready,document.fonts.ready,w(carried?450:750)]);go(1);await w(RM?0:620);
+  await run($('.seal b'),Promise.all([ready,document.fonts.ready]));await w(RM?0:160);
   /* the seal flies to its place in the header while the lights come up */
   const a=$('.seal img'),b=$('.brand img'),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),z=parseFloat(getComputedStyle(R).zoom)||1;
   R.classList.remove('hold');R.classList.add('up');

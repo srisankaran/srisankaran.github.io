@@ -31,7 +31,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/brand-ss.png" as="image">
-<link rel="modulepreload" href="js/vdp-page.js?v=12">
+<link rel="modulepreload" href="js/vdp-page.js?v=13">
 <noscript><style>.gate,.vt-b,.rx-c,.pr-c{display:none!important}.vt-p0{opacity:1!important}html.g-on *{opacity:1!important}html.g-on{overflow:auto!important}.rv{opacity:1!important;transform:none!important}.show,.cutx{height:auto!important}.pin{display:none}</style></noscript>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -2094,7 +2094,8 @@ canvas.bgm{opacity:.46!important}
 .gate .seal{position:relative;display:grid;justify-items:center;gap:calc(26px / var(--uz,1))}
 .gate .seal img{display:block;width:calc(72px / var(--uz,1));height:calc(72px / var(--uz,1));margin:0}
 .gate .seal i{display:block;width:calc(132px / var(--uz,1));height:1px;background:rgba(191,154,85,.26);overflow:hidden}
-.gate .seal b{display:block;height:100%;background:linear-gradient(90deg,#b98c3a,#e8cd8c 60%,#c79c4c);transform-origin:0 50%;transform:scaleX(.4);transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.gate .seal b{display:block;height:100%;background:linear-gradient(90deg,#b98c3a,#e8cd8c 60%,#c79c4c);transform-origin:0 50%;will-change:transform;animation:sealRun 1.8s linear .1s both}@keyframes sealRun{from{transform:scaleX(0)}to{transform:none}}.gate .seal i{animation:vfade .45s ease both}
+@media (prefers-reduced-motion:reduce){.gate .seal i,.gate .seal b{animation:none!important}}
 html.g-on{overflow:hidden}html.g-on .nh>*,html.g-on .vt-x>*,html.g-on .vt-b,html.g-on .vt-s{opacity:0}
 .gate.out{background:none;pointer-events:none}.gate:before{content:"";position:absolute;inset:0;background:inherit;opacity:1;transition:opacity .9s ease .05s;z-index:-1}.gate.out:before{background:radial-gradient(ellipse 75% 65% at 50% 44%,#fff 0%,#fdfcf9 55%,#f9f5ec 100%);opacity:0}
 .gate.out .seal i{opacity:0;transition:opacity .35s ease}.gate.out .seal img{transform:translate(var(--tx_,0),var(--ty_,-40vh)) scale(var(--sc_,.5));transition:transform .85s cubic-bezier(.65,0,.15,1)}
@@ -2682,6 +2683,6 @@ function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=
  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));if(L>.001||tgt)raf=requestAnimationFrame(f)}
 const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);new ResizeObserver(size).observe(b);size()});
 </script>
-<script type="module" src="js/vdp-page.js?v=12"></script>
+<script type="module" src="js/vdp-page.js?v=13"></script>
 </body>
 </html>
