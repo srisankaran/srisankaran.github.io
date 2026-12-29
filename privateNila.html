@@ -381,8 +381,8 @@ try{A=await import('./js/auth.js');user=await A.currentUser();if(user)host=await
 if(!user)location.replace('login.html');
 else if(!host)location.replace('private.html#address');
 else{
-  const APPS={immich:':10000/',nextcloud:'/',jellyfin:':8443/jellyfin/',glances:':8443/glances/'};
-  document.querySelectorAll('.node').forEach(n=>{n.href='https://'+host+APPS[n.dataset.key];n.target='_blank';n.rel='noopener'});
+  const APPS={immich:2283,nextcloud:8080,jellyfin:8096,glances:61208};
+  document.querySelectorAll('.node').forEach(n=>{n.href='http://nila:'+APPS[n.dataset.key];n.target='_blank';n.rel='noopener'});
   window.__cloud=host;dispatchEvent(new Event('cloud-ready'));
   /* back: the box becomes still again and glides home into its card */
   out.addEventListener('click',async()=>{if(out.disabled)return;out.disabled=true;try{sessionStorage.setItem('ss-back','1')}catch(e){}
