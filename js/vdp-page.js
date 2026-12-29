@@ -62,16 +62,16 @@ class Film{
   paint(){const[,fx,z]=track(this.focus,this.cur);this.s.draw(this.r.near(this.cur),fx,z,this.cov(this.cur))}
   tick(t,dt){const p=prog(this.el),f=track(this.pace,p)[1];this.cur=RM||Math.abs(f-this.cur)<.02?f:lerp(this.cur,f,1-Math.pow(.00003,dt));this.paint();
     const q=this.el.getBoundingClientRect(),h=innerHeight,on=q.top<h*.45&&q.bottom>h*.7;for(const c of this.caps)c.e.classList.toggle('on',on&&this.cur>=c.a&&this.cur<=c.b);this.bar.style.transform=`scaleX(${p})`}}
-const reels={film:new Reel('film',141),relay:new Reel('relay',32),inside:new Reel('inside',55),story:new Reel('story',220),holder:new Reel('holder',36)};
-/* the holder is lifted out (film), opened and looked at (holder), closed again, and lowered (film) */
-const show=new Join([118.999,reels.film,f=>f],[154,reels.holder,f=>f-119],[172.4,reels.holder,f=>Math.max(0,(172-f)*35/18)],[194,reels.film,f=>f-53]);
+const reels={film:new Reel('film',141),relay:new Reel('relay',32),inside:new Reel('inside',55),story:new Reel('story',220),holder:new Reel('holder',36),way:new Reel('way',54)};
+/* first towards the sample holder, which is lifted out (way), opened (holder), closed again and lowered, on the way to the controls (way). Then the film, and at its end the whole (way) */
+const show=new Join([17.5,reels.way,f=>f],[53,reels.holder,f=>f-18],[71.4,reels.holder,f=>Math.max(0,(71-f)*35/18)],[86,reels.way,f=>f-54],[166.4,reels.film,f=>f-59],[176.5,reels.way,f=>32+(f-167)],[200,reels.way,f=>42+(f-177)]);
 /* scroll: how much of it each stretch of the story takes */
 const steps=K=>{const T=K.reduce((a,k)=>a+k[1],0);let s=0;return K.map(k=>[(s+=k[1])/T,k[0]])};
 const films=[
  new Film('#story',reels.story,steps([[0,0],[6,9],[24,8],[35,5],[39.4,8],[56,7],[64.5,8],[70,4],[77,8],[79.5,2],[83,6],[86,2],[94,5],[99,6],[105,4],[111.3,8],[116,4],[117.6,8],[134,8],[137.5,8],[145,5],[148.5,8],[152,3],[162,8],[167,4],[177,8],[188,8],[195.5,9],[200.4,4],[206,8],[216.5,7],[219,7]]),
   [[0,.42,1.5],[20,.44,1.7],[36,.42,1.75],[42,.42,1.75],[56,.35,1.55],[65,.35,1.55],[70,.70,1.9],[111,.70,1.9],[115,.42,1.8],[138,.30,1.6],[142,.66,1.9],[180,.66,1.9],[196,.65,1.85],[200,.5,1.15],[219,.5,1.44]],f=>f<199?1:(201-f)/2),
- new Film('#show',show,[[0,0],[.069,2],[.112,17],[.143,20],[.205,34],[.243,40],[.282,49],[.328,53],[.374,63],[.394,66],[.509,82],[.556,92],[.622,106],[.65,115],[.69,118],[.704,123],[.75,139],[.81,140.5],[.85,150],[.925,154],[.95,172],[.97,181],[1,193]],
-  [[0,.5,1.44],[16,.635,1.62],[21,.635,1.62],[29,.34,2.2],[36,.30,2.2],[40,.34,2.2],[49,.63,1.7],[53,.63,1.7],[63,.5,1.42],[83,.5,1.42],[92,.47,1.75],[104,.47,1.75],[112,.45,1.55],[121,.55,1.6],[134,.61,1.9],[143,.61,1.9],[150,.65,1.9],[154,.65,1.9],[172,.5,1.6],[180,.45,1.55],[193,.5,1.36]],f=>Math.min((f-10)/12,(191-f)/9)),
+ new Film('#show',show,steps([[0,0],[2,4],[15,8],[18.4,8],[24,3],[38,7],[44,8],[49.5,5],[53.5,9],[71,4],[78,3],[88,6],[99,6],[108,5],[112,5],[122,5],[125,2],[141,9],[151,5],[165,9],[171,3],[178,2],[182,5],[188,8]]),
+  [[0,.5,1.44],[14,.58,1.6],[20,.59,1.7],[33,.61,1.9],[42,.61,1.9],[49,.65,1.9],[53,.65,1.9],[71,.58,1.6],[80,.42,1.9],[88,.34,2.2],[95,.30,2.2],[99,.34,2.2],[108,.63,1.7],[112,.63,1.7],[122,.5,1.42],[142,.5,1.42],[151,.47,1.75],[163,.47,1.75],[172,.47,1.6],[178,.5,1.45],[188,.63,1.36]],f=>Math.min((f-3)/8,(186-f)/8)),
  new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],innerWidth<innerHeight?[[0,.5,1.7],[11,.5,1.7],[31,.5,.98]]:[[0,.565,1.7],[11,.565,1.7],[31,.40,.95]],f=>1-(f-14)/12),
  new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],[[0,.5,1.42],[14,.5,1.22],[22,.43,1.12],[38,.43,1.12],[47,.38,1.6],[54,.38,1.6]],f=>(f-36)/9)];
 /* ---------- exact fields in a flat sample, by conformal mapping ---------- */
