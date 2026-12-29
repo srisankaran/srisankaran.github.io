@@ -14,7 +14,7 @@ const pi_ = { state: 'wait' };
   const say = (st, text) => { pi_.state = st; document.documentElement.dataset.pi = st; const line = line_(); if (line) { if (line.dataset.st !== st) line.dataset.st = st; if (line.textContent !== text) line.textContent = text; } };
   // on a device with Tailscale, Chrome treats the Pi as a private address and asks once for permission
   const perm = async () => { for (const name of ['local-network-access', 'local-network']) try { return (await navigator.permissions.query({ name })).state; } catch (e) { /* not in this browser */ } return ''; };
-  let heard = 0, misses = 0, answered = false, timer = 0, busy = false;
+  let heard = 0, misses = 0, answered = false, timer = 0, busy = false, beat = '';   // beat: the box's own report, every two seconds
   const ask = async () => {
     clearTimeout(timer); if (!URL_ || busy || document.hidden) return; busy = true;
     const p = await perm(), waiting = p === 'prompt' && !answered;     // leave Chrome's question on screen, do not cancel it
@@ -26,6 +26,7 @@ const pi_ = { state: 'wait' };
     if (ok) { misses = 0; answered = true; heard = performance.now(); say('on', 'Pi running'); }
     else if (!document.hidden) {
       misses++;
+      if (beat === 'on' && navigator.onLine) { say('on', 'Pi running'); timer = setTimeout(ask, 1000); return; }   // it reports that it is on, only this route to it is slow
       if (!navigator.onLine) say('off', 'You are offline');
       else if (!answered && await perm() === 'denied') say('off', 'Status blocked by browser');
       else if (misses > 1 || !answered) say('off', 'Pi not responding');   // one lost reply is not enough to stop the fan
@@ -35,9 +36,10 @@ const pi_ = { state: 'wait' };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { heard = performance.now(); ask(); } });
   addEventListener('online', ask);
   // whatever the requests are doing, five seconds of silence is the limit
-  setInterval(() => { if (answered && !document.hidden && pi_.state === 'on' && performance.now() - heard > 4200) say('off', navigator.onLine ? 'Pi not responding' : 'You are offline'); }, 150);
+  setInterval(() => { if (answered && beat !== 'on' && !document.hidden && pi_.state === 'on' && performance.now() - heard > 4200) say('off', navigator.onLine ? 'Pi not responding' : 'You are offline'); }, 150);
   // readers see the box as it looks when it is on; only the owner's view knows where to ask
-  const begin = () => { const h = window.__cloud; if (h) { URL_ = 'https://' + h + '/robots.txt'; say('wait', 'Checking Pi'); ask(); } else pi_.state = window.__box || 'on'; };
+  const begin = () => { const h = window.__cloud; if (h) { URL_ = 'https://' + h + '/robots.txt'; say('wait', 'Checking Pi'); ask();
+    import('./beat.js?v=2').then(b => b.listen(st => { beat = st; if (st === 'on') say('on', 'Pi running'); else if (st === 'off' && performance.now() - heard > 2500) say('off', 'Pi not responding'); })).catch(() => {}); } else pi_.state = window.__box || 'on'; };
   addEventListener('box-state', e => { pi_.state = e.detail; });
   addEventListener('cloud-ready', begin); if (window.__cloud !== undefined) begin();
 }

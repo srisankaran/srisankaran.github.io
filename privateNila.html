@@ -377,12 +377,12 @@ const out=$('#out');
 /* no loading screen: the page is simply there, and the 3D box joins when it is ready */
 /* only for the owner: signed in, with the address read from the account */
 let A=null,user=null,host='';
-try{A=await import('./js/auth.js');user=await A.currentUser();if(user)host=await A.cloudHost()}catch(e){}
+try{A=await import('./js/auth.js?v=2');user=await A.currentUser();if(user)host=await A.cloudHost()}catch(e){}
 if(!user)location.replace('login.html');
 else if(!host)location.replace('private.html#address');
 else{
-  const APPS={immich:2283,nextcloud:8080,jellyfin:8096,glances:61208};
-  document.querySelectorAll('.node').forEach(n=>{n.href='http://nila:'+APPS[n.dataset.key];n.target='_blank';n.rel='noopener'});
+  const APPS={immich:':10000/',nextcloud:'/',jellyfin:':8443/jellyfin/',glances:':8443/glances/'};
+  document.querySelectorAll('.node').forEach(n=>{n.href='https://'+host+APPS[n.dataset.key];n.target='_blank';n.rel='noopener'});
   window.__cloud=host;dispatchEvent(new Event('cloud-ready'));
   /* back: the box becomes still again and glides home into its card */
   out.addEventListener('click',async()=>{if(out.disabled)return;out.disabled=true;try{sessionStorage.setItem('ss-back','1')}catch(e){}
@@ -413,7 +413,7 @@ document.querySelectorAll('.node').forEach(n=>{const c=n.firstElementChild,s=(k,
 </script>
 <script type="module">
 /* the 3D starts once the glide has finished, so nothing can make it stutter */
-await window.__glide;import('./js/nila-scene.js?v=31');
+await window.__glide;import('./js/nila-scene.js?v=32');
 </script>
 </body>
 </html>

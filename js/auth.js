@@ -58,7 +58,10 @@ export async function cloudHost() {
   if (!auth.currentUser) return '';
   let h = cleanHost(auth.currentUser.displayName);
   if (!HOST.test(h)) { try { await m.reload(auth.currentUser); } catch (e) { /* offline */ } h = cleanHost(auth.currentUser.displayName); }
-  return HOST.test(h) ? h : '';
+  if (!HOST.test(h)) return '';
+  /* the box was renamed: an account that still holds the old name is moved to the new one, once */
+  if (h.startsWith('sricloud.')) { h = 'nila.' + h.slice(9); m.updateProfile(auth.currentUser, { displayName: h }).catch(() => {}); }
+  return h;
 }
 export async function saveCloudHost(v) {
   const { auth, m } = await load(), h = cleanHost(v);

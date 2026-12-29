@@ -172,7 +172,7 @@ const R=document.documentElement,$=q=>document.querySelector(q),w=ms=>new Promis
 const bar=$('.seal b'),go=v=>{bar.style.transform=`scaleX(${v})`};let fromVault=false;
 try{fromVault=sessionStorage.getItem('ss-from-vault')==='1';sessionStorage.removeItem('ss-from-vault')}catch(e){}
 R.style.setProperty('--uz',parseFloat(getComputedStyle(R).zoom)||1);requestAnimationFrame(()=>go(fromVault?.6:.35));
-let A=null,user=null;try{A=await import('./js/auth.js');user=await A.currentUser();if(!user&&fromVault){await w(1200);user=await A.currentUser()}}catch(e){}
+let A=null,user=null;try{A=await import('./js/auth.js?v=2');user=await A.currentUser();if(!user&&fromVault){await w(1200);user=await A.currentUser()}}catch(e){}
 if(!user){location.replace('login.html')}
 else{
   const h=new Date().getHours();$('#hi').textContent=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';
@@ -195,7 +195,7 @@ else{
 document.getElementById('go').addEventListener('click',e=>{if('onpagereveal' in window||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();const h=e.currentTarget.href;document.documentElement.classList.add('leaving');setTimeout(()=>{location.href=h},480)});
 addEventListener('pageshow',e=>{if(e.persisted)document.documentElement.classList.remove('leaving')});
 /* have Nila ready, so it opens at once */
-(()=>{const D=document;addEventListener('load',()=>setTimeout(()=>['privateNila.html','js/nila-scene.js?v=31','js/auth.js','images/nila-box-tall.webp?v=2','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}),800))})();
+(()=>{const D=document;addEventListener('load',()=>setTimeout(()=>['privateNila.html','js/nila-scene.js?v=32','js/auth.js?v=2','images/nila-box-tall.webp?v=2','vendor/three/three.module.min.js'].forEach(u=>{const l=D.createElement('link');l.rel='prefetch';l.href=u;D.head.appendChild(l)}),800))})();
 </script>
 <script>
 /* Return to site: the home button's liquid gold, running the other way */
