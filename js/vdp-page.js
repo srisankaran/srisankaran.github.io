@@ -14,8 +14,8 @@ const PACK=!/(^|\.)srisankaran\.com$|github\.io$|^localhost$/.test(location.host
 
 /* ---------- a set of rendered frames ---------- */
 class Reel{
-  constructor(name,n,loop){this.name=name;this.n=n;this.loop=loop;this.im=Array(n).fill(null);this.ok=new Uint8Array(n);this.q=[];this.done=0}
-  src(i){return `${DIR}${this.name}/${String(i).padStart(3,'0')}.webp${VER}`}
+  constructor(name,n,loop,v){this.name=name;this.v=v?"?v=a"+v:VER;this.n=n;this.loop=loop;this.im=Array(n).fill(null);this.ok=new Uint8Array(n);this.q=[];this.done=0}
+  src(i){return `${DIR}${this.name}/${String(i).padStart(3,'0')}.webp${this.v}`}
   get(i){if(this.ok[i]||this.im[i])return this.im[i]&&this.im[i].p;const m=new Image();m.decoding='async';this.im[i]=m;const ok=()=>{this.ok[i]=1;this.done++;this.onload&&this.onload(i)},no=()=>{this.im[i]=null};
     if(PACK)return m.p=(this.pk=this.pk||import(`./vdp-frames-${small?'s':'l'}-${this.name}.js`)).then(k=>{m.src='data:image/webp;base64,'+k.default[i];return m.decode()}).then(ok).catch(no);
     m.src=this.src(i);return m.p=m.decode().then(ok).catch(no)}
@@ -62,18 +62,36 @@ class Film{
   paint(){const[,fx,z]=track(this.focus,this.cur);this.s.draw(this.r.near(this.cur),fx,z,this.cov(this.cur))}
   tick(t,dt){const p=prog(this.el),f=track(this.pace,p)[1];this.cur=RM||Math.abs(f-this.cur)<.02?f:lerp(this.cur,f,1-Math.pow(.00003,dt));this.paint();
     const q=this.el.getBoundingClientRect(),h=innerHeight,on=q.top<h*.45&&q.bottom>h*.7;for(const c of this.caps)c.e.classList.toggle('on',on&&this.cur>=c.a&&this.cur<=c.b);this.bar.style.transform=`scaleX(${p})`}}
-const reels={film:new Reel('film',141),relay:new Reel('relay',32),inside:new Reel('inside',55),story:new Reel('story',220),holder:new Reel('holder',36),way:new Reel('way',54)};
+const reels={film:new Reel('film',141),relay:new Reel('relay',32,0,3),inside:new Reel('inside',55),story:new Reel('story',358,0,3),holder:new Reel('holder',36),way:new Reel('way',54)};
 /* first towards the sample holder, which is lifted out (way), opened (holder), closed again and lowered, on the way to the controls (way). Then the film, and at its end the whole (way) */
 const show=new Join([17.5,reels.way,f=>f],[53,reels.holder,f=>f-18],[71.4,reels.holder,f=>Math.max(0,(71-f)*35/18)],[86,reels.way,f=>f-54],[166.4,reels.film,f=>f-59],[176.5,reels.way,f=>32+(f-167)],[200,reels.way,f=>42+(f-177)]);
 /* scroll: how much of it each stretch of the story takes */
 const steps=K=>{const T=K.reduce((a,k)=>a+k[1],0);let s=0;return K.map(k=>[(s+=k[1])/T,k[0]])};
+/* the close: at first only the photograph of the bench. The view draws back, and the photograph is what the instrument's screen shows */
+class Close{
+  constructor(){const e=this.el=$('#end');this.pin=$('.pin',e);[this.i,this.p,this.a,this.b,this.c,this.n]=['.fi-i','.fi-p','.t1','.t2','.t3','.fi-n'].map(q=>$(q,e));this.cur=-1;this.w=$$('.ve-w>*');for(const s of this.w)s.innerHTML=s.textContent.trim().split(' ').map(x=>`<i>${x}</i>`).join(' ');this.w=$$('.ve-w i')}
+  tick(t,dt){const q=this.el.getBoundingClientRect(),h=innerHeight;
+    if(this.w.length){const z=$('.ve-w').getBoundingClientRect(),k=RM?1:clamp((h*.86-z.top)/(h*.5));if(k!==this.k){this.k=k;this.w.forEach((e,i)=>e.style.setProperty('--o',ease(clamp(k*(this.w.length+3)-i,0,3)/3).toFixed(3)))}}
+    if(q.top>h||q.bottom<0)return;const go=prog(this.el),p=this.cur<0||RM||Math.abs(go-this.cur)<.0004?go:lerp(this.cur,go,1-Math.pow(.0004,dt)),W=this.pin.clientWidth,H=this.pin.clientHeight,key=p+'/'+W+'/'+H;if(key===this.last)return;this.last=key;this.cur=p;
+    const sg=(a,b)=>ease(clamp((p-a)/(b-a))),up=W/H<.9,low=H<480,k=sg(.17,.47),m=sg(.63,.74);
+    const w0=up?W-28:Math.min(W*.9,H*(low?1.3:1.29),1500),c0=[W/2,up?H*.36:H*.5],iw0=up?W*1.16:Math.min(W*.82,H*1.26),iw=iw0*lerp(1,up?.97:.80,m),cy=H*lerp(up?.56:.62,up?.60:.695,m);
+    /* the screen: its middle, width and height in the picture of the instrument */
+    const S=[.6583,.3955,.2005,.1745],s0=w0/(S[2]*iw0),s=Math.pow(s0,1-k),g=(s0-s)/(s0-1),X=lerp(c0[0],W/2+(S[0]-.5)*iw,g),Y=lerp(c0[1],cy+(S[1]-.5)*iw*.5625,g),I=iw*s;
+    this.i.style.width=iw0+'px';this.i.style.height=iw0*.5625+'px';this.i.style.transform=`translate(${X-S[0]*I}px,${Y-S[1]*I*.5625}px) scale(${I/iw0})`;this.i.style.opacity=clamp((s0*.72-s)/(s0*.42));
+    const pw=S[2]*I,ph=lerp(w0/1.5/w0,S[3]*.5625/S[2],sg(.17,.4))*pw;this.p.style.width=w0+'px';this.p.style.height=ph/pw*w0+'px';this.p.style.transform=`translate(${X-pw/2}px,${Y-ph/2}px) rotate(${.55*k}deg) scale(${pw/w0})`;this.p.style.opacity=1-sg(.49,.56);this.p.style.setProperty('--sh',1-sg(.13,.2));this.p.style.visibility=p>.565?'hidden':'';
+    const put=(e,o,y)=>{e.style.opacity=o;e.style.transform=`translateY(${y}px)`;e.style.visibility=o<.01?'hidden':'visible'};
+    if(up)this.a.style.cssText=`left:22px;top:${c0[1]+w0/3+26}px`;else{const x=c0[0]-w0/2,f=w0*(low?.035:.045);this.a.style.cssText=`left:${x+f}px;top:auto;bottom:${H-(c0[1]+w0/3)+f*.85}px;max-width:${w0*.62}px`}
+    const o1=1-sg(.12,.19);put(this.a,o1,-24*(1-o1));const o2=sg(.46,.53)*(1-sg(.62,.67));put(this.b,o2,24*(1-sg(.46,.53)));const o3=sg(.68,.75);put(this.c,o3,30*(1-o3));
+    this.n.textContent=String(Math.round(609298*(1-Math.pow(1-clamp((p-.68)/.17),3)))).padStart(6,'0');this.n.style.setProperty('--gx',lerp(100,0,sg(.70,1))+'%')}
+}
 const films=[
- new Film('#story',reels.story,steps([[0,0],[6,9],[24,8],[35,5],[39.4,8],[56,7],[64.5,8],[70,4],[77,8],[79.5,2],[83,6],[86,2],[94,5],[99,6],[105,4],[111.3,8],[116,4],[117.6,8],[134,8],[137.5,8],[145,5],[148.5,8],[152,3],[162,8],[167,4],[177,8],[188,8],[195.5,9],[200.4,4],[206,8],[216.5,7],[219,7]]),
-  [[0,.42,1.5],[20,.44,1.7],[36,.42,1.75],[42,.42,1.75],[56,.35,1.55],[65,.35,1.55],[70,.70,1.9],[111,.70,1.9],[115,.42,1.8],[138,.30,1.6],[142,.66,1.9],[180,.66,1.9],[196,.65,1.85],[200,.5,1.15],[219,.5,1.44]],f=>f<199?1:(201-f)/2),
+ new Film('#story',reels.story,steps([[0,0],[6,9],[24,8],[35,5],[39.4,8],[56,7],[64.5,8],[66.8,3],[71.8,7],[74.5,2],[80,4],[97.3,9],[100.5,3],[118.6,10],[124,3],[130.5,5],[133.4,7],[136.5,3],[145.2,9],[151,4],[161,9],[166,4],[181,11],[188,4],[202.2,10],[204.6,2],[208.8,6],[211,2],[224.4,10],[228.5,4],[235.4,9],[239.5,3],[243.7,7],[253.5,8],[260.6,8],[271.8,8],[275.5,8],[283,5],[286.5,8],[290,3],[300,8],[305,4],[315,8],[326,8],[333.5,9],[338.4,4],[344,8],[354.5,7],[357,7]]),
+  [[0,.39,1.4],[20,.44,1.7],[36,.42,1.75],[42,.42,1.75],[56,.35,1.55],[65,.35,1.55],[69,.36,1.7],[97,.38,1.7],[101,.36,1.5],[122,.37,1.5],[132,.35,1.6],[137,.24,1.8],[150,.35,1.5],[162,.35,1.5],[167,.28,1.8],[184,.28,1.8],[189,.72,1.9],[205,.70,1.7],[218,.70,1.6],[235,.69,1.6],[239,.42,1.8],[262,.30,1.6],[275,.30,1.6],[280,.66,1.9],[318,.66,1.9],[334,.65,1.85],[338,.5,1.15],[357,.5,1.44]],f=>f<337?1:(339-f)/2),
  new Film('#show',show,steps([[0,0],[2,4],[15,8],[18.4,8],[24,3],[38,7],[44,8],[49.5,5],[53.5,9],[71,4],[78,3],[88,6],[99,6],[108,5],[112,5],[122,5],[125,2],[141,9],[151,5],[165,9],[171,3],[178,2],[182,5],[188,8]]),
   [[0,.5,1.44],[14,.58,1.6],[20,.59,1.7],[33,.61,1.9],[42,.61,1.9],[49,.65,1.9],[53,.65,1.9],[71,.58,1.6],[80,.42,1.9],[88,.34,2.2],[95,.30,2.2],[99,.34,2.2],[108,.63,1.7],[112,.63,1.7],[122,.5,1.42],[142,.5,1.42],[151,.47,1.75],[163,.47,1.75],[172,.47,1.6],[178,.5,1.45],[188,.63,1.36]],f=>Math.min((f-3)/8,(186-f)/8)),
- new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],innerWidth<innerHeight?[[0,.5,1.7],[11,.5,1.7],[31,.5,.98]]:[[0,.565,1.7],[11,.565,1.7],[31,.40,.95]],f=>1-(f-14)/12),
+ new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],innerWidth<innerHeight?[[0,.5,1.7],[11,.5,1.7],[31,.63,1.28]]:[[0,.565,1.7],[11,.565,1.7],[31,.5,1]],f=>1-(f-23)/5),
  new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],[[0,.5,1.42],[14,.5,1.22],[22,.43,1.12],[38,.43,1.12],[47,.38,1.6],[54,.38,1.6]],f=>(f-36)/9)];
+{const c=new Close();LIVE.push((t,dt)=>c.tick(t,dt))}
 /* ---------- exact fields in a flat sample, by conformal mapping ---------- */
 const TAU=Math.PI*2,PI=Math.PI,NC=110,D2R=PI/180;
 const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},ex=a=>[Math.cos(a),Math.sin(a)];
@@ -167,8 +185,8 @@ const cache=new Map(),getS=v=>{const k=Math.round(v*50)/50;if(!cache.has(k)){con
 
   /* the board: one photograph-like render with every relay at rest, and one strip for each relay switched on */
   const cv=$('.rx-b canvas',el),g=cv.getContext('2d'),W=small?1100:1600,base=new Image(),st5=[0,1,2,3,4].map(()=>new Image()),lit=[0,0,0,0,0];let box=null,ready=0;
-  const src=n=>`images/vdp/${small?'s':'l'}/board/${n}.webp${VER}`;let want=null,shown='';const tops=[];
-  const load=()=>{if(box)return;box=[];Promise.resolve({"ar": 0.58391, "strips": [[0.17315, 0.05109, 0.17155, 0.5], [0.30954, 0.09307, 0.17155, 0.50639], [0.44646, 0.13412, 0.17155, 0.51277], [0.58657, 0.17792, 0.17155, 0.51916], [0.72563, 0.27099, 0.17155, 0.47536]], "tops": [[0.2728, 0.0675], [0.4124, 0.1099], [0.5519, 0.1524], [0.6915, 0.1948], [0.8311, 0.2372]]}).then(j=>{box=j.strips;j.tops.forEach((q,i)=>{const e=D.createElement('span');e.className='rx-l';e.textContent=i+1;e.style.left=q[0]*100+'%';e.style.top=q[1]*100+'%';cv.parentNode.appendChild(e);tops.push(e)});cv.width=W;cv.height=Math.round(W*j.ar);cv.parentNode.style.aspectRatio=1/j.ar;const all=[base,...st5];base.src=src('off');st5.forEach((m,i)=>m.src=src('on'+(i+1)));return Promise.all(all.map(m=>m.decode()))}).then(()=>{ready=1;shown=''}).catch(()=>{box=null})};
+  const src=n=>`images/vdp/${small?'s':'l'}/board/${n}.webp?v=a3`;let want=null,shown='';const tops=[];
+  const load=()=>{if(box)return;box=[];Promise.resolve({"ar": 0.5625, "strips": [[0.16, 0.21333, 0.12, 0.48], [0.28, 0.17778, 0.13, 0.48], [0.4, 0.14222, 0.13, 0.48], [0.52, 0.10667, 0.13, 0.46222], [0.64, 0.05333, 0.13, 0.48]], "tops": [[0.1934, 0.2172], [0.3166, 0.1812], [0.4376, 0.1458], [0.5566, 0.1111], [0.6736, 0.0769]]}).then(j=>{box=j.strips;j.tops.forEach((q,i)=>{const e=D.createElement('span');e.className='rx-l';e.textContent=i+1;e.style.left=q[0]*100+'%';e.style.top=q[1]*100+'%';cv.parentNode.appendChild(e);tops.push(e)});cv.width=W;cv.height=Math.round(W*j.ar);cv.parentNode.style.aspectRatio=1/j.ar;const all=[base,...st5];base.src=src('off');st5.forEach((m,i)=>m.src=src('on'+(i+1)));return Promise.all(all.map(m=>m.decode()))}).then(()=>{ready=1;shown=''}).catch(()=>{box=null})};
   const board=dt=>{if(!ready||!want)return;let k='';for(let i=0;i<5;i++){lit[i]=RM?want[i]:lerp(lit[i],want[i],1-Math.pow(1e-7,dt));if(Math.abs(lit[i]-want[i])<.01)lit[i]=want[i];k+=lit[i].toFixed(2);tops[i].classList.toggle('on',!!want[i])}if(k===shown)return;shown=k;g.clearRect(0,0,cv.width,cv.height);g.globalAlpha=1;g.drawImage(base,0,0,cv.width,cv.height);for(let i=0;i<5;i++)if(lit[i]>0){const b=box[i];g.globalAlpha=lit[i];g.drawImage(st5[i],b[0]*cv.width,b[1]*cv.height,b[2]*cv.width,b[3]*cv.height)}g.globalAlpha=1};
 
   /* the circuit */
