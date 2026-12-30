@@ -1,0 +1,19 @@
+# Hall effect measurement: example values, not a recorded sample
+# srisankaran.com/van-der-pauw.html
+cycle,voltage_V,current_A,resistance_ohm
+1,-0.006700,0.001000,-6.700000
+2,0.006700,0.001000,6.700000
+3,-0.006700,0.001000,-6.700000
+4,0.006700,0.001000,6.700000
+5,-0.007500,0.001000,-7.500000
+6,0.007500,0.001000,7.500000
+7,-0.007500,0.001000,-7.500000
+8,0.007500,0.001000,7.500000
+
+parameter,value,unit
+type,n,
+hall_voltage,-7.100e-03,V
+hall_coefficient,-5.000e+03,cm3/C
+sheet_carrier_density,6.242e+13,1/cm2
+bulk_carrier_density,1.248e+15,1/cm3
+mobility,1.000e+03,cm2/(V s)

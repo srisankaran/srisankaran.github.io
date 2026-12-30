@@ -1,0 +1,17 @@
+# Van der Pauw resistivity measurement
+# Eight readings recorded with the prototype during development. Sample thickness 0.05 cm.
+# srisankaran.com/van-der-pauw.html
+cycle,voltage_V,current_A,resistance_ohm
+1,0.055968,0.000679,82.474007
+2,-0.056269,0.000718,-78.364502
+3,0.006418,0.000718,8.936544
+4,-0.006465,0.000718,-9.001306
+5,0.006486,0.000718,9.030489
+6,-0.006442,0.000718,-8.970310
+7,0.056154,0.000718,78.186111
+8,-0.055939,0.000677,-82.590515
+
+parameter,value,unit
+resistivity,7.277,ohm cm
+conductivity,0.1374,1/(ohm cm)
+sheet_resistance,145.5,ohm per square
