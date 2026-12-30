@@ -1941,7 +1941,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 /* ===== the letter: the scene itself is in js/letter-scene.js, fetched when someone starts to write ===== */
 const Letter=(()=>{
  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let mod=null;
- const load=()=>mod||(mod=import('./js/letter-scene.js?v=5').then(async m=>{await m.prepare();m.warm(document.querySelector('#compose'));return m}).catch(e=>{mod=null;throw e}));
+ const load=()=>mod||(mod=import('./js/letter-scene.js?v=6').then(async m=>{await m.prepare();m.warm(document.querySelector('#compose'));return m}).catch(e=>{mod=null;throw e}));
  const plain={sent:()=>Promise.resolve(),back:()=>Promise.resolve()};
  if(!RM)['focusin','pointerover'].forEach(k=>document.addEventListener(k,function w(e){if(!e.target.closest||!e.target.closest('#compose'))return;document.removeEventListener(k,w);load().catch(()=>{})},{passive:true}));
  return{load,
