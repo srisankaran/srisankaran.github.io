@@ -1456,6 +1456,30 @@ html{zoom:.95}
 
 /* numbers at full height in every font, even where a heading sets its own font */
 :root *:not(#lnum-a#lnum-b),:root *:not(#lnum-a#lnum-b)::before,:root *:not(#lnum-a#lnum-b)::after{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
+/* ===== 404: same look as every other page (living marble, white base, page-title style, footer at the bottom of the window) ===== */
+.bgm{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block;opacity:.3;transition:opacity .45s ease}
+html,body{background:#fff!important}
+body{position:relative;z-index:0;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+main.nf{flex:1 0 auto;background:transparent!important}
+body>footer{flex:none}
+.nf:before{opacity:.5}
+:root{--z:1!important}
+.nf-eye{font-size:11px;letter-spacing:.26em;color:#a07c3c}
+.nf-eye:before{width:26px;background:#bf9a55}
+.nf h1{color:#0f1b2d;line-height:.92;letter-spacing:-.02em;margin:22px 0 26px!important}
+@media (max-width:860px){.nf h1{margin:16px 0 16px!important}}
+.nf .nf-txt{text-align:left;max-width:none}
+.nf .nf-eye,.nf .nf-act{justify-content:flex-start}
+.nf .intro{margin-left:0;margin-right:0}
+.nf-req span{white-space:nowrap;flex:none}.nf-req code{min-width:0}
+@media (min-width:861px){
+  .nf{min-height:0;padding:clamp(104px,14vh,150px) 0 clamp(36px,6vh,72px)}
+  .nf h1{font-size:clamp(54px,min(8vw,13.5vh),112px)}
+}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+  .bgm{width:calc(100vw / .95)!important;height:calc(100vh / .95)!important}
+  body{min-height:calc(100vh / .95)}
+}
 </style>
 <script>(()=>{try{if(sessionStorage.getItem('ssl')||document.prerendering||/bot|crawl|spider|slurp|Google-|Lighthouse|HeadlessChrome|facebookexternalhit|LinkedIn|WhatsApp/i.test(navigator.userAgent)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('ssl','1')}catch(e){return}
 const R=document.documentElement;R.classList.add('ssl-on');
@@ -1761,6 +1785,112 @@ const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};
 ['pointerenter','pointerleave','focus','blur'].forEach(ev=>b.addEventListener(ev,kick));
 addEventListener('resize',size);size();
 })();</script>
+<script>(()=>{
+const old=document.querySelector('.hero.hx .hxc');if(old)old.remove();
+const cv=document.createElement('canvas');cv.className='bgm';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);const hero=window;
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
+if(!gl){cv.style.display='none';return}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const DV=!!gl.getExtension('OES_standard_derivatives');
+const FS=(DV?'#extension GL_OES_standard_derivatives : enable\n#define DERIV 1\n':'')+`precision mediump float;
+uniform vec2 uR;uniform float uT;uniform vec2 uM;uniform float uA;uniform vec3 uP[5];uniform vec4 uK[8];uniform vec3 uKS;uniform float uG;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
+float fb(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;
+  vec2 p0=p;vec2 m=(uM-.5*uR)/uR.y,d=p-m;float r2=dot(d,d);
+  float sw=uA*exp(-r2*5.5);
+  p+=vec2(-d.y,d.x)*sw*.55+d*sw*.08;
+  for(int i=0;i<5;i++){vec3 R=uP[i];float age=uT-R.z;if(age>0.&&age<3.5){vec2 c=(R.xy-.5*uR)/uR.y;vec2 e=p-c;float rr=length(e)+1e-4;float w=rr-age*.5;p+=e/rr*exp(-w*w*40.)*sin(w*34.)*.035*(1.-age/3.5);}}
+  float t=uT*.05;
+  vec2 q=vec2(fb(p*1.1+vec2(0.,t)),fb(p*1.1+vec2(5.2,1.3)-t));
+  vec2 s=vec2(fb(p*1.1+2.3*q+vec2(1.7,9.2)+t*1.3),fb(p*1.1+2.3*q+vec2(8.3,2.8)-t*.9));
+  float f=fb(p*1.1+2.6*s);
+  float tur=fb(p*1.8+q*1.6+vec2(t*.6,0.))*6.5;
+  float m1=sin(p.x*2.6+p.y*1.5+tur);
+  float m2=sin(p.x*6.5-p.y*3.8+fb(p*2.6+s*1.4)*9.);
+  float m3=sin(p.x*1.4+p.y*2.3+fb(p*1.3+vec2(3.1,7.7)+q)*7.5+.6);
+  float v1=1.-smoothstep(0.,.05,abs(m1));
+  float h1=1.-smoothstep(0.,.32,abs(m1));
+  float v2=(1.-smoothstep(0.,.035,abs(m2)))*smoothstep(.35,.7,f);
+  float gv=1.-smoothstep(0.,.028,abs(m3)),gh=1.-smoothstep(0.,.18,abs(m3));
+  float cloud=smoothstep(.45,.95,f);
+  vec3 col=vec3(1.);
+  col=mix(col,vec3(.945,.952,.965),cloud*.6);
+  col=mix(col,vec3(.86,.88,.915),h1*.2);
+  col=mix(col,vec3(.60,.65,.74),v1*.42);
+  col=mix(col,vec3(.72,.76,.83),v2*.28);
+  col=mix(col,vec3(.985,.95,.86),gh*.45);
+  col=mix(col,vec3(.79,.62,.30),gv*(.7+sw*.3));
+  /* gold edition of the same marble, reached by drops diffusing through it */
+  float dd=uG,edge=0.;
+  if(uKS.x>.5){float ink=0.;
+    float N1=fb(p*2.2+vec2(0.,uT*.22))-.5,N2=fb(p*6.8+vec2(uT*.18,-uT*.15))-.5;
+    float M[8],E[8];
+    for(int i=0;i<8;i++){M[i]=0.;E[i]=0.;vec4 K=uK[i];float age=uT-K.z;if(age>0.&&K.w>0.){vec2 c=(K.xy-.5*uR)/uR.y;float rr=length(p-c);
+      float x=clamp(age/2.05,0.,1.);float rad=K.w*x*x*(3.-2.*x);
+      float dist=rr+N1*.55*rad+N2*.05*rad+N2*.012+(tur/6.5-.5)*.05*rad-rad;
+      M[i]=1.-smoothstep(-.022,.022,dist);ink=max(ink,M[i]);
+      E[i]=exp(-dist*dist*9000.)*(1.-x*.7)*step(.001,rad);}}
+    for(int i=0;i<8;i++){float o=0.;for(int j=0;j<8;j++){if(j!=i)o=max(o,M[j]);}edge=max(edge,E[i]*(1.-o));}
+    dd=mix(uKS.y,uKS.z,ink);}
+  if(dd>.001||edge>.001){
+    /* liquid gold: the marble's own relief, lit like polished metal */
+    float Hh=q.x*.7+q.y*.5+s.x*.25;
+    vec3 Nn=vec3(0.,0.,1.);
+    #ifdef DERIV
+    Nn=normalize(vec3(-dFdx(Hh)*uR.y*.22,-dFdy(Hh)*uR.y*.22,1.));
+    #endif
+    vec3 Lt=normalize(vec3(cos(uT*.12)*.55-.2,.55+sin(uT*.09)*.2,.85));
+    float df=max(dot(Nn,Lt),0.),sp=pow(max(dot(Nn,normalize(Lt+vec3(0.,0.,1.))),0.),26.);
+    vec3 gd=mix(vec3(.30,.19,.07),vec3(.80,.58,.26),df);
+    gd=mix(gd,vec3(.90,.70,.38),cloud*.35);
+    gd+=vec3(.16,.12,.06)*exp(-pow((p0.x*.55+p0.y-.12)*1.3,2.));
+    gd+=vec3(1.,.94,.82)*sp*.5;gd=min(gd,vec3(1.,.95,.86));
+    gd=mix(gd,vec3(.36,.24,.09),v1*.28);
+    gd=mix(gd,vec3(1.,.93,.76),gv*(.42+sw*.25));
+    gd*=1.-.28*smoothstep(.45,1.2,length(p0*vec2(.72,1.)));
+    col=mix(col,gd,dd);
+    col=mix(col,vec3(1.,.95,.8),edge*.6);}
+  gl_FragColor=vec4(col,1.);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0}catch(e){cv.style.display='none';return}
+gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+const U={R:gl.getUniformLocation(pr,'uR'),T:gl.getUniformLocation(pr,'uT'),M:gl.getUniformLocation(pr,'uM'),A:gl.getUniformLocation(pr,'uA'),P:gl.getUniformLocation(pr,'uP'),K:gl.getUniformLocation(pr,'uK'),KS:gl.getUniformLocation(pr,'uKS'),G:gl.getUniformLocation(pr,'uG')};
+let W=0,H=0,S=.6,raf=0,on=true,t0=performance.now(),lw=0,lh=0;const rip=new Float32Array(15).fill(-99);let ri=0;
+const P={x:0,y:0,tx:0,ty:0,a:0,ta:0};
+/* drops diffusing through the marble: turns it gold (to=1) or back to white (to=0) */
+const INK={on:0,to:0,end:0,d:new Float32Array(32).fill(0)};let GL=0;
+window.__ink=(toGold,x,y)=>{const to=toGold?1:0;if(RM||!gl){GL=to;kick();return 0}const now=(performance.now()-t0)/1000;
+  const rnd=(a,b)=>a+Math.random()*(b-a),port=W<H,cols=port?2:3,rows=port?3:2,cw=W/cols,ch=H/rows,cells=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([(c+.5)*cw+rnd(-.18,.18)*cw,(r+.5)*ch+rnd(-.18,.18)*ch]);
+  cells.sort(()=>Math.random()-.5);
+  const cov=Math.hypot(cw,ch)/H*.5*1.42+.1,ds=[[x,y,0,cov*.8]];
+  cells.forEach((q,i)=>ds.push([q[0],q[1],.1+i*.09+rnd(0,.05),cov*rnd(.95,1.12)]));
+  INK.d.fill(0);ds.slice(0,8).forEach((q,i)=>{INK.d[i*4]=q[0]*S;INK.d[i*4+1]=(H-q[1])*S;INK.d[i*4+2]=now+q[2];INK.d[i*4+3]=q[3];if(i<3)ripple(q[0],q[1],q[2])});
+  INK.on=1;INK.to=to;INK.end=now+2.8;kick();return 2550};
+function size(){W=innerWidth;H=innerHeight;lw=W;lh=H;const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;cv.style.width=(W/z)+'px';cv.style.height=(H/z)+'px';S=Math.min(devicePixelRatio||1,2)*(W<720?.5:.6);cv.width=Math.max(2,Math.round(W*S));cv.height=Math.max(2,Math.round(H*S));gl.viewport(0,0,cv.width,cv.height)}
+function frame(now){raf=0;const t=(now-t0)/1000;
+  P.x+=(P.tx-P.x)*.08;P.y+=(P.ty-P.y)*.08;P.a+=(P.ta-P.a)*.04;
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,P.x*S,(H-P.y)*S);gl.uniform1f(U.A,P.a);gl.uniform3fv(U.P,rip);if(INK.on&&t>INK.end){INK.on=0;GL=INK.to}gl.uniform4fv(U.K,INK.d);gl.uniform3f(U.KS,INK.on,1-INK.to,INK.to);gl.uniform1f(U.G,GL);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  if(on&&!RM)raf=requestAnimationFrame(frame)}
+const kick=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;P.tx=e.clientX;P.ty=e.clientY;if(P.a<.02){P.x=P.tx;P.y=P.ty}P.ta=1;kick()},{passive:true});
+document.addEventListener('pointerleave',()=>{P.ta=0;kick()});document.documentElement.addEventListener('mouseleave',()=>{P.ta=0;kick()});
+function ripple(x,y,d){rip[ri*3]=x*S;rip[ri*3+1]=(H-y)*S;rip[ri*3+2]=(performance.now()-t0)/1000+(d||0);ri=(ri+1)%5;kick()}
+hero.addEventListener('pointerdown',e=>{if(RM)return;ripple(e.clientX,e.clientY)},{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth-lw)>1||Math.abs(innerHeight-lh)>120){size();kick()}},180)});
+
+document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on)kick()});
+size();kick();
+})();
+</script>
 </body>
 
 </html>
