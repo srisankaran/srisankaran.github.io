@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/brand-ss.png" as="image">
-<link rel="modulepreload" href="js/vdp-page.js?v=17">
+<link rel="modulepreload" href="js/vdp-page.js?v=18">
 <noscript><style>.gate,.vt-b,.rx-c,.pr-c{display:none!important}.vt-p0{opacity:1!important}html.g-on *{opacity:1!important}html.g-on{overflow:auto!important}.rv{opacity:1!important;transform:none!important}.show,.cutx{height:auto!important}.pin{display:none}</style></noscript>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -2266,27 +2266,24 @@ footer.vft span{color:var(--muted)}
 .ve-f img{aspect-ratio:3/2!important}
 
 /* the close: the old bench turns out to be on the screen of the finished instrument */
-.show.fin{height:560vh}.fin .pin{background:none}
-.fi-i,.fi-p{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.fi-i img,.fi-p img{display:block;width:100%;height:100%}.fi-p{overflow:hidden;border-radius:16px;box-shadow:0 50px 110px -50px rgba(60,44,16,.6)}.fi-p img{object-fit:cover}
-.fi-p:after{content:"";position:absolute;inset:0;background:linear-gradient(14deg,rgba(16,12,6,.86) 4%,rgba(16,12,6,.42) 38%,transparent 62%);opacity:var(--sh,1)}
+.show.fin{height:560vh}
+.fi-s{position:absolute;border-radius:15px;background:linear-gradient(14deg,rgba(16,12,6,.86) 4%,rgba(16,12,6,.42) 38%,transparent 62%);pointer-events:none}
+.fi-l{position:absolute;z-index:3;left:24px;right:24px;bottom:clamp(20px,5.2vh,56px);margin:0;text-align:center;font:500 clamp(23px,2.15vw,42px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--ch);opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .7s var(--e);text-wrap:balance}.fi-l em{font-style:italic;color:var(--gd)}.fi-l.on{opacity:1;transform:none}
 .fi-t{position:absolute;z-index:3;left:50%;translate:-50% 0;text-align:center;opacity:0;width:min(1200px,calc(100% - 44px));pointer-events:none}
 .fi-t h2{margin:14px 0 0;max-width:none!important;font:500 clamp(38px,4.6vw,84px)/1.03 var(--serif);letter-spacing:-.018em;color:var(--ch);text-wrap:balance}.fi-t h2 em{font-style:italic;color:var(--gd)}
 .fi-t p{margin:16px auto 0;font-size:clamp(15.5px,1.1vw,19px);line-height:1.6;max-width:33em;text-wrap:pretty}
 .fi-t .vk{justify-content:center}
 .t1{text-align:left;translate:none;left:0;top:0;width:auto}.t1 .vk{color:#f0cf8d;justify-content:flex-start}.t1 h2{color:#fff;font-size:clamp(34px,3.7vw,68px)}.t1 h2 em{color:#f0cf8d}.t1 p{color:rgba(255,255,255,.86);margin-left:0}
 .t2,.t3{top:clamp(26px,6.5vh,76px)}
-.fi-n{display:block;margin:6px 0 0;font:500 clamp(84px,13.4vw,270px)/.92 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";background:linear-gradient(100deg,#b98a3a 0,#8e6524 28%,#f3d694 46%,#fff3d2 50%,#f3d694 54%,#94692a 72%,#c4964a 100%) var(--gx,0%) 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.fi-n{display:block;margin:6px 0 0;font:500 clamp(84px,min(11.4vw,19.5vh),250px)/.92 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";background:linear-gradient(100deg,#b98a3a 0,#8e6524 28%,#f3d694 46%,#fff3d2 50%,#f3d694 54%,#94692a 72%,#c4964a 100%) var(--gx,0%) 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .t3 p{margin-top:10px}
 .ve2{padding-top:clamp(70px,10vh,130px);padding-bottom:clamp(110px,19vh,220px)}
 .ve2 .ve-p2{font-size:clamp(16px,1.15vw,19px);max-width:36em}
-.ve-w{margin:clamp(50px,11vh,130px) 0 clamp(50px,9vh,100px);font:500 clamp(36px,5.4vw,104px)/1.08 var(--serif);letter-spacing:-.02em;color:var(--ch);max-width:17em;text-wrap:balance}.ve-w span,.ve-w em{display:block}.ve-w em{font-style:italic;color:var(--gd)}
-.ve-w i{font-style:inherit;opacity:calc(.13 + .87*var(--o,1))}
-@media(max-aspect-ratio:9/10){.show.fin{height:480vh}.t1{text-align:center;width:calc(100% - 44px)}.t1 .vk{color:var(--gd);justify-content:center}.t1 h2{color:var(--ch)}.t1 h2 em{color:var(--gd)}.t1 p{color:inherit;margin-left:auto}.fi-p:after{display:none}.t2,.t3{top:15%}.fi-n{font-size:27vw}.ve-w{font-size:clamp(33px,9.6vw,64px)}}
+@media(max-aspect-ratio:9/10){.show.fin{height:480vh}.t1{text-align:center;width:calc(100% - 44px)}.t1 .vk{color:var(--gd);justify-content:center}.t1 h2{color:var(--ch)}.t1 h2 em{color:var(--gd)}.t1 p{color:inherit;margin-left:auto}.fi-s{display:none}.t2,.t3{top:15%}.fi-n{font-size:27vw}}
 @media(max-height:480px) and (orientation:landscape){.t2,.t3{top:12px}.fi-t h2{font-size:30px;margin-top:6px}.fi-n{font-size:92px}.fi-t p{font-size:13.5px;margin-top:8px}.t3 p{margin-top:2px}}
 
 /* the measurement, step by step; what it is used for; the last film */
-.show.sty{height:1720vh}.show.mth{height:1330vh}.show.fin{height:470vh}.show.lst{height:640vh}
+.show.sty{height:1720vh}.show.mth{height:1330vh}.show.fin{height:860vh}.show.lst{height:640vh}
 .eqc{width:min(clamp(420px,34vw,560px),calc(100% - 48px))}.eq{margin-top:clamp(12px,1.2vw,20px);border-top:1px solid rgba(140,112,58,.22);padding-top:clamp(12px,1.1vw,18px)}
 .cap .eq-f{margin:0;font:500 clamp(23px,2vw,35px)/1.5 var(--serif);color:var(--ch);white-space:nowrap}.eq-f sup{font-size:.62em;line-height:0;vertical-align:.62em}.eq-f sup sub{font-size:.78em;vertical-align:-.25em;line-height:0}
 .eq svg{display:block;width:100%;height:auto;margin:10px 0 4px;overflow:visible}.eq svg path{fill:none}.eq .g{stroke:rgba(40,34,24,.35)}.eq .o{stroke:var(--gl);stroke-dasharray:3 5}.eq .c{stroke:var(--ch);stroke-width:2}.eq .d{stroke:var(--gd);stroke-width:1.4}.eq circle{fill:var(--gd);stroke:#fffefb;stroke-width:2.5}.eq text{font:500 12px var(--sans);fill:var(--muted)}
@@ -2294,12 +2291,17 @@ footer.vft span{color:var(--muted)}
 .whr .wr-l{margin:clamp(34px,4.4vw,72px) 0 0;border-top:1px solid rgba(140,112,58,.28)}.wr-l>div{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1.9fr);gap:clamp(18px,3vw,56px);align-items:baseline;padding:clamp(20px,2vw,32px) 0;border-bottom:1px solid rgba(140,112,58,.18)}.wr-l dt{font:500 clamp(25px,2.1vw,36px)/1.1 var(--serif);color:var(--ch)}.wr-l dd{margin:0;font-size:clamp(16px,1.12vw,18px);line-height:1.62;text-wrap:pretty}.wr-l dd.q{color:var(--gd);font-weight:500;font-size:clamp(14px,.98vw,16px)}
 .ve3{padding:clamp(70px,13vh,150px) 24px clamp(40px,8vh,90px)}.ve3 .ve-p2{margin-bottom:0;font-size:clamp(17px,1.2vw,20px);max-width:36em}.ve4{padding:clamp(30px,5vh,60px) 24px clamp(90px,14vh,160px)}
 .cap.sh h3{font-size:clamp(32px,2.9vw,52px)}
-.cap.fs,.cap.fs.on{left:0;right:0;top:clamp(26px,6.2vh,80px);bottom:auto;margin:0 auto;width:min(1500px,calc(100% - 48px));max-width:none;padding:0;background:none;box-shadow:none;text-align:center;transition-duration:1.1s}.cap.fs h2{margin:0;max-width:none!important;font:500 clamp(33px,3.75vw,72px)/1.1 var(--serif);letter-spacing:-.018em;color:var(--ch);text-wrap:balance}.cap.fs h2 em{display:block;font-style:italic;color:var(--gd)}
+.cap.fs,.cap.fs.on{left:0;right:0;top:clamp(26px,6.2vh,80px);bottom:auto;margin:0 auto;width:min(1500px,calc(100% - 48px));max-width:none;padding:0;background:none;box-shadow:none;text-align:center;transition-duration:1.1s}.cap.fs h2{margin:0;max-width:none!important;font:500 clamp(33px,min(5.1vw,10.6vh),104px)/1.06 var(--serif);letter-spacing:-.022em;color:var(--ch);text-wrap:balance}.cap.fs h2 span,.cap.fs h2 em{display:block}.cap.fs h2 em{font-style:italic;color:var(--gd)}
+/* the last words rise one by one; the second line waits until the screen comes on */
+.fs i{display:inline-block;overflow:hidden;font-style:inherit;padding:.1em .07em .22em;margin:-.1em -.07em -.22em;vertical-align:top}.fs i b{display:inline-block;font-weight:inherit;transform:translateY(125%);transition:transform .5s ease}.fs.on span b,.fs.on.lit em b{transform:none;transition:transform 1.15s cubic-bezier(.16,1,.3,1) calc(var(--i)*.085s)}
+@media(prefers-reduced-motion:reduce){.fs i b{transform:none;transition:none}}
 @media(min-aspect-ratio:9/10) and (min-height:481px){.lst canvas{-webkit-mask:linear-gradient(rgba(0,0,0,calc(1 - var(--tm,0))),#000 34%);mask:linear-gradient(rgba(0,0,0,calc(1 - var(--tm,0))),#000 34%)}}
 @media(max-width:760px){.wr-l>div{grid-template-columns:1fr;gap:6px}.wr-l dd.q{order:-1}}
-@media(max-aspect-ratio:9/10){.show.sty{height:1480vh}.show.mth{height:1180vh}.show.lst{height:560vh}.cap.fs,.cap.fs.on{top:auto;bottom:calc(60px + env(safe-area-inset-bottom));left:22px;right:22px;width:auto}.cap.fs h2{font-size:clamp(31px,8.6vw,62px)}.cap .eq-f{font-size:clamp(19px,5.4vw,27px)}.eq svg{margin:4px 0 0}.eqc>p{font-size:14.5px}}
+@media(max-aspect-ratio:9/10){.show.fin{height:760vh}.fin .pin canvas{inset:0;height:100%;-webkit-mask:none;mask:none}.fi-l{bottom:auto;top:68%;font-size:clamp(26px,7.2vw,46px)}.fin .t2,.fin .t3{top:18%}.show.sty{height:1480vh}.show.mth{height:1180vh}.show.lst{height:560vh}.cap.fs,.cap.fs.on{top:auto;bottom:calc(60px + env(safe-area-inset-bottom));left:22px;right:22px;width:auto}.cap.fs h2{font-size:clamp(34px,10vw,76px)}.cap .eq-f{font-size:clamp(19px,5.4vw,27px)}.eq svg{margin:4px 0 0}.eqc>p{font-size:14.5px}}
 @media(max-aspect-ratio:9/10) and (max-width:600px){.eq svg{height:96px}.cap .eq-x{margin-top:6px}}
-@media(max-height:480px) and (orientation:landscape){.cap.fs,.cap.fs.on{width:34%;left:auto;right:18px;top:0;bottom:0;height:max-content;margin:auto 0;text-align:left}.cap.fs h2{font-size:23px}.eq svg{display:none}.cap .eq-f{font-size:17px}.cap .eq{margin-top:8px;padding-top:8px}.cap .eq-r,.cap .eq-x{font-size:12.5px}.eqc p{font-size:12.5px}}
+@media(max-height:480px) and (orientation:landscape){.fin .pin canvas{width:100%;-webkit-mask:none;mask:none}.fi-l{bottom:12px;font-size:21px}.cap.fs,.cap.fs.on{width:34%;left:auto;right:18px;top:0;bottom:0;height:max-content;margin:auto 0;text-align:left}.cap.fs h2{font-size:29px}.eq svg{display:none}.cap .eq-f{font-size:17px}.cap .eq{margin-top:8px;padding-top:8px}.cap .eq-r,.cap .eq-x{font-size:12.5px}.eqc p{font-size:12.5px}}
+@media(max-aspect-ratio:9/10) and (min-width:600px){.fin .t2,.fin .t3{top:9%}.fin .t2 h2,.fin .t1 h2{font-size:58px}.fi-n{font-size:21vw}}
+@media(max-height:480px) and (orientation:landscape){.fin .t1 p{display:none}.fin .t1 h2{white-space:nowrap}.fin .t1 .vk{justify-content:flex-start;margin-left:0}}
 </style>
 </head>
 <body class="vdp">
@@ -2558,14 +2560,17 @@ footer.vft span{color:var(--muted)}
     <dl class="sp rv"><div><dt>Patent No.</dt><dd>609298</dd></div><div><dt>Inventors</dt><dd>Sri Sankaran, Dr. Vipulkumar A. Kheraj</dd></div><div><dt>Patentee</dt><dd>SVNIT Surat</dd></div><div><dt>Filed</dt><dd>14 October 2025</dd></div><div><dt>Granted</dt><dd>12 November 2026</dd></div></dl>
     <p class="rv">Supported by a ₹1.3&nbsp;lakh grant through ASHINE, SVNIT Surat, under the Government of Gujarat’s SSIP&nbsp;2.0, and awarded first prize at the SVNIT Research &amp; Innovation Conclave 2025.</p>
     <div class="pj-acts rv"><a class="pj-go" href="files/Patent_609298.pdf" target="_blank" rel="noopener"><span>View the certificate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <p class="fine rv" style="margin-top:30px">Pictures of the instrument and its parts are computer renderings made from measurements, drawings and photographs of the real one. Small details inside the relays are simplified. The film in “How do you measure something this thin?” is an example, n-type silicon 500 nm thick; its current lines, voltages and results are computed exactly for that film.</p></div>
+    <p class="fine rv" style="margin-top:30px">Pictures of the instrument and its parts are computer renderings made from measurements, drawings and photographs of the real one. Small details inside the relays are simplified. The film in “How do you measure something this thin?” is an example, n-type silicon 500 nm thick; its current lines, voltages and results are computed exactly for that film; the two readings taken with two needles are only illustrative. The change of the old bench into the instrument is an animation: the new parts were not made from the old ones.</p></div>
 </div></section>
 </main>
 
 <section class="show fin" id="end" aria-label="From a crowded bench to one patented instrument"><div class="pin">
-  <div class="fi-i"><img src="images/vdp/finale.webp" alt="The finished instrument, with a measurement on its screen" width="1600" height="900" loading="lazy" decoding="async"></div>
-  <div class="fi-p"><img src="images/vdp/lab-start.webp" alt="The bench in our lab before: a computer, a current source, a meter and an electromagnet, all separate and joined by cables" width="1200" height="800" loading="lazy" decoding="async"></div>
-  <div class="fi-t t1"><span class="vk">Where it began</span><h2>It began with <em>a crowded bench.</em></h2><p>Our lab at SVNIT Surat. A computer, a current source, a meter and an electromagnet, all joined by cables.</p></div>
+  <canvas role="img" aria-label="The bench in our lab before: a computer, a current source, a gaussmeter, an electromagnet and a terminal box, all separate and joined by cables. The room fades, and the equipment changes shape. The electromagnet becomes four small magnets, the monitor a touchscreen, the current source grows into a case, the terminal box becomes the sample holder and its wire the cable. The finished instrument is left, with a measurement on its screen."></canvas>
+  <div class="fi-s" aria-hidden="true"></div>
+  <div class="fi-t t1"><span class="vk">Where it began</span><h2>It began with <em>a crowded bench.</em></h2><p>Our lab at SVNIT Surat. A computer, a current source, a gaussmeter and an electromagnet, all joined by cables.</p></div>
+  <p class="fi-l" data-a="22" data-b="38">The electromagnet becomes <em>four small magnets.</em></p>
+  <p class="fi-l" data-a="41" data-b="56">The monitor becomes <em>a touchscreen.</em></p>
+  <p class="fi-l" data-a="59" data-b="76">The loose wires become <em>one cable.</em></p>
   <div class="fi-t t2"><span class="vk">Where it is now</span><h2>Now, <em>one instrument.</em></h2></div>
   <div class="fi-t t3"><span class="vk">Indian Patent No.</span><b class="fi-n" aria-label="609298">609298</b><p>Granted in November 2026</p></div>
 </div></section>
@@ -2575,8 +2580,8 @@ footer.vft span{color:var(--muted)}
   <div class="cap r t sh" data-a="0" data-b="3.4"><span class="vk">One film</span><h3>Two contacts for the current, <em>two for the voltage.</em></h3></div>
   <div class="cap r t sh" data-a="4.6" data-b="8"><span class="vk">Two readings</span><h3>A quarter turn, <em>and the shape no longer matters.</em></h3></div>
   <div class="cap r t sh" data-a="9.2" data-b="13.6"><span class="vk">One magnet</span><h3>A field from both sides, <em>and the carriers show themselves.</em></h3></div>
-  <div class="cap r t sh" data-a="24" data-b="37"><span class="vk">One instrument</span><h3>Lowered in, <em>it does the rest by itself.</em></h3></div>
-  <div class="cap fs" data-a="47" data-b="60"><h2>Every device begins as a material. <em>What it becomes depends on how well that material is known.</em></h2></div>
+  <div class="cap r t sh" data-a="23" data-b="35.5"><span class="vk">One instrument</span><h3>Lowered in, <em>it does the rest by itself.</em></h3></div>
+  <div class="cap fs" data-a="38.2" data-b="60"><h2 aria-label="Before a material changes the world, someone has to measure it."><span aria-hidden="true">Before a material changes the world,</span> <em aria-hidden="true">someone has to measure it.</em></h2></div>
   <span class="pg" aria-hidden="true"><i></i></span>
 </div></section>
 <section class="vend ve4"><div class="rv"><a class="nh-k back" href="notes.html"><span aria-hidden="true">←</span><span>Back to Notes</span></a></div></section>
@@ -2753,6 +2758,6 @@ function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=
  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));if(L>.001||tgt)raf=requestAnimationFrame(f)}
 const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);new ResizeObserver(size).observe(b);size()});
 </script>
-<script type="module" src="js/vdp-page.js?v=17"></script>
+<script type="module" src="js/vdp-page.js?v=18"></script>
 </body>
 </html>

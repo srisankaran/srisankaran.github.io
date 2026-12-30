@@ -33,9 +33,9 @@ class Screen{
   draw(m,fx=.5,z=1.3,cov=0,fy=.5,dy=0){if(!m)return;const k=m.src.slice(-60)+fx.toFixed(3)+z.toFixed(3)+cov.toFixed(2)+fy.toFixed(3)+dy.toFixed(3);if(k===this.last)return;this.last=k;
     const{g,w,h}=this,iw=m.naturalWidth,ih=m.naturalHeight,ar=iw/ih;let dw=Math.max(w,h*ar);if(w/h>ar)dw=lerp(h*ar,w,ease(clamp(cov)));if(w/h<1.5)dw=Math.min(dw,Math.max(w,w*z));
     const dh=dw/ar,x=dw<w?(w-dw)/2:clamp(w/2-dw*fx,w-dw,0),y=(dh>=h?clamp(h/2-dh*fy,h-dh,0):(h-dh)*.5)+dy*h;
-    g.clearRect(0,0,w,h);g.imageSmoothingQuality='high';g.drawImage(m,x,y,dw,dh);
+    g.clearRect(0,0,w,h);g.imageSmoothingQuality='high';g.drawImage(m,x,y,dw,dh);this.box=[x,y,dw,dh];
     /* where the picture is shorter than its place, its top and bottom melt into the page */
-    if(w/h<1.5&&dh<h-2&&dw>w+2){const f=dh*.13;g.globalCompositeOperation='destination-out';for(const[p,q]of[[y,y+f],[y+dh,y+dh-f]]){const s=g.createLinearGradient(0,p,0,q);s.addColorStop(0,'#000');s.addColorStop(.5,'rgba(0,0,0,.42)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(0,Math.min(p,q)-1,w,f+2)}g.globalCompositeOperation='source-over'}}
+    if(!this.raw&&w/h<1.5&&dh<h-2&&dw>w+2){const f=dh*.13*(this.mk??1);g.globalCompositeOperation='destination-out';for(const[p,q]of[[y,y+f],[y+dh,y+dh-f]]){const s=g.createLinearGradient(0,p,0,q);s.addColorStop(0,'#000');s.addColorStop(.5,'rgba(0,0,0,.42)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(0,Math.min(p,q)-1,w,f+2)}g.globalCompositeOperation='source-over'}}
 }
 const track=(K,f)=>{let a=K[0];for(const b of K){if(f<=b[0]){const k=b[0]===a[0]?1:ease(clamp((f-a[0])/(b[0]-a[0])));return a.map((v,i)=>lerp(v,b[i],k))}a=b}return a};
 const prog=el=>{const r=el.getBoundingClientRect(),t=r.height-innerHeight;return clamp(-r.top/Math.max(1,t))};
@@ -62,43 +62,44 @@ class Film{
   paint(){const[,fx,z,fy=.5]=track(this.focus,this.cur);this.s.draw(this.r.near(this.cur),fx,z,this.cov(this.cur),fy)}
   tick(t,dt){const p=prog(this.el),f=track(this.pace,p)[1];this.cur=RM||Math.abs(f-this.cur)<.02?f:lerp(this.cur,f,1-Math.pow(.00003,dt));this.paint();
     const q=this.el.getBoundingClientRect(),h=innerHeight,on=q.top<h*.45&&q.bottom>h*.7;for(const c of this.caps)c.e.classList.toggle('on',on&&this.cur>=c.a&&this.cur<=c.b);this.bar.style.transform=`scaleX(${p})`}}
-const reels={film:new Reel('film',141),relay:new Reel('relay',32,0,3),inside:new Reel('inside',55),story:new Reel('story',276,0,3),method:new Reel('method',168,0,1),close:new Reel('close',60,0,1),holder:new Reel('holder',36),way:new Reel('way',54)};
+const reels={film:new Reel('film',141),relay:new Reel('relay',32,0,3),inside:new Reel('inside',55),story:new Reel('story',276,0,3),method:new Reel('method',168,0,1),close:new Reel('close',60,0,2),bench:new Reel('bench',95,0,1),holder:new Reel('holder',36),way:new Reel('way',54)};
 /* first towards the sample holder, which is lifted out (way), opened (holder), closed again and lowered, on the way to the controls (way). Then the film, and at its end the whole (way) */
 const show=new Join([17.5,reels.way,f=>f],[53,reels.holder,f=>f-18],[71.4,reels.holder,f=>Math.max(0,(71-f)*35/18)],[86,reels.way,f=>f-54],[166.4,reels.film,f=>f-59],[176.5,reels.way,f=>32+(f-167)],[200,reels.way,f=>42+(f-177)]);
 /* scroll: how much of it each stretch of the story takes */
 const steps=K=>{const T=K.reduce((a,k)=>a+k[1],0);let s=0;return K.map(k=>[(s+=k[1])/T,k[0]])};
-/* the close: at first only the photograph of the bench. The view draws back, and the photograph is what the instrument's screen shows */
+/* the close: the photograph of the bench. The room fades, and every piece of equipment changes into the part that does its work today */
 class Close{
-  constructor(){const e=this.el=$('#end');this.pin=$('.pin',e);[this.i,this.p,this.a,this.b,this.c,this.n]=['.fi-i','.fi-p','.t1','.t2','.t3','.fi-n'].map(q=>$(q,e));this.cur=-1;this.w=$$('.ve-w>*');for(const s of this.w)s.innerHTML=s.textContent.trim().split(' ').map(x=>`<i>${x}</i>`).join(' ');this.w=$$('.ve-w i')}
-  tick(t,dt){const q=this.el.getBoundingClientRect(),h=innerHeight;
-    if(this.w.length&&$('.ve-w')){const z=$('.ve-w').getBoundingClientRect(),k=RM?1:clamp((h*.86-z.top)/(h*.5));if(k!==this.k){this.k=k;this.w.forEach((e,i)=>e.style.setProperty('--o',ease(clamp(k*(this.w.length+3)-i,0,3)/3).toFixed(3)))}}
-    if(q.top>h||q.bottom<0)return;const go=prog(this.el),p=this.cur<0||RM||Math.abs(go-this.cur)<.0004?go:lerp(this.cur,go,1-Math.pow(.0004,dt)),W=this.pin.clientWidth,H=this.pin.clientHeight,key=p+'/'+W+'/'+H;if(key===this.last)return;this.last=key;this.cur=p;
-    const sg=(a,b)=>ease(clamp((p-a)/(b-a))),up=W/H<.9,low=H<480,k=sg(.17,.47),m=sg(.63,.74);
-    const w0=up?W-28:Math.min(W*.9,H*(low?1.3:1.29),1500),c0=[W/2,up?H*.36:H*.5],iw0=up?W*1.16:Math.min(W*.82,H*1.26),iw=iw0*lerp(1,up?.97:.80,m),cy=H*lerp(up?.56:.62,up?.60:.695,m);
-    /* the screen: its middle, width and height in the picture of the instrument */
-    const S=[.6583,.3955,.2005,.1745],s0=w0/(S[2]*iw0),s=Math.pow(s0,1-k),g=(s0-s)/(s0-1),X=lerp(c0[0],W/2+(S[0]-.5)*iw,g),Y=lerp(c0[1],cy+(S[1]-.5)*iw*.5625,g),I=iw*s;
-    this.i.style.width=iw0+'px';this.i.style.height=iw0*.5625+'px';this.i.style.transform=`translate(${X-S[0]*I}px,${Y-S[1]*I*.5625}px) scale(${I/iw0})`;this.i.style.opacity=clamp((s0*.72-s)/(s0*.42));
-    const pw=S[2]*I,ph=lerp(w0/1.5/w0,S[3]*.5625/S[2],sg(.17,.4))*pw;this.p.style.width=w0+'px';this.p.style.height=ph/pw*w0+'px';this.p.style.transform=`translate(${X-pw/2}px,${Y-ph/2}px) rotate(${.55*k}deg) scale(${pw/w0})`;this.p.style.opacity=1-sg(.49,.56);this.p.style.setProperty('--sh',1-sg(.13,.2));this.p.style.visibility=p>.565?'hidden':'';
+  constructor(){const e=this.el=$('#end');this.pin=$('.pin',e);this.r=reels.bench;this.s=new Screen($('canvas',e));this.s.raw=1;this.s.again=()=>{this.key=0};[this.sh,this.a,this.b,this.c,this.n]=['.fi-s','.t1','.t2','.t3','.fi-n'].map(q=>$(q,e));this.l=$$('.fi-l',e).map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));this.cur=-1;this.r.onload=()=>{this.key=0};
+    /* frames 0 to 10: the photograph becomes the model. To 94: the model becomes the instrument. After that only the words change */
+    this.pace=steps([[0,0],[.6,5],[11,8],[24,9],[40,11],[56,11],[70,10],[82,7],[94,8],[104,5],[110,3],[132,10]])}
+  tick(t,dt){const q=this.el.getBoundingClientRect(),h=innerHeight;if(q.top>h||q.bottom<0)return;
+    const go=track(this.pace,prog(this.el))[1],f=this.cur=this.cur<0||RM||Math.abs(go-this.cur)<.02?go:lerp(this.cur,go,1-Math.pow(.00003,dt));
+    const c=this.s.c,W=this.pin.clientWidth,H=this.pin.clientHeight,key=f+'/'+W+'/'+H;if(key===this.key)return;this.key=key;
+    const up=W/H<.9,low=H<480,[,fx,z]=track([[0,.5,1.36],[10,.5,1],[37,.5,1],[60,.47,1.5],[94,.483,1.6]],f),m=this.r.near(f);if(!m){this.key=0;return}
+    this.s.draw(m,fx,z,0,.5,up?lerp(-.14,-.04,ease(clamp((f-66)/20))):0);
+    const sg=(a,b)=>ease(clamp((f-a)/(b-a))),k=W/this.s.w,[bx,by,bw]=this.s.box.map(v=>v*k),s=bw/1600,x0=c.offsetLeft+bx+219.5*s,y0=c.offsetTop+by+63*s,pw=1161*s,ph=774*s;
     const put=(e,o,y)=>{e.style.opacity=o;e.style.transform=`translateY(${y}px)`;e.style.visibility=o<.01?'hidden':'visible'};
-    if(up)this.a.style.cssText=`left:22px;top:${c0[1]+w0/3+26}px`;else{const x=c0[0]-w0/2,f=w0*(low?.035:.045);this.a.style.cssText=`left:${x+f}px;top:auto;bottom:${H-(c0[1]+w0/3)+f*.85}px;max-width:${w0*.62}px`}
-    const o1=1-sg(.12,.19);put(this.a,o1,-24*(1-o1));const o2=sg(.46,.53)*(1-sg(.62,.67));put(this.b,o2,24*(1-sg(.46,.53)));const o3=sg(.68,.75);put(this.c,o3,30*(1-o3));
-    this.n.textContent=String(Math.round(609298*(1-Math.pow(1-clamp((p-.68)/.17),3)))).padStart(6,'0');this.n.style.setProperty('--gx',lerp(100,0,sg(.70,1))+'%')}
+    const o1=1-sg(.9,3.4);this.sh.style.cssText=`left:${x0}px;top:${y0}px;width:${pw}px;height:${ph}px;opacity:${o1}`;
+    if(up)this.a.style.cssText=`left:22px;top:${y0+ph+26}px`;else{const g=pw*(low?.035:.045);this.a.style.cssText=`left:${x0+g}px;top:auto;bottom:${H-y0-ph+g*.85}px;max-width:${pw*.62}px`}put(this.a,o1,-24*(1-o1));
+    for(const l of this.l)l.e.classList.toggle('on',f>=l.a&&f<=l.b);
+    const o2=sg(82,88)*(1-sg(103,107));put(this.b,o2,24*(1-sg(82,88)));const o3=sg(107,111);put(this.c,o3,30*(1-o3));
+    this.n.textContent=String(Math.round(609298*(1-Math.pow(1-clamp((f-107)/15),3)))).padStart(6,'0');this.n.style.setProperty('--gx',lerp(100,0,sg(109,130))+'%')}
 }
 const films=[
  new Film('#story',reels.story,steps([[0,0],[6,9],[24,8],[35,5],[39.4,8],[56,7],[64.5,8],[66.8,3],[71.8,7],[74.5,2],[80,4],[97.3,9],[100.5,3],[118.6,10],[124,3],[130.5,5],[133.4,7],[136.5,3],[145.2,9],[151,4],[161,9],[166,4],[181,11],[188,4],[202.2,10],[204.6,2],[208.8,6],[211,2],[224.4,10],[228.5,4],[235.4,9],[239.5,3],[243.7,7],[253.5,8],[260.6,8],[271.8,8],[275.5,8]]),
   [[0,0.39,1.4],[20,0.44,1.7],[36,0.42,1.75],[42,0.42,1.75],[56,0.35,1.55],[65,0.35,1.55],[69,0.36,1.7],[97,0.38,1.7],[101,0.36,1.5],[122,0.37,1.5],[132,0.35,1.6],[137,0.24,1.8],[150,0.35,1.5],[162,0.35,1.5],[167,0.28,1.8],[184,0.28,1.8],[189,0.72,1.9],[205,0.7,1.7],[218,0.7,1.6],[235,0.69,1.6],[239,0.42,1.8],[262,0.3,1.6],[275,0.3,1.6]],f=>1),
  new Film('#method',reels.method,steps([[0,0],[4,5],[20.5,11],[24,2],[30,4],[37,6],[46.5,10],[55.0,4],[59.3,9],[66.3,5],[76.7,10],[80.2,3],[84.2,11],[97.5,9],[104.5,11],[107.1,2],[109.4,12],[110.6,6],[123.6,10],[135.4,11],[144.1,8],[148.3,14],[155.4,5],[160.7,10],[165.4,5],[167,8]]),
   [[0,0.34,1.45,0.5],[11,0.42,1.5,0.5],[21,0.3,1.5,0.5],[23,0.32,1.7,0.5],[29,0.36,1.6,0.5],[34,0.36,1.35,0.47],[47,0.36,1.35,0.47],[49,0.33,1.5,0.5],[59.3,0.33,1.5,0.5],[65.4,0.32,1.7,0.46],[71.5,0.34,1.6,0.5],[76.7,0.34,1.6,0.5],[81.0,0.3,1.75,0.455],[117.5,0.3,1.75,0.455],[128.0,0.33,1.55,0.48],[148.8,0.33,1.5,0.48],[158.4,0.42,1.2,0.5],[162,0.42,1.2,0.5],[166,0.5,1.44,0.5]],f=>f<158?1:(165-f)/7),
- new Film('#last',reels.close,steps([[0,0],[3,7],[4.6,2],[7.8,7],[9.2,2],[13.2,8],[24,9],[36.5,10],[47,8],[59,11]]),[[0,0.31,1.6],[13,0.33,1.6],[23,0.42,1.3],[38,0.47,1.35],[59,0.49,1.38]],f=>(36-f)/12),
+ new Film('#last',reels.close,steps([[0,0],[3,7],[4.6,2],[7.8,7],[9.2,2],[13.2,8],[24,9],[35.5,9],[39.6,4],[41,8],[49,8],[59,10]]),[[0,0.31,1.6],[13,0.33,1.6],[23,0.42,1.3],[38,0.47,1.35],[59,0.49,1.38]],f=>(36-f)/12),
  new Film('#show',show,steps([[0,0],[2,4],[15,8],[18.4,8],[24,3],[38,7],[44,8],[49.5,5],[53.5,9],[71,4],[78,3],[88,6],[99,6],[108,5],[112,5],[122,5],[125,2],[141,9],[151,5],[165,9],[171,3],[178,2],[182,5],[188,8]]),
   [[0,.5,1.44],[14,.58,1.6],[20,.59,1.7],[33,.61,1.9],[42,.61,1.9],[49,.65,1.9],[53,.65,1.9],[71,.58,1.6],[80,.42,1.9],[88,.34,2.2],[95,.30,2.2],[99,.34,2.2],[108,.63,1.7],[112,.63,1.7],[122,.5,1.42],[142,.5,1.42],[151,.47,1.75],[163,.47,1.75],[172,.47,1.6],[178,.5,1.45],[188,.63,1.36]],f=>Math.min((f-3)/8,(186-f)/8)),
  new Film('#relay',reels.relay,[[0,0],[.16,2.6],[.24,4],[.4,9],[.52,11],[.9,31],[1,31]],innerWidth<innerHeight?[[0,.5,1.7],[11,.5,1.7],[31,.63,1.28]]:[[0,.565,1.7],[11,.565,1.7],[31,.5,1]],f=>1-(f-23)/5),
  new Film('#stage',reels.inside,[[0,0],[.1,0],[.28,17],[.36,23],[.7,38],[.82,47],[1,54]],[[0,.5,1.42],[14,.5,1.22],[22,.43,1.12],[38,.43,1.12],[47,.38,1.6],[54,.38,1.6]],f=>(f-36)/9)];
 /* the two readings, 41.62 and 10.04 ohms, and the one sheet resistance that satisfies both */
-{const e=$('#last'),c=$('canvas',e);let k=-1;LIVE.push(()=>{const q=e.getBoundingClientRect();if(q.top>innerHeight||q.bottom<0)return;const t=clamp(q.top/innerHeight*2.5).toFixed(2);if(t!==k){k=t;c.style.setProperty('--tm',t)}})}
+{const e=$('#last'),c=$('canvas',e),w=$('.fs',e),fl=films.find(f=>f.el===e);let k=-1,n=0;for(const s of $$('h2>*',w)){n=0;s.innerHTML=s.textContent.trim().split(' ').map(x=>`<i><b style="--i:${n++}">${x}</b></i>`).join(' ')}LIVE.push(()=>{w.classList.toggle('lit',fl.cur>=43.5);const m=1-.97*ease(clamp((fl.cur-35)/6));if(m!==fl.s.mk){fl.s.mk=m;fl.s.last=null}});LIVE.push(()=>{const q=e.getBoundingClientRect();if(q.top>innerHeight||q.bottom<0)return;const t=clamp(q.top/innerHeight*2.5).toFixed(2);if(t!==k){k=t;c.style.setProperty('--tm',t)}})}
 {const f=films.find(f=>f.el.id==='method'),y=r=>Math.exp(-Math.PI*41.6173/r)+Math.exp(-Math.PI*10.0398/r),X=r=>34+r*1.8,Y=v=>106-62*v;let d='',k=-1;for(let r=2;r<=200;r+=3)d+=(d?'L':'M')+X(r).toFixed(1)+' '+Y(y(r)).toFixed(1);$('#eq-c').setAttribute('d',d);
  LIVE.push(()=>{const q=RM?1:ease(clamp((f.cur-107.4)/2.6));if(q===k)return;k=q;const r=lerp(188,100,q),v=y(r);$('#eq-p').setAttribute('cx',X(r));$('#eq-p').setAttribute('cy',Y(v));$('#eq-d').setAttribute('d',`M${X(r)} 106V${Y(v)}`);$('#eq-s').textContent=r.toFixed(1);$('#eq-t').textContent=v.toFixed(3);$('.eq-x').style.setProperty('--ok',q>.985?1:0)})}
-{const c=new Close();LIVE.push((t,dt)=>c.tick(t,dt))}
+{const c=new Close();LIVE.push((t,dt)=>{if(!c.r.started&&near(c.el,innerHeight*4))c.r.all(0);c.tick(t,dt)})}
 /* ---------- exact fields in a flat sample, by conformal mapping ---------- */
 const TAU=Math.PI*2,PI=Math.PI,NC=110,D2R=PI/180;
 const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},ex=a=>[Math.cos(a),Math.sin(a)];
