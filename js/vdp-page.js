@@ -418,7 +418,7 @@ const run=(b,done)=>new Promise(res=>{const a=b.getAnimations&&b.getAnimations()
   const f=()=>{const p=(a.currentTime||0)/T;if(p>=1||a.playState==='finished')return res();const r=ok||p<.7?1:Math.max(.03,(.97-p)/.27);
     if(Math.abs(r-rate)>.01){rate+=(r-rate)*.3;a.updatePlaybackRate(rate)}setTimeout(f,50)};f()});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const load=import('./vdp-view.js?v=7').then(m=>m.default(stv,{RM,small,place,progress:()=>{}})).then(v=>{view=v;if(!R.classList.contains('g-on'))v.enter(1)}).catch(()=>{$('.vt-b').hidden=true;stv.classList.add('still');setPoster()});
+const load=import('./vdp-view.js?v=7').then(m=>m.default(stv,{RM,small,place,progress:()=>{}})).then(v=>{view=v;if(!R.classList.contains('g-on'))v.enter(1)}).catch(()=>{$$('.vt-h,.v3-b').forEach(e=>{e.style.display='none'});stv.classList.add('still');setPoster()});
 run($('.gate .seal b'),Promise.race([Promise.all([load,D.fonts.ready]),wait(7000).then(()=>Promise.race([poster.decode().catch(()=>{}),wait(4000)]))])).then(()=>{requestAnimationFrame(frame);setTimeout(()=>{open();setTimeout(()=>{if(!save)reels.story.all(0)},small?2600:1200)},RM?0:160)});
 addEventListener('resize',setPoster);
 $$('.back').forEach(b=>b.addEventListener('click',e=>{let same=false;try{const u=new URL(D.referrer);same=u.origin===location.origin&&/notes/.test(u.pathname)}catch(x){}if(same&&history.length>1){e.preventDefault();history.back()}}));
