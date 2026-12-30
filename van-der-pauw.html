@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Standalone Van der Pauw Measurement System | Sri Sankaran">
 <meta name="twitter:description" content="A standalone instrument that measures resistivity and the Hall effect by itself: see it from every side, watch its relays work, and explore the van der Pauw method behind it. Indian Patent No. 609298.">
 <meta name="twitter:image" content="https://srisankaran.com/images/vdp/share.jpg?v=7">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://srisankaran.com/van-der-pauw.html#article","headline":"Standalone Van der Pauw Measurement System","description":"A standalone instrument that measures resistivity and the Hall effect by itself: see it from every side, watch its relays work, and explore the van der Pauw method behind it. Indian Patent No. 609298.","url":"https://srisankaran.com/van-der-pauw.html","inLanguage":"en-IN","image":"https://srisankaran.com/images/vdp/share.jpg?v=7","author":{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"},"publisher":{"@id":"https://srisankaran.com/#person"},"datePublished":"2026-12-27T04:57:00+05:30","dateModified":"2026-12-31T04:00:00+05:30","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#patent-609298"},"breadcrumb":{"@id":"https://srisankaran.com/van-der-pauw.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/van-der-pauw.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://srisankaran.com/notes.html"},{"@type":"ListItem","position":3,"name":"Van der Pauw Measurement System","item":"https://srisankaran.com/van-der-pauw.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://srisankaran.com/van-der-pauw.html#article","headline":"Standalone Van der Pauw Measurement System","description":"A standalone instrument that measures resistivity and the Hall effect by itself: see it from every side, watch its relays work, and explore the van der Pauw method behind it. Indian Patent No. 609298.","url":"https://srisankaran.com/van-der-pauw.html","inLanguage":"en-IN","image":"https://srisankaran.com/images/vdp/share.jpg?v=7","author":{"@type":"Person","@id":"https://srisankaran.com/#person","name":"Sri Sankaran","url":"https://srisankaran.com/"},"publisher":{"@id":"https://srisankaran.com/#person"},"datePublished":"2026-12-27T04:57:00+05:30","dateModified":"2026-12-31T05:23:00+05:30","isPartOf":{"@id":"https://srisankaran.com/#website"},"about":{"@id":"https://srisankaran.com/#patent-609298"},"breadcrumb":{"@id":"https://srisankaran.com/van-der-pauw.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://srisankaran.com/van-der-pauw.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Sri Sankaran","item":"https://srisankaran.com/"},{"@type":"ListItem","position":2,"name":"Notes","item":"https://srisankaran.com/notes.html"},{"@type":"ListItem","position":3,"name":"Van der Pauw Measurement System","item":"https://srisankaran.com/van-der-pauw.html"}]}]}</script>
 <meta name="theme-color" content="#fdfbf7">
 <link rel="artifact-thumbnail" href="images/vdp/share.jpg">
 <link rel="icon" href="images/favicon-48.png?v=7" sizes="48x48" type="image/png">
@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/brand-ss.png" as="image">
-<link rel="modulepreload" href="js/vdp-page.js?v=23">
+<link rel="modulepreload" href="js/vdp-page.js?v=24">
 <noscript><style>.gate,.vt-b,.rx-c,.pr-c{display:none!important}.vt-p0{opacity:1!important}html.g-on *{opacity:1!important}html.g-on{overflow:auto!important}.rv{opacity:1!important;transform:none!important}.show,.cutx{height:auto!important}.pin{display:none}</style></noscript>
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -2458,6 +2458,71 @@ body{position:relative}body>footer.dark{position:absolute!important;left:0;right
 /* the last line of the page: low, quiet, in line with the bar above */
 body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:20px;padding:0 38px 17px!important;height:auto;border:0!important;background:none!important;font-size:12.5px;line-height:1.4}body>footer.vft.dark span{color:#8d8778!important}.fin .pg{opacity:0}
 @media(max-width:640px){body>footer.vft.dark{padding:0 20px calc(16px + env(safe-area-inset-bottom))!important;font-size:11px;gap:14px}body>footer.vft.dark span:last-child{text-align:right;flex:none}}
+
+/* ==== chapters: each one is a sheet of its own tone, laid over the one before ==== */
+main.vd{position:relative;z-index:1}
+.cptr{--r:clamp(28px,3.6vw,64px);position:relative;background:rgb(var(--tone));border-radius:var(--r) var(--r) 0 0;margin-top:calc(-1*var(--r));box-shadow:0 -34px 90px -26px rgba(30,20,4,.34);overflow:clip}
+.cptr:before{content:"";position:absolute;z-index:5;left:50%;top:14px;width:54px;height:4px;margin-left:-27px;border-radius:4px;background:rgba(160,124,60,.42)}
+.c1{--tone:11,11,12;margin-top:0;box-shadow:0 -40px 120px -20px rgba(20,14,4,.5)}.c2{--tone:236,241,245}.c3{--tone:255,255,255}.c4{--tone:250,247,240}.c5{--tone:240,235,226}.c6{--tone:246,242,234}#end{z-index:2;border-radius:clamp(28px,3.6vw,64px) clamp(28px,3.6vw,64px) 0 0;margin-top:calc(-1*clamp(28px,3.6vw,64px));background:#fbfaf6;box-shadow:0 -34px 90px -26px rgba(30,20,4,.34);overflow:clip}
+.shd{position:absolute;inset:auto 0 0;height:130vh;z-index:30;pointer-events:none;background:#0a0804;opacity:0}.bk{background:#fbfaf6}
+/* the opening of a chapter: its number, its name, over its own scene */
+.op{position:absolute;z-index:4;right:clamp(28px,4.4vw,96px);top:50%;width:min(43vw,780px);translate:0 -46%;pointer-events:none;visibility:hidden;transition:visibility 0s .8s}.op.on{visibility:visible;transition-delay:0s}
+.op-n{position:absolute;right:-.04em;top:50%;z-index:-1;translate:0 -54%;font:500 clamp(300px,56vh,720px)/.8 var(--serif);font-variant-numeric:lining-nums;color:transparent;-webkit-text-stroke:1.2px rgba(191,154,85,.42);opacity:0;scale:1.12;transition:opacity .7s,scale 1.6s cubic-bezier(.2,.75,.2,1)}.op.on .op-n{opacity:1;scale:1}
+.op .vk{color:var(--gd)}.op h2{margin:18px 0 0;font:500 clamp(42px,min(5.3vw,10.4vh),104px)/1.0 var(--serif);letter-spacing:-.022em;color:var(--ch);text-wrap:balance}.op h2 em{display:block;font-style:italic;color:var(--gd)}.op p{margin:clamp(16px,2.6vh,28px) 0 0;max-width:44ch;font-size:clamp(16.5px,1.25vw,21px);line-height:1.6;color:var(--tx)}
+.op>div>*{opacity:0;transform:translateY(38px);transition:opacity .45s,transform .6s cubic-bezier(.3,0,.7,.2)}.op.on>div>*{opacity:1;transform:none;transition:opacity .9s calc(var(--k,0)*.12s + .12s),transform 1.2s cubic-bezier(.2,.8,.2,1) calc(var(--k,0)*.12s + .12s)}.op h2{--k:1}.op p{--k:2}
+/* cards in the dark */
+.show.dark .cap{background:rgba(24,24,27,.74);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:0 0 0 1px rgba(226,196,128,.22),0 40px 90px -40px #000}.show .cap,.show .op,.show .op *{--x:0}
+.sty .pin{background:rgb(var(--tone))}
+/* ==== the lights go down, and the instrument is yours ==== */
+#show{height:1500vh}.mk{position:absolute;left:0;width:1px;height:1px}.pin canvas.dsk{position:absolute;inset:0;width:100%;height:100%;opacity:0;-webkit-mask:none;mask:none;pointer-events:none}
+.du-t{position:absolute;z-index:4;left:50%;top:calc(60px + 3.2vh);width:min(1240px,calc(100% - 40px));translate:-50% 0;text-align:center;visibility:hidden;transition:visibility 0s .7s;--ch:#f7f3ea;--tx:#c2bdb2;--gd:#dcb86f}.du-t.on{visibility:visible;transition-delay:0s}.du-t .vk{justify-content:center}.du-t h2{margin:14px 0 0;font:500 clamp(36px,min(4.7vw,9vh),92px)/1.04 var(--serif);letter-spacing:-.02em;color:var(--ch)}.du-t h2 em{color:var(--gd)}.du-t p{margin:14px auto 0;max-width:62ch;font-size:clamp(16px,1.12vw,19px);line-height:1.55;color:var(--tx)}
+.du-t>*{opacity:0;transform:translateY(26px);transition:opacity .4s,transform .5s}.du-t.on>*{opacity:1;transform:none;transition:opacity 1s .1s,transform 1.2s cubic-bezier(.2,.8,.2,1) .1s}.du-t.on p{transition-delay:.35s}
+.du-r{position:absolute;inset:57px 0 0;z-index:5;display:grid;align-content:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.du-r.in{opacity:1;visibility:visible;transition:opacity .35s}.du-r .rig{margin-top:0}
+.use{background:#0b0b0c}.rg-v{background:#0b0b0c;box-shadow:inset 0 0 0 1px rgba(226,196,128,.13)}.rg-o{background:radial-gradient(60% 70% at 50% 50%,rgba(11,11,12,.86),rgba(11,11,12,.5))}
+#demo .rg-f{margin:0 auto!important;padding:clamp(22px,4vh,44px) 0 calc(var(--rr,64px) + 40px);text-align:center;justify-content:center}#demo .rig{margin-top:0;padding-top:20px}
+.c3{padding-bottom:0}
+/* ==== every property, one by one ==== */
+.rev{padding:clamp(60px,9vh,120px) 0 clamp(110px,18vh,220px)}.rev .wrap{width:min(1560px,100% - 2*clamp(20px,4vw,90px));max-width:none}.rv-g{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,6vw,120px)}
+.rv-s{position:sticky;top:calc(60px + 5vh);align-self:start}.rv-s h2{font-size:clamp(40px,4.6vw,86px)!important}.rv-s figure{margin:clamp(18px,3.4vh,40px) 0 0}.rv-s img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 46px 90px -50px rgba(96,72,28,.6)}.rv-s figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+.rv-l{margin:0;padding:16vh 0 20vh}.rv-l>div{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(20px,4.6vh,48px) 0;border-bottom:1px solid rgba(150,115,45,.2);opacity:.17;transform:translateX(26px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv-l>div.lit{opacity:1;transform:none}
+.rv-l dt{font:500 clamp(28px,3.5vw,66px)/1.06 var(--serif);letter-spacing:-.018em;color:var(--ch)}.rv-l dd{flex:none;margin:0;text-align:right;color:var(--gd)}.rv-l dd i{font:italic 500 clamp(28px,3vw,56px)/1 var(--serif)}.rv-l dd>sub{font:500 clamp(14px,1.1vw,20px)/1 var(--serif)}.rv-l dd span{display:block;margin-top:9px;font:400 14.5px/1.2 var(--sans);color:var(--tx)}.rv-l sup,.rv-l sub{line-height:0}
+/* ==== what the numbers decide: five things, seen close ==== */
+.show.gly{height:720vh;background:#0b0b0c}.ga-p{position:absolute;inset:0}.ga-p figure{position:absolute;inset:0;margin:0;overflow:hidden;clip-path:inset(0 0 0 100%)}.ga-p figure:first-child{clip-path:none}.ga-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}.ga-p:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,9,.86),rgba(8,8,9,.42) 38%,rgba(8,8,9,0) 62%),linear-gradient(0deg,rgba(8,8,9,.6),rgba(8,8,9,0) 34%)}
+.op.ga-o{right:auto;left:clamp(28px,5vw,110px)}.op.ga-o .op-n{right:auto;left:62%}
+.ga-t{position:absolute;z-index:3;left:clamp(28px,5vw,110px);bottom:clamp(96px,17vh,190px);width:min(620px,44vw);opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .4s,transform .5s,visibility 0s .5s}.ga-t.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s .12s,transform 1.1s cubic-bezier(.2,.8,.2,1) .12s}
+.ga-t h3{margin:14px 0 0;font:500 clamp(44px,min(5.6vw,11vh),112px)/.98 var(--serif);letter-spacing:-.022em;color:#f7f3ea}.ga-t p{margin:clamp(14px,2.4vh,26px) 0 0;max-width:50ch;font-size:clamp(16px,1.18vw,20px);line-height:1.62;color:#d4cfc4}
+.ga-n{position:absolute;z-index:3;left:clamp(28px,5vw,110px);right:clamp(28px,5vw,110px);bottom:clamp(30px,5vh,52px);display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.2vw,22px);margin:0;padding:0;list-style:none;opacity:0;transition:opacity .6s}.ga-n.on{opacity:1}.ga-n li{position:relative;padding-top:13px;font:500 13.5px/1.25 var(--sans);color:#a19a8c;transition:color .4s}.ga-n li.on{color:#f7f3ea}.ga-n li:before,.ga-n li:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(226,196,128,.24)}.ga-n li:after{background:#dcb86f;transform:scaleX(var(--k,0));transform-origin:0 0}.gly .pg{display:none}
+/* ==== put together in one case ==== */
+.show.one{height:520vh}.on-t{position:absolute;z-index:3;left:50%;top:50%;width:min(1060px,calc(100% - 48px));translate:-50% -50%;text-align:center}.on-t .vk{justify-content:center}.on-t h2{margin:16px 0 0;font:500 clamp(42px,min(5.8vw,11vh),112px)/1 var(--serif);letter-spacing:-.022em;color:var(--ch)}.on-t h2 em{display:block;color:var(--gd)}.on-t p{margin:clamp(18px,3.4vh,34px) auto 0;max-width:68ch;font-size:clamp(16.5px,1.18vw,20px);line-height:1.66}.on-t a{color:var(--gd);text-underline-offset:3px}
+.on-i{position:absolute;left:50%;top:54%;width:min(860px,46vw,calc((var(--vh,100vh) - 170px)*1.5));margin:0;translate:-50% -50%;opacity:0}.on-i img{display:block;width:100%;height:auto}
+.on-l{position:absolute;inset:0;margin:0;padding:0;list-style:none}.on-l li{position:absolute;width:min(330px,21vw);opacity:0;transform:translateY(22px);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}.on-l li.on{opacity:1;transform:none}.on-l li:nth-child(odd){left:clamp(24px,4.4vw,96px);text-align:right}.on-l li:nth-child(even){right:clamp(24px,4.4vw,96px)}
+.on-l li:nth-child(1),.on-l li:nth-child(2){top:16%}.on-l li:nth-child(3),.on-l li:nth-child(4){top:35.5%}.on-l li:nth-child(5),.on-l li:nth-child(6){top:55%}.on-l li:nth-child(7),.on-l li:nth-child(8){top:74.5%}
+.on-l b{display:block;font:500 clamp(23px,1.9vw,34px)/1.1 var(--serif);color:var(--ch)}.on-l span{display:block;margin-top:8px;font-size:clamp(14px,.98vw,16.5px);line-height:1.5}.on-l li:after{content:"";position:absolute;top:.72em;width:clamp(20px,4vw,84px);height:1px;background:linear-gradient(90deg,var(--gd),rgba(191,154,85,.1));font-size:clamp(23px,1.9vw,34px)}.on-l li:nth-child(odd):after{left:calc(100% + 16px)}.on-l li:nth-child(even):after{right:calc(100% + 16px);transform:scaleX(-1)}
+.on-f{position:absolute;left:50%;bottom:clamp(16px,2.6vh,30px);width:max-content;max-width:calc(100% - 48px);translate:-50% 0;margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center;opacity:0;transition:opacity .6s}.on-f.on{opacity:1}
+/* ==== tablets and phones ==== */
+@media(max-aspect-ratio:9/10){.op,.op.ga-o{left:24px;right:24px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;translate:none}.op h2{font-size:clamp(38px,10.6vw,84px)}.op-n,.op.ga-o .op-n{left:auto;right:0;top:auto;bottom:62%;translate:none;font-size:clamp(200px,58vw,460px)}.op p{font-size:clamp(16px,4.2vw,20px)}
+#show{height:1290vh}.du-t{top:calc(54px + 4vh)}.du-t h2{font-size:clamp(36px,9.8vw,76px)}.du-t h2 em{display:block}.du-t p{max-width:36ch}
+.show.gly{height:640vh}.ga-p img{object-position:66% 50%}.ga-p figure{bottom:34%}.ga-p:after{background:linear-gradient(0deg,#0b0b0c 34%,rgba(11,11,12,.2) 54%,rgba(11,11,12,0) 70%)}.ga-t{left:24px;right:24px;width:auto;bottom:calc(104px + env(safe-area-inset-bottom))}.ga-t h3{font-size:clamp(40px,11.4vw,84px)}.ga-n{left:24px;right:24px;bottom:calc(66px + env(safe-area-inset-bottom))}.ga-n li{font-size:0;padding-top:4px}
+.show.one{height:560vh}.on-i{top:36%;width:min(92vw,680px)}.on-l li,.on-l li:nth-child(n){left:24px;right:24px;top:auto;bottom:calc(120px + env(safe-area-inset-bottom));width:auto;text-align:center}.on-l li:after{display:none}.on-l b{font-size:clamp(32px,8.6vw,58px)}.on-l span{max-width:34ch;margin:12px auto 0;font-size:clamp(16px,4.3vw,20px)}.on-t h2{font-size:clamp(40px,11vw,86px)}.on-f{bottom:calc(66px + env(safe-area-inset-bottom));font-size:12px}}
+@media(max-width:899px){.rv-g{grid-template-columns:1fr;gap:6px}.rv-s{position:static}.rv-l{padding:3vh 0 8vh}.rv-l>div{padding:19px 0}.rv-l dt{font-size:clamp(25px,7vw,46px)}}
+@media(max-height:480px) and (orientation:landscape){.op{width:42vw;translate:0 -44%}.op h2{font-size:34px;margin-top:8px}.op p{font-size:13.5px;line-height:1.45;margin-top:10px}.op-n{font-size:300px}.du-t{top:50px}.du-t h2{font-size:27px;margin-top:4px}.du-t p{display:none}.ga-t{bottom:52px;width:46vw}.ga-t h3{font-size:36px}.ga-t p{font-size:13.5px;line-height:1.45}.ga-n{bottom:16px}.ga-n li{font-size:0;padding-top:4px}.on-t h2{font-size:34px}.on-t p{font-size:14px;margin-top:12px}.on-l b{font-size:17px}.on-l span{font-size:12px;line-height:1.35;margin-top:3px}.on-i{width:40vw}.on-l li{width:24vw}.on-f{display:none}}
+@media(prefers-reduced-motion:reduce){.op>div>*,.op-n,.du-t>*,.ga-t,.on-l li,.rv-l>div{transition:none!important}}
+.op-n{font-size:clamp(300px,58vh,760px)!important;line-height:.8!important;font-weight:500!important}
+.show.dark .cap p,.show.dark .op p{color:#c9c4b8!important}.show.dark .cap h3,.show.dark .op h2{color:#f7f3ea}
+.op{width:min(39vw,740px)}.op h2{font-size:clamp(40px,min(4.9vw,10vh),98px)}
+.on-t h2,.on-t p{margin-left:auto!important;margin-right:auto!important;max-width:none;text-align:center}.on-t p{max-width:70ch!important;text-wrap:balance}.on-l li{border:0!important;padding:0!important}
+.rv-l dd i.gk,.rv-l dd i{font-size:clamp(30px,3.2vw,60px)!important}.rv-l>div:nth-child(5) dd span{font:italic 500 clamp(24px,2.3vw,42px)/1 var(--serif);color:var(--gd)}
+@media(max-aspect-ratio:9/10){.op{width:auto}.op h2{font-size:clamp(38px,10.4vw,84px)}.op-n{font-size:clamp(220px,62vw,480px)!important}}
+@media(max-height:480px) and (orientation:landscape){.op-n{font-size:300px!important}.op h2{font-size:33px}}
+.op-n{color:transparent!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.3px rgba(191,154,85,.5)}.show.dark .op-n{-webkit-text-stroke-color:rgba(226,196,128,.42)}
+@media(min-aspect-ratio:9/10){.ga-p img{left:auto;right:0;width:auto;max-width:none;height:100%;aspect-ratio:16/9;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%);transform-origin:100% 50%}.ga-p figure{background:#0b0b0c}.ga-p:after{background:linear-gradient(90deg,rgba(8,8,9,.72),rgba(8,8,9,.3) 36%,rgba(8,8,9,0) 56%),linear-gradient(0deg,rgba(8,8,9,.62),rgba(8,8,9,0) 30%)}}
+body:has(.ga-n.on) .kc{opacity:0!important;visibility:hidden!important}
+.du-t h2,.du-t p{max-width:none!important;margin-left:auto!important;margin-right:auto!important;text-align:center}.du-t p{max-width:64ch!important}.dsk{transition:opacity .01s}
+@media(min-width:900px) and (min-height:600px) and (min-aspect-ratio:23/20){.du-r .rig{width:min(calc(100% - 60px),calc(var(--sh)*1.7778))}}
+body:has(.du-r.in) .kc{opacity:0!important;visibility:hidden!important}
+.pin canvas.dsk{background:#0b0b0c}
+@media(max-width:640px){.du-t .vk,.op .vk{font-size:10px;letter-spacing:.14em;white-space:nowrap}}
+.cptr,#end{isolation:isolate}.su-l img{mix-blend-mode:normal!important}
 </style>
 </head>
 <body class="vdp">
@@ -2469,7 +2534,7 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
   <div class="nb-l"><a class="nh-b" href="/" title="Home"><img src="images/brand-ss.png" alt="Home"><span>Sri Sankaran</span></a><a class="nb-n back" href="notes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Back to </i>Notes</span></a></div>
   <button type="button" class="nb-c" aria-expanded="false" aria-controls="nb-m"><i>Contents</i><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
   <div class="nb-r"><a class="nb-t" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><i>Back to </i>top</span></a><a class="pj-go nb-k" href="contact.html"><span>Let’s connect</span></a></div>
-  <nav class="nb-m" id="nb-m" aria-label="On this page" hidden><ol><li><a href="#why"><img src="images/vdp/ch1.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>1</i><b>Why it matters</b><span>From the phone in your hand to a film thinner than a hair</span></a></li><li><a href="#measure"><img src="images/vdp/ch2.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>2</i><b>The method</b><span>Four contacts, one magnet, and a rule that works for any shape</span></a></li><li><a href="#instrument"><img src="images/vdp/ch3.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>3</i><b>The instrument</b><span>A slow walk around the finished machine</span></a></li><li><a href="#use"><img src="images/vdp/ch4.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>4</i><b>Virtual demo</b><span>Place a sample and measure it yourself</span></a></li><li><a href="#making"><img src="images/vdp/ch5.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>5</i><b>Inside</b><span>The holder, the boards, the relays and the magnets</span></a></li><li><a href="#where"><img src="images/vdp/ch6.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>6</i><b>In practice</b><span>What the numbers decide, and what the instrument can do</span></a></li><li><a href="#end"><img src="images/vdp/ch7.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>7</i><b>How it began</b><span>A crowded bench, and an idea</span></a></li></ol></nav>
+  <nav class="nb-m" id="nb-m" aria-label="On this page" hidden><ol><li><a href="#why"><img src="images/vdp/ch1.webp?v=4" alt="" width="760" height="560" decoding="sync"><i>1</i><b>Why it matters</b><span>From the phone in your hand to a film thinner than a hair</span></a></li><li><a href="#measure"><img src="images/vdp/ch2.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>2</i><b>The method</b><span>Four contacts, one magnet, and a rule that works for any shape</span></a></li><li><a href="#instrument"><img src="images/vdp/ch3.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>3</i><b>The instrument</b><span>A slow walk around the finished machine</span></a></li><li><a href="#use"><img src="images/vdp/ch4.webp?v=4" alt="" width="760" height="560" decoding="sync"><i>4</i><b>Virtual demo</b><span>Place a sample and measure it yourself</span></a></li><li><a href="#making"><img src="images/vdp/ch5.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>5</i><b>Inside</b><span>The holder, the boards, the relays and the magnets</span></a></li><li><a href="#where"><img src="images/vdp/ch6.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>6</i><b>In practice</b><span>What the numbers decide, and what the instrument can do</span></a></li><li><a href="#end"><img src="images/vdp/ch7.webp?v=3" alt="" width="760" height="560" decoding="sync"><i>7</i><b>How it began</b><span>A crowded bench, and an idea</span></a></li></ol></nav>
 </div>
 <div class="nb-v" aria-hidden="true"></div><p class="kc" aria-hidden="true"><span>Keep scrolling</span><i></i></p>
 <header class="vt" id="top">
@@ -2483,46 +2548,42 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
 </header>
 
 <main id="main" class="vd">
-
-<section class="vs brg why" id="why" aria-labelledby="wh-h"><div class="wrap">
-  <div class="vh rv"><span class="vk">Part 1 · Why it matters</span><h2 id="wh-h">Every device begins <em>as a material.</em></h2></div>
-  <p class="lead rv">Start with something you already own, and follow it down to the layer that has to be measured.</p>
-</div></section>
-
-<section class="show sty" id="story" aria-label="From a phone to a thin film"><div class="pin">
-  <canvas role="img" aria-label="A phone opens and the cover of its main chip lifts. The chip becomes one of hundreds on a wafer. A silicon crystal is pulled from the melt, sliced by a web of wire, and one slice is polished. A metal film is laid on it by a glowing plasma, coated, and printed with light through a mask. Seen from close up, the film is etched into lines, and level upon level of copper wiring is built on top. A human hair lies on glass coated with gold. The view moves closer and closer to the edge of the gold, which is marked, until the film shows its thickness beside the glass."></canvas>
-  <div class="cap r t" data-a="0" data-b="8"><span class="vk">Everyday things</span><h3>Almost everything <em>has a chip.</em></h3><p>Phones, cars, washing machines, hospital equipment. Each one depends on electronic chips to sense, to decide and to respond. Open this phone, and they are all over the board.</p></div>
-  <div class="cap r t" data-a="35.5" data-b="39.8"><span class="vk">The chip</span><h3>A small piece <em>of silicon.</em></h3><p>Under the black cover is the chip itself: a square of silicon about the size of a fingernail. It can hold billions of tiny switches, called transistors.</p></div>
-  <div class="cap r t" data-a="55.5" data-b="65"><span class="vk">The wafer</span><h3>Hundreds, <em>made together.</em></h3><p>Chips are not made one at a time. Hundreds are built side by side on one thin disc of silicon, called a wafer. So the story begins earlier, with the silicon itself.</p></div>
-  <div class="cap r t" data-a="66.8" data-b="72.2"><span class="vk">From sand to silicon</span><h3>First, <em>it is melted.</em></h3><p>Silicon comes from sand. It is purified until almost nothing else is left, then melted in a quartz crucible, inside a ring of glowing graphite, at more than 1,414&nbsp;°C. A small seed crystal is lowered until it touches the surface.</p></div>
-  <div class="cap r t" data-a="74.5" data-b="97.6"><span class="vk">The Czochralski process</span><h3>One crystal, <em>pulled from the melt.</em></h3><p>The seed is turned and drawn up, a millimetre or two each minute. Silicon freezes onto it and copies its order, atom by atom. What rises is one single crystal, almost without a flaw.</p></div>
-  <div class="cap r t" data-a="100.5" data-b="119"><span class="vk">The ingot</span><h3>Ground round, <em>then sliced.</em></h3><p>The crystal is ground to an even width and glued to a beam. Then it is pressed down through a web of fine, fast-running wire, which cuts it into slices all at once.</p></div>
-  <div class="cap r t" data-a="130.5" data-b="133.7"><span class="vk">The wafer again</span><h3>Polished <em>like a mirror.</em></h3><p>Each slice is less than a millimetre thick. It is polished until it is almost perfectly flat, because everything that follows is built on this surface.</p></div>
-  <div class="cap r t" data-a="136.5" data-b="146.2"><span class="vk">1. Deposition</span><h3>Lay down <em>a thin film.</em></h3><p>In a vacuum chamber, a glowing plasma knocks atoms off a metal plate, and they settle on the wafer as a film, thousands of times thinner than the wafer itself. This way of doing it is called sputtering.</p></div>
-  <div class="cap r t" data-a="151" data-b="161.5"><span class="vk">2. Photoresist</span><h3>Cover it with <em>a coat.</em></h3><p>A liquid is dropped in the middle, and the wafer spins until it has spread into an even layer. This coat, called photoresist, changes wherever light falls on it.</p></div>
-  <div class="cap r t" data-a="166" data-b="182.6"><span class="vk">3. Mask and light</span><h3>Print the pattern <em>with light.</em></h3><p>Ultraviolet light passes through a mask, a glass plate that carries the circuit’s pattern. The lens below makes the picture smaller and prints it on the coat, one field after another. This is photolithography.</p></div>
-  <div class="cap l t" data-a="188" data-b="202.6"><span class="vk">4. Develop and etch</span><h3>Remove what <em>is not needed.</em></h3><p>This is a tiny corner of that wafer, greatly enlarged. The coat is washed away where the light fell, and etching eats away the film that is left bare. Under the rest of the coat, nothing is touched.</p></div>
-  <div class="cap l t" data-a="204.6" data-b="209.4"><span class="vk">5. Strip</span><h3>One pattern, <em>left behind.</em></h3><p>The coat has done its work and is removed. What stays is the film, now in the shape of the circuit: lines far finer than any tool could cut.</p></div>
-  <div class="cap l t" data-a="211" data-b="224.8"><span class="vk">Then again</span><h3>Layer <em>upon layer.</em></h3><p>Glass is laid over it, and then new wiring in copper, joined to the level below by small pillars. Each level needs its own film, coat, mask and etch. A modern chip has a dozen or more, built in hundreds of steps over many weeks.</p></div>
-  <div class="cap l t" data-a="228.5" data-b="235.7"><span class="vk">Why measure</span><h3>A chip is only as good <em>as its layers.</em></h3><p>With the glass left out, the wiring can be seen. If one of these films conducts badly, everything built above it is wasted. So films are measured on the way: how well they conduct, what carries the current, how much of it there is and how freely it moves. This is electrical characterisation.</p></div>
-  <div class="cap r t" data-a="239.5" data-b="244.4"><span class="vk">The difficulty</span><h3>How thin <em>is a thin film?</em></h3><p>This is a piece of glass with a coat of gold. The gold is the thin film. A single human hair lies on it, to compare. Come closer.</p></div>
-  <div class="cap r t" data-a="258.5" data-b="270.5"><span class="vk">Closer</span><h3>The hair is <em>huge.</em></h3><p>It is about 80&nbsp;µm wide, with fine scales along its surface. The gold is still there, all the way to the glass, but no thickness can be seen. Follow the bright line: that is the edge of the film.</p></div>
-  <div class="cap r t" data-a="289" data-b="300"><span class="vk">Closer still</span><h3>800 times <em>thinner.</em></h3><p>Now the edge has a thickness of its own: the darker gold band, only 0.1&nbsp;µm. A film like this cannot be lifted off and held between two probes. It has to be measured where it lies.</p></div>
+<div class="cptr c1" id="why">
+<section class="show sty dark" id="story" aria-label="From a phone to a thin film"><div class="pin">
+  <canvas role="img" aria-label="In the dark, light moves over the cameras of a phone. Its back lifts, and the board, the battery and the frame float apart. The view goes down to the board, and the cover of its main chip lifts. The chip becomes one of hundreds on a wafer. A silicon crystal is pulled from the melt, sliced by a web of wire, and one slice is polished. A metal film is laid on it by a glowing plasma, coated, and printed with light through a mask. Seen from close up, the film is etched into lines, and level upon level of copper wiring is built on top. A human hair lies on glass coated with gold. The view moves closer and closer to the edge of the gold, which is marked, until the film shows its thickness beside the glass."></canvas>
+  <div class="op " data-a="0" data-b="3"><b class="op-n" aria-hidden="true">1</b><div><span class="vk">Part 1 of 7 · Why it matters</span><h2>Every device begins <em>as a material.</em></h2><p>Start with something you already own, and follow it down to the layer that has to be measured.</p></div></div>
+  <div class="cap r t" data-a="12" data-b="19.4"><span class="vk">Everyday things</span><h3>Almost everything <em>has a chip.</em></h3><p>Phones, cars, washing machines, hospital equipment. Each one depends on electronic chips to sense, to decide and to respond.</p></div>
+  <div class="cap r t" data-a="29.4" data-b="36"><span class="vk">Take it apart</span><h3>Layer <em>under layer.</em></h3><p>Below the glass back lies one small board, then the battery and the frame. Almost every black or silver block on that board is a chip.</p></div>
+  <div class="cap r t" data-a="51.4" data-b="56.4"><span class="vk">The chip</span><h3>A small piece <em>of silicon.</em></h3><p>Under the metal cover is the chip itself: a square of silicon about the size of a fingernail. It can hold billions of tiny switches, called transistors.</p></div>
+  <div class="cap r t" data-a="70.5" data-b="80"><span class="vk">The wafer</span><h3>Hundreds, <em>made together.</em></h3><p>Chips are not made one at a time. Hundreds are built side by side on one thin disc of silicon, called a wafer. So the story begins earlier, with the silicon itself.</p></div>
+  <div class="cap r t" data-a="81.8" data-b="87.2"><span class="vk">From sand to silicon</span><h3>First, <em>it is melted.</em></h3><p>Silicon comes from sand. It is purified until almost nothing else is left, then melted in a quartz crucible, inside a ring of glowing graphite, at more than 1,414&nbsp;°C. A small seed crystal is lowered until it touches the surface.</p></div>
+  <div class="cap r t" data-a="89.5" data-b="112.6"><span class="vk">The Czochralski process</span><h3>One crystal, <em>pulled from the melt.</em></h3><p>The seed is turned and drawn up, a millimetre or two each minute. Silicon freezes onto it and copies its order, atom by atom. What rises is one single crystal, almost without a flaw.</p></div>
+  <div class="cap r t" data-a="115.5" data-b="134"><span class="vk">The ingot</span><h3>Ground round, <em>then sliced.</em></h3><p>The crystal is ground to an even width and glued to a beam. Then it is pressed down through a web of fine, fast-running wire, which cuts it into slices all at once.</p></div>
+  <div class="cap r t" data-a="145.5" data-b="148.7"><span class="vk">The wafer again</span><h3>Polished <em>like a mirror.</em></h3><p>Each slice is less than a millimetre thick. It is polished until it is almost perfectly flat, because everything that follows is built on this surface.</p></div>
+  <div class="cap r t" data-a="151.5" data-b="161.2"><span class="vk">1. Deposition</span><h3>Lay down <em>a thin film.</em></h3><p>In a vacuum chamber, a glowing plasma knocks atoms off a metal plate, and they settle on the wafer as a film, thousands of times thinner than the wafer itself. This way of doing it is called sputtering.</p></div>
+  <div class="cap r t" data-a="166" data-b="176.5"><span class="vk">2. Photoresist</span><h3>Cover it with <em>a coat.</em></h3><p>A liquid is dropped in the middle, and the wafer spins until it has spread into an even layer. This coat, called photoresist, changes wherever light falls on it.</p></div>
+  <div class="cap r t" data-a="181" data-b="197.6"><span class="vk">3. Mask and light</span><h3>Print the pattern <em>with light.</em></h3><p>Ultraviolet light passes through a mask, a glass plate that carries the circuit’s pattern. The lens below makes the picture smaller and prints it on the coat, one field after another. This is photolithography.</p></div>
+  <div class="cap l t" data-a="203" data-b="217.6"><span class="vk">4. Develop and etch</span><h3>Remove what <em>is not needed.</em></h3><p>This is a tiny corner of that wafer, greatly enlarged. The coat is washed away where the light fell, and etching eats away the film that is left bare. Under the rest of the coat, nothing is touched.</p></div>
+  <div class="cap l t" data-a="219.6" data-b="224.4"><span class="vk">5. Strip</span><h3>One pattern, <em>left behind.</em></h3><p>The coat has done its work and is removed. What stays is the film, now in the shape of the circuit: lines far finer than any tool could cut.</p></div>
+  <div class="cap l t" data-a="226" data-b="239.8"><span class="vk">Then again</span><h3>Layer <em>upon layer.</em></h3><p>Glass is laid over it, and then new wiring in copper, joined to the level below by small pillars. Each level needs its own film, coat, mask and etch. A modern chip has a dozen or more, built in hundreds of steps over many weeks.</p></div>
+  <div class="cap l t" data-a="243.5" data-b="250.7"><span class="vk">Why measure</span><h3>A chip is only as good <em>as its layers.</em></h3><p>With the glass left out, the wiring can be seen. If one of these films conducts badly, everything built above it is wasted. So films are measured on the way: how well they conduct, what carries the current, how much of it there is and how freely it moves. This is electrical characterisation.</p></div>
+  <div class="cap r t" data-a="254.5" data-b="259.4"><span class="vk">The difficulty</span><h3>How thin <em>is a thin film?</em></h3><p>This is a piece of glass with a coat of gold. The gold is the thin film. A single human hair lies on it, to compare. Come closer.</p></div>
+  <div class="cap r t" data-a="273.5" data-b="285.5"><span class="vk">Closer</span><h3>The hair is <em>huge.</em></h3><p>It is about 80&nbsp;µm wide, with fine scales along its surface. The gold is still there, all the way to the glass, but no thickness can be seen. Follow the bright line: that is the edge of the film.</p></div>
+  <div class="cap r t" data-a="304" data-b="315"><span class="vk">Closer still</span><h3>800 times <em>thinner.</em></h3><p>Now the edge has a thickness of its own: the darker gold band, only 0.1&nbsp;µm. A film like this cannot be lifted off and held between two probes. It has to be measured where it lies.</p></div>
   <div class="tf" aria-hidden="true"><svg><line class="g0"/><line class="g1"/><line class="g2"/><path class="ld"/><path class="br"/><circle class="d1" r="4.5"/><circle class="d2" r="4.5"/></svg><span class="tl hr">Human hair<small>80 µm wide</small></span><span class="tl fm">Thin film<small>gold, 0.1 µm thick</small></span><span class="tl gs">Glass</span><span class="tm">0.1 µm</span><span class="sb"><i></i><b></b></span></div>
   <span class="pg" aria-hidden="true"><i></i></span>
 </div></section>
+</div>
 
-<section class="vs brg why" id="measure" aria-labelledby="ms-h"><div class="wrap">
-  <div class="vh rv"><span class="vk">Part 2 · The method</span><h2 id="ms-h">How do you measure <em>something this thin?</em></h2></div>
-  <p class="lead rv">With two wires, it goes wrong. With four, it becomes one of the most widely used measurements in the semiconductor industry.</p>
-</div></section>
+<div class="cptr c2" id="measure">
 <section class="show mth" id="method" aria-label="The van der Pauw method, step by step"><div class="pin">
   <canvas role="img" aria-label="Three pieces of one film on a glass slide: a small square and a large one both have 100 ohms, three squares in a row have 300. Two needles on a film give a different reading each time they are set down. Then a sample board with four gold spring pins, a current source and a voltmeter. Current lines spread through the film from contact 1 to 2, and the voltmeter shows 41.62 millivolts. Two plugs are moved, and it shows 10.04. A magnet slides over the film, is taken out, turned over and brought back, and the reading shifts by about one millivolt. At last the whole bench is seen, and gives way to the finished instrument."></canvas>
-  <div class="cap r t" data-a="0.6" data-b="21"><span class="vk">The quantity</span><h3>Ohms <em>per square.</em></h3><p>In a film this thin, current can only spread sideways. A larger square gives it a longer way, but also a wider one, so every square of the same film has the same resistance, whatever its size. This is the sheet resistance, R<sub>s</sub>. Multiplied by the thickness, it gives the resistivity of the material.</p></div>
+  <div class="op " data-a="0" data-b="0.8"><b class="op-n" aria-hidden="true">2</b><div><span class="vk">Part 2 of 7 · The method</span><h2>How do you measure <em>something this thin?</em></h2><p>With two wires, it goes wrong. With four, it becomes one of the most widely used measurements in the semiconductor industry.</p></div></div>
+  <div class="cap r t" data-a="1.4" data-b="21"><span class="vk">The quantity</span><h3>Ohms <em>per square.</em></h3><p>In a film this thin, current can only spread sideways. A larger square gives it a longer way, but also a wider one, so every square of the same film has the same resistance, whatever its size. This is the sheet resistance, R<sub>s</sub>. Multiplied by the thickness, it gives the resistivity of the material.</p></div>
   <div class="cap r t" data-a="30" data-b="47"><span class="vk">The ordinary way</span><h3>Two wires <em>read too much.</em></h3><p>An ordinary meter sends its current through the same two wires that it reads from. The leads and the two tiny contacts are measured along with the film. Lift a needle, set it down again, and the same film gives another answer.</p></div>
   <div class="cap r t" data-a="55.0" data-b="59.7"><span class="vk">The van der Pauw method</span><h3>Four contacts, <em>on the edge.</em></h3><p>In 1958, Leo van der Pauw found a way round both problems. The sample may have any outline. It only has to be flat, evenly thick and free of holes, with four small contacts on its edge.</p></div>
   <div class="cap r t" data-a="66.3" data-b="77.1"><span class="vk">The first pair</span><h3>Send in <em>a known current.</em></h3><p>One milliampere enters at contact 1 and leaves at contact 2. Every orange line carries an equal share of it. Where the lines crowd together, the current is densest.</p></div>
-  <div class="cap r t" data-a="80.2" data-b="84.7"><span class="vk">The second pair</span><h3>Read the voltage <em>somewhere else.</em></h3><p>Contacts 4 and 3 only feel the voltage. Almost no current flows through them, so leads and contacts no longer count. Each blue line is a step of 10 mV. The meter shows 41.62 mV, which makes the first reading, R<sub>A</sub>, 41.62 Ω.</p></div>
+  <div class="cap r t" data-a="82.2" data-b="85.7"><span class="vk">The second pair</span><h3>Read the voltage <em>somewhere else.</em></h3><p>Contacts 4 and 3 only feel the voltage. Almost no current flows through them, so leads and contacts no longer count. Each blue line is a step of 10 mV. The meter shows 41.62 mV, which makes the first reading, R<sub>A</sub>, 41.62 Ω.</p></div>
   <div class="cap r t" data-a="97.5" data-b="105.4"><span class="vk">A quarter turn</span><h3>Now <em>the other way.</em></h3><p>Two plugs change places. The current runs from 1 to 4, and the voltage is read between 2 and 3: R<sub>B</sub> is 10.04 Ω. The film is the same, but it is longer than it is wide. One reading alone still depends on that shape.</p></div>
   <div class="cap r t eqc" data-a="107.1" data-b="110.8"><span class="vk">The answer</span><h3>Two readings, <em>one result.</em></h3><p>Van der Pauw proved that one equation ties the two together, whatever the shape. Only one sheet resistance satisfies it.</p><div class="eq"><p class="eq-f">e<sup>−πR<sub>A</sub>/R<sub>s</sub></sup> + e<sup>−πR<sub>B</sub>/R<sub>s</sub></sup> = 1</p><svg viewBox="0 0 400 132" role="img" aria-label="The sum of the two terms rises with the sheet resistance and equals one at 100 ohms per square"><path class="g" d="M34 8V106H396"/><path class="o" d="M34 44H396"/><text x="26" y="48" text-anchor="end">1</text><text x="34" y="126">0</text><text x="396" y="126" text-anchor="end">200 Ω/□</text><path class="c" id="eq-c"/><path class="d" id="eq-d"/><circle id="eq-p" r="6.5"/></svg><p class="eq-r"><span>R<sub>s</sub> = <b id="eq-s">100.0</b> Ω/□</span><span>sum = <b id="eq-t">1.000</b></span></p></div><p class="eq-x">Times the thickness, 500 nm: ρ = 5.0 × 10<sup>−3</sup> Ω·cm</p></div>
   <div class="cap r t" data-a="123.6" data-b="135.8"><span class="vk">The Hall effect</span><h3>Then bring in <em>a magnet.</em></h3><p>The current now runs from corner to corner, 1 to 3, and the voltage is read across it, between 2 and 4. The field pushes the moving charges to one side, and the reading shifts by half a millivolt.</p></div>
@@ -2548,7 +2609,6 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
     <p class="fine c">Computed live for an example film. <span class="cu">Current</span> and <span class="vo">voltage</span> lines are the exact solution, not a sketch.</p>
   </div>
 </div></section>
-
 <section class="vs" id="hall" aria-labelledby="ha-h"><div class="wrap ha-g">
   <div class="ha-c rv"><p class="do"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.500V5.200a1.700 1.700 0 0 1 3.400 0v5.300l5.200 1.100a2.200 2.200 0 0 1 1.700 2.500l-.7 4.200a3 3 0 0 1-3 2.500h-3.300a3 3 0 0 1-2.300-1.100l-4.300-5.300a1.500 1.500 0 0 1 2.200-2z"/></svg><span><b>Try it.</b> Turn the field round, or change the carriers, and watch which side they are pushed to.</span></p><div class="ha-v"><canvas role="img" aria-label="The sample seen face-on. Current runs between contacts 1 and 3 while the magnetic field pushes the carriers towards contact 2 or 4."></canvas></div>
     <div class="ha-k"><div class="hb" role="group" aria-label="Magnetic field"><span>Field</span><button type="button" aria-pressed="true"><i class="dot"></i>Towards you</button><button type="button" aria-pressed="false"><i class="crs"></i>Away</button></div><div class="ht" role="group" aria-label="Carrier type"><span>Carriers</span><button type="button" aria-pressed="true">Electrons (n)</button><button type="button" aria-pressed="false">Holes (p)</button></div></div>
@@ -2561,7 +2621,6 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
     <p class="fine rv"><i>I</i> is the current, <i>B</i> the field, <i>q</i> the charge of an electron, and <i>V</i><sub>H</sub> the Hall voltage.</p>
   </div>
 </div></section>
-
 <section class="vs" id="properties" aria-labelledby="pr-h"><div class="wrap">
   <div class="sh-g pr-g">
     <div class="sh-x">
@@ -2584,14 +2643,12 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
     <div class="rv"><dt>How freely do they move?</dt><dd>Mobility</dd><dd class="by">Both together</dd></div>
   </dl>
 </div></section>
+</div>
 
-<section class="vs brg" id="instrument" aria-labelledby="in-h"><div class="wrap">
-  <div class="vh rv"><span class="vk">Part 3 · The instrument</span><h2 id="in-h">All of this, <em>in one case.</em></h2></div>
-  <p class="lead rv">Put a sample in and choose the test. The contacts, the magnet and the mathematics are taken care of inside. Go round it first, then use it yourself.</p>
-</div></section>
-
-<section class="show" id="show" aria-label="The instrument at work"><div class="pin">
+<div class="cptr c3" id="instrument">
+<section class="show" id="show" aria-label="The instrument at work"><i class="mk" id="use"></i><div class="pin">
   <canvas role="img" aria-label="A slow look over the instrument. The sample holder is lifted out and opened to show the sample under its four gold pins, then the controls, a measurement running on the touchscreen, the magnets behind the red window, and the whole instrument"></canvas>
+  <div class="op " data-a="0" data-b="0.8"><b class="op-n" aria-hidden="true">3</b><div><span class="vk">Part 3 of 7 · The instrument</span><h2>All of this, <em>in one case.</em></h2><p>Put a sample in and choose the test. The contacts, the magnet and the mathematics are taken care of inside. Go round it first, then use it yourself.</p></div></div>
   <div class="cap l t" data-a="10.5" data-b="18.5"><span class="vk">The sample</span><h3>It goes in <em>from above.</em></h3><p>The sample sits near the end of a slim holder, where spring-loaded probes press on its four contacts. Lowered through the top of the case, it comes to rest between the magnets.</p></div>
   <div class="cap l t" data-a="35.5" data-b="43.5"><span class="vk">The sample holder</span><h3>Open it, <em>and look inside.</em></h3><p>The holder is made of two parts. The upper part carries a white strip, and the sample sits on it. The lower part is a slim black enclosure that slides up around the strip and protects it.</p></div>
   <div class="cap l t" data-a="48" data-b="55"><span class="vk">The four contacts</span><h3>Four gold <em>pogo pins.</em></h3><p>A small spring inside each pin presses it gently on one corner of the sample. The pins can be adjusted to fit samples up to 15&nbsp;×&nbsp;15&nbsp;mm. Their signals leave through the black cable.</p></div>
@@ -2601,32 +2658,12 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
   <div class="cap r s" data-a="129.2" data-b="143"><span class="vk">The measurement</span><h3>Eight readings, <em>by itself.</em></h3><p>The relays rearrange the four contacts, and each reading joins the table. The current is also sent backwards, so small, steady errors cancel. Values shown are examples.</p></div>
   <div class="cap l" data-a="148.5" data-b="166"><span class="vk">The magnets</span><h3>Behind <em>the red window.</em></h3><p>For a Hall measurement, a motorised stage carries the magnets past the sample. The tinted window keeps the moving parts enclosed, yet the whole movement can still be watched from the front.</p></div>
   <div class="cap l t" data-a="182" data-b="188"><span class="vk">The case</span><h3>Everything, <em>already inside.</em></h3><p>The current source, voltage reader, relays, magnets and controller are all built into a single enclosure. There are no separate units to wire together, and no computer is needed. Place a sample, choose the test, and begin.</p></div>
+  <canvas class="dsk" aria-hidden="true"></canvas>
+  <div class="du-t"><span class="vk">Part 4 of 7 · Virtual demonstration</span><h2>Now measure a sample <em>yourself.</em></h2><p>The tour is over. This one is a virtual copy, and it works: place the sample, touch the screen, and take the data with you.</p></div>
+  <div class="du-r"></div>
   <span class="pg" aria-hidden="true"><i></i></span>
 </div></section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<section class="vs use dark" id="use" aria-labelledby="us-h"><div class="wrap">
-  <div class="vh2"><div class="vh rv"><span class="vk">Part 4 · Virtual demonstration</span><h2 id="us-h">Now measure a sample <em>yourself.</em></h2></div><p class="rv">Below is a virtual copy of the instrument, and it works. Place the sample, touch the screen and save the data, just as you would in the laboratory. The real one needs no computer either.</p></div>
-</div>
+<section class="use dark" id="demo" aria-label="Virtual demonstration">
 <div class="rig" id="rig">
   <div class="rg-g"><i>Virtual demo</i><p><b></b><span aria-live="polite">Press Start to begin.</span><small></small></p><button type="button" class="rg-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.500 4.500v4h4"/></svg>Start again</button></div>
   <div class="rg-v" role="group" aria-label="The instrument, ready to be used">
@@ -2644,9 +2681,12 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
     <li><button type="button"><i></i><b>Let it run</b></button></li>
     <li><button type="button"><i></i><b>Take the data</b></button></li>
   </ol>
-  <p class="rg-f"><span>The resistivity readings are the ones recorded with the prototype; the Hall values are examples. Here everything runs faster than in the laboratory. The code on this screen is real: scan it with your own phone and the same file opens.</span></p>
-</div></section>
+</div>
+<p class="rg-f wrap"><span>The resistivity readings are the ones recorded with the prototype; the Hall values are examples. Here everything runs faster than in the laboratory. The code on this screen is real: scan it with your own phone and the same file opens.</span></p>
+</section>
+</div>
 
+<div class="cptr c4">
 <section class="vs real" id="reading" aria-labelledby="re-h"><div class="wrap re-g">
   <figure class="re-f rv"><img src="images/vdp/read.webp?v=7" alt="The touchscreen of the instrument, showing eight cycles of voltage, current and resistance, a resistivity of 7.277 ohm centimetres and the matching conductivity and sheet resistance" width="1613" height="1008" loading="lazy" decoding="async"></figure>
   <div class="re-x">
@@ -2655,15 +2695,21 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
     <p class="fine rv">These eight readings were recorded with the prototype during development and are shown here on the instrument’s interface. Worked through by hand, they give the resistivity on the screen.</p>
   </div>
 </div></section>
-
-<section class="vs outs" id="results" aria-labelledby="ou-h"><div class="wrap">
-  <div class="vh rv"><span class="vk">The answer</span><h2 id="ou-h">Every property, <em>revealed.</em></h2></div>
-  <figure class="ou-f rv"><img src="images/vdp/results.webp?v=7" alt="The whole instrument from the front right, its touchscreen showing the results of a Hall measurement: carrier type, Hall voltage, Hall coefficient, carrier densities and mobility" width="1920" height="1219" loading="lazy" decoding="async"><figcaption>Values on the screen are examples.</figcaption></figure>
-  <dl class="ou rv"><div><dt>Sheet resistance</dt><dd><i>R</i><sub>s</sub><span>Ω/□</span></dd></div><div><dt>Resistivity</dt><dd><i class="gk">ρ</i><span>Ω·cm</span></dd></div><div><dt>Conductivity</dt><dd><i class="gk">σ</i><span>Ω<sup>&minus;1</sup>·cm<sup>&minus;1</sup></span></dd></div><div><dt>Hall coefficient</dt><dd><i>R</i><sub>H</sub><span>cm<sup>3</sup>·C<sup>&minus;1</sup></span></dd></div><div><dt>Carrier type</dt><dd><span>n or p</span></dd></div><div><dt>Carrier concentration</dt><dd><i>n</i><span>cm<sup>&minus;3</sup></span></dd></div><div><dt>Mobility</dt><dd><i class="gk">μ</i><span>cm<sup>2</sup>·V<sup>&minus;1</sup>·s<sup>&minus;1</sup></span></dd></div></dl>
+<section class="vs rev" id="results" aria-labelledby="ou-h"><div class="wrap rv-g">
+  <div class="rv-s"><div class="vh"><span class="vk">The answer</span><h2 id="ou-h">Every property, <em>revealed.</em></h2></div>
+    <figure><img src="images/vdp/results.webp?v=7" alt="The whole instrument from the front right, its touchscreen showing the results of a Hall measurement: carrier type, Hall voltage, Hall coefficient, carrier densities and mobility" width="1920" height="1219" loading="lazy" decoding="async"><figcaption>Values on the screen are examples.</figcaption></figure></div>
+  <dl class="rv-l"><div><dt>Sheet resistance</dt><dd><i>R</i><sub>s</sub><span>Ω/□</span></dd></div><div><dt>Resistivity</dt><dd><i class="gk">ρ</i><span>Ω·cm</span></dd></div><div><dt>Conductivity</dt><dd><i class="gk">σ</i><span>Ω<sup>&minus;1</sup>·cm<sup>&minus;1</sup></span></dd></div><div><dt>Hall coefficient</dt><dd><i>R</i><sub>H</sub><span>cm<sup>3</sup>·C<sup>&minus;1</sup></span></dd></div><div><dt>Carrier type</dt><dd><span>n or p</span></dd></div><div><dt>Carrier concentration</dt><dd><i>n</i><span>cm<sup>&minus;3</sup></span></dd></div><div><dt>Mobility</dt><dd><i class="gk">μ</i><span>cm<sup>2</sup>·V<sup>&minus;1</sup>·s<sup>&minus;1</sup></span></dd></div></dl>
 </div></section>
+</div>
 
-<section class="vs mkx" id="making" aria-labelledby="ma-h"><div class="wrap">
-  <div class="vh2"><div class="vh rv"><span class="vk">Part 5 · Inside</span><h2 id="ma-h">Every part, <em>before it had a case.</em></h2></div><p class="rv">The instrument began as my M.Sc. dissertation at SVNIT Surat, with Prof.&nbsp;Vipul Kheraj. Four parts do the work. Scroll to go from one to the next, and drag any of them to turn it in your hand.</p></div>
+<div class="cptr c5" id="making">
+<section class="cutx" id="stage" aria-label="The magnet stage"><div class="pin">
+  <canvas role="img" aria-label="The front and side covers lift away. Inside, an aluminium carriage with four permanent magnets slides along a rail beneath the sample holder."></canvas>
+  <div class="op " data-a="0" data-b="1"><b class="op-n" aria-hidden="true">5</b><div><span class="vk">Part 5 of 7 · Inside</span><h2>Now, <em>open it.</em></h2><p>The instrument began as my M.Sc. dissertation at SVNIT Surat, with Prof.&nbsp;Vipul Kheraj. Four parts do the work. First look under the covers, then take each part in your hand.</p></div></div>
+  <div class="cap r t" data-a="1.6" data-b="9"><span class="vk">A closer look: the magnets</span><h3>One field, <em>in both directions.</em></h3><p>The Hall measurement needs a strong magnetic field, applied first in one direction and then in the other. The magnets that provide it are inside the case. Look under the covers.</p></div>
+  <div class="cap l" data-a="15" data-b="37"><span class="vk">Four magnets</span><h3>Reversing a magnet that <em>cannot be switched off.</em></h3><p>A permanent magnet is always on, and its field cannot simply be turned round. So the instrument carries four of them, in two opposing pairs, on a motorised stage that brings the right pair to the sample.</p></div>
+  <div class="cap l" data-a="40.5" data-b="54"><span class="vk">Between the poles</span><h3>A one-centimetre <em>gap.</em></h3><p>The sample hangs in a narrow gap between two permanent magnets. The stage brings one pair to it, then the other. Their fields run in opposite directions, so the Hall effect is measured both ways and unwanted offsets cancel.</p></div>
+  <span class="pg" aria-hidden="true"><i></i></span>
 </div></section>
 <section class="show kx" id="parts" aria-label="The four main parts of the instrument"><div class="pin">
 <div class="kit" id="kit">
@@ -2676,7 +2722,6 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
   </ol>
 </div>
 <span class="pg" aria-hidden="true"><i></i></span></div></section>
-
 <section class="show rly" id="relay" aria-label="How a relay works"><div class="pin">
   <canvas role="img" aria-label="Close-up of one clear-cased relay. Its coil pulls, two copper arms swing from one contact to the other, and its red lamp lights. The view then pulls back to show all five."></canvas>
   <div class="cap r t" data-a="0" data-b="3.4"><span class="vk">A closer look: the relay</span><h3>One <em>small switch.</em></h3><p>A relay is a switch worked by a magnet. Inside this clear case are a copper coil and two copper arms. While the coil is off, the arms rest on the inner contacts, and the signal takes the first path.</p></div>
@@ -2684,7 +2729,6 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
   <div class="cap l" data-a="28" data-b="31"><span class="vk">The relay board</span><h3>Five, <em>working together.</em></h3><p>Five relays stand between the electronics and the sample. In different combinations, they join the current source and the voltage reader to the four contacts in every order the method needs. No wire is moved by hand.</p></div>
   <span class="pg" aria-hidden="true"><i></i></span>
 </div></section>
-
 <section class="vs rx" id="relays" aria-labelledby="rx-h"><div class="wrap">
   <div class="vh2"><div class="vh rv"><span class="vk">The switching</span><h2 id="rx-h">Two readings would do. <em>It takes eight.</em></h2></div><p class="rv">Every pair of contacts takes its turn, and each current is also sent backwards. A steady error does not reverse with the current, so it can be averaged away. This is the real sequence.</p></div>
   <div class="rx-g">
@@ -2698,44 +2742,23 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
   </div>
   <figure class="rx-w rv"><div class="rx-ws"><svg viewBox="0 0 1000 322" role="img" aria-label="The relay circuit. The path of the current and of the voltage reading changes with the relays."></svg></div><figcaption>The circuit is Fig.&nbsp;5 of the patent; the order of the states is taken from the instrument’s firmware. After every change it waits two seconds before reading. A sixth relay, on another board, switches the current itself on and off.</figcaption></figure>
 </div></section>
+</div>
 
-<section class="cutx" id="stage" aria-label="The magnet stage"><div class="pin">
-  <canvas role="img" aria-label="The front and side covers lift away. Inside, an aluminium carriage with four permanent magnets slides along a rail beneath the sample holder."></canvas>
-  <div class="cap r t" data-a="0" data-b="9"><span class="vk">A closer look: the magnets</span><h3>One field, <em>in both directions.</em></h3><p>The Hall measurement needs a strong magnetic field, applied first in one direction and then in the other. The magnets that provide it are inside the case. Look under the covers.</p></div>
-  <div class="cap l" data-a="15" data-b="37"><span class="vk">Four magnets</span><h3>Reversing a magnet that <em>cannot be switched off.</em></h3><p>A permanent magnet is always on, and its field cannot simply be turned round. So the instrument carries four of them, in two opposing pairs, on a motorised stage that brings the right pair to the sample.</p></div>
-  <div class="cap l" data-a="40.5" data-b="54"><span class="vk">Between the poles</span><h3>A one-centimetre <em>gap.</em></h3><p>The sample hangs in a narrow gap between two permanent magnets. The stage brings one pair to it, then the other. Their fields run in opposite directions, so the Hall effect is measured both ways and unwanted offsets cancel.</p></div>
+<div class="cptr c6" id="where">
+<section class="show gly dark" id="gallery" aria-label="What the numbers decide"><div class="pin">
+  <div class="ga-p"><figure><img src="images/vdp/use1.webp" alt="A finished wafer in the dark, its hundreds of chips catching the light" width="1600" height="900" loading="lazy" decoding="async"></figure><figure><img src="images/vdp/use2.webp" alt="Copper wiring of a chip, level upon level" width="1600" height="900" loading="lazy" decoding="async"></figure><figure><img src="images/vdp/use3.webp" alt="The glowing points of a display behind a clear electrode" width="1600" height="900" loading="lazy" decoding="async"></figure><figure><img src="images/vdp/use4.webp" alt="Gold fingers of a transistor on a small chip" width="1600" height="900" loading="lazy" decoding="async"></figure><figure><img src="images/vdp/use5.webp" alt="A sample of a new film under four gold pins" width="1600" height="900" loading="lazy" decoding="async"></figure></div>
+  <div class="op ga-o" data-a="0" data-b="0"><b class="op-n" aria-hidden="true">6</b><div><span class="vk">Part 6 of 7 · In practice</span><h2>What the numbers <em>decide.</em></h2><p>Sheet resistance, carrier concentration and mobility are not only results. They are what people in a laboratory or a factory act on.</p></div></div>
+  <article class="ga-t"><span class="vk">Sheet resistance</span><h3>Doped silicon</h3><p>After dopant atoms are shot into silicon and the wafer is heated, sheet resistance tells whether the right dose has become active. It is a routine check on test wafers.</p></article><article class="ga-t"><span class="vk">Sheet resistance</span><h3>Metal wiring</h3><p>For a metal of known resistivity, it gives the thickness of the film, and shows at once whether the layer is even across the wafer.</p></article><article class="ga-t"><span class="vk">Sheet resistance</span><h3>Clear electrodes</h3><p>Displays and solar cells need a film that is transparent and still conducts. A thicker one conducts better but lets less light through.</p></article><article class="ga-t"><span class="vk">Carriers and mobility</span><h3>Fast transistors</h3><p>In layers such as gallium nitride, the number of electrons and their mobility decide how good a transistor can be, before a single one is made.</p></article><article class="ga-t"><span class="vk">Carrier type</span><h3>New materials</h3><p>Whether electrons or holes carry the current decides what a new film can be used for, and which partner it needs to form a junction.</p></article>
+  <ol class="ga-n" aria-hidden="true"><li>Doped silicon</li><li>Metal wiring</li><li>Clear electrodes</li><li>Fast transistors</li><li>New materials</li></ol>
   <span class="pg" aria-hidden="true"><i></i></span>
 </div></section>
-
-<section class="vs whr" id="where" aria-labelledby="wr-h"><div class="wrap">
-  <div class="vh2"><div class="vh rv"><span class="vk">Part 6 · In practice</span><h2 id="wr-h">What the numbers <em>decide.</em></h2></div><p class="rv">Sheet resistance, carrier concentration and mobility are not only results. They are what people in a laboratory or a factory act on.</p></div>
-  <dl class="wr-l">
-    <div class="rv"><dt>Doped silicon</dt><dd class="q">Sheet resistance</dd><dd>After dopant atoms are shot into silicon and the wafer is heated, sheet resistance tells whether the right dose has become active. It is a routine check on test wafers.</dd></div>
-    <div class="rv"><dt>Metal wiring</dt><dd class="q">Sheet resistance</dd><dd>For a metal of known resistivity, it gives the thickness of the film, and shows at once whether the layer is even across the wafer.</dd></div>
-    <div class="rv"><dt>Clear electrodes</dt><dd class="q">Sheet resistance</dd><dd>Displays and solar cells need a film that is transparent and still conducts. A thicker one conducts better but lets less light through.</dd></div>
-    <div class="rv"><dt>Fast transistors</dt><dd class="q">Carriers and mobility</dd><dd>In layers such as gallium nitride, the number of electrons and their mobility decide how good a transistor can be, before a single one is made.</dd></div>
-    <div class="rv"><dt>New materials</dt><dd class="q">Carrier type</dd><dd>Whether electrons or holes carry the current decides what a new film can be used for, and which partner it needs to form a junction.</dd></div>
-  </dl>
+<section class="show one" id="compare" aria-labelledby="cm-h"><div class="pin">
+  <div class="on-t"><span class="vk">In context</span><h2 id="cm-h">A different way <em>to put it together.</em></h2><p>Established commercial systems, such as those from <a href="https://lakeshore.com/products/categories/overview/material-characterization-products/hall-effect-systems/measureready-fasthall-station" rel="noopener" target="_blank">Lake Shore</a>, are made for demanding research, with a wide choice of options. This instrument does not try to replace them. It starts from another idea: one routine measurement, complete in one case.</p></div>
+  <figure class="on-i"><img src="images/vdp/view-poster.webp?v=7" alt="The instrument: one off-white case with a red window and a touchscreen" loading="lazy" decoding="async"></figure>
+  <ul class="on-l"><li><b>Complete in itself</b><span>Source, reader, relays, magnets and motor are built together and work as one.</span></li><li><b>Easy to place</b><span>It stands on an ordinary bench, and has a handle on each side to move it.</span></li><li><b>Run by touch</b><span>Choose the test, enter the sample, and start.</span></li><li><b>Automatic to the end</b><span>It switches the contacts, reverses the current, moves the magnets and works out the result.</span></li><li><b>No computer to run it</b><span>Control and calculation happen inside the instrument.</span></li><li><b>Data in hand</b><span>Results leave as text or spreadsheet files, over its own Wi-Fi or by USB.</span></li><li><b>At home in teaching</b><span>Every reading appears as it is taken, so students can follow the method and check it.</span></li><li><b>Useful in research</b><span>New films can be measured in the laboratory where they are made.</span></li></ul>
+  <p class="on-f">For work at very low or high temperatures, extreme resistances or certified calibration, a commercial system remains the right choice.</p>
+  <span class="pg" aria-hidden="true"><i></i></span>
 </div></section>
-<section class="vs cmp" id="compare" aria-labelledby="cm-h"><div class="wrap">
-  <div class="vh2"><div class="vh rv"><span class="vk">In context</span><h2 id="cm-h">A different way <em>to put it together.</em></h2></div><p class="rv">Established commercial systems, such as those from <a href="https://lakeshore.com/products/categories/overview/material-characterization-products/hall-effect-systems/measureready-fasthall-station" rel="noopener" target="_blank">Lake Shore</a>, are made for demanding research, with a wide choice of options. This instrument does not try to replace them. It starts from another idea: one routine measurement, complete in one case.</p></div>
-  <div class="cm-g">
-    <div class="cm-a ot rv"><h3>A common arrangement</h3><p class="cm-c">Separate units, joined by cables</p><div class="cu3" aria-hidden="true"><span>Electronics</span><i></i><span>Magnet</span><i></i><span>Computer</span></div></div>
-    <div class="cm-a me rv"><h3>This instrument</h3><p class="cm-c">The same work, in one case</p><div class="cu1" aria-hidden="true"><span>Current source</span><span>Voltage reader</span><span>Switching</span><span>Magnets</span><span>Touchscreen</span><span>Data export</span></div></div>
-  </div>
-  <ul class="cm-w">
-    <li class="rv"><b>Complete in itself</b><span>Source, reader, relays, magnets and motor are built together and work as one.</span></li>
-    <li class="rv"><b>Easy to place</b><span>It stands on an ordinary bench, and has a handle on each side to move it.</span></li>
-    <li class="rv"><b>Run by touch</b><span>Choose the test, enter the sample, and start.</span></li>
-    <li class="rv"><b>Automatic to the end</b><span>It switches the contacts, reverses the current, moves the magnets and works out the result.</span></li>
-    <li class="rv"><b>No computer to run it</b><span>Control and calculation happen inside the instrument.</span></li>
-    <li class="rv"><b>Data in hand</b><span>Results leave as text or spreadsheet files, over its own Wi-Fi or by USB.</span></li>
-    <li class="rv"><b>At home in teaching</b><span>Every reading appears as it is taken, so students can follow the method and check it.</span></li>
-    <li class="rv"><b>Useful in research</b><span>New films can be measured in the laboratory where they are made.</span></li>
-  </ul>
-  <p class="fine cm-s rv">For work at very low or high temperatures, extreme resistances or certified calibration, a commercial system remains the right choice.</p>
-</div></section>
-
 <section class="vs spec dark" id="specifications" aria-labelledby="sp-h"><div class="wrap sp-g">
   <div class="sp-l"><div class="vh rv"><span class="vk">Specifications</span><h2 id="sp-h">In <em>numbers</em></h2></div><div class="cv rv"><b>0.19<small>%</small></b><p>Coefficient of variation: how much the result moves when the same measurement is repeated.</p></div></div>
   <dl class="sp rv">
@@ -2751,7 +2774,6 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
     <div><dt>Data</dt><dd>.txt and .csv, over its own Wi-Fi or USB</dd></div>
   </dl>
 </div></section>
-
 <section class="vs pat" id="patent" aria-labelledby="pa-h"><div class="wrap pa-g">
   <figure class="rv"><img src="images/patent-certificate.webp" alt="The patent certificate, Indian Patent No. 609298" width="1100" height="1557" loading="lazy" decoding="async"></figure>
   <div><div class="vh rv"><span class="vk">Recognition</span><h2 id="pa-h">Patented <em>in India</em></h2></div>
@@ -2761,7 +2783,6 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
     <div class="pj-acts rv"><a class="pj-go" href="files/Patent_609298.pdf" target="_blank" rel="noopener"><span>View the certificate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <p class="fine rv" style="margin-top:30px">Pictures of the instrument and its parts are computer renderings made from measurements, drawings and photographs of the real one. Small details inside the relays are simplified. The film in “How do you measure something this thin?” is an example, n-type silicon 500 nm thick; its current lines, voltages and results are computed exactly for that film; the two readings taken with two needles are only illustrative. The change of the old bench into the instrument is an animation: the new parts were not made from the old ones.</p></div>
 </div></section>
-
 <section class="vs sup" id="support" aria-labelledby="su-h"><div class="wrap">
   <div class="su-c">
     <div class="su-t"><span class="vk">Supported by ASHINE</span><h2 id="su-h">An idea needs <em>someone to back it.</em></h2>
@@ -2771,13 +2792,14 @@ body>footer.vft.dark{display:flex;flex-direction:row;flex-wrap:nowrap;align-item
   </div>
   <ul class="su-l"><li><img src="images/support/dst.webp" alt="Ministry of Science and Technology, Government of India" loading="lazy" decoding="async"></li><li><img src="images/support/gujarat.webp" alt="Industries Commissionerate, Government of Gujarat" loading="lazy" decoding="async"></li><li><img src="images/support/ssip.webp" alt="SSIP, Student Startup and Innovation Policy" loading="lazy" decoding="async"></li><li><img src="images/support/amrit.webp" alt="Azadi Ka Amrit Mahotsav" loading="lazy" decoding="async"></li></ul>
 </div></section>
+</div>
 </main>
 
 <section class="show fin" id="end" aria-label="From a crowded bench to one instrument"><div class="pin">
   <canvas class="day" role="img" aria-label="The bench in our lab before: a computer, a current source, a gaussmeter, an electromagnet and a terminal box, all separate and joined by cables. The room fades, and the equipment changes shape. The electromagnet becomes permanent magnets, the monitor a touchscreen, and everything moves into one case. The lights go down. In the dark, the magnets move behind the red window and the screen lights up with a finished measurement."></canvas>
   <canvas class="ngt" aria-hidden="true"></canvas>
   <div class="fi-s" aria-hidden="true"></div>
-  <div class="fi-t t1"><span class="vk">Part 7 · How it began</span><h2>It began with <em>a crowded bench.</em></h2><p>Our lab at SVNIT Surat. A computer, a current source, a gaussmeter and an electromagnet, all joined by cables, and all needed for one measurement.</p></div>
+  <div class="fi-t t1"><span class="vk">Part 7 of 7 · How it began</span><h2>It began with <em>a crowded bench.</em></h2><p>Our lab at SVNIT Surat. A computer, a current source, a gaussmeter and an electromagnet, all joined by cables, and all needed for one measurement.</p></div>
   <div class="fi-t t1"><span class="vk">The other way</span><h2>We could <em>buy one.</em></h2><p>But a commercial system is very expensive, and it takes trained people to set it up and run it.</p></div>
   <div class="fi-t t1"><span class="vk">The idea</span><h2>What if <em>a student could use it?</em></h2><p>So Prof.&nbsp;Vipul Kheraj and I set out to build one: good enough for researchers, and easy enough for students.</p></div>
   <p class="fi-l" data-a="22" data-b="38">The temporary magnet becomes <em>a permanent one.</em></p>
@@ -2857,6 +2879,6 @@ function f(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;T+=
  b.style.setProperty('--lv',Math.max(0,Math.min(1,x0/W)).toFixed(3));if(L>.001||tgt)raf=requestAnimationFrame(f)}
 const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(f)}};['pointerenter','pointerleave','focus','blur'].forEach(v=>b.addEventListener(v,kick));addEventListener('resize',size);new ResizeObserver(size).observe(b);size()});
 </script>
-<script type="module" src="js/vdp-page.js?v=23"></script>
+<script type="module" src="js/vdp-page.js?v=24"></script>
 </body>
 </html>
