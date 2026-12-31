@@ -81,13 +81,18 @@ class Close{
     let n=0;for(const s of $$('h2>*',this.z)){n=0;s.innerHTML=s.textContent.trim().split(' ').map(x=>`<i><b style="--i:${n++}">${x}</b></i>`).join(' ')}
     /* before 0: the photograph, and why. 0 to 10: it becomes the model. To 94: the model becomes the instrument. From 126 the lights go down, and the instrument works on in the dark */
     this.pace=steps([[-12,0],[-9.2,9],[-7.8,2],[-5.2,9],[-3.8,2],[-1,9],[.6,2.4],[11,8],[24,9],[40,11],[56,11],[70,10],[82,7],[92,8],[104,9],[109,3],[124,9],[136,8],[156,12],[180,14],[190,12]])}
+  /* at the end the instrument comes up to stand just under the closing line, as large as the room above the footer allows. .447: where its cable begins in the picture */
+  rise(e,W,H,up,low){const c=this.s2.c,b=this.s2.box,z=this.z;c.style.transform=c.style.maskImage='';if(!e||!b)return;
+    const j=c.clientWidth/this.s2.w,y=(b[1]+b[3]*.447)*j,tall=b[3]*.553*j,gap=low?8:clamp(H*.038,24,46),foot=low?26:up?70:46,d=up?Math.max(0,(H-foot-z.offsetTop-z.offsetHeight-gap-tall)*.36):0,
+      to=z.offsetTop+z.offsetHeight+d+gap,k=Math.min(1,(H-foot-to)/tall);
+    z.style.translate=`-50% ${d}px`;/* its foot sinks softly into the dark */const v=(b[1]+b[3])*j,n=b[3]*j*.13*e;c.style.maskImage=`linear-gradient(#000 ${v-n}px,rgba(0,0,0,.62) ${v-n*.62}px,rgba(0,0,0,.2) ${v-n*.32}px,transparent ${v-n*.06}px)`;c.style.transformOrigin=`50% ${y}px`;c.style.transform=`translateY(${(to-c.offsetTop-y)*e}px) scale(${lerp(1,k,e)})`}
   tick(t,dt){const q=this.el.getBoundingClientRect(),h=innerHeight;if(q.top>h||q.bottom<0)return;
     const go=track(this.pace,prog(this.el))[1],f=this.cur=this.cur<-50||RM||Math.abs(go-this.cur)<.02?go:lerp(this.cur,go,1-Math.pow(.00003,dt));
     const c=this.s.c,W=this.pin.clientWidth,H=this.pin.clientHeight,key=f+'/'+W+'/'+H;if(key===this.key)return;this.key=key;
     const sg=(a,b)=>ease(clamp((f-a)/(b-a))),up=W/H<.9,low=H<480,[,fx,z]=track([[0,.5,1.36],[10,.5,1],[37,.5,1],[60,.47,1.5],[94,.483,1.6],[128,.483,1.6],[180,.49,1.5]],f),dy=up?lerp(lerp(-.14,H/W<1.75?.06:-.04,ease(clamp((f-66)/20))),.1,sg(124,146)):0,k=sg(125,137),fr=clamp(f,0,94);
     if(k<1){const m=this.r.near(fr);if(!m){this.key=0;return}this.s.draw(m,fx,z,0,.5,dy)}
     if(k>0){const m=this.q.near(clamp((f-128)/52)*53);if(m)this.s2.draw(m,fx,z,0,.5,dy)}
-    c.style.opacity=1-k;this.s2.c.style.opacity=k;this.s2.c.style.transform=up?'':`scale(${lerp(1,.91,sg(140,176))})`;this.s2.c.style.transformOrigin='50% 74%';this.pin.style.background=k?`rgba(11,11,12,${k})`:'';this.el.classList.toggle('dark',k>.45);
+    c.style.opacity=1-k;this.s2.c.style.opacity=k;this.rise(sg(140,176),W,H,up,low);this.pin.style.background=k?`rgba(11,11,12,${k})`:'';this.el.classList.toggle('dark',k>.45);
     const S=this.s.box?this.s:this.s2;if(!S.box){this.key=0;return}const j=W/S.w,[bx,by,bw]=S.box.map(v=>v*j),s=bw/1600,x0=c.offsetLeft+bx+219.5*s,y0=c.offsetTop+by+63*s,pw=1161*s,ph=774*s;
     const put=(e,o,y)=>{e.style.opacity=o;e.style.transform=`translateY(${y}px)`;e.style.visibility=o<.01?'hidden':'visible'};
     const o1=1-sg(.9,3.4);this.sh.style.cssText=`left:${x0}px;top:${y0}px;width:${pw}px;height:${ph}px;opacity:${o1}`;
