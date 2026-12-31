@@ -125,14 +125,14 @@ const films=[
 {const f=films.find(f=>f.el.id==='show'),el=f.el,pin=$('.pin',el),day=f.s.c,cv=$('.dsk',el),g=cv.getContext('2d'),ti=$('.du-t',el),host=$('.du-r',el),rig=$('#rig'),mk=$('.mk',el),q=reels.dusk;let key='',inn=false,okb=0;
  if(HOLD)host.appendChild(rig);
  const at=v=>{const K=f.pace;let a=K[0];for(const b of K){if(v<=b[1])return lerp(a[0],b[0],(v-a[1])/Math.max(.001,b[1]-a[1]));a=b}return 1};
- const place=()=>{mk.style.top=at(196)*(el.offsetHeight-innerHeight)+'px'};place();addEventListener('resize',place);
- LIVE.push(()=>{const r=el.getBoundingClientRect(),h=innerHeight;if(r.top<h*5&&r.bottom>-h)q.all(0);if(r.top>h||r.bottom<0)return;
-  const c=f.cur,W=pin.clientWidth,H=pin.clientHeight,k=ease(clamp((c-188.5)/8)),d=Math.min(devicePixelRatio||1,2),on=c>=201&&c<=(HOLD?222:236);ti.classList.toggle('on',on);
+ const place=()=>{mk.style.top=at(207)*(el.offsetHeight-innerHeight)+'px'};place();addEventListener('resize',place);
+ LIVE.push(()=>{const r=el.getBoundingClientRect(),h=innerHeight;if(r.top<h*5&&r.bottom>-h){/* the last picture of the day comes first: the dark one lies exactly on it */reels.way.get(53);q.all(0)}if(r.top>h||r.bottom<0)return;
+  const c=f.cur,W=pin.clientWidth,H=pin.clientHeight,k=ease(clamp((c-188.5)/8)),d=Math.min(devicePixelRatio||1,2),on=c>=203&&c<=(HOLD?222:236);ti.classList.toggle('on',on);
   const end=HOLD&&c>=233.4;if(end!==inn){inn=end;host.classList.toggle('in',end)}
-  const kk=c.toFixed(2)+'/'+W+'/'+H+'/'+q.done+'/'+(f.s.box||'');if(kk===key)return;key=kk;
-  day.style.opacity=1-k;pin.style.background=k?`rgba(11,11,12,${k})`:'';el.classList.toggle('dark',k>.45);cv.style.opacity=k;/* once the instrument can be used, its own picture has taken this one's place */if(inn){setTimeout(()=>{if(inn)cv.style.visibility='hidden'},380)}else cv.style.visibility='';
+  const kk=c.toFixed(2)+'/'+W+'/'+H+'/'+q.done+'/'+(f.s.box||'')+reels.way.ok[53];if(kk===key)return;key=kk;
+  day.style.opacity=k&&!reels.way.ok[53]?0:1-k;pin.style.background=k?`rgba(11,11,12,${k})`:'';el.classList.toggle('dark',k>.45);cv.style.opacity=k;/* once the instrument can be used, its own picture has taken this one's place */if(inn){setTimeout(()=>{if(inn)cv.style.visibility='hidden'},380)}else cv.style.visibility='';
   if(!k||!f.s.box)return;const m=q.near(clamp(c-189,0,45));if(!m)return;const w=Math.round(W*d),hh=Math.round(H*d);if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}
-  const j=day.clientWidth/f.s.w,b=f.s.box,A=[day.offsetLeft+b[0]*j,day.offsetTop+b[1]*j,b[2]*j],up=W/H<.9,t1=ease(clamp((c-193)/10)),t2=ease(clamp((c-219)/14)),cx=lerp(.62,.487,ease(clamp((c-198)/32)));
+  const j=day.clientWidth/f.s.w,b=f.s.box,A=[day.offsetLeft+b[0]*j,day.offsetTop+b[1]*j,b[2]*j],up=W/H<.9,t1=ease(clamp((c-196)/9)),t2=ease(clamp((c-219)/14)),cx=lerp(.62,.487,ease(clamp((c-198)/32)));
   const wm=up?Math.min(W*1.5,H*.62*16/9):Math.min(A[2]*.9,(H-57)*.86*16/9),M=[W/2-wm*cx,up?H*.40:H-wm*.5625*.965,wm];let Q=M;
   if(HOLD){const o=$('.rg-c',rig).getBoundingClientRect(),p=pin.getBoundingClientRect();Q=[o.left-p.left,o.top-p.top,o.width]}
   const X=[0,1,2].map(i=>lerp(lerp(A[i],M[i],t1),Q[i],t2));g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(m,X[0],X[1],X[2],X[2]*.5625)})}
